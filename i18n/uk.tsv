@@ -723,8 +723,9 @@ unit	yr	р.
 	Could be chance	Може бути випадковістю
 	No change	Без змін
 	Too few runs to tell	Замало запусків для висновку
+	Not judged	Не оцінено
 	{value} points	{value} в. п.
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	Базовий варіант використав початкове значення генератора {seed_a} і кількість запусків {n_a}, цей запуск — значення {seed_b} і кількість запусків {n_b}, тож їх порівнюють як незалежні запуски, а інтервали ширші. Однакові початкове значення й кількість запусків дають парне порівняння.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	Базовий варіант використав початкове значення генератора {seed_a}, а цей запуск — {seed_b}, тож їх порівнюють як незалежні запуски, а інтервали ширші. Однакове початкове значення дає парне порівняння.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	Базовий варіант вимірював час у {a}, а цей запуск — у {b}, тож час не порівнюється.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) знизився з {before} до {after}, на {change}: більше, ніж пояснила б випадковість.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) зріс з {before} до {after}, на {change}: більше, ніж пояснила б випадковість.
@@ -733,6 +734,7 @@ unit	yr	р.
 	Baseline and now, key measures	Базовий варіант і зараз, основні показники
 	Difference (paired, 95%)	Різниця (парна, 95%)
 	Difference (95%)	Різниця (95%)
+	Difference of means	Різниця середніх
 	Measure	Показник
 	Baseline	Базовий варіант
 	Now	Зараз
@@ -962,7 +964,7 @@ unit	yr	р.
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} проблема: {blocks}|{n} проблеми: {blocks}|{n} проблем: {blocks}
 @plural	Use {n} run|Use {n} runs	Використати {n} запуск|Використати {n} запуски|Використати {n} запусків
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	Використати {n} запуск (близько ± 5%)|Використати {n} запуски (близько ± 5%)|Використати {n} запусків (близько ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Обидва використали початкове значення генератора {seed} і той самий {n} запуск, тож кожен запуск отримує ті самі випадкові числа, що й його пара: відмінності спричинені зміною, а не випадковими вибірками.|Обидва використали початкове значення генератора {seed} і ті самі {n} запуски, тож кожен запуск отримує ті самі випадкові числа, що й його пара: відмінності спричинені зміною, а не випадковими вибірками.|Обидва використали початкове значення генератора {seed} і ті самі {n} запусків, тож кожен запуск отримує ті самі випадкові числа, що й його пара: відмінності спричинені зміною, а не випадковими вибірками.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Обидва використали початкове значення генератора {seed}, тож кожен запуск отримує ті самі випадкові числа, що й його пара, і запуски порівнюють парами: значна частина випадкової різниці між ними взаємно знищується, а інтервал враховує те, що залишилося.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	Ще {n} основний показник змінився не більше, ніж могла б випадковість.|Ще {n} основні показники змінилися не більше, ніж могла б випадковість.|Ще {n} основних показників змінилися не більше, ніж могла б випадковість.
 @plural	and {n} more change|and {n} more changes	і ще {n} зміна|і ще {n} зміни|і ще {n} змін
 	Conveyor	Конвеєр
@@ -1545,6 +1547,47 @@ connection	Flow	Потік
 	Root mean square	Середньоквадратичне значення
 	A step towards an answer: the results list it folded away under the answers.	Крок до відповіді: у результатах він згорнутий під відповідями.
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Для величини в квадраті, наприклад квадрата похибки: результати дають квадратний корінь з її середнього в одиницях самої величини.
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Обидва прочитали свої випадкові числа з того самого файлу в тому самому місці, тож кожен запуск починає з тих самих чисел, що й його пара, і запуски порівнюють парами. Кожне добування бере наступні числа у файлі, тож зміна може зсунути, яка подія читає яке число, і менша частина випадкової різниці може знищитися; інтервал це враховує.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	Базовий варіант і цей запуск брали випадкові числа з різних місць (початкове значення, інший файл або частини одного файлу, що не перекриваються), тож їх вважають незалежними запусками, а інтервали ширші.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	Базовий варіант і цей запуск читали частини одного й того самого файлу випадкових чисел, що перекриваються, але не запуск за запуском, тож вони не незалежні й не парні, і жоден інтервал не чинний: порівнюють лише середні. Читайте обидва з того самого місця у файлі або з частин, що не перекриваються.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	У базового варіанта {n_a} запусків, а в цього запуску {n_b}, тож перші {n} з кожного порівнюють парами; базовий варіант і зараз — їхні середні за цими запусками.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Випадкові числа з файлу {file} (SHA-256 {sha}…), {bytes} байтів на кожен запуск, починаючи з байта {offset}
+	Seed {seed} taken from {source}	Початкове значення генератора {seed}, взяте з {source}
+	quantum	квантовий
+	public beacon, for seeds only	публічний маяк, лише для початкових значень
+	not quantum (atmospheric noise)	не квантовий (атмосферний шум)
+	added by you	додано вами
+	Draw a seed first.	Спершу отримайте початкове значення.
+	Give the file of random bytes.	Вкажіть файл із випадковими байтами.
+	Random numbers	Випадкові числа
+	Generator	Генератор
+	Seed from a source	Початкове значення з джерела
+	File of random bytes	Файл із випадковими байтами
+	Live from a source	Наживо з джерела
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, запущений від початкового значення експерименту: відтворюваний, і те, що зазвичай використовує моделювання.
+	Draw a seed	Отримати початкове значення
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	Безкоштовний рівень ANU (100 запитів на місяць) покриває початкові значення, але не запуски наживо: для запуску наживо потрібен платний рівень. Кожен запуск чекає на свої байти, і кожен байт записується у файл, тож запуск можна повторити за ним.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Числа з фізичного джерела непередбачувані та повідомляють, звідки вони взяті. Порівняно з хорошим генератором, дослідження досі не виявляють різниці в точності; посібник підсумовує докази.
+	Hide the sources	Сховати джерела
+	Sources and keys…	Джерела й ключі…
+	No key	Немає ключа
+	From byte	З байта
+	Bytes per run	Байтів на запуск
+	from a pilot	із пробного запуску
+	Estimate	Оцінка
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} байтів на {runs} запусків: {requests} запитів, щонайменше {time}
+	More than a month of the free tier allows.	Більше, ніж дозволяє безкоштовний рівень за місяць.
+	Key kept	Ключ збережено
+	Forget key	Забути ключ
+	Key	Ключ
+	Save key	Зберегти ключ
+	Add a source	Додати джерело
+	Address, with {n} for the count	Адреса, де {n} — кількість
+	Key header	Заголовок ключа
+	JSON path	Шлях JSON
+	Encoding	Кодування
+	Add	Додати
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	У браузері ключі зберігаються в локальному сховищі цього сайту без шифрування: прочитати їх може все, що працює на цій сторінці, і будь-хто, хто користується цим профілем браузера. Використовуйте ключ, який можна відкликати, або настільний застосунок, який зберігає ключі в в’язці ключів системи.
 	Scenario	Сценарій
 	Scenario: {name}	Сценарій: {name}
 	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Відкриття {scenario} скасує незбережені зміни в {name}. Спершу зберегти їх?
