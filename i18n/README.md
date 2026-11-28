@@ -1079,6 +1079,27 @@ fields (`“Service time”`) are named in the messages by their own rows.
   and not reviewed by native speakers; the least certain are lo, th, ta, te, bn, ka, kk, hi and
   sq, and the last sentence of what it teaches (a fourth repairman against four more spares) in
   most of them.
+- The rows for where a run's random numbers came from (a file of random bytes, a seed taken from
+  a source) and for comparing runs by it were machine-drafted from the plain meaning of the
+  English, reusing each catalog's existing words for seed, run, random numbers and baseline; not
+  checked against any other source, and not reviewed by native speakers. The least certain are
+  lo, th, ta, te, bn, ka, kk, hi and sq, and "from byte {offset}" in ka, kk, hu and tr.
+- The rows for choosing where a run's random numbers come from (the generator, a seed from a
+  source, a file of random bytes, live from a source, with their hints and the estimate for a
+  live run) and for the source manager and its keys (Sources and keys…, adding a source with its
+  address, key header, JSON path and encoding, the saved-key and forget-key rows, and the note on
+  keys kept in the browser) were machine-drafted from the plain meaning of the English, reusing
+  each catalog's existing words for seed, run, random numbers, source, file, byte and estimate,
+  and the everyday word for an API key (not the keyboard key); not checked against any other
+  source, and not reviewed by native speakers. ANU, xoshiro256**, JSON and SHA-256 stay as they
+  are. A public randomness beacon has no settled word in most languages, so "beacon" is a loan
+  word or a plain word for a signal light. The least certain are lo, th, ta, te, bn, ka, kk, hi
+  and sq, the word for beacon and for a free or paid tier everywhere, the keychain in the last
+  note, ja 乱数源 and ko 소스 (they differ from the catalogs' "Source" rows, 出典 and 출처, which
+  read as a citation), and the long sentence about the free tier everywhere.
+- The note on what numbers from a physical source give was reworded to say that studies so far
+  find no difference in accuracy against a good generator, and its rows were machine-drafted
+  again the same way.
 - The rows for time in system by percentile on Departures (the three percentile results and the
   share done within the target time, the inspector's checkbox, its hint, target time, working
   time and censoring note, and the two validation messages) were machine-drafted from the plain
@@ -1105,6 +1126,38 @@ fields (`“Service time”`) are named in the messages by their own rows.
   availability from the example above, and `{block}`, `{down}` and `{up}` kept. Not checked
   against any other source and not reviewed by native speakers; the least certain are lo, th, ta,
   te, bn, ka, kk, hi and sq.
+- The rows for Welch's plot under the results ("Choose a warm-up": its explanation, the block's
+  quantities plotted, the window's points each side, MSER-5's suggestion, the warm-up now and the
+  new one) were machine-drafted from the plain meaning of the English, with each catalog's own
+  words for warm-up (and its "Set a {value} warm-up"), run, number waiting and number inside.
+  "Welch" is the statistician's name, transliterated where the catalog's script is not Latin
+  (bg, kk, ru, sr, uk, ja, ko, zh, ta, te, hi, bn, ka) and kept in Latin script in el, lo and th;
+  "MSER-5" stays as it is everywhere. Not checked against any other source and not reviewed by
+  native speakers; the least certain are lo, th, ta, te, bn, ka, kk, hi and sq.
+
+- The rows for choosing a file's scenario (the **Scenario** choice, the status bar's
+  "Scenario: {name}", the question before unsaved changes are dropped, and the start page's
+  count of scenarios to compare) were machine-drafted from the plain meaning of the English,
+  with each catalog's own word for a scenario (as in "Changed from the inherited scenario") and
+  for unsaved changes. Not checked against any other source and not reviewed by native speakers;
+  the least certain are lo, th, ta, te, bn, ka and kk.
+
+- The row for the status after a save that wrote a new file, holding only the open scenario,
+  before another scenario was to open ("It was saved as a new file that holds only the open
+  scenario, so the switch to {scenario} was not made.") was machine-drafted from the plain
+  meaning of the English, with each catalog's own word for a scenario as in the rows above. Not
+  checked against any other source and not reviewed by native speakers; the least certain are
+  lo, th, ta, te, bn, ka and kk.
+
+- The rows for how the baseline and the new run were compared (runs paired on one seed, runs
+  paired on one place in a file of random numbers, independent runs on other seeds or other
+  places, runs that read overlapping parts of one file and so are not judged, and paired runs of
+  different lengths), with the verdict "Not judged" and the column header "Difference of means",
+  were machine-drafted from the plain meaning of the English. They replace earlier rows that said
+  the differences came from the change and not from chance draws, and they reuse each catalog's
+  own words for seed, run, random numbers, file, interval and baseline from the rows they
+  replace. Not checked against any other source and not reviewed by native speakers; the least
+  certain are lo, th, ta, te, bn, ka, kk and sq.
 
 **Adding or changing a string:** add the English in the code through `i18n::t` (or `tf`, `tn`),
 then add its row to each catalog here, or leave it out to show English until it is translated.

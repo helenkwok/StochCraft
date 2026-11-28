@@ -723,8 +723,9 @@ unit	yr	a
 	Could be chance	Potrebbe essere il caso
 	No change	Nessuna variazione
 	Too few runs to tell	Troppo poche esecuzioni per dirlo
+	Not judged	Non giudicato
 	{value} points	{value} punti
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	Il riferimento ha usato il seme {seed_a} e {n_a} esecuzioni, questa esecuzione il seme {seed_b} e {n_b} esecuzioni, quindi sono confrontate come esecuzioni indipendenti e gli intervalli sono più ampi. Lo stesso seme e lo stesso numero di esecuzioni danno un confronto appaiato.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	Il riferimento ha usato il seme {seed_a} e questa esecuzione il seme {seed_b}, quindi sono confrontate come esecuzioni indipendenti e gli intervalli sono più ampi. Lo stesso seme dà un confronto appaiato.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	Il riferimento ha misurato il tempo in {a} e questa esecuzione in {b}, quindi i tempi non vengono confrontati.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) è sceso da {before} a {after}, di {change}: più di quanto spiegherebbe il caso.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) è salito da {before} a {after}, di {change}: più di quanto spiegherebbe il caso.
@@ -733,6 +734,7 @@ unit	yr	a
 	Baseline and now, key measures	Riferimento e ora, metriche principali
 	Difference (paired, 95%)	Differenza (appaiata, 95%)
 	Difference (95%)	Differenza (95%)
+	Difference of means	Differenza delle medie
 	Measure	Metrica
 	Baseline	Riferimento
 	Now	Ora
@@ -962,7 +964,7 @@ unit	yr	a
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} problema: {blocks}|{n} problemi: {blocks}
 @plural	Use {n} run|Use {n} runs	Usa {n} esecuzione|Usa {n} esecuzioni
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	Usa {n} esecuzione (circa ± 5%)|Usa {n} esecuzioni (circa ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Entrambe hanno usato il seme {seed} e la stessa {n} esecuzione, quindi ogni esecuzione riceve gli stessi numeri casuali della sua coppia: le differenze vengono dalla modifica, non da estrazioni casuali.|Entrambe hanno usato il seme {seed} e le stesse {n} esecuzioni, quindi ogni esecuzione riceve gli stessi numeri casuali della sua coppia: le differenze vengono dalla modifica, non da estrazioni casuali.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Entrambe hanno usato il seme {seed}, quindi ogni esecuzione riceve gli stessi numeri casuali della sua coppia e le esecuzioni sono confrontate a coppie: gran parte della differenza dovuta al caso tra loro si annulla, e l'intervallo tiene conto di ciò che resta.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	{n} altra metrica principale non si è mossa più di quanto potrebbe il caso.|{n} altre metriche principali non si sono mosse più di quanto potrebbe il caso.
 @plural	and {n} more change|and {n} more changes	e {n} altra modifica|e {n} altre modifiche
 	Conveyor	Nastro trasportatore
@@ -1531,6 +1533,52 @@ connection	Flow	Flusso
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	Dieci macchine devono funzionare, quattro di scorta attendono pronte e tre manutentori riparano quelle che si guastano (Crane e Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	Quante macchine di scorta e quanti manutentori tengono in funzione dieci macchine?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	Le macchine di scorta in attesa non possono guastarsi: in media 3.47 macchine sono guaste e 9.29 funzionano. Un quarto manutentore rende circa quanto quattro macchine di scorta in più.
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Entrambe hanno letto i loro numeri casuali dallo stesso file nello stesso punto, quindi ogni esecuzione parte dagli stessi numeri della sua coppia e le esecuzioni sono confrontate a coppie. Ogni estrazione prende i numeri successivi del file, quindi una modifica può spostare quale evento legge quale numero e può annullarsi meno della differenza dovuta al caso; l'intervallo ne tiene conto.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	Il riferimento e questa esecuzione hanno preso i loro numeri casuali da punti diversi (un seme, un altro file o parti di uno stesso file che non si sovrappongono), quindi sono considerate esecuzioni indipendenti e gli intervalli sono più ampi.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	Il riferimento e questa esecuzione hanno letto parti sovrapposte dello stesso file di numeri casuali, ma non esecuzione per esecuzione, quindi non sono né indipendenti né appaiate e nessun intervallo vale: si confrontano solo le medie. Leggere entrambe dallo stesso punto del file, o da parti che non si sovrappongono.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	Il riferimento ha {n_a} esecuzioni e questa esecuzione {n_b}, quindi le prime {n} di ciascuna sono confrontate a coppie; il riferimento e ora sono le loro medie su quelle esecuzioni.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Numeri casuali dal file {file} (SHA-256 {sha}…), {bytes} byte per ogni esecuzione dal byte {offset}
+	Seed {seed} taken from {source}	Seme {seed} preso da {source}
+	quantum	quantistico
+	public beacon, for seeds only	beacon pubblico, solo per i semi
+	not quantum (atmospheric noise)	non quantistico (rumore atmosferico)
+	added by you	aggiunta da te
+	Draw a seed first.	Prima estrai un seme.
+	Give the file of random bytes.	Indica il file di byte casuali.
+	Random numbers	Numeri casuali
+	Generator	Generatore
+	Seed from a source	Seme da una fonte
+	File of random bytes	File di byte casuali
+	Live from a source	In diretta da una fonte
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, inizializzato con il seme dell'esperimento: ripetibile, ed è ciò che la simulazione usa normalmente.
+	Draw a seed	Estrai un seme
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	Il livello gratuito di ANU (100 richieste al mese) copre i semi, non le esecuzioni in diretta: un'esecuzione in diretta richiede il livello a pagamento. Ogni esecuzione attende i suoi byte e ogni byte viene registrato nel file, così l'esecuzione si ripete a partire da esso.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	I numeri di una fonte fisica sono imprevedibili e dicono da dove vengono. Rispetto a un buon generatore, gli studi finora non trovano alcuna differenza di accuratezza; la guida riassume le prove.
+	Hide the sources	Nascondi le fonti
+	Sources and keys…	Fonti e chiavi…
+	No key	Nessuna chiave
+	From byte	Dal byte
+	Bytes per run	Byte per esecuzione
+	from a pilot	da una prova pilota
+	Estimate	Stima
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} byte per {runs} esecuzioni: {requests} richieste, almeno {time}
+	More than a month of the free tier allows.	Più di quanto consenta il livello gratuito in un mese.
+	Key kept	Chiave conservata
+	Forget key	Dimentica la chiave
+	Key	Chiave
+	Save key	Salva la chiave
+	Add a source	Aggiungi una fonte
+	Address, with {n} for the count	Indirizzo, con {n} per il conteggio
+	Key header	Intestazione della chiave
+	JSON path	Percorso JSON
+	Encoding	Codifica
+	Add	Aggiungi
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	Nel browser le chiavi sono conservate nell'archivio locale di questo sito, non cifrate: qualsiasi cosa venga eseguita su questa pagina, e chiunque usi questo profilo del browser, può leggerle. Usa una chiave che puoi revocare, oppure l'app desktop, che conserva le chiavi nel portachiavi del sistema.
+	Scenario	Scenario
+	Scenario: {name}	Scenario: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Aprire {scenario} scarta le modifiche non salvate di {name}. Salvarle prima?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} scenario da confrontare|{n} scenari da confrontare
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	È stato salvato come nuovo file che contiene solo lo scenario aperto, quindi il passaggio a {scenario} non è stato fatto.
 	Median time in system	Mediana del tempo nel sistema
 	Time in system, 90th percentile	Tempo nel sistema, 90° percentile
 	Time in system, 95th percentile	Tempo nel sistema, 95° percentile
@@ -1548,3 +1596,18 @@ connection	Flow	Flusso
 	How often is one machine down, and how much work does that cost?	Quanto spesso una macchina è ferma e quanto lavoro costa?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	In funzione 90 ore, ferma 4.5: la macchina lavora il 95.2% del tempo e un guasto avviene ogni 94.5 ore. Dimezzando il tempo di riparazione si sale al 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} è fermo il {down} del tempo (disponibilità {up}); nulla lo aspetta.
+	Choose a warm-up	Scegli un riscaldamento
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Grafico di Welch: la media delle esecuzioni in ogni istante registrato, smussata con una media mobile. Imposta il riscaldamento dove la curva si stabilizza; il taglio di MSER-5 è solo un punto di partenza.
+	Number inside	Numero all'interno
+	Busy units	Unità occupate
+	Leaving per interval	Uscite per intervallo
+	Entering per interval	Entrate per intervallo
+	The run recorded too few times to plot.	L'esecuzione ha registrato troppo pochi istanti per un grafico.
+	Points each side	Punti per lato
+	1 to {max}	Da 1 a {max}
+	Welch's plot of {measure} at {block}	Grafico di Welch di {measure} in {block}
+	MSER-5 suggests {value}.	MSER-5 suggerisce {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 non suggerisce nulla qui: la serie forse si sta ancora assestando a metà esecuzione.
+	The warm-up now is {value}.	Il riscaldamento ora è di {value}.
+	Later times, which fewer runs reached, are left out.	Gli istanti successivi, raggiunti da meno esecuzioni, sono omessi.
+	New warm-up	Nuovo riscaldamento

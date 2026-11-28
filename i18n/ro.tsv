@@ -723,8 +723,9 @@ unit	yr	a
 	Could be chance	Poate fi întâmplare
 	No change	Nicio modificare
 	Too few runs to tell	Prea puține rulări pentru a spune
+	Not judged	Neevaluat
 	{value} points	{value} puncte procentuale
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	Referința a folosit sămânța {seed_a} și {n_a} rulări, iar această rulare sămânța {seed_b} și {n_b} rulări, deci sunt comparate ca rulări independente și intervalele sunt mai largi. Aceeași sămânță și același număr de rulări dau o comparație pe perechi.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	Referința a folosit sămânța {seed_a}, iar această rulare sămânța {seed_b}, deci sunt comparate ca rulări independente și intervalele sunt mai largi. Aceeași sămânță dă o comparație pe perechi.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	Referința a măsurat timpul în {a}, iar această rulare în {b}, deci timpii nu sunt comparați.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) a scăzut de la {before} la {after}, cu {change}: mai mult decât ar explica întâmplarea.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) a crescut de la {before} la {after}, cu {change}: mai mult decât ar explica întâmplarea.
@@ -733,6 +734,7 @@ unit	yr	a
 	Baseline and now, key measures	Referință și acum, indicatori principali
 	Difference (paired, 95%)	Diferență (pe perechi, 95%)
 	Difference (95%)	Diferență (95%)
+	Difference of means	Diferența mediilor
 	Measure	Indicator
 	Baseline	Referință
 	Now	Acum
@@ -962,7 +964,7 @@ unit	yr	a
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} problemă: {blocks}|{n} probleme: {blocks}|{n} de probleme: {blocks}
 @plural	Use {n} run|Use {n} runs	Folosește {n} rulare|Folosește {n} rulări|Folosește {n} de rulări
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	Folosește {n} rulare (circa ± 5%)|Folosește {n} rulări (circa ± 5%)|Folosește {n} de rulări (circa ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Ambele au folosit sămânța {seed} și aceeași {n} rulare, deci fiecare rulare primește aceleași numere aleatoare ca perechea sa: diferențele vin din modificare, nu din extrageri întâmplătoare.|Ambele au folosit sămânța {seed} și aceleași {n} rulări, deci fiecare rulare primește aceleași numere aleatoare ca perechea sa: diferențele vin din modificare, nu din extrageri întâmplătoare.|Ambele au folosit sămânța {seed} și aceleași {n} de rulări, deci fiecare rulare primește aceleași numere aleatoare ca perechea sa: diferențele vin din modificare, nu din extrageri întâmplătoare.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Ambele au folosit sămânța {seed}, deci fiecare rulare primește aceleași numere aleatoare ca perechea sa, iar rulările sunt comparate pe perechi: o mare parte din diferența datorată întâmplării dintre ele se anulează, iar intervalul ține cont de ce rămâne.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	Încă {n} indicator principal nu s-a mișcat mai mult decât ar putea întâmplarea.|Încă {n} indicatori principali nu s-au mișcat mai mult decât ar putea întâmplarea.|Încă {n} de indicatori principali nu s-au mișcat mai mult decât ar putea întâmplarea.
 @plural	and {n} more change|and {n} more changes	și încă {n} modificare|și încă {n} modificări|și încă {n} de modificări
 	Conveyor	Transportor
@@ -1531,6 +1533,52 @@ connection	Flow	Flux
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	Zece mașini trebuie să funcționeze, patru mașini de rezervă așteaptă pregătite, iar trei mecanici le repară pe cele care se defectează (Crane și Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	Câte mașini de rezervă și câți mecanici țin în funcțiune zece mașini?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	Mașinile de rezervă care așteaptă nu se pot defecta: în medie 3.47 mașini sunt defecte și 9.29 funcționează. Un al patrulea mecanic aduce cam cât încă patru mașini de rezervă.
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Ambele au citit numerele lor aleatoare din același fișier, din același loc, deci fiecare rulare pornește de la aceleași numere ca perechea sa, iar rulările sunt comparate pe perechi. Fiecare extragere ia numerele următoare din fișier, deci o modificare poate deplasa care eveniment citește care număr și se poate anula mai puțin din diferența datorată întâmplării; intervalul ține cont de asta.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	Referința și această rulare și-au luat numerele aleatoare din locuri diferite (o sămânță, alt fișier sau părți ale aceluiași fișier care nu se suprapun), deci sunt tratate ca rulări independente și intervalele sunt mai largi.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	Referința și această rulare au citit părți suprapuse ale aceluiași fișier de numere aleatoare, dar nu rulare cu rulare, deci nu sunt nici independente, nici în perechi și niciun interval nu este valabil: se compară doar mediile. Citiți-le pe amândouă din același loc al fișierului sau din părți care nu se suprapun.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	Referința are {n_a} rulări, iar această rulare {n_b}, deci primele {n} din fiecare sunt comparate pe perechi; referința și acum sunt mediile lor pe acele rulări.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Numere aleatoare din fișierul {file} (SHA-256 {sha}…), {bytes} octeți pentru fiecare rulare, începând de la octetul {offset}
+	Seed {seed} taken from {source}	Sămânța {seed} luată din {source}
+	quantum	cuantic
+	public beacon, for seeds only	far public, doar pentru semințe
+	not quantum (atmospheric noise)	necuantic (zgomot atmosferic)
+	added by you	adăugată de tine
+	Draw a seed first.	Mai întâi extrage o sămânță.
+	Give the file of random bytes.	Indică fișierul de octeți aleatori.
+	Random numbers	Numere aleatoare
+	Generator	Generator
+	Seed from a source	Sămânță dintr-o sursă
+	File of random bytes	Fișier de octeți aleatori
+	Live from a source	În direct dintr-o sursă
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, inițializat cu sămânța experimentului: repetabil și ceea ce folosește de obicei simularea.
+	Draw a seed	Extrage o sămânță
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	Nivelul gratuit ANU (100 de cereri pe lună) acoperă semințele, nu rulările în direct: o rulare în direct are nevoie de nivelul plătit. Fiecare rulare așteaptă octeții săi, iar fiecare octet este înregistrat în fișier, astfel încât rularea se repetă pornind de la el.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Numerele dintr-o sursă fizică sunt imprevizibile și spun de unde provin. Față de un generator bun, studiile de până acum nu găsesc nicio diferență de exactitate; ghidul rezumă dovezile.
+	Hide the sources	Ascunde sursele
+	Sources and keys…	Surse și chei…
+	No key	Fără cheie
+	From byte	De la octetul
+	Bytes per run	Octeți per rulare
+	from a pilot	dintr-o rulare pilot
+	Estimate	Estimare
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} octeți pentru {runs} rulări: {requests} cereri, cel puțin {time}
+	More than a month of the free tier allows.	Mai mult decât permite nivelul gratuit într-o lună.
+	Key kept	Cheie păstrată
+	Forget key	Uită cheia
+	Key	Cheie
+	Save key	Salvează cheia
+	Add a source	Adaugă o sursă
+	Address, with {n} for the count	Adresă, cu {n} pentru număr
+	Key header	Antetul cheii
+	JSON path	Calea JSON
+	Encoding	Codificare
+	Add	Adaugă
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	În browser, cheile sunt păstrate necriptate în stocarea locală a acestui site: orice rulează pe această pagină și oricine folosește acest profil de browser le poate citi. Folosește o cheie pe care o poți revoca sau aplicația desktop, care păstrează cheile în lanțul de chei al sistemului.
+	Scenario	Scenariu
+	Scenario: {name}	Scenariu: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Deschiderea {scenario} renunță la modificările nesalvate din {name}. Le salvați mai întâi?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} scenariu de comparat|{n} scenarii de comparat|{n} de scenarii de comparat
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	A fost salvat ca fișier nou, care conține doar scenariul deschis, așa că trecerea la {scenario} nu s-a făcut.
 	Median time in system	Mediana timpului în sistem
 	Time in system, 90th percentile	Timp în sistem, percentila 90
 	Time in system, 95th percentile	Timp în sistem, percentila 95
@@ -1548,3 +1596,18 @@ connection	Flow	Flux
 	How often is one machine down, and how much work does that cost?	Cât de des stă o mașină și cât de multă muncă costă asta?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Funcționează 90 de ore, stă 4.5: mașina lucrează 95.2% din timp, iar o defecțiune apare la fiecare 94.5 ore. Reducerea la jumătate a timpului de reparație urcă valoarea la 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} stă {down} din timp (disponibilitate {up}); nimic nu o așteaptă.
+	Choose a warm-up	Alegeți o perioadă de încălzire
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Graficul Welch: media rulărilor la fiecare moment înregistrat, netezită cu o medie mobilă. Setați perioada de încălzire acolo unde curba se nivelează; tăietura MSER-5 este doar un punct de plecare.
+	Number inside	Număr în interior
+	Busy units	Unități ocupate
+	Leaving per interval	Ieșiri pe interval
+	Entering per interval	Intrări pe interval
+	The run recorded too few times to plot.	Rularea a înregistrat prea puține momente pentru un grafic.
+	Points each side	Puncte de fiecare parte
+	1 to {max}	De la 1 la {max}
+	Welch's plot of {measure} at {block}	Graficul Welch pentru {measure} la {block}
+	MSER-5 suggests {value}.	MSER-5 sugerează {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 nu sugerează nimic aici: seria poate încă se stabilizează la jumătatea rulării.
+	The warm-up now is {value}.	Perioada de încălzire este acum {value}.
+	Later times, which fewer runs reached, are left out.	Momentele ulterioare, atinse de mai puține rulări, sunt omise.
+	New warm-up	Perioadă de încălzire nouă

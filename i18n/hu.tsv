@@ -723,8 +723,9 @@ unit	yr	év
 	Could be chance	Lehet véletlen
 	No change	Nincs változás
 	Too few runs to tell	Túl kevés futás a döntéshez
+	Not judged	Nem értékelt
 	{value} points	{value} százalékpont
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	A viszonyítási alap a(z) {seed_a} véletlenszám-magot és {n_a} futást használt, ez a futás a(z) {seed_b} véletlenszám-magot és {n_b} futást, ezért független futásokként hasonlítjuk össze őket, és az intervallumok szélesebbek. Ugyanaz a véletlenszám-mag és futásszám páros összehasonlítást ad.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	A viszonyítási alap a(z) {seed_a} véletlenszám-magot használta, ez a futás pedig a(z) {seed_b} véletlenszám-magot, ezért független futásokként hasonlítjuk össze őket, és az intervallumok szélesebbek. Ugyanaz a véletlenszám-mag páros összehasonlítást ad.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	A viszonyítási alap az időt {a} egységben mérte, ez a futás {b} egységben, ezért az időket nem hasonlítjuk össze.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) {before} értékről {after} értékre csökkent, {change} értékkel: többel, mint amit a véletlen megmagyarázna.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) {before} értékről {after} értékre nőtt, {change} értékkel: többel, mint amit a véletlen megmagyarázna.
@@ -733,6 +734,7 @@ unit	yr	év
 	Baseline and now, key measures	Viszonyítási alap és most, fő mérőszámok
 	Difference (paired, 95%)	Különbség (páros, 95%)
 	Difference (95%)	Különbség (95%)
+	Difference of means	Átlagok különbsége
 	Measure	Mérőszám
 	Baseline	Viszonyítási alap
 	Now	Most
@@ -962,7 +964,7 @@ unit	yr	év
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} probléma: {blocks}|{n} probléma: {blocks}
 @plural	Use {n} run|Use {n} runs	{n} futás használata|{n} futás használata
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	{n} futás használata (kb. ± 5%)|{n} futás használata (kb. ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Mindkettő a(z) {seed} véletlenszám-magot és ugyanazt a(z) {n} futást használta, így minden futás ugyanazokat a véletlen számokat kapja, mint a párja: a különbségek a változtatásból erednek, nem véletlen húzásokból.|Mindkettő a(z) {seed} véletlenszám-magot és ugyanazt a(z) {n} futást használta, így minden futás ugyanazokat a véletlen számokat kapja, mint a párja: a különbségek a változtatásból erednek, nem véletlen húzásokból.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Mindkettő a(z) {seed} véletlenszám-magot használta, így minden futás ugyanazokat a véletlen számokat kapja, mint a párja, és a futásokat páronként hasonlítjuk össze: a köztük lévő véletlen különbség nagy része kiesik, a maradékot pedig az intervallum figyelembe veszi.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	További {n} fő mérőszám nem változott többel, mint amennyit a véletlen okozhat.|További {n} fő mérőszám nem változott többel, mint amennyit a véletlen okozhat.
 @plural	and {n} more change|and {n} more changes	és még {n} módosítás|és még {n} módosítás
 	Conveyor	Szállítószalag
@@ -1531,6 +1533,52 @@ connection	Flow	Folyamat
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	Tíz gépnek kell üzemelnie, négy tartalékgép készenlétben vár, és három szerelő javítja a meghibásodottakat (Crane és Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	Hány tartalékgép és szerelő tart üzemben tíz gépet?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	A készenlétben álló tartalékgépek nem hibásodhatnak meg: átlagosan 3.47 gép hibás, és 9.29 üzemel. Egy negyedik szerelő nagyjából annyit ér, mint négy további tartalékgép.
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Mindkettő ugyanabból a fájlból, ugyanarról a helyről olvasta a véletlen számait, így minden futás ugyanazokból a számokból indul, mint a párja, és a futásokat páronként hasonlítjuk össze. Minden húzás a fájl következő számait veszi, így egy változtatás eltolhatja, hogy melyik esemény melyik számot olvassa, és a véletlen különbségből kevesebb eshet ki; az intervallum ezt figyelembe veszi.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	A viszonyítási alap és ez a futás a véletlen számait különböző helyekről vette (véletlenszám-magból, másik fájlból, vagy egy fájl egymást át nem fedő részeiből), ezért független futásokként kezeljük őket, és az intervallumok szélesebbek.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	A viszonyítási alap és ez a futás ugyanannak a véletlenszám-fájlnak egymással átfedő részeit olvasta, de nem futásról futásra, ezért nem függetlenek és nem is párosak, és egyetlen intervallum sem érvényes: csak az átlagokat hasonlítjuk össze. Olvassa mindkettőt a fájl ugyanazon helyéről, vagy olyan részekből, amelyek nem fedik át egymást.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	A viszonyítási alapnak {n_a} futása van, ennek a futásnak {n_b}, ezért mindkettő első {n} futását páronként hasonlítjuk össze; a viszonyítási alap és a mostani ezeknek a futásoknak az átlagai.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Véletlen számok a(z) {file} fájlból (SHA-256 {sha}…), futásonként {bytes} bájt a(z) {offset}. bájttól
+	Seed {seed} taken from {source}	A(z) {seed} véletlenszám-mag innen: {source}
+	quantum	kvantum
+	public beacon, for seeds only	nyilvános jeladó, csak magokhoz
+	not quantum (atmospheric noise)	nem kvantum (légköri zaj)
+	added by you	általad hozzáadva
+	Draw a seed first.	Előbb húzz egy véletlenszám-magot.
+	Give the file of random bytes.	Add meg a véletlen bájtok fájlját.
+	Random numbers	Véletlen számok
+	Generator	Generátor
+	Seed from a source	Véletlenszám-mag forrásból
+	File of random bytes	Véletlen bájtok fájlja
+	Live from a source	Élőben egy forrásból
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, a kísérlet véletlenszám-magjából indítva: megismételhető, és ezt használja a szimuláció általában.
+	Draw a seed	Véletlenszám-mag húzása
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	Az ANU ingyenes szintje (havi 100 kérés) magokat fedez, élő futásokat nem: az élő futáshoz a fizetős szint kell. Minden futás megvárja a saját bájtjait, és minden bájt rögzítésre kerül a fájlban, így a futás abból megismételhető.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	A fizikai forrásból származó számok kiszámíthatatlanok, és megmondják, honnan jöttek. Egy jó generátorral összevetve az eddigi vizsgálatok nem találnak különbséget a pontosságban; az útmutató összefoglalja a bizonyítékokat.
+	Hide the sources	Források elrejtése
+	Sources and keys…	Források és kulcsok…
+	No key	Nincs kulcs
+	From byte	Bájttól
+	Bytes per run	Bájt futásonként
+	from a pilot	próbafutásból
+	Estimate	Becslés
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} bájt {runs} futáshoz: {requests} kérés, legalább {time}
+	More than a month of the free tier allows.	Több, mint amit az ingyenes szint egy hónapban megenged.
+	Key kept	Kulcs megőrizve
+	Forget key	Kulcs elfelejtése
+	Key	Kulcs
+	Save key	Kulcs mentése
+	Add a source	Forrás hozzáadása
+	Address, with {n} for the count	Cím, ahol {n} a darabszám
+	Key header	Kulcs fejléce
+	JSON path	JSON-útvonal
+	Encoding	Kódolás
+	Add	Hozzáadás
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	A böngészőben a kulcsok titkosítatlanul az oldal helyi tárolójában maradnak: elolvashatja őket bármi, ami ezen az oldalon fut, és bárki, aki ezt a böngészőprofilt használja. Használj olyan kulcsot, amelyet vissza tudsz vonni, vagy az asztali alkalmazást, amely a kulcsokat a rendszer kulcstartójában őrzi.
+	Scenario	Forgatókönyv
+	Scenario: {name}	Forgatókönyv: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	A(z) {scenario} megnyitása elveti a(z) {name} mentetlen módosításait. Előbb menti őket?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} összehasonlítható forgatókönyv|{n} összehasonlítható forgatókönyv
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	Új fájlként lett mentve, amely csak a megnyitott forgatókönyvet tartalmazza, ezért nem történt váltás erre: {scenario}.
 	Median time in system	A rendszerben töltött idő mediánja
 	Time in system, 90th percentile	Rendszerben töltött idő, 90. percentilis
 	Time in system, 95th percentile	Rendszerben töltött idő, 95. percentilis
@@ -1548,3 +1596,18 @@ connection	Flow	Folyamat
 	How often is one machine down, and how much work does that cost?	Milyen gyakran áll egy gép, és mennyi munkába kerül ez?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	90 órát működik, 4.5 órát áll: a gép az idő 95.2%-ában dolgozik, és 94.5 óránként következik be egy hiba. Fele akkora javítási idővel ez 97.6%-ra nő.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} az idő {down}-ában áll (rendelkezésre állás {up}); semmi sem vár rá.
+	Choose a warm-up	Bemelegítés választása
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welch-ábra: a futások átlaga minden rögzített időpontban, mozgóátlaggal simítva. A bemelegítést ott állítsa be, ahol a görbe kiegyenlítődik; az MSER-5 vágása csak kiindulópont.
+	Number inside	Belső darabszám
+	Busy units	Foglalt egységek
+	Leaving per interval	Távozók intervallumonként
+	Entering per interval	Érkezők intervallumonként
+	The run recorded too few times to plot.	A futás túl kevés időpontot rögzített egy ábrához.
+	Points each side	Pontok mindkét oldalon
+	1 to {max}	1–{max}
+	Welch's plot of {measure} at {block}	Welch-ábra: {measure}, {block}
+	MSER-5 suggests {value}.	Az MSER-5 javaslata: {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	Az MSER-5 itt nem javasol semmit: a sor a futás felénél talán még nem állt be.
+	The warm-up now is {value}.	A bemelegítés most {value}.
+	Later times, which fewer runs reached, are left out.	A későbbi időpontok, amelyeket kevesebb futás ért el, kimaradnak.
+	New warm-up	Új bemelegítés

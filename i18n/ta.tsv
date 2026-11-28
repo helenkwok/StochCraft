@@ -723,8 +723,9 @@ unit	yr	ஆண்டு
 	Could be chance	தற்செயலாக இருக்கலாம்
 	No change	மாற்றம் இல்லை
 	Too few runs to tell	முடிவு சொல்ல மீள் இயக்கங்கள் மிகக் குறைவு
+	Not judged	மதிப்பிடப்படவில்லை
 	{value} points	{value} சதவீதப் புள்ளிகள்
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	ஒப்பீட்டு அடிப்படை சீரற்ற விதை {seed_a} மற்றும் {n_a} மீள் இயக்கங்களைப் பயன்படுத்தியது, இந்த இயக்கம் சீரற்ற விதை {seed_b} மற்றும் {n_b} மீள் இயக்கங்களை, எனவே அவை சார்பற்ற மீள் இயக்கங்களாக ஒப்பிடப்படுகின்றன, இடைவெளிகள் அகலமாக உள்ளன. அதே சீரற்ற விதையும் அதே எண்ணிக்கையிலான மீள் இயக்கங்களும் இணை ஒப்பீட்டைத் தரும்.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	ஒப்பீட்டு அடிப்படை சீரற்ற விதை {seed_a} பயன்படுத்தியது, இந்த இயக்கம் சீரற்ற விதை {seed_b} பயன்படுத்தியது, எனவே அவை சார்பற்ற மீள் இயக்கங்களாக ஒப்பிடப்படுகின்றன, இடைவெளிகள் அகலமாக உள்ளன. அதே சீரற்ற விதை இணை ஒப்பீட்டைத் தரும்.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	ஒப்பீட்டு அடிப்படை நேரத்தை {a} இல் அளந்தது, இந்த இயக்கம் {b} இல், எனவே நேரங்கள் ஒப்பிடப்படுவதில்லை.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) {before} இலிருந்து {after} ஆகக் குறைந்தது, {change} அளவு: தற்செயல் விளக்குவதை விட அதிகம்.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) {before} இலிருந்து {after} ஆக அதிகரித்தது, {change} அளவு: தற்செயல் விளக்குவதை விட அதிகம்.
@@ -733,6 +734,7 @@ unit	yr	ஆண்டு
 	Baseline and now, key measures	ஒப்பீட்டு அடிப்படையும் இப்போதும், முக்கிய அளவீடுகள்
 	Difference (paired, 95%)	வேறுபாடு (இணை, 95%)
 	Difference (95%)	வேறுபாடு (95%)
+	Difference of means	சராசரிகளின் வேறுபாடு
 	Measure	அளவீடு
 	Baseline	ஒப்பீட்டு அடிப்படை
 	Now	இப்போது
@@ -962,7 +964,7 @@ unit	yr	ஆண்டு
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} சிக்கல்: {blocks}|{n} சிக்கல்கள்: {blocks}
 @plural	Use {n} run|Use {n} runs	{n} மீள் இயக்கத்தைப் பயன்படுத்து|{n} மீள் இயக்கங்களைப் பயன்படுத்து
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	{n} மீள் இயக்கத்தைப் பயன்படுத்து (சுமார் ± 5%)|{n} மீள் இயக்கங்களைப் பயன்படுத்து (சுமார் ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	இரண்டும் சீரற்ற விதை {seed} மற்றும் அதே {n} மீள் இயக்கத்தைப் பயன்படுத்தின, எனவே ஒவ்வொரு மீள் இயக்கமும் அதன் இணையைப் போலவே அதே சீரற்ற எண்களைப் பெறுகிறது: வேறுபாடுகள் தற்செயலான எடுப்புகளால் அல்ல, மாற்றத்தால் வருகின்றன.|இரண்டும் சீரற்ற விதை {seed} மற்றும் அதே {n} மீள் இயக்கங்களைப் பயன்படுத்தின, எனவே ஒவ்வொரு மீள் இயக்கமும் அதன் இணையைப் போலவே அதே சீரற்ற எண்களைப் பெறுகிறது: வேறுபாடுகள் தற்செயலான எடுப்புகளால் அல்ல, மாற்றத்தால் வருகின்றன.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	இரண்டும் சீரற்ற விதை {seed} பயன்படுத்தின, எனவே ஒவ்வொரு மீள் இயக்கமும் அதன் இணையைப் போலவே அதே சீரற்ற எண்களைப் பெறுகிறது, மீள் இயக்கங்கள் இணையாக ஒப்பிடப்படுகின்றன: அவற்றுக்கிடையிலான தற்செயல் வேறுபாட்டின் பெரும்பகுதி ஒன்றையொன்று ரத்து செய்கிறது, மீதமுள்ளதை இடைவெளி கணக்கில் கொள்கிறது.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	மேலும் {n} முக்கிய அளவீடு தற்செயல் செய்யக்கூடியதை விட அதிகமாக மாறவில்லை.|மேலும் {n} முக்கிய அளவீடுகள் தற்செயல் செய்யக்கூடியதை விட அதிகமாக மாறவில்லை.
 @plural	and {n} more change|and {n} more changes	மேலும் {n} மாற்றம்|மேலும் {n} மாற்றங்கள்
 	Conveyor	கன்வேயர்
@@ -1531,6 +1533,52 @@ connection	Flow	ஓட்டம்
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	பத்து இயந்திரங்கள் இயங்க வேண்டும், நான்கு உதிரி இயந்திரங்கள் தயாராகக் காத்திருக்கின்றன, மூன்று மெக்கானிக்குகள் பழுதானவற்றைச் சரிசெய்கிறார்கள் (Crane மற்றும் Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	பத்து இயந்திரங்களை இயங்க வைக்க எத்தனை உதிரி இயந்திரங்களும் மெக்கானிக்குகளும் தேவை?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	தயாராகக் காத்திருக்கும் உதிரி இயந்திரங்கள் பழுதாக முடியாது: சராசரியாக 3.47 இயந்திரங்கள் பழுதாகவும் 9.29 இயங்கியும் இருக்கும். நான்காவது மெக்கானிக் இன்னும் நான்கு உதிரி இயந்திரங்கள் அளவுக்கு உதவுகிறார்.
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	இரண்டும் தங்கள் சீரற்ற எண்களை ஒரே கோப்பிலிருந்து ஒரே இடத்தில் படித்தன, எனவே ஒவ்வொரு மீள் இயக்கமும் அதன் இணையின் அதே எண்களிலிருந்து தொடங்குகிறது, மீள் இயக்கங்கள் இணையாக ஒப்பிடப்படுகின்றன. ஒவ்வொரு எடுப்பும் கோப்பிலுள்ள அடுத்த எண்களை எடுக்கிறது, எனவே எந்த நிகழ்வு எந்த எண்ணைப் படிக்கிறது என்பதை மாற்றம் நகர்த்தக்கூடும், தற்செயல் வேறுபாட்டில் குறைவானதே ரத்தாகக்கூடும்; இடைவெளி அதைக் கணக்கில் கொள்கிறது.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	ஒப்பீட்டு அடிப்படையும் இந்த இயக்கமும் தங்கள் சீரற்ற எண்களை வெவ்வேறு இடங்களிலிருந்து (ஒரு சீரற்ற விதை, வேறொரு கோப்பு, அல்லது ஒரே கோப்பின் மேற்பொருந்தாத பகுதிகள்) எடுத்தன, எனவே அவை சார்பற்ற மீள் இயக்கங்களாகக் கருதப்படுகின்றன, இடைவெளிகள் அகலமாக உள்ளன.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	ஒப்பீட்டு அடிப்படையும் இந்த இயக்கமும் ஒரே சீரற்ற எண் கோப்பின் ஒன்றுடன் ஒன்று மேற்பொருந்தும் பகுதிகளைப் படித்தன, ஆனால் இயக்கத்துக்கு இயக்கம் அல்ல, எனவே அவை சார்பற்றவையும் அல்ல, இணையும் அல்ல, எந்த இடைவெளியும் பொருந்தாது: சராசரிகள் மட்டுமே ஒப்பிடப்படுகின்றன. இரண்டையும் கோப்பில் ஒரே இடத்திலிருந்து, அல்லது மேற்பொருந்தாத பகுதிகளிலிருந்து படியுங்கள்.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	ஒப்பீட்டு அடிப்படையில் {n_a} மீள் இயக்கங்களும் இந்த இயக்கத்தில் {n_b} மீள் இயக்கங்களும் உள்ளன, எனவே ஒவ்வொன்றின் முதல் {n} இணையாக ஒப்பிடப்படுகின்றன; ஒப்பீட்டு அடிப்படை மற்றும் இப்போது என்பவை அந்த மீள் இயக்கங்களின் மீதான அவற்றின் சராசரிகள்.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	கோப்பு {file} இலிருந்து சீரற்ற எண்கள் (SHA-256 {sha}…), ஒவ்வொரு மீள் இயக்கத்திற்கும் பைட் {offset} முதல் {bytes} பைட்டுகள்
+	Seed {seed} taken from {source}	{source} இலிருந்து எடுத்த சீரற்ற விதை {seed}
+	quantum	குவாண்டம்
+	public beacon, for seeds only	பொது பீக்கன், விதைகளுக்கு மட்டும்
+	not quantum (atmospheric noise)	குவாண்டம் அல்ல (வளிமண்டல இரைச்சல்)
+	added by you	நீங்கள் சேர்த்தது
+	Draw a seed first.	முதலில் ஒரு விதையை எடுக்கவும்.
+	Give the file of random bytes.	சீரற்ற பைட்டுகளின் கோப்பைக் கொடுக்கவும்.
+	Random numbers	சீரற்ற எண்கள்
+	Generator	உருவாக்கி
+	Seed from a source	மூலத்திலிருந்து விதை
+	File of random bytes	சீரற்ற பைட்டுகளின் கோப்பு
+	Live from a source	மூலத்திலிருந்து நேரடியாக
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, சோதனையின் விதையிலிருந்து தொடங்கப்பட்டது: திரும்பச் செய்யக்கூடியது, உருவகப்படுத்துதல் வழக்கமாகப் பயன்படுத்துவது.
+	Draw a seed	விதையை எடு
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	ANU-வின் இலவச நிலை (மாதத்திற்கு 100 கோரிக்கைகள்) விதைகளுக்கானது, நேரடி இயக்கங்களுக்கு அல்ல: நேரடி இயக்கத்திற்கு அதன் கட்டண நிலை தேவை. ஒவ்வொரு இயக்கமும் அதன் பைட்டுகளுக்காகக் காத்திருக்கும், ஒவ்வொரு பைட்டும் கோப்பில் பதிவாகும், எனவே இயக்கத்தை அதிலிருந்து மீண்டும் செய்யலாம்.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	இயற்பியல் மூலத்தின் எண்கள் முன்கணிக்க முடியாதவை, அவை எங்கிருந்து வந்தன என்பதைச் சொல்கின்றன. ஒரு நல்ல உருவாக்கியுடன் ஒப்பிடும்போது, இதுவரையிலான ஆய்வுகள் துல்லியத்தில் வேறுபாட்டைக் காணவில்லை; வழிகாட்டி சான்றுகளைத் தொகுத்துத் தருகிறது.
+	Hide the sources	மூலங்களை மறை
+	Sources and keys…	மூலங்களும் திறவுகோல்களும்…
+	No key	திறவுகோல் இல்லை
+	From byte	பைட்டிலிருந்து
+	Bytes per run	ஒரு இயக்கத்திற்கான பைட்டுகள்
+	from a pilot	முன்னோட்ட இயக்கத்திலிருந்து
+	Estimate	மதிப்பீடு
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{runs} இயக்கங்களுக்கு {bytes} பைட்டுகள்: {requests} கோரிக்கைகள், குறைந்தது {time}
+	More than a month of the free tier allows.	இலவச நிலை ஒரு மாதத்தில் அனுமதிப்பதை விட அதிகம்.
+	Key kept	திறவுகோல் வைக்கப்பட்டது
+	Forget key	திறவுகோலை மற
+	Key	திறவுகோல்
+	Save key	திறவுகோலைச் சேமி
+	Add a source	ஒரு மூலத்தைச் சேர்
+	Address, with {n} for the count	முகவரி, {n} என்பது எண்ணிக்கை
+	Key header	திறவுகோல் தலைப்பு
+	JSON path	JSON பாதை
+	Encoding	குறியாக்கம்
+	Add	சேர்
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	உலாவியில், திறவுகோல்கள் இந்தத் தளத்தின் உள்ளூர் சேமிப்பகத்தில் மறைகுறியாக்கம் இல்லாமல் வைக்கப்படுகின்றன: இந்தப் பக்கத்தில் இயங்கும் எதுவும், இந்த உலாவி சுயவிவரத்தைப் பயன்படுத்தும் எவரும் அவற்றைப் படிக்கலாம். நீங்கள் ரத்துசெய்யக்கூடிய திறவுகோலைப் பயன்படுத்துங்கள், அல்லது திறவுகோல்களைக் கணினியின் கீசெயினில் வைக்கும் டெஸ்க்டாப் செயலியைப் பயன்படுத்துங்கள்.
+	Scenario	சூழ்நிலை
+	Scenario: {name}	சூழ்நிலை: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	{scenario} ஐத் திறந்தால் {name} இல் சேமிக்கப்படாத மாற்றங்கள் நீக்கப்படும். முதலில் சேமிக்கவா?
+@plural	{n} scenario to compare|{n} scenarios to compare	ஒப்பிட {n} சூழ்நிலை|ஒப்பிட {n} சூழ்நிலைகள்
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	திறந்துள்ள சூழ்நிலை மட்டும் உள்ள புதிய கோப்பாக இது சேமிக்கப்பட்டது, எனவே {scenario} க்கு மாற்றப்படவில்லை.
 	Median time in system	அமைப்பில் கழித்த நேரத்தின் இடைநிலை
 	Time in system, 90th percentile	அமைப்பில் கழித்த நேரம், 90-ஆம் சதமானம்
 	Time in system, 95th percentile	அமைப்பில் கழித்த நேரம், 95-ஆம் சதமானம்
@@ -1548,3 +1596,18 @@ connection	Flow	ஓட்டம்
 	How often is one machine down, and how much work does that cost?	ஒரு இயந்திரம் எவ்வளவு அடிக்கடி நின்றுவிடுகிறது, அதனால் எவ்வளவு வேலை இழப்பு?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	90 மணிநேரம் இயக்கம், 4.5 நிறுத்தம்: இயந்திரம் 95.2% நேரம் வேலை செய்கிறது, ஒவ்வொரு 94.5 மணிநேரத்திற்கும் ஒரு பழுது ஏற்படுகிறது. பழுதுபார்க்கும் நேரத்தை பாதியாக்கினால் அது 97.6% ஆகிறது.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} {down} நேரம் நின்றிருக்கிறது (தயார்நிலை {up}); அதற்காக எதுவும் காத்திருக்கவில்லை.
+	Choose a warm-up	தொடக்கச் சீராக்க நேரத்தைத் தேர்ந்தெடு
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	வெல்ச் வரைபடம்: பதிவான ஒவ்வொரு நேரத்திலும் இயக்கங்களின் சராசரி, நகரும் சராசரியால் மென்மையாக்கப்பட்டது. வளைவு சமமாகும் இடத்தில் தொடக்கச் சீராக்க நேரத்தை அமைக்கவும்; MSER-5 இன் வெட்டு ஒரு தொடக்கப் புள்ளி மட்டுமே.
+	Number inside	உள்ளே உள்ள எண்ணிக்கை
+	Busy units	பணியிலுள்ள அலகுகள்
+	Leaving per interval	இடைவெளிக்கு வெளியேறுபவை
+	Entering per interval	இடைவெளிக்கு நுழைபவை
+	The run recorded too few times to plot.	வரைபடத்துக்கு இயக்கம் மிகக் குறைவான நேரங்களைப் பதிவுசெய்தது.
+	Points each side	ஒவ்வொரு பக்கமும் உள்ள புள்ளிகள்
+	1 to {max}	1 முதல் {max} வரை
+	Welch's plot of {measure} at {block}	{block} இல் {measure} இன் வெல்ச் வரைபடம்
+	MSER-5 suggests {value}.	MSER-5 பரிந்துரைப்பது {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 இங்கே எதையும் பரிந்துரைக்கவில்லை: இயக்கத்தின் பாதியிலும் தொடர் இன்னும் நிலைபெறலாம்.
+	The warm-up now is {value}.	இப்போது தொடக்கச் சீராக்க நேரம் {value}.
+	Later times, which fewer runs reached, are left out.	குறைவான இயக்கங்கள் அடைந்த பிந்தைய நேரங்கள் விடப்பட்டுள்ளன.
+	New warm-up	புதிய தொடக்கச் சீராக்க நேரம்

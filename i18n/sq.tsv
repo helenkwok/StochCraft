@@ -723,8 +723,9 @@ unit	yr	v
 	Could be chance	Mund të jetë rastësi
 	No change	Pa ndryshim
 	Too few runs to tell	Shumë pak ekzekutime për të gjykuar
+	Not judged	I pagjykuar
 	{value} points	{value} pikë përqindjeje
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	Referenca përdori farën {seed_a} dhe {n_a} ekzekutime, ky ekzekutim farën {seed_b} dhe {n_b} ekzekutime, kështu që krahasohen si ekzekutime të pavarura dhe intervalet janë më të gjera. E njëjta farë dhe i njëjti numër ekzekutimesh japin një krahasim në çifte.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	Referenca përdori farën {seed_a} dhe ky ekzekutim farën {seed_b}, kështu që krahasohen si ekzekutime të pavarura dhe intervalet janë më të gjera. E njëjta farë jep një krahasim në çifte.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	Referenca e mati kohën në {a} dhe ky ekzekutim në {b}, kështu që kohët nuk krahasohen.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) ra nga {before} në {after}, me {change}: më shumë se sa do ta shpjegonte rastësia.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) u rrit nga {before} në {after}, me {change}: më shumë se sa do ta shpjegonte rastësia.
@@ -733,6 +734,7 @@ unit	yr	v
 	Baseline and now, key measures	Referenca dhe tani, treguesit kryesorë
 	Difference (paired, 95%)	Dallimi (në çifte, 95%)
 	Difference (95%)	Dallimi (95%)
+	Difference of means	Dallimi i mesatareve
 	Measure	Treguesi
 	Baseline	Referenca
 	Now	Tani
@@ -962,7 +964,7 @@ unit	yr	v
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} problem: {blocks}|{n} probleme: {blocks}
 @plural	Use {n} run|Use {n} runs	Përdor {n} ekzekutim|Përdor {n} ekzekutime
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	Përdor {n} ekzekutim (rreth ± 5%)|Përdor {n} ekzekutime (rreth ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Të dy përdorën farën {seed} dhe të njëjtin {n} ekzekutim, kështu që çdo ekzekutim merr të njëjtët numra të rastësishëm si çifti i tij: dallimet vijnë nga ndryshimi, jo nga tërheqjet e rastësishme.|Të dy përdorën farën {seed} dhe të njëjtat {n} ekzekutime, kështu që çdo ekzekutim merr të njëjtët numra të rastësishëm si çifti i tij: dallimet vijnë nga ndryshimi, jo nga tërheqjet e rastësishme.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Të dy përdorën farën {seed}, kështu që çdo ekzekutim merr të njëjtët numra të rastësishëm si çifti i tij dhe ekzekutimet krahasohen në çifte: pjesa më e madhe e dallimit të rastësishëm mes tyre anulohet, dhe intervali merr parasysh atë që mbetet.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	{n} tregues tjetër kryesor nuk lëvizi më shumë se sa mund të bënte rastësia.|{n} tregues të tjerë kryesorë nuk lëvizën më shumë se sa mund të bënte rastësia.
 @plural	and {n} more change|and {n} more changes	dhe {n} ndryshim tjetër|dhe {n} ndryshime të tjera
 	Conveyor	Transportier
@@ -1531,6 +1533,52 @@ connection	Flow	Rrjedhë
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	Dhjetë makina duhet të punojnë, katër makina rezervë presin gati dhe tre mekanikë riparojnë ato që prishen (Crane dhe Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	Sa makina rezervë dhe sa mekanikë i mbajnë në punë dhjetë makina?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	Makinat rezervë që presin nuk mund të prishen: mesatarisht 3.47 makina janë të prishura dhe 9.29 punojnë. Një mekanik i katërt jep afërsisht sa katër makina rezervë më shumë.
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Të dy i lexuan numrat e tyre të rastësishëm nga i njëjti skedar në të njëjtin vend, kështu që çdo ekzekutim nis nga të njëjtët numra si çifti i tij dhe ekzekutimet krahasohen në çifte. Çdo tërheqje merr numrat e radhës në skedar, kështu që një ndryshim mund të zhvendosë cili ngjarje lexon cilin numër dhe më pak nga dallimi i rastësishëm mund të anulohet; intervali e merr parasysh këtë.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	Referenca dhe ky ekzekutim i morën numrat e tyre të rastësishëm nga vende të ndryshme (një farë, një skedar tjetër, ose pjesë të një skedari që nuk mbivendosen), kështu që merren si ekzekutime të pavarura dhe intervalet janë më të gjera.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	Referenca dhe ky ekzekutim lexuan pjesë që mbivendosen të të njëjtit skedar numrash të rastësishëm, por jo ekzekutim pas ekzekutimi, kështu që nuk janë as të pavarura, as në çifte dhe asnjë interval nuk vlen: krahasohen vetëm mesataret. Lexojini të dyja nga i njëjti vend në skedar, ose nga pjesë që nuk mbivendosen.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	Referenca ka {n_a} ekzekutime dhe ky ekzekutim {n_b}, kështu që {n} të parat e secilit krahasohen në çifte; referenca dhe tani janë mesataret e tyre mbi ato ekzekutime.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Numra të rastësishëm nga skedari {file} (SHA-256 {sha}…), {bytes} bajte për çdo ekzekutim nga bajti {offset}
+	Seed {seed} taken from {source}	Fara {seed} e marrë nga {source}
+	quantum	kuantik
+	public beacon, for seeds only	far publik, vetëm për fara
+	not quantum (atmospheric noise)	jo kuantik (zhurmë atmosferike)
+	added by you	shtuar nga ti
+	Draw a seed first.	Së pari nxirr një farë.
+	Give the file of random bytes.	Jep skedarin e bajteve të rastësishme.
+	Random numbers	Numra të rastësishëm
+	Generator	Gjeneratori
+	Seed from a source	Fara nga një burim
+	File of random bytes	Skedar bajtesh të rastësishme
+	Live from a source	Drejtpërdrejt nga një burim
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, nisur nga fara e eksperimentit: i përsëritshëm dhe ai që simulimi zakonisht përdor.
+	Draw a seed	Nxirr një farë
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	Niveli falas i ANU (100 kërkesa në muaj) mbulon farat, jo ekzekutimet drejtpërdrejt: një ekzekutim drejtpërdrejt kërkon nivelin me pagesë. Çdo ekzekutim pret bajtet e tij dhe çdo bajt regjistrohet në skedar, kështu ekzekutimi përsëritet nga ai.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Numrat nga një burim fizik janë të paparashikueshëm dhe tregojnë nga vijnë. Në krahasim me një gjenerator të mirë, studimet deri tani nuk gjejnë ndryshim në saktësi; udhëzuesi përmbledh provat.
+	Hide the sources	Fshih burimet
+	Sources and keys…	Burimet dhe çelësat…
+	No key	Pa çelës
+	From byte	Nga bajti
+	Bytes per run	Bajte për ekzekutim
+	from a pilot	nga një provë pilot
+	Estimate	Vlerësim
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} bajte për {runs} ekzekutime: {requests} kërkesa, të paktën {time}
+	More than a month of the free tier allows.	Më shumë se sa lejon niveli falas në një muaj.
+	Key kept	Çelësi u ruajt
+	Forget key	Harro çelësin
+	Key	Çelës
+	Save key	Ruaj çelësin
+	Add a source	Shto një burim
+	Address, with {n} for the count	Adresa, ku {n} është numri
+	Key header	Kreu i çelësit
+	JSON path	Rruga JSON
+	Encoding	Kodimi
+	Add	Shto
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	Në shfletues, çelësat ruhen pa enkriptim në ruajtjen lokale të këtij sajti: mund t'i lexojë çdo gjë që punon në këtë faqe dhe kushdo që përdor këtë profil shfletuesi. Përdor një çelës që mund ta revokosh, ose aplikacionin për desktop, që i ruan çelësat në zinxhirin e çelësave të sistemit.
+	Scenario	Skenar
+	Scenario: {name}	Skenari: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Hapja e {scenario} hedh poshtë ndryshimet e paruajtura në {name}. T’i ruaj së pari?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} skenar për krahasim|{n} skenarë për krahasim
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	U ruajt si skedar i ri që mban vetëm skenarin e hapur, ndaj kalimi te {scenario} nuk u bë.
 	Median time in system	Mediana e kohës në sistem
 	Time in system, 90th percentile	Koha në sistem, përqindëshi i 90-të
 	Time in system, 95th percentile	Koha në sistem, përqindëshi i 95-të
@@ -1548,3 +1596,18 @@ connection	Flow	Rrjedhë
 	How often is one machine down, and how much work does that cost?	Sa shpesh ndalet një makinë dhe sa punë kushton kjo?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Punon 90 orë, ndalet 4.5: makina punon 95.2% të kohës dhe një prishje ndodh çdo 94.5 orë. Përgjysmimi i kohës së riparimit e ngre në 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} është i ndalur {down} të kohës (disponueshmëria {up}); asgjë nuk e pret.
+	Choose a warm-up	Zgjidhni ngrohjen
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Grafiku i Welch-it: mesatarja e ekzekutimeve në çdo kohë të regjistruar, e zbutur me një mesatare lëvizëse. Caktoni ngrohjen aty ku kurba niveluhet; prerja e MSER-5 është vetëm një pikënisje.
+	Number inside	Numri brenda
+	Busy units	Njësi të zëna
+	Leaving per interval	Daljet për interval
+	Entering per interval	Hyrjet për interval
+	The run recorded too few times to plot.	Ekzekutimi regjistroi shumë pak kohë për një grafik.
+	Points each side	Pika nga secila anë
+	1 to {max}	Nga 1 deri në {max}
+	Welch's plot of {measure} at {block}	Grafiku i Welch-it për {measure} në {block}
+	MSER-5 suggests {value}.	MSER-5 sugjeron {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 nuk sugjeron asgjë këtu: seria mund të jetë ende duke u stabilizuar në mes të ekzekutimit.
+	The warm-up now is {value}.	Ngrohja tani është {value}.
+	Later times, which fewer runs reached, are left out.	Kohët e mëvonshme, që i arritën më pak ekzekutime, janë lënë jashtë.
+	New warm-up	Ngrohje e re

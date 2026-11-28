@@ -723,8 +723,9 @@ unit	yr	సం.
 	Could be chance	యాదృచ్ఛికం కావచ్చు
 	No change	మార్పు లేదు
 	Too few runs to tell	చెప్పడానికి అమలులు చాలా తక్కువ
+	Not judged	తీర్పు లేదు
 	{value} points	{value} శాతం పాయింట్లు
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	ప్రాతిపదిక యాదృచ్ఛిక బీజం {seed_a} మరియు {n_a} అమలులను ఉపయోగించింది, ఈ అమలు యాదృచ్ఛిక బీజం {seed_b} మరియు {n_b} అమలులను, కాబట్టి వాటిని స్వతంత్ర అమలులుగా పోలుస్తారు మరియు అంతరాలు విశాలంగా ఉంటాయి. అదే యాదృచ్ఛిక బీజం మరియు అదే సంఖ్యలో అమలులు జత పోలికను ఇస్తాయి.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	ప్రాతిపదిక యాదృచ్ఛిక బీజం {seed_a} ఉపయోగించింది, ఈ అమలు యాదృచ్ఛిక బీజం {seed_b} ఉపయోగించింది, కాబట్టి వాటిని స్వతంత్ర అమలులుగా పోలుస్తారు మరియు అంతరాలు విశాలంగా ఉంటాయి. అదే యాదృచ్ఛిక బీజం జత పోలికను ఇస్తుంది.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	ప్రాతిపదిక సమయాన్ని {a}లో కొలిచింది, ఈ అమలు {b}లో, కాబట్టి సమయాలను పోల్చరు.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) {before} నుండి {after}కి తగ్గింది, {change} మేర: యాదృచ్ఛికత వివరించగలదానికంటే ఎక్కువ.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) {before} నుండి {after}కి పెరిగింది, {change} మేర: యాదృచ్ఛికత వివరించగలదానికంటే ఎక్కువ.
@@ -733,6 +734,7 @@ unit	yr	సం.
 	Baseline and now, key measures	ప్రాతిపదిక మరియు ఇప్పుడు, ముఖ్య కొలమానాలు
 	Difference (paired, 95%)	తేడా (జత, 95%)
 	Difference (95%)	తేడా (95%)
+	Difference of means	సగటుల తేడా
 	Measure	కొలమానం
 	Baseline	ప్రాతిపదిక
 	Now	ఇప్పుడు
@@ -962,7 +964,7 @@ unit	yr	సం.
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} సమస్య: {blocks}|{n} సమస్యలు: {blocks}
 @plural	Use {n} run|Use {n} runs	{n} అమలును ఉపయోగించు|{n} అమలులను ఉపయోగించు
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	{n} అమలును ఉపయోగించు (సుమారు ± 5%)|{n} అమలులను ఉపయోగించు (సుమారు ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	రెండూ యాదృచ్ఛిక బీజం {seed} మరియు అదే {n} అమలును ఉపయోగించాయి, కాబట్టి ప్రతి అమలుకు దాని జతకు వచ్చిన అవే యాదృచ్ఛిక సంఖ్యలు వస్తాయి: తేడాలు యాదృచ్ఛిక ఎంపికల నుండి కాక మార్పు నుండి వస్తాయి.|రెండూ యాదృచ్ఛిక బీజం {seed} మరియు అవే {n} అమలులను ఉపయోగించాయి, కాబట్టి ప్రతి అమలుకు దాని జతకు వచ్చిన అవే యాదృచ్ఛిక సంఖ్యలు వస్తాయి: తేడాలు యాదృచ్ఛిక ఎంపికల నుండి కాక మార్పు నుండి వస్తాయి.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	రెండూ యాదృచ్ఛిక బీజం {seed} ఉపయోగించాయి, కాబట్టి ప్రతి అమలుకు దాని జతకు వచ్చిన అవే యాదృచ్ఛిక సంఖ్యలు వస్తాయి మరియు అమలులను జతలుగా పోలుస్తారు: వాటి మధ్య యాదృచ్ఛిక తేడాలో చాలా భాగం రద్దయిపోతుంది, మిగిలినదాన్ని అంతరం పరిగణనలోకి తీసుకుంటుంది.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	మరో {n} ముఖ్య కొలమానం యాదృచ్ఛికత చేయగలదానికంటే ఎక్కువ మారలేదు.|మరో {n} ముఖ్య కొలమానాలు యాదృచ్ఛికత చేయగలదానికంటే ఎక్కువ మారలేదు.
 @plural	and {n} more change|and {n} more changes	మరియు మరో {n} మార్పు|మరియు మరో {n} మార్పులు
 	Conveyor	కన్వేయర్
@@ -1531,6 +1533,52 @@ connection	Flow	ప్రవాహం
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	పది యంత్రాలు నడుస్తూ ఉండాలి, నాలుగు విడి యంత్రాలు సిద్ధంగా వేచి ఉంటాయి, ముగ్గురు మెకానిక్‌లు పాడైనవాటిని బాగుచేస్తారు (Crane మరియు Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	పది యంత్రాలను నడుపుతూ ఉంచడానికి ఎన్ని విడి యంత్రాలు, ఎంతమంది మెకానిక్‌లు కావాలి?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	సిద్ధంగా వేచి ఉన్న విడి యంత్రాలు పాడవవు: సగటున 3.47 యంత్రాలు పాడై ఉంటాయి, 9.29 నడుస్తాయి. నాలుగో మెకానిక్ మరో నాలుగు విడి యంత్రాలంత ఉపయోగపడతాడు.
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	రెండూ తమ యాదృచ్ఛిక సంఖ్యలను ఒకే ఫైల్ నుండి, ఒకే చోట చదివాయి, కాబట్టి ప్రతి అమలు దాని జత ప్రారంభించిన అవే సంఖ్యలతో మొదలవుతుంది మరియు అమలులను జతలుగా పోలుస్తారు. ప్రతి ఎంపిక ఫైల్‌లోని తదుపరి సంఖ్యలను తీసుకుంటుంది, కాబట్టి ఏ సంఘటన ఏ సంఖ్యను చదువుతుందో మార్పు మార్చవచ్చు, యాదృచ్ఛిక తేడాలో తక్కువ భాగమే రద్దు కావచ్చు; అంతరం దీన్ని పరిగణనలోకి తీసుకుంటుంది.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	ప్రాతిపదిక మరియు ఈ అమలు తమ యాదృచ్ఛిక సంఖ్యలను వేర్వేరు చోట్ల నుండి (ఒక యాదృచ్ఛిక బీజం, మరో ఫైల్, లేదా ఒకే ఫైల్‌లోని ఒకదానిపై ఒకటి రాని భాగాలు) తీసుకున్నాయి, కాబట్టి వాటిని స్వతంత్ర అమలులుగా తీసుకుంటారు మరియు అంతరాలు విశాలంగా ఉంటాయి.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	ప్రాతిపదిక మరియు ఈ అమలు ఒకే యాదృచ్ఛిక సంఖ్యల ఫైల్‌లోని ఒకదానిపై ఒకటి వచ్చే భాగాలను చదివాయి, కానీ అమలు వారీగా కాదు, కాబట్టి అవి స్వతంత్రమూ కావు, జతా కావు, ఏ అంతరమూ చెల్లదు: సగటులను మాత్రమే పోలుస్తారు. రెండింటినీ ఫైల్‌లో ఒకే చోట నుండి, లేదా ఒకదానిపై ఒకటి రాని భాగాల నుండి చదవండి.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	ప్రాతిపదికలో {n_a} అమలులు, ఈ అమలులో {n_b} ఉన్నాయి, కాబట్టి ప్రతిదాని మొదటి {n}ను జతలుగా పోలుస్తారు; ప్రాతిపదిక మరియు ఇప్పుడు అనేవి ఆ అమలులపై వాటి సగటులు.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	ఫైల్ {file} నుండి యాదృచ్ఛిక సంఖ్యలు (SHA-256 {sha}…), ప్రతి అమలుకు బైట్ {offset} నుండి {bytes} బైట్లు
+	Seed {seed} taken from {source}	{source} నుండి తీసుకున్న యాదృచ్ఛిక బీజం {seed}
+	quantum	క్వాంటం
+	public beacon, for seeds only	పబ్లిక్ బీకన్, బీజాలకు మాత్రమే
+	not quantum (atmospheric noise)	క్వాంటం కాదు (వాతావరణ శబ్దం)
+	added by you	మీరు జోడించినది
+	Draw a seed first.	ముందుగా ఒక బీజాన్ని తీయండి.
+	Give the file of random bytes.	యాదృచ్ఛిక బైట్ల ఫైల్‌ను ఇవ్వండి.
+	Random numbers	యాదృచ్ఛిక సంఖ్యలు
+	Generator	జనరేటర్
+	Seed from a source	మూలం నుండి బీజం
+	File of random bytes	యాదృచ్ఛిక బైట్ల ఫైల్
+	Live from a source	మూలం నుండి ప్రత్యక్షంగా
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, ప్రయోగం యొక్క బీజం నుండి ప్రారంభం: పునరావృతం చేయదగినది, మరియు అనుకరణ సాధారణంగా ఉపయోగించేది.
+	Draw a seed	బీజాన్ని తీయి
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	ANU ఉచిత స్థాయి (నెలకు 100 అభ్యర్థనలు) బీజాలకు వర్తిస్తుంది, ప్రత్యక్ష అమలులకు కాదు: ప్రత్యక్ష అమలుకు చెల్లింపు స్థాయి కావాలి. ప్రతి అమలు తన బైట్ల కోసం వేచి ఉంటుంది, ప్రతి బైట్ ఫైల్‌లో నమోదవుతుంది, కాబట్టి అమలును దాని నుండి మళ్లీ చేయవచ్చు.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	భౌతిక మూలం నుండి వచ్చిన సంఖ్యలు ఊహించలేనివి, అవి ఎక్కడి నుండి వచ్చాయో చెబుతాయి. మంచి జనరేటర్‌తో పోలిస్తే, ఇప్పటివరకు జరిగిన అధ్యయనాలు ఖచ్చితత్వంలో తేడాను కనుగొనలేదు; గైడ్ ఆధారాలను సంక్షిప్తంగా తెలియజేస్తుంది.
+	Hide the sources	మూలాలను దాచు
+	Sources and keys…	మూలాలు మరియు కీలు…
+	No key	కీ లేదు
+	From byte	బైట్ నుండి
+	Bytes per run	ఒక అమలుకు బైట్లు
+	from a pilot	పైలట్ అమలు నుండి
+	Estimate	అంచనా
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{runs} అమలులకు {bytes} బైట్లు: {requests} అభ్యర్థనలు, కనీసం {time}
+	More than a month of the free tier allows.	ఉచిత స్థాయి ఒక నెలలో అనుమతించే దానికంటే ఎక్కువ.
+	Key kept	కీ ఉంచబడింది
+	Forget key	కీని మర్చిపో
+	Key	కీ
+	Save key	కీని సేవ్ చేయి
+	Add a source	ఒక మూలాన్ని జోడించు
+	Address, with {n} for the count	చిరునామా, {n} అంటే లెక్క
+	Key header	కీ హెడర్
+	JSON path	JSON మార్గం
+	Encoding	ఎన్‌కోడింగ్
+	Add	జోడించు
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	బ్రౌజర్‌లో కీలు ఈ సైట్ యొక్క స్థానిక నిల్వలో ఎన్‌క్రిప్ట్ చేయకుండా ఉంచబడతాయి: ఈ పేజీలో నడిచే ఏదైనా, మరియు ఈ బ్రౌజర్ ప్రొఫైల్‌ను ఉపయోగించే ఎవరైనా వాటిని చదవగలరు. మీరు రద్దు చేయగల కీని ఉపయోగించండి, లేదా కీలను సిస్టమ్ కీచైన్‌లో ఉంచే డెస్క్‌టాప్ యాప్‌ను ఉపయోగించండి.
+	Scenario	దృశ్యం
+	Scenario: {name}	దృశ్యం: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	{scenario} ను తెరిస్తే {name} లో సేవ్ చేయని మార్పులు పోతాయి. ముందుగా సేవ్ చేయాలా?
+@plural	{n} scenario to compare|{n} scenarios to compare	పోల్చడానికి {n} దృశ్యం|పోల్చడానికి {n} దృశ్యాలు
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	తెరిచి ఉన్న దృశ్యం మాత్రమే ఉన్న కొత్త ఫైల్‌గా ఇది సేవ్ చేయబడింది, కాబట్టి {scenario} కు మారలేదు.
 	Median time in system	వ్యవస్థలో గడిపిన సమయం మధ్యగతం
 	Time in system, 90th percentile	వ్యవస్థలో గడిపిన సమయం, 90వ శతాంశం
 	Time in system, 95th percentile	వ్యవస్థలో గడిపిన సమయం, 95వ శతాంశం
@@ -1548,3 +1596,18 @@ connection	Flow	ప్రవాహం
 	How often is one machine down, and how much work does that cost?	ఒక యంత్రం ఎంత తరచుగా ఆగిపోతుంది, దానివల్ల ఎంత పని పోతుంది?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	90 గంటలు పని, 4.5 గంటలు ఆగుదల: యంత్రం 95.2% సమయం పనిచేస్తుంది, ప్రతి 94.5 గంటలకు ఒక చెడిపోవడం జరుగుతుంది. మరమ్మతు సమయాన్ని సగం చేస్తే అది 97.6% అవుతుంది.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} {down} సమయం ఆగిపోతుంది (అందుబాటు {up}); దాని కోసం ఏదీ వేచి ఉండదు.
+	Choose a warm-up	ప్రారంభ సర్దుబాటు సమయాన్ని ఎంచుకోండి
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	వెల్చ్ గ్రాఫ్: నమోదైన ప్రతి సమయంలో అమలుల సగటు, కదిలే సగటుతో సున్నితం చేసింది. వక్రరేఖ సమమయ్యే చోట ప్రారంభ సర్దుబాటు సమయాన్ని సెట్ చేయండి; MSER-5 కోత కేవలం ఒక ప్రారంభ బిందువు.
+	Number inside	లోపల ఉన్న సంఖ్య
+	Busy units	పనిలో ఉన్న యూనిట్లు
+	Leaving per interval	ప్రతి వ్యవధికి వెళ్లేవి
+	Entering per interval	ప్రతి వ్యవధికి వచ్చేవి
+	The run recorded too few times to plot.	గ్రాఫ్ కోసం అమలు చాలా తక్కువ సమయాలను నమోదు చేసింది.
+	Points each side	ప్రతి వైపు బిందువులు
+	1 to {max}	1 నుండి {max} వరకు
+	Welch's plot of {measure} at {block}	{block} వద్ద {measure} వెల్చ్ గ్రాఫ్
+	MSER-5 suggests {value}.	MSER-5 సూచన {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 ఇక్కడ ఏమీ సూచించదు: అమలు మధ్యలోనూ శ్రేణి ఇంకా స్థిరపడుతుండవచ్చు.
+	The warm-up now is {value}.	ఇప్పుడు ప్రారంభ సర్దుబాటు సమయం {value}.
+	Later times, which fewer runs reached, are left out.	తక్కువ అమలులు చేరిన తర్వాతి సమయాలు వదిలివేయబడ్డాయి.
+	New warm-up	కొత్త ప్రారంభ సర్దుబాటు సమయం
