@@ -723,8 +723,9 @@ unit	yr	a
 	Could be chance	Pode ser acaso
 	No change	Sem alteração
 	Too few runs to tell	Poucas execuções para saber
+	Not judged	Não julgado
 	{value} points	{value} pontos percentuais
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	A referência usou a semente {seed_a} e {n_a} execuções, e esta execução a semente {seed_b} e {n_b} execuções, então elas são comparadas como execuções independentes e os intervalos são mais largos. A mesma semente e o mesmo número de execuções dão uma comparação pareada.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	A referência usou a semente {seed_a} e esta execução a semente {seed_b}, então elas são comparadas como execuções independentes e os intervalos são mais largos. A mesma semente dá uma comparação pareada.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	A referência mediu o tempo em {a} e esta execução em {b}, então os tempos não são comparados.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) caiu de {before} para {after}, em {change}: mais do que o acaso explicaria.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) subiu de {before} para {after}, em {change}: mais do que o acaso explicaria.
@@ -733,6 +734,7 @@ unit	yr	a
 	Baseline and now, key measures	Referência e agora, métricas principais
 	Difference (paired, 95%)	Diferença (pareada, 95%)
 	Difference (95%)	Diferença (95%)
+	Difference of means	Diferença das médias
 	Measure	Métrica
 	Baseline	Referência
 	Now	Agora
@@ -962,7 +964,7 @@ unit	yr	a
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} problema: {blocks}|{n} problemas: {blocks}
 @plural	Use {n} run|Use {n} runs	Usar {n} execução|Usar {n} execuções
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	Usar {n} execução (cerca de ± 5%)|Usar {n} execuções (cerca de ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Ambas usaram a semente {seed} e a mesma {n} execução, então cada execução recebe os mesmos números aleatórios que seu par: as diferenças vêm da mudança, não de sorteios ao acaso.|Ambas usaram a semente {seed} e as mesmas {n} execuções, então cada execução recebe os mesmos números aleatórios que seu par: as diferenças vêm da mudança, não de sorteios ao acaso.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Ambas usaram a semente {seed}, então cada execução recebe os mesmos números aleatórios que seu par e as execuções são comparadas em pares: grande parte da diferença devida ao acaso entre elas se cancela, e o intervalo leva em conta o que sobra.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	{n} outra métrica principal não mudou mais do que o acaso poderia.|{n} outras métricas principais não mudaram mais do que o acaso poderia.
 @plural	and {n} more change|and {n} more changes	e mais {n} alteração|e mais {n} alterações
 	Conveyor	Esteira transportadora
@@ -1544,6 +1546,47 @@ connection	Flow	Fluxo
 	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	Uma barra mantida a 0 nas duas pontas gera calor proporcional ao quadrado da sua temperatura: 19 estoques ao longo dela, pelo método das linhas (Soheili e Stockie, Applied Numerical Mathematics, 2008).
 	When does a rod heated from within run away?	Quando uma barra aquecida por dentro dispara?
 	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	O método das linhas transforma uma equação do calor em estoques e fluxos, e um modelo pode explodir em tempo finito: o meio passa de 10.000 em t = 0.0821, então a barra dispara por volta de 0.0822, a 0.3% do valor publicado de 0.0824.
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Ambas leram seus números aleatórios do mesmo arquivo no mesmo lugar, então cada execução parte dos mesmos números que seu par e as execuções são comparadas em pares. Cada sorteio toma os números seguintes do arquivo, então uma mudança pode deslocar qual evento lê qual número e pode se cancelar menos da diferença devida ao acaso; o intervalo leva isso em conta.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	A referência e esta execução tomaram seus números aleatórios de lugares diferentes (uma semente, outro arquivo ou partes de um mesmo arquivo que não se sobrepõem), então são tratadas como execuções independentes e os intervalos são mais largos.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	A referência e esta execução leram partes sobrepostas do mesmo arquivo de números aleatórios, mas não execução por execução, então não são nem independentes nem pareadas e nenhum intervalo vale: só as médias são comparadas. Leia ambas do mesmo lugar do arquivo, ou de partes que não se sobreponham.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	A referência tem {n_a} execuções e esta execução {n_b}, então as primeiras {n} de cada uma são comparadas em pares; a referência e agora são suas médias sobre essas execuções.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Números aleatórios do arquivo {file} (SHA-256 {sha}…), {bytes} bytes para cada execução a partir do byte {offset}
+	Seed {seed} taken from {source}	Semente {seed} tirada de {source}
+	quantum	quântico
+	public beacon, for seeds only	beacon público, só para sementes
+	not quantum (atmospheric noise)	não quântico (ruído atmosférico)
+	added by you	adicionada por você
+	Draw a seed first.	Primeiro obtenha uma semente.
+	Give the file of random bytes.	Informe o arquivo de bytes aleatórios.
+	Random numbers	Números aleatórios
+	Generator	Gerador
+	Seed from a source	Semente de uma fonte
+	File of random bytes	Arquivo de bytes aleatórios
+	Live from a source	Ao vivo de uma fonte
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, inicializado com a semente do experimento: repetível, e o que a simulação normalmente usa.
+	Draw a seed	Obter uma semente
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	O nível gratuito da ANU (100 solicitações por mês) cobre sementes, não execuções ao vivo: uma execução ao vivo precisa do nível pago. Cada execução espera pelos seus bytes, e cada byte é registrado no arquivo, de modo que a execução se repete a partir dele.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Números de uma fonte física são imprevisíveis e dizem de onde vieram. Em comparação com um bom gerador, os estudos até agora não encontram diferença na precisão; o guia resume as evidências.
+	Hide the sources	Ocultar as fontes
+	Sources and keys…	Fontes e chaves…
+	No key	Sem chave
+	From byte	A partir do byte
+	Bytes per run	Bytes por execução
+	from a pilot	de uma execução piloto
+	Estimate	Estimativa
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} bytes para {runs} execuções: {requests} solicitações, no mínimo {time}
+	More than a month of the free tier allows.	Mais do que o nível gratuito permite em um mês.
+	Key kept	Chave guardada
+	Forget key	Esquecer chave
+	Key	Chave
+	Save key	Salvar chave
+	Add a source	Adicionar uma fonte
+	Address, with {n} for the count	Endereço, com {n} para a quantidade
+	Key header	Cabeçalho da chave
+	JSON path	Caminho JSON
+	Encoding	Codificação
+	Add	Adicionar
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	No navegador, as chaves ficam no armazenamento local deste site, sem criptografia: qualquer coisa que rode nesta página, e qualquer pessoa que use este perfil do navegador, pode lê-las. Use uma chave que você possa revogar, ou o app de desktop, que guarda as chaves no chaveiro do sistema.
 	Scenario	Cenário
 	Scenario: {name}	Cenário: {name}
 	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Abrir {scenario} descarta as alterações não salvas em {name}. Salvá-las primeiro?

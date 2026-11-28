@@ -723,8 +723,9 @@ unit	yr	j
 	Could be chance	Kan toeval zijn
 	No change	Geen verandering
 	Too few runs to tell	Te weinig uitvoeringen om te beoordelen
+	Not judged	Niet beoordeeld
 	{value} points	{value} procentpunten
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	De referentie gebruikte startwaarde {seed_a} en {n_a} uitvoeringen, deze uitvoering startwaarde {seed_b} en {n_b} uitvoeringen, dus ze worden vergeleken als onafhankelijke uitvoeringen en de intervallen zijn breder. Dezelfde startwaarde en hetzelfde aantal uitvoeringen geven een gepaarde vergelijking.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	De referentie gebruikte startwaarde {seed_a} en deze uitvoering startwaarde {seed_b}, dus ze worden vergeleken als onafhankelijke uitvoeringen en de intervallen zijn breder. Dezelfde startwaarde geeft een gepaarde vergelijking.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	De referentie mat tijd in {a} en deze uitvoering in {b}, dus tijden worden niet vergeleken.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) daalde van {before} naar {after}, met {change}: meer dan toeval zou verklaren.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) steeg van {before} naar {after}, met {change}: meer dan toeval zou verklaren.
@@ -733,6 +734,7 @@ unit	yr	j
 	Baseline and now, key measures	Referentie en nu, belangrijkste metrieken
 	Difference (paired, 95%)	Verschil (gepaard, 95%)
 	Difference (95%)	Verschil (95%)
+	Difference of means	Verschil van gemiddelden
 	Measure	Metriek
 	Baseline	Referentie
 	Now	Nu
@@ -962,7 +964,7 @@ unit	yr	j
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} probleem: {blocks}|{n} problemen: {blocks}
 @plural	Use {n} run|Use {n} runs	{n} uitvoering gebruiken|{n} uitvoeringen gebruiken
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	{n} uitvoering gebruiken (ongeveer ± 5%)|{n} uitvoeringen gebruiken (ongeveer ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Beide gebruikten startwaarde {seed} en dezelfde {n} uitvoering, dus elke uitvoering krijgt dezelfde willekeurige getallen als haar tegenhanger: de verschillen komen van de wijziging, niet van toevallige trekkingen.|Beide gebruikten startwaarde {seed} en dezelfde {n} uitvoeringen, dus elke uitvoering krijgt dezelfde willekeurige getallen als haar tegenhanger: de verschillen komen van de wijziging, niet van toevallige trekkingen.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Beide gebruikten startwaarde {seed}, dus elke uitvoering krijgt dezelfde willekeurige getallen als haar tegenhanger en de uitvoeringen worden in paren vergeleken: een groot deel van het toevallige verschil tussen beide valt weg, en het interval houdt rekening met wat overblijft.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	{n} andere belangrijke metriek bewoog niet meer dan toeval zou kunnen.|{n} andere belangrijke metrieken bewogen niet meer dan toeval zou kunnen.
 @plural	and {n} more change|and {n} more changes	en nog {n} wijziging|en nog {n} wijzigingen
 	Conveyor	Transportband
@@ -1544,6 +1546,47 @@ connection	Flow	Stroom
 	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	Een staaf die aan beide uiteinden op 0 wordt gehouden, maakt warmte evenredig met het kwadraat van zijn temperatuur: 19 voorraden langs de staaf, met de lijnenmethode (Soheili en Stockie, Applied Numerical Mathematics, 2008).
 	When does a rod heated from within run away?	Wanneer slaat een van binnenuit verwarmde staaf op hol?
 	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	De lijnenmethode maakt van een warmtevergelijking voorraden en stromen, en een model kan in eindige tijd ontploffen: het midden passeert 10.000 bij t = 0.0821, dus de staaf slaat op hol rond 0.0822, binnen 0.3% van de gepubliceerde 0.0824.
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Beide lazen hun willekeurige getallen uit hetzelfde bestand op dezelfde plek, dus elke uitvoering begint met dezelfde getallen als haar tegenhanger en de uitvoeringen worden in paren vergeleken. Elke trekking neemt de volgende getallen in het bestand, dus een wijziging kan verschuiven welke gebeurtenis welk getal leest en er valt mogelijk minder van het toevallige verschil weg; het interval houdt daarmee rekening.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	De referentie en deze uitvoering namen hun willekeurige getallen van verschillende plekken (een startwaarde, een ander bestand of delen van één bestand die niet overlappen), dus ze worden als onafhankelijke uitvoeringen behandeld en de intervallen zijn breder.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	De referentie en deze uitvoering lazen overlappende delen van hetzelfde bestand met willekeurige getallen, maar niet uitvoering voor uitvoering, dus ze zijn niet onafhankelijk en ook niet gepaard en geen enkel interval geldt: alleen de gemiddelden worden vergeleken. Lees beide op dezelfde plek in het bestand, of uit delen die niet overlappen.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	De referentie heeft {n_a} uitvoeringen en deze uitvoering {n_b}, dus de eerste {n} van elk worden in paren vergeleken; de referentie en nu zijn hun gemiddelden over die uitvoeringen.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Willekeurige getallen uit het bestand {file} (SHA-256 {sha}…), {bytes} bytes voor elke uitvoering vanaf byte {offset}
+	Seed {seed} taken from {source}	Startwaarde {seed}, overgenomen uit {source}
+	quantum	kwantum
+	public beacon, for seeds only	openbare beacon, alleen voor startwaarden
+	not quantum (atmospheric noise)	niet kwantum (atmosferische ruis)
+	added by you	zelf toegevoegd
+	Draw a seed first.	Trek eerst een startwaarde.
+	Give the file of random bytes.	Geef het bestand met willekeurige bytes op.
+	Random numbers	Willekeurige getallen
+	Generator	Generator
+	Seed from a source	Startwaarde uit een bron
+	File of random bytes	Bestand met willekeurige bytes
+	Live from a source	Live uit een bron
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, gestart vanaf de startwaarde van het experiment: herhaalbaar, en wat simulatie normaal gebruikt.
+	Draw a seed	Startwaarde trekken
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	De gratis variant van ANU (100 verzoeken per maand) dekt startwaarden, geen live uitvoeringen: een live uitvoering heeft de betaalde variant nodig. Elke uitvoering wacht op zijn bytes en elke byte wordt in het bestand vastgelegd, zodat de uitvoering daaruit opnieuw kan worden gedaan.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Getallen uit een fysieke bron zijn onvoorspelbaar en vermelden waar ze vandaan komen. Vergeleken met een goede generator vinden studies tot nu toe geen verschil in nauwkeurigheid; de gebruikershandleiding vat het bewijs samen.
+	Hide the sources	Bronnen verbergen
+	Sources and keys…	Bronnen en sleutels…
+	No key	Geen sleutel
+	From byte	Vanaf byte
+	Bytes per run	Bytes per uitvoering
+	from a pilot	uit een proefuitvoering
+	Estimate	Schatting
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} bytes voor {runs} uitvoeringen: {requests} verzoeken, minstens {time}
+	More than a month of the free tier allows.	Meer dan de gratis variant per maand toestaat.
+	Key kept	Sleutel bewaard
+	Forget key	Sleutel vergeten
+	Key	Sleutel
+	Save key	Sleutel opslaan
+	Add a source	Een bron toevoegen
+	Address, with {n} for the count	Adres, met {n} voor het aantal
+	Key header	Sleutelheader
+	JSON path	JSON-pad
+	Encoding	Codering
+	Add	Toevoegen
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	In de browser worden sleutels onversleuteld bewaard in de lokale opslag van deze site: alles wat op deze pagina draait, en iedereen die dit browserprofiel gebruikt, kan ze lezen. Gebruik een sleutel die je kunt intrekken, of de desktop-app, die sleutels in de sleutelhanger van het systeem bewaart.
 	Scenario	Scenario
 	Scenario: {name}	Scenario: {name}
 	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Als u {scenario} opent, gaan de niet-opgeslagen wijzigingen in {name} verloren. Eerst opslaan?

@@ -723,8 +723,9 @@ unit	yr	年
 	Could be chance	可能是偶然
 	No change	無變化
 	Too few runs to tell	執行次數太少，無法判斷
+	Not judged	未作判斷
 	{value} points	{value} 個百分點
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	基準使用隨機種子 {seed_a} 與 {n_a} 次執行，此次執行使用隨機種子 {seed_b} 與 {n_b} 次執行，因此以獨立執行進行比較，區間較寬。使用相同的隨機種子與執行次數即可進行配對比較。
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	基準使用隨機種子 {seed_a}，此次執行使用隨機種子 {seed_b}，因此以獨立執行進行比較，區間較寬。使用相同的隨機種子即可進行配對比較。
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	基準以 {a} 計時，此次執行以 {b} 計時，因此不比較時間。
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure}（{block}）從 {before} 降至 {after}，下降 {change}：超出偶然所能解釋的程度。
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure}（{block}）從 {before} 升至 {after}，上升 {change}：超出偶然所能解釋的程度。
@@ -733,6 +734,7 @@ unit	yr	年
 	Baseline and now, key measures	基準與目前的關鍵指標
 	Difference (paired, 95%)	差值（配對，95%）
 	Difference (95%)	差值（95%）
+	Difference of means	平均值之差
 	Measure	指標
 	Baseline	基準
 	Now	目前
@@ -962,7 +964,7 @@ unit	yr	年
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} 個問題：{blocks}
 @plural	Use {n} run|Use {n} runs	使用 {n} 次執行
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	使用 {n} 次執行（約 ± 5%）
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	兩者都使用隨機種子 {seed} 與相同的 {n} 次執行，因此每次執行與其配對的執行取得相同的隨機數：差異來自變更，而非隨機抽取。
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	兩者都使用隨機種子 {seed}，因此每次執行與其配對的執行取得相同的隨機數，各次執行以配對方式比較：兩者之間由偶然造成的差異大部分會互相抵消，區間則把剩下的部分納入考量。
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	其他 {n} 個關鍵指標的變動未超出偶然所能造成的程度。
 @plural	and {n} more change|and {n} more changes	以及另外 {n} 項變更
 	Conveyor	輸送帶
@@ -1544,6 +1546,47 @@ connection	Flow	順序流
 	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	兩端保持為 0 的棒按其溫度的平方產生熱量：沿棒設 19 個存量，採用線方法（Soheili 和 Stockie，Applied Numerical Mathematics，2008）。
 	When does a rod heated from within run away?	從內部加熱的棒何時失控？
 	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	線方法把熱方程變成存量和流量，模型也可能在有限時間內爆破：中點在 t = 0.0821 越過 10,000，因此棒約在 0.0822 失控，與已發表的 0.0824 相差不到 0.3%。
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	兩者都從同一個檔案的同一位置讀取隨機數，因此每次執行與其配對的執行從相同的隨機數開始，各次執行以配對方式比較。每次抽取都會取檔案中接下來的隨機數，所以一項變更可能改變哪個事件讀取哪個隨機數，由偶然造成的差異可能抵消得較少；區間已把這一點納入考量。
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	基準和此次執行從不同的位置（隨機種子、另一個檔案，或同一檔案中互不重疊的部分）取得隨機數，因此以獨立執行處理，區間較寬。
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	基準和此次執行讀取了同一個隨機數檔案中互相重疊的部分，但並非逐次執行對應，因此既不是獨立的也不是配對的，沒有任何區間成立：只比較平均值。請從檔案中的同一位置讀取兩者，或從互不重疊的部分讀取。
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	基準有 {n_a} 次執行，此次執行有 {n_b} 次，因此各取前 {n} 次執行進行配對比較；基準和目前是它們在這些執行上的平均值。
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	來自檔案 {file} 的隨機數 (SHA-256 {sha}…)，每次執行從位元組 {offset} 起取 {bytes} 位元組
+	Seed {seed} taken from {source}	取自 {source} 的隨機種子 {seed}
+	quantum	量子
+	public beacon, for seeds only	公開信標，僅用於種子
+	not quantum (atmospheric noise)	非量子（大氣雜訊）
+	added by you	由你新增
+	Draw a seed first.	請先抽取種子。
+	Give the file of random bytes.	請指定隨機位元組檔案。
+	Random numbers	隨機數
+	Generator	產生器
+	Seed from a source	來自來源的種子
+	File of random bytes	隨機位元組檔案
+	Live from a source	從來源即時取得
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**，以實驗的種子初始化：可重複，也是模擬通常使用的方式。
+	Draw a seed	抽取種子
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	ANU 的免費額度（每月 100 次請求）可用於種子，不能用於即時執行：即時執行需要其付費額度。每次執行都要等待它的位元組，每個位元組都會記錄在檔案中，因此執行可以據此重複。
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	來自物理來源的數字不可預測，並說明了它們的出處。與好的產生器相比，迄今的研究未發現準確性上有差異；使用者指南概述了這些證據。
+	Hide the sources	隱藏來源
+	Sources and keys…	來源和金鑰…
+	No key	無金鑰
+	From byte	起始位元組
+	Bytes per run	每次執行的位元組數
+	from a pilot	來自試執行
+	Estimate	估計
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{runs} 次執行需要 {bytes} 位元組：{requests} 次請求，至少 {time}
+	More than a month of the free tier allows.	超過免費額度一個月的上限。
+	Key kept	金鑰已保留
+	Forget key	忘記金鑰
+	Key	金鑰
+	Save key	儲存金鑰
+	Add a source	新增來源
+	Address, with {n} for the count	位址，其中 {n} 代表數量
+	Key header	金鑰標頭
+	JSON path	JSON 路徑
+	Encoding	編碼
+	Add	新增
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	在瀏覽器中，金鑰未經加密儲存在此網站的本機儲存空間中：此頁面上執行的任何內容，以及使用此瀏覽器設定檔的任何人，都能讀取它們。請使用可以撤銷的金鑰，或使用桌面應用程式，它會把金鑰儲存在系統鑰匙圈中。
 	Scenario	情境
 	Scenario: {name}	情境：{name}
 	Opening {scenario} drops the unsaved changes to {name}. Save them first?	開啟 {scenario} 會捨棄 {name} 中未儲存的變更。要先儲存嗎？
