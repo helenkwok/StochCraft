@@ -36,7 +36,9 @@ The window's UX parity and its gaps: [docs/target-app-parity.md](docs/target-app
 
 | Crate | Layer | State |
 |---|---|---|
-| `random` | L0 | xoshiro256** streams; BPSim's distributions; `Dist`; fits to three-point estimates (`estimate`) |
+| `random` | L0 | xoshiro256** streams, or streams over a file of random bytes; BPSim's distributions; `Dist`; fits to three-point estimates (`estimate`) |
+| `qrng` | L1 | Random number sources: presets, user sources, parsers, quota estimates, the SP 800-22 health check, the recorded-file manifest; a non-blocking `Fetch` trait and a `KeyStore` (no I/O) |
+| `qrng-net` | L2 | The desktop apps' HTTPS client (ureq) and OS keychain for the sources |
 | `stats` | L0 | `Tally`, `TimeWeighted`, Student-t 95% intervals, `Summary`; percentiles, empirical distributions with DKW bands, Wilson intervals (`spread`); paired and Welch differences between two runs (`difference`) |
 | `des` | L1 | Event queue; async processes with `hold`, `spawn`, interrupts; priority and preemptive `Resource`; bounded and priority `Store`; waits with deadlines; `Signal`, `Gate`; runs that can be cancelled within a replication and stop when time stops moving (`run_watched`) |
 | `model` | L1 | The model in memory: elements, connections with probabilities, conditions and quantities, finite buffers, shared resource pools, calendars, breakdowns, batches, stop conditions, three-point estimates, layout, entity properties, conveyors, the Transport block and mobile pools, `Path` (geometry with exact lengths), `Site` (conveyor tracks, places, junctions and scenery), Monte Carlo models and agent-based models as described in their files, experiment, validation; BPSim's XPath expressions (`expr`); the capacity table (`capacity`); line balancing (`balance`: M7.1's core, the three heuristics, measures and theoretical minimum) |
@@ -421,6 +423,45 @@ Done.
   `clippy.toml` forbids `f64::ln` and the like, so results do not depend on the platform's maths
   library (docs/architecture.md).
 - wasm64 joins when its toolchain is checked (README of the wasm64 plan).
+- **Random numbers from a file, part A: the engine.** **Done:** `run` and `run.start` take
+  `random`. `byte_file` reads a file of random bytes (a path, or bytes given to the engine in the
+  browser) in place of xoshiro256**: replication i reads its own segment of L bytes from an
+  offset, eight bytes per draw (little-endian, mapped to (2·(x >> 12) + 1)·2^-53, strictly inside
+  (0, 1)), through one cursor that every stream of the replication shares, so threads, slices
+  and web workers give the same results. L is given, or taken from a pilot (`random.pilot`: the
+  most bytes a pilot replication reads × 1.5, rounded up to 4 KiB). A file too short for every
+  replication (a sequential run's maximum included) is refused before the run; a segment that
+  runs out stops the run with `random_data_exhausted`, and no byte is read twice. The record
+  gives the file's SHA-256 (a replay on another file is refused), offset, L and bytes read;
+  `results.compare` says how it compared two runs (`class`): paired over their first
+  min(n_a, n_b) replications when they use the same seed or read the same file from the same
+  offset with the same L; independent (Welch) for other seeds or files, or parts of one file that
+  do not overlap; and, for overlapping parts of one file that are not replication for
+  replication, the means with no interval and the reason. A file over 1 GiB (256 MiB in the
+  browser) is refused before it is read, and a run on web workers whose replications need more
+  than 8 MiB of it, since every worker gets them all.
+  `seed_source` records where a seed came from. Pseudo-random runs are bit for bit as before
+  (the golden digests now cover breakdowns, setups, health checks, patience, balking, transfers,
+  times by property, conveyors and diverts). System dynamics, agents, Monte Carlo, sweeps,
+  sensitivity, designs, sizing, evaluation and optimisation refuse a file. User guide: "Random
+  numbers from a file".
+- **Random numbers from a source, part B: the sources.** **Done:** `stochcraft-qrng` (no I/O)
+  holds the presets (ANU Quantum Numbers with the user's own key, the NIST Randomness Beacon for
+  seeds, random.org off by default and labelled not quantum, LfD held back until its operators
+  allow bulk use), sources the user adds (address with `{n}`, method, key header, JSON path with
+  hexadecimal, Base64 or numbers, or hexadecimal, Base64, numbers or raw), their parsers (checked
+  against a recorded beacon pulse and ANU's documented answer), the quota estimate, the SP 800-22
+  frequency and runs tests with a repeated-block check (warns, never blocks) and the recorded-file
+  manifest. `stochcraft-qrng-net` fetches on the desktop (ureq, rustls and the platform verifier)
+  and keeps keys in the OS keychain; the browser fetches with `fetch` and keeps keys in local
+  storage, with a warning. Commands `random.sources`, `random.source.set`, `random.estimate`,
+  `random.seed.draw`, `random.fetch`, `random.status`; `run.start` with `random` `live` fetches
+  each replication's segment up to four ahead and records it, and its record is a run on that
+  file. Keys never pass through a command, the journal, the record or an error. Experiment
+  settings gain a Random numbers section and a source manager.
+  - Next: live runs on threads and web workers (they run in slices now: a worker would have to
+    wait for its segment); choosing a random-data file in the browser (it reads one fetched in the
+    page); part C, a guide page and examples.
 
 **M1 size:** about six PRs (M1.1 … M1.6). M1.1–M1.3 can land without the engine; M1.4–M1.5
 depend on them. **M1 is complete.**
@@ -1198,8 +1239,8 @@ From DES practice at NASA, NNSA and the Aerospace Corporation (docs/research.md)
   value, and how much each moved across the range, with whether that is more than the noise
   (a paired-t interval on the replications' differences, issue #66).
 - **Comparing two runs:** `results.compare` gives, per element and metric, both runs' means
-  and the difference with its 95% interval: paired-t when the runs share their seed and
-  replications, Welch's two-sample t otherwise (issue #66).
+  and the difference with its 95% interval: paired-t when the runs share their seed (over the
+  first min(n_a, n_b) replications), Welch's two-sample t otherwise (issue #66).
 - **Common random numbers and the model's shape:** each element's streams are keyed by its id
   and their purpose (#152, M2.9), so a sweep's points share their streams, and so does a variant
   that adds, removes or reorders an element, for every element it leaves in place (#70).

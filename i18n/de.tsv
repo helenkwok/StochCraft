@@ -723,8 +723,9 @@ unit	yr	J.
 	Could be chance	Könnte Zufall sein
 	No change	Keine Änderung
 	Too few runs to tell	Zu wenige Läufe für ein Urteil
+	Not judged	Nicht beurteilt
 	{value} points	{value} Prozentpunkte
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	Die Referenz verwendete Startwert {seed_a} und {n_a} Läufe, dieser Lauf Startwert {seed_b} und {n_b} Läufe, daher werden sie als unabhängige Läufe verglichen und die Intervalle sind breiter. Derselbe Startwert und dieselbe Anzahl Läufe ergeben einen gepaarten Vergleich.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	Die Referenz verwendete Startwert {seed_a} und dieser Lauf Startwert {seed_b}, daher werden sie als unabhängige Läufe verglichen und die Intervalle sind breiter. Derselbe Startwert ergibt einen gepaarten Vergleich.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	Die Referenz hat die Zeit in {a} gemessen und dieser Lauf in {b}, daher werden Zeiten nicht verglichen.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) fiel von {before} auf {after}, um {change}: mehr, als der Zufall erklären würde.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) stieg von {before} auf {after}, um {change}: mehr, als der Zufall erklären würde.
@@ -733,6 +734,7 @@ unit	yr	J.
 	Baseline and now, key measures	Referenz und jetzt, wichtigste Kennzahlen
 	Difference (paired, 95%)	Differenz (gepaart, 95%)
 	Difference (95%)	Differenz (95%)
+	Difference of means	Differenz der Mittelwerte
 	Measure	Kennzahl
 	Baseline	Referenz
 	Now	Jetzt
@@ -962,7 +964,7 @@ unit	yr	J.
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} Problem: {blocks}|{n} Probleme: {blocks}
 @plural	Use {n} run|Use {n} runs	{n} Lauf verwenden|{n} Läufe verwenden
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	{n} Lauf verwenden (etwa ± 5%)|{n} Läufe verwenden (etwa ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Beide verwendeten Startwert {seed} und denselben {n} Lauf, sodass jeder Lauf dieselben Zufallszahlen erhält wie sein Gegenstück: Die Unterschiede kommen von der Änderung, nicht von zufälligen Ziehungen.|Beide verwendeten Startwert {seed} und dieselben {n} Läufe, sodass jeder Lauf dieselben Zufallszahlen erhält wie sein Gegenstück: Die Unterschiede kommen von der Änderung, nicht von zufälligen Ziehungen.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Beide verwendeten Startwert {seed}, sodass jeder Lauf dieselben Zufallszahlen erhält wie sein Gegenstück und die Läufe paarweise verglichen werden: Ein großer Teil des zufälligen Unterschieds zwischen ihnen hebt sich auf, und das Intervall berücksichtigt den Rest.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	{n} weitere wichtige Kennzahl hat sich nicht stärker bewegt, als der Zufall es könnte.|{n} weitere wichtige Kennzahlen haben sich nicht stärker bewegt, als der Zufall es könnte.
 @plural	and {n} more change|and {n} more changes	und {n} weitere Änderung|und {n} weitere Änderungen
 	Conveyor	Förderband
@@ -1535,6 +1537,47 @@ connection	Flow	Verbindung
 	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Zwei Maschinen und ein Werker: Jeder Auftrag braucht gleichzeitig seine Maschine und den Werker (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
 	Is the worker or the machines the constraint?	Begrenzt der Werker oder die Maschinen?
 	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Ein Auftrag belegt seine Maschine und den Werker zugleich, also ist der eine Werker der Engpass: Aufträge warten wie in einer Warteschlange mit einer Bedienstelle, 3 Bedienzeiten bei 75 % Auslastung und 9 bei 90 %.
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Beide lasen ihre Zufallszahlen aus derselben Datei an derselben Stelle, sodass jeder Lauf von denselben Zahlen ausgeht wie sein Gegenstück und die Läufe paarweise verglichen werden. Jede Ziehung nimmt die nächsten Zahlen in der Datei, daher kann eine Änderung verschieben, welches Ereignis welche Zahl liest, und es hebt sich womöglich weniger vom zufälligen Unterschied auf; das Intervall berücksichtigt das.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	Die Referenz und dieser Lauf haben ihre Zufallszahlen von verschiedenen Stellen genommen (ein Startwert, eine andere Datei oder Teile einer Datei, die sich nicht überlappen), daher gelten sie als unabhängige Läufe und die Intervalle sind breiter.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	Die Referenz und dieser Lauf lasen sich überlappende Teile derselben Datei mit Zufallszahlen, aber nicht Lauf für Lauf; sie sind daher weder unabhängig noch gepaart, und kein Intervall gilt: Verglichen werden nur die Mittelwerte. Lesen Sie beide von derselben Stelle in der Datei oder aus Teilen, die sich nicht überlappen.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	Die Referenz hat {n_a} Läufe und dieser Lauf {n_b}, daher werden die ersten {n} von jedem paarweise verglichen; die Referenz und Jetzt sind ihre Mittelwerte über diese Läufe.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Zufallszahlen aus der Datei {file} (SHA-256 {sha}…), {bytes} Bytes für jeden Lauf ab Byte {offset}
+	Seed {seed} taken from {source}	Startwert {seed}, übernommen aus {source}
+	quantum	Quanten
+	public beacon, for seeds only	öffentlicher Beacon, nur für Startwerte
+	not quantum (atmospheric noise)	nicht quantenbasiert (atmosphärisches Rauschen)
+	added by you	von Ihnen hinzugefügt
+	Draw a seed first.	Ziehen Sie zuerst einen Startwert.
+	Give the file of random bytes.	Geben Sie die Datei mit den Zufallsbytes an.
+	Random numbers	Zufallszahlen
+	Generator	Generator
+	Seed from a source	Startwert aus einer Quelle
+	File of random bytes	Datei mit Zufallsbytes
+	Live from a source	Live aus einer Quelle
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, vom Startwert des Experiments aus gestartet: wiederholbar und das, was die Simulation normalerweise verwendet.
+	Draw a seed	Startwert ziehen
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	Das kostenlose Kontingent von ANU (100 Anfragen im Monat) deckt Startwerte ab, nicht Live-Läufe: Ein Live-Lauf braucht das kostenpflichtige Kontingent. Jeder Lauf wartet auf seine Bytes, und jedes Byte wird in der Datei festgehalten, sodass sich der Lauf daraus wiederholen lässt.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Zahlen aus einer physikalischen Quelle sind unvorhersagbar und sagen, woher sie stammen. Gegenüber einem guten Generator finden bisherige Studien keinen Unterschied in der Genauigkeit; das Benutzerhandbuch fasst die Belege zusammen.
+	Hide the sources	Quellen ausblenden
+	Sources and keys…	Quellen und Schlüssel…
+	No key	Kein Schlüssel
+	From byte	Ab Byte
+	Bytes per run	Bytes pro Lauf
+	from a pilot	aus einem Pilotlauf
+	Estimate	Schätzung
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} Bytes für {runs} Läufe: {requests} Anfragen, mindestens {time}
+	More than a month of the free tier allows.	Mehr, als das kostenlose Kontingent im Monat erlaubt.
+	Key kept	Schlüssel gespeichert
+	Forget key	Schlüssel vergessen
+	Key	Schlüssel
+	Save key	Schlüssel speichern
+	Add a source	Quelle hinzufügen
+	Address, with {n} for the count	Adresse, mit {n} für die Anzahl
+	Key header	Schlüssel-Header
+	JSON path	JSON-Pfad
+	Encoding	Kodierung
+	Add	Hinzufügen
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	Im Browser werden Schlüssel unverschlüsselt im lokalen Speicher dieser Website abgelegt: Alles, was auf dieser Seite läuft, und jeder, der dieses Browserprofil nutzt, kann sie lesen. Verwenden Sie einen Schlüssel, den Sie widerrufen können, oder die Desktop-App, die Schlüssel in der Schlüsselverwaltung des Systems aufbewahrt.
 	Scenario	Szenario
 	Scenario: {name}	Szenario: {name}
 	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Beim Öffnen von {scenario} gehen die ungespeicherten Änderungen an {name} verloren. Zuerst speichern?

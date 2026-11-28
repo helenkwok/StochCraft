@@ -723,8 +723,9 @@ unit	yr	m.
 	Could be chance	Gali būti atsitiktinumas
 	No change	Jokio pokyčio
 	Too few runs to tell	Per mažai vykdymų, kad būtų galima spręsti
+	Not judged	Neįvertinta
 	{value} points	{value} procentinio punkto
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	Atskaitos taške naudota sėkla {seed_a} ir vykdymų skaičius {n_a}, šiame vykdyme – sėkla {seed_b} ir vykdymų skaičius {n_b}, todėl jie lyginami kaip nepriklausomi vykdymai, o intervalai platesni. Ta pati sėkla ir tas pats vykdymų skaičius duoda porinį palyginimą.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	Atskaitos taške naudota sėkla {seed_a}, šiame vykdyme – sėkla {seed_b}, todėl jie lyginami kaip nepriklausomi vykdymai, o intervalai platesni. Ta pati sėkla duoda porinį palyginimą.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	Atskaitos taške laikas matuotas vienetais {a}, o šiame vykdyme – {b}, todėl laikai nelyginami.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) sumažėjo nuo {before} iki {after}, {change}: daugiau, nei paaiškintų atsitiktinumas.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) padidėjo nuo {before} iki {after}, {change}: daugiau, nei paaiškintų atsitiktinumas.
@@ -733,6 +734,7 @@ unit	yr	m.
 	Baseline and now, key measures	Atskaitos taškas ir dabar, pagrindiniai rodikliai
 	Difference (paired, 95%)	Skirtumas (porinis, 95 %)
 	Difference (95%)	Skirtumas (95 %)
+	Difference of means	Vidurkių skirtumas
 	Measure	Rodiklis
 	Baseline	Atskaitos taškas
 	Now	Dabar
@@ -962,7 +964,7 @@ unit	yr	m.
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} problema: {blocks}|{n} problemos: {blocks}|{n} problemų: {blocks}
 @plural	Use {n} run|Use {n} runs	Naudoti {n} vykdymą|Naudoti {n} vykdymus|Naudoti {n} vykdymų
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	Naudoti {n} vykdymą (apie ± 5%)|Naudoti {n} vykdymus (apie ± 5%)|Naudoti {n} vykdymų (apie ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Abu naudojo sėklą {seed} ir tą patį {n} vykdymą, todėl kiekvienas vykdymas gauna tuos pačius atsitiktinius skaičius kaip jo pora: skirtumai kyla iš pakeitimo, o ne iš atsitiktinių traukimų.|Abu naudojo sėklą {seed} ir tuos pačius {n} vykdymus, todėl kiekvienas vykdymas gauna tuos pačius atsitiktinius skaičius kaip jo pora: skirtumai kyla iš pakeitimo, o ne iš atsitiktinių traukimų.|Abu naudojo sėklą {seed} ir tuos pačius {n} vykdymų, todėl kiekvienas vykdymas gauna tuos pačius atsitiktinius skaičius kaip jo pora: skirtumai kyla iš pakeitimo, o ne iš atsitiktinių traukimų.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Abu naudojo sėklą {seed}, todėl kiekvienas vykdymas gauna tuos pačius atsitiktinius skaičius kaip jo pora ir vykdymai lyginami poromis: didelė jų atsitiktinio skirtumo dalis panaikina viena kitą, o intervalas atsižvelgia į tai, kas lieka.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	Dar {n} pagrindinis rodiklis pasikeitė ne daugiau, nei galėtų atsitiktinumas.|Dar {n} pagrindiniai rodikliai pasikeitė ne daugiau, nei galėtų atsitiktinumas.|Dar {n} pagrindinių rodiklių pasikeitė ne daugiau, nei galėtų atsitiktinumas.
 @plural	and {n} more change|and {n} more changes	ir dar {n} pakeitimas|ir dar {n} pakeitimai|ir dar {n} pakeitimų
 	Conveyor	Konvejeris
@@ -1535,6 +1537,47 @@ connection	Flow	Srautas
 	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Dvi staklės ir vienas darbininkas: kiekvienam darbui vienu metu reikia savo staklių ir darbininko (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
 	Is the worker or the machines the constraint?	Ar riboja darbininkas, ar staklės?
 	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Darbas kartu užima savo stakles ir darbininką, todėl vienintelis darbininkas yra ribojimas: darbai laukia kaip eilėje su vienu aptarnautoju, 3 aptarnavimo laikai esant 75 % užimtumui ir 9 esant 90 %.
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Abu skaitė savo atsitiktinius skaičius iš to paties failo toje pačioje vietoje, todėl kiekvienas vykdymas prasideda nuo tų pačių skaičių kaip jo pora ir vykdymai lyginami poromis. Kiekvienas traukimas ima kitus failo skaičius, todėl pakeitimas gali pastumti, kuris įvykis kurį skaičių skaito, ir mažesnė atsitiktinio skirtumo dalis gali panaikinti save; intervalas tai įvertina.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	Atskaitos taškas ir šis vykdymas atsitiktinius skaičius ėmė iš skirtingų vietų (sėklos, kito failo arba vieno failo dalių, kurios nesipersidengia), todėl laikomi nepriklausomais vykdymais, o intervalai platesni.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	Atskaitos taškas ir šis vykdymas skaitė persidengiančias to paties atsitiktinių skaičių failo dalis, bet ne vykdymas po vykdymo, todėl jie nėra nei nepriklausomi, nei suporuoti ir joks intervalas negalioja: lyginami tik vidurkiai. Skaitykite abu iš tos pačios failo vietos arba iš dalių, kurios nesipersidengia.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	Atskaitos taške yra {n_a} vykdymų, o šiame vykdyme – {n_b}, todėl pirmieji {n} iš kiekvieno lyginami poromis; atskaitos taškas ir dabar yra jų vidurkiai per tuos vykdymus.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Atsitiktiniai skaičiai iš failo {file} (SHA-256 {sha}…), {bytes} baitų kiekvienam vykdymui nuo baito {offset}
+	Seed {seed} taken from {source}	Sėkla {seed}, paimta iš {source}
+	quantum	kvantinis
+	public beacon, for seeds only	viešas švyturys, tik sėkloms
+	not quantum (atmospheric noise)	ne kvantinis (atmosferos triukšmas)
+	added by you	pridėta jūsų
+	Draw a seed first.	Pirmiausia ištraukite sėklą.
+	Give the file of random bytes.	Nurodykite atsitiktinių baitų failą.
+	Random numbers	Atsitiktiniai skaičiai
+	Generator	Generatorius
+	Seed from a source	Sėkla iš šaltinio
+	File of random bytes	Atsitiktinių baitų failas
+	Live from a source	Tiesiogiai iš šaltinio
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, paleistas iš eksperimento sėklos: kartojamas ir tai, ką imitacija paprastai naudoja.
+	Draw a seed	Ištraukti sėklą
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	ANU nemokamas lygis (100 užklausų per mėnesį) apima sėklas, bet ne tiesioginius vykdymus: tiesioginiam vykdymui reikia mokamo lygio. Kiekvienas vykdymas laukia savo baitų, o kiekvienas baitas įrašomas į failą, todėl vykdymą galima pakartoti iš jo.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Skaičiai iš fizinio šaltinio yra nenuspėjami ir nurodo, iš kur atėjo. Palyginti su geru generatoriumi, iki šiol atlikti tyrimai tikslumo skirtumo neranda; vadovas apibendrina įrodymus.
+	Hide the sources	Slėpti šaltinius
+	Sources and keys…	Šaltiniai ir raktai…
+	No key	Nėra rakto
+	From byte	Nuo baito
+	Bytes per run	Baitų per vykdymą
+	from a pilot	iš bandomojo vykdymo
+	Estimate	Įvertis
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} baitų {runs} vykdymų: {requests} užklausų, ne mažiau kaip {time}
+	More than a month of the free tier allows.	Daugiau, nei leidžia nemokamas lygis per mėnesį.
+	Key kept	Raktas išsaugotas
+	Forget key	Užmiršti raktą
+	Key	Raktas
+	Save key	Įrašyti raktą
+	Add a source	Pridėti šaltinį
+	Address, with {n} for the count	Adresas, kuriame {n} yra skaičius
+	Key header	Rakto antraštė
+	JSON path	JSON kelias
+	Encoding	Kodavimas
+	Add	Pridėti
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	Naršyklėje raktai laikomi šios svetainės vietinėje saugykloje neužšifruoti: juos gali perskaityti viskas, kas veikia šiame puslapyje, ir bet kas, kas naudoja šį naršyklės profilį. Naudokite raktą, kurį galite atšaukti, arba darbalaukio programą, kuri raktus laiko sistemos raktų pakabuke.
 	Scenario	Scenarijus
 	Scenario: {name}	Scenarijus: {name}
 	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Atidarius {scenario}, neįrašyti {name} pakeitimai bus atmesti. Pirmiau juos įrašyti?

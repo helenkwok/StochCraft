@@ -723,8 +723,9 @@ unit	yr	년
 	Could be chance	우연일 수 있음
 	No change	변화 없음
 	Too few runs to tell	판단하기에 실행 횟수 부족
+	Not judged	판단 안 함
 	{value} points	{value}%p
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	기준선은 난수 시드 {seed_a}로 실행 {n_a}회, 이 실행은 난수 시드 {seed_b}로 실행 {n_b}회를 사용했으므로 독립 실행으로 비교되며 구간이 더 넓습니다. 같은 난수 시드와 실행 횟수를 쓰면 대응 비교가 됩니다.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	기준선은 난수 시드 {seed_a}, 이 실행은 난수 시드 {seed_b}를 사용했으므로 독립 실행으로 비교되며 구간이 더 넓습니다. 같은 난수 시드를 쓰면 대응 비교가 됩니다.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	기준선은 시간을 {a} 단위로, 이 실행은 {b} 단위로 측정했으므로 시간은 비교하지 않습니다.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure}({block})이(가) {before}에서 {after}(으)로 {change}만큼 떨어졌습니다. 우연으로는 설명되지 않는 크기입니다.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure}({block})이(가) {before}에서 {after}(으)로 {change}만큼 올랐습니다. 우연으로는 설명되지 않는 크기입니다.
@@ -733,6 +734,7 @@ unit	yr	년
 	Baseline and now, key measures	기준선과 현재, 주요 지표
 	Difference (paired, 95%)	차이 (대응, 95%)
 	Difference (95%)	차이 (95%)
+	Difference of means	평균 차이
 	Measure	지표
 	Baseline	기준선
 	Now	현재
@@ -962,7 +964,7 @@ unit	yr	년
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	문제 {n}개: {blocks}
 @plural	Use {n} run|Use {n} runs	실행 {n}회 사용
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	실행 {n}회 사용(약 ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	둘 다 난수 시드 {seed}와 같은 실행 {n}회를 사용했으므로 각 실행은 짝이 되는 실행과 같은 난수를 받습니다. 차이는 우연한 추출이 아니라 변경에서 나옵니다.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	둘 다 난수 시드 {seed}를 사용했으므로 각 실행은 짝이 되는 실행과 같은 난수를 받고 실행들은 쌍으로 비교됩니다. 둘 사이의 우연한 차이 대부분은 서로 상쇄되고, 구간은 남은 부분을 반영합니다.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	다른 주요 지표 {n}개는 우연이 만들 수 있는 정도 이상으로 움직이지 않았습니다.
 @plural	and {n} more change|and {n} more changes	외 {n}개 변경
 	Conveyor	컨베이어
@@ -1535,6 +1537,47 @@ connection	Flow	흐름
 	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	기계 2대와 작업자 1명: 각 작업은 자기 기계와 작업자가 동시에 필요하다 (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
 	Is the worker or the machines the constraint?	제약은 작업자인가, 기계인가?
 	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	작업은 기계와 작업자를 함께 붙잡으므로 한 명의 작업자가 제약이다: 작업은 단일 서버 대기열처럼 기다리며, 가동률 75%에서 서비스 시간의 3배, 90%에서 9배다.
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	둘 다 같은 파일의 같은 위치에서 난수를 읽었으므로 각 실행은 짝이 되는 실행과 같은 난수에서 시작하고 실행들은 쌍으로 비교됩니다. 추출할 때마다 파일의 다음 난수를 가져오므로, 변경으로 인해 어떤 사건이 어떤 난수를 읽는지가 달라질 수 있고 우연한 차이가 덜 상쇄될 수 있습니다. 구간은 이를 반영합니다.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	기준선과 이 실행은 난수를 서로 다른 곳(시드, 다른 파일, 또는 한 파일에서 겹치지 않는 부분)에서 가져왔으므로 독립 실행으로 취급되며 구간이 더 넓습니다.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	기준선과 이 실행은 같은 난수 파일에서 서로 겹치는 부분을 읽었지만 실행별로 대응하지는 않으므로, 독립도 대응도 아니어서 성립하는 구간이 없습니다. 평균만 비교합니다. 둘 다 파일의 같은 위치에서 읽거나, 겹치지 않는 부분에서 읽으세요.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	기준선은 {n_a}회, 이 실행은 {n_b}회이므로 각각의 처음 {n}회를 쌍으로 비교합니다. 기준선과 현재는 그 실행들에 대한 평균입니다.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	파일 {file}의 난수 (SHA-256 {sha}…), 실행마다 바이트 {offset}부터 {bytes}바이트
+	Seed {seed} taken from {source}	{source}에서 가져온 난수 시드 {seed}
+	quantum	양자
+	public beacon, for seeds only	공개 비콘, 시드 전용
+	not quantum (atmospheric noise)	양자 아님 (대기 잡음)
+	added by you	직접 추가함
+	Draw a seed first.	먼저 시드를 뽑으세요.
+	Give the file of random bytes.	난수 바이트 파일을 지정하세요.
+	Random numbers	난수
+	Generator	생성기
+	Seed from a source	소스에서 시드
+	File of random bytes	난수 바이트 파일
+	Live from a source	소스에서 실시간
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, 실험의 시드로 시작: 반복 가능하며 시뮬레이션이 보통 사용하는 방식입니다.
+	Draw a seed	시드 뽑기
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	ANU의 무료 등급(월 100회 요청)은 시드용이며 실시간 실행에는 쓸 수 없습니다. 실시간 실행에는 유료 등급이 필요합니다. 각 실행은 자신의 바이트를 기다리고, 모든 바이트는 파일에 기록되므로 실행을 그 파일로 되풀이할 수 있습니다.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	물리적 소스에서 얻은 숫자는 예측할 수 없고 출처를 알려 줍니다. 좋은 생성기와 비교했을 때 지금까지의 연구에서는 정확도에 차이가 발견되지 않았으며, 가이드에 그 근거를 정리해 두었습니다.
+	Hide the sources	소스 숨기기
+	Sources and keys…	소스와 키…
+	No key	키 없음
+	From byte	시작 바이트
+	Bytes per run	실행당 바이트
+	from a pilot	파일럿 실행에서
+	Estimate	추정
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{runs}회 실행에 {bytes}바이트: 요청 {requests}건, 최소 {time}
+	More than a month of the free tier allows.	무료 등급이 한 달에 허용하는 양을 넘습니다.
+	Key kept	키 보관됨
+	Forget key	키 잊기
+	Key	키
+	Save key	키 저장
+	Add a source	소스 추가
+	Address, with {n} for the count	주소 ({n}은 개수)
+	Key header	키 헤더
+	JSON path	JSON 경로
+	Encoding	인코딩
+	Add	추가
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	브라우저에서는 키가 이 사이트의 로컬 저장소에 암호화되지 않은 채 보관됩니다. 이 페이지에서 실행되는 모든 것과 이 브라우저 프로필을 쓰는 모든 사람이 읽을 수 있습니다. 취소할 수 있는 키를 쓰거나, 키를 시스템 키체인에 보관하는 데스크톱 앱을 쓰세요.
 	Scenario	시나리오
 	Scenario: {name}	시나리오: {name}
 	Opening {scenario} drops the unsaved changes to {name}. Save them first?	{scenario}을(를) 열면 {name}의 저장하지 않은 변경 사항이 사라집니다. 먼저 저장할까요?
