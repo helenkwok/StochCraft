@@ -543,19 +543,25 @@ fn ln_beta(a: f64, b: f64) -> f64 {
     ln_gamma(a) + ln_gamma(b) - ln_gamma(s)
 }
 
-/// ln(x^a (1 − x)^b / B(a, b)); for large shapes from Stirling's series, as
-/// −a (λ − 1 − ln λ) − b (κ − 1 − ln κ) + ½ ln(ab / (2π(a + b))) − μ(a) − μ(b) + μ(a + b), with
-/// λ = x(a + b)/a and κ = (1 − x)(a + b)/b.
-fn ln_beta_front(x: f64, a: f64, b: f64) -> f64 {
+/// ln(x^a y^b / B(a, b)) with y = 1 − x given as exactly as the caller has it (a binomial's
+/// 1 − p), each logarithm taken from the smaller of x and y; for large shapes from Stirling's
+/// series, as −a (λ − 1 − ln λ) − b (κ − 1 − ln κ) + ½ ln(ab / (2π(a + b))) − μ(a) − μ(b) +
+/// μ(a + b), with λ = x(a + b)/a and κ = y(a + b)/b.
+fn ln_beta_front(x: f64, y: f64, a: f64, b: f64) -> f64 {
     if a.min(b) >= STIRLING_FROM {
         let s = a + b;
-        return -a * ratio_excess(x * s / a) - b * ratio_excess((1.0 - x) * s / b)
+        return -a * ratio_excess(x * s / a) - b * ratio_excess(y * s / b)
             + 0.5 * ln(a * b / (2.0 * std::f64::consts::PI * s))
             - stirling_tail(a)
             - stirling_tail(b)
             + stirling_tail(s);
     }
-    a * ln(x) + b * log1p(-x) - ln_beta(a, b)
+    let (lx, ly) = if x <= 0.5 {
+        (ln(x), log1p(-x))
+    } else {
+        (log1p(-y), ln(y))
+    };
+    a * lx + b * ly - ln_beta(a, b)
 }
 
 /// The continued fraction 1 / (1 + d₁ / (1 + d₂ / (1 + …))) of DLMF 8.17.22, by the modified
@@ -593,16 +599,18 @@ fn beta_fraction(x: f64, a: f64, b: f64) -> f64 {
     h
 }
 
-/// ln I_x(a, b) by the continued fraction, for x below (a + 1)/(a + b + 2) where it converges.
-fn ln_beta_by_fraction(x: f64, a: f64, b: f64) -> f64 {
-    ln_beta_front(x, a, b) + ln(beta_fraction(x, a, b) / a)
+/// ln I_x(a, b) by the continued fraction, for x below (a + 1)/(a + b + 2) where it converges
+/// (y = 1 − x).
+fn ln_beta_by_fraction(x: f64, y: f64, a: f64, b: f64) -> f64 {
+    ln_beta_front(x, y, a, b) + ln(beta_fraction(x, a, b) / a)
 }
 
 /// ln(1 − I_x(a, b)) where I_x(a, b) is above ½ although x is below (a + 1)/(a + b + 2) (a
 /// small first shape). Near 0 by the series I = x^a/(a B) · (1 + Σ_(n ≥ 1) (1 − b)ₙ xⁿ a /
 /// (n! (a + n))) (DLMF 8.17.7), so 1 − I = −expm1(a ln x − ln(a B)) − x^a/(a B) · Σ; otherwise
-/// by the fraction for 1 − x.
-fn ln_beta_complement(x: f64, a: f64, b: f64) -> f64 {
+/// by the fraction for y = 1 − x, unless y has rounded to 1 (x below 2^-53), where that fraction
+/// does not hold and the complement is taken from ln I itself.
+fn ln_beta_complement(x: f64, y: f64, a: f64, b: f64, li: f64) -> f64 {
     if x <= 0.5 && (b - 1.0) * x < 1.0 {
         let lg = a * ln(x) - ln(a) - ln_beta(a, b);
         let (mut s, mut term) = (0.0, 1.0);
@@ -618,28 +626,36 @@ fn ln_beta_complement(x: f64, a: f64, b: f64) -> f64 {
         let g = exp(lg);
         return ln(-expm1(lg) - g * s);
     }
-    ln_beta_by_fraction(1.0 - x, b, a)
+    if y >= 1.0 {
+        return log1m_exp(li);
+    }
+    ln_beta_by_fraction(y, x, b, a)
 }
 
 /// ln I_x(a, b) and ln(1 − I_x(a, b)), the regularised incomplete beta function and its
 /// complement, each computed directly where it is the smaller.
 pub fn ln_incomplete_beta(x: f64, a: f64, b: f64) -> (f64, f64) {
+    ln_incomplete_beta_at(x, 1.0 - x, a, b)
+}
+
+/// [`ln_incomplete_beta`] with y = 1 − x given, as exactly as the caller has it.
+fn ln_incomplete_beta_at(x: f64, y: f64, a: f64, b: f64) -> (f64, f64) {
     if x <= 0.0 {
         return (f64::NEG_INFINITY, 0.0);
     }
-    if x >= 1.0 {
+    if y <= 0.0 {
         return (0.0, f64::NEG_INFINITY);
     }
     if x < (a + 1.0) / (a + b + 2.0) {
-        let li = ln_beta_by_fraction(x, a, b);
+        let li = ln_beta_by_fraction(x, y, a, b);
         if li > LN_HALF {
-            return (li, ln_beta_complement(x, a, b));
+            return (li, ln_beta_complement(x, y, a, b, li));
         }
         return (li, log1m_exp(li));
     }
-    let lj = ln_beta_by_fraction(1.0 - x, b, a);
+    let lj = ln_beta_by_fraction(y, x, b, a);
     if lj > LN_HALF {
-        return (ln_beta_complement(1.0 - x, b, a), lj);
+        return (ln_beta_complement(y, x, b, a, lj), lj);
     }
     (log1m_exp(lj), lj)
 }
@@ -707,7 +723,7 @@ fn beta_low(a: f64, b: f64, u: f64, v: f64) -> f64 {
             hi = x;
         }
         // d ln I / d ln x = x f(x) / I, x f(x) = x^a (1 − x)^(b − 1) / B(a, b).
-        let ln_xf = ln_beta_front(x, a, b) - log1p(-x);
+        let ln_xf = ln_beta_front(x, 1.0 - x, a, b) - log1p(-x);
         let slope = exp(ln_xf - lf) * if lower { 1.0 } else { -1.0 };
         let dt = -g / slope;
         let stalled = lo > 0.0 && g.abs() > 0.5 * miss;
@@ -766,13 +782,54 @@ struct BinomialCount {
     n: f64,
 }
 
+/// A binomial whose rarer side expects fewer successes than this has its tails summed from its
+/// probabilities (cheap there, and free of the rounding of 1 − p that a huge n with a tiny p
+/// brings to the incomplete beta function).
+const SUMMED_BELOW: f64 = 30.0;
+
+impl BinomialCount {
+    /// ln F(k) and ln S(k) as sums of probabilities outward from k, each term from the last by
+    /// the ratio of neighbouring probabilities, until the terms no longer count.
+    fn summed(&self, k: f64) -> (f64, f64) {
+        let lp = self.ln_pmf(k);
+        let (mut below, mut term, mut j) = (1.0, 1.0, k);
+        while j > 0.0 {
+            term /= self.ratio_up(j - 1.0);
+            j -= 1.0;
+            below += term;
+            if term <= 1e-17 * below {
+                break;
+            }
+        }
+        let (mut above, mut term, mut j) = (0.0, 1.0, k);
+        while j < self.n {
+            term *= self.ratio_up(j);
+            j += 1.0;
+            above += term;
+            if term <= 1e-17 * above {
+                break;
+            }
+        }
+        let ls = if above > 0.0 {
+            lp + ln(above)
+        } else {
+            f64::NEG_INFINITY
+        };
+        (lp + ln(below), ls)
+    }
+}
+
 impl Count for BinomialCount {
     fn tails(&self, k: f64) -> (f64, f64) {
         if k >= self.n {
             return (0.0, f64::NEG_INFINITY);
         }
+        let q = 1.0 - self.p;
+        if (self.n * self.p).min(self.n * q) < SUMMED_BELOW {
+            return self.summed(k);
+        }
         // F(k) = I_(1 − p)(n − k, k + 1), S(k) = I_p(k + 1, n − k).
-        let (ls, lf) = ln_incomplete_beta(self.p, k + 1.0, self.n - k);
+        let (ls, lf) = ln_incomplete_beta_at(self.p, q, k + 1.0, self.n - k);
         (lf, ls)
     }
     fn ln_pmf(&self, k: f64) -> f64 {
@@ -787,10 +844,25 @@ impl Count for BinomialCount {
 fn count(c: &impl Count, u: f64, v: f64, k0: f64, most: f64) -> f64 {
     let lower = u <= v;
     let mut k = k0.clamp(0.0, most);
-    for attempt in 0..3 {
+    let mut attempt = 0;
+    while attempt < 3 {
         // Everything is scaled by the exact tail at the start, so it stays near 1.
         let (lf, ls) = c.tails(k);
         let reference = if lower { lf } else { ls };
+        if reference == f64::NEG_INFINITY {
+            // The tail is 0 here (below the support, or past the last count): the answer lies
+            // the other way.
+            if lower && k < most {
+                k += 1.0;
+                continue;
+            }
+            if !lower && k > 0.0 {
+                k -= 1.0;
+                continue;
+            }
+            return k;
+        }
+        attempt += 1;
         let target = exp(if lower { ln(u) } else { ln(v) } - reference);
         let mut tail = 1.0;
         let mut p = exp(c.ln_pmf(k) - reference);
@@ -850,7 +922,7 @@ fn count(c: &impl Count, u: f64, v: f64, k0: f64, most: f64) -> f64 {
             let margin = error * (tail + p).max(target);
             target - tail > margin && (k == 0.0 || tail + p - target > margin)
         };
-        if decided || attempt == 2 || !p.is_finite() {
+        if decided || attempt == 3 || !p.is_finite() {
             return k;
         }
     }
