@@ -17,8 +17,9 @@
 //! - The inverse samplers' x is accurate to about 10^-13 of itself in the body and 10^-12 in the
 //!   tails (against 60-digit references), and a count is the exact discrete quantile except where
 //!   u lies within about 10^-12 of a step of the distribution function. Values below the smallest
-//!   `f64` are drawn as 0 (a gamma with shape 0.001 has half its probability below 10^-300), and a
-//!   beta's values within 2^-53 of 1 as 1.
+//!   `f64` are drawn as 0 (a gamma with shape 0.001 has half its probability below 10^-300), those
+//!   below the smallest normal `f64` (2.2 × 10^-308) carry the fewer digits a subnormal number
+//!   holds, and a beta's values within 2^-53 of 1 are drawn as 1.
 //! - A Poisson count with a mean of 10^15 or more is not exact: by inversion it is the
 //!   Cornish–Fisher expansion of the quantile to its skewness term, rounded (within about 1 of
 //!   the exact count, whose spread is above 3 × 10^7); under `Fast` a rounded normal draw, an

@@ -46,6 +46,10 @@ fn the_gamma_inverse_returns_its_probability() {
                 );
                 continue;
             }
+            if x < f64::MIN_POSITIVE {
+                // A subnormal number carries fewer digits than the inverse found.
+                continue;
+            }
             let (lp, lq) = ln_incomplete_gamma(a, x);
             let (lf, target) = if u <= v { (lp, ln(u)) } else { (lq, ln(v)) };
             // d ln F / d ln x = x f(x) / F.
@@ -77,9 +81,9 @@ fn the_beta_inverse_returns_its_probability() {
         for (u, v) in grid() {
             let x = inverse::beta(a, b, u, v);
             assert!((0.0..=1.0).contains(&x), "beta({a}, {b}) at {u}: {x}");
-            if x == 0.0 || x == 1.0 {
-                // Only where the quantile is not representable: within 2^-53 of 1, or below
-                // the smallest f64.
+            if x < f64::MIN_POSITIVE || x == 1.0 {
+                // Only where the quantile is not representable to full precision: within 2^-53
+                // of 1, or below the smallest normal f64.
                 continue;
             }
             let (li, lj) = ln_incomplete_beta(x, a, b);
