@@ -2,7 +2,14 @@
 //! their own distribution functions, one uniform per draw (so streams stay in step between
 //! scenarios), and their draws' fit to the exact distributions.
 
+// The references are given to 17 significant digits, as computed, whether or not an f64 holds
+// them all.
+#![allow(clippy::excessive_precision)]
+
 use stochcraft_random::inverse::{self, ln_incomplete_beta, ln_incomplete_gamma, ln_normal_upper};
+
+/// A distribution function.
+type Cdf = Box<dyn Fn(f64) -> f64>;
 use stochcraft_random::math::{exp, expm1, ln};
 use stochcraft_random::{Dist, Rng, Sampling, ln_binomial_pmf, ln_gamma, ln_poisson_pmf};
 
@@ -211,6 +218,51 @@ fn the_binomial_inverse_is_the_discrete_quantile() {
     }
 }
 
+/// The same checks at uniforms drawn as a run draws them, 400 for each case, so that the cases
+/// between the grid's points are tried too.
+#[test]
+fn the_inverses_hold_at_random_uniforms() {
+    let mut rng = Rng::new(4242);
+    let mut draws = || (0..400).map(|_| rng.uniform_pair()).collect::<Vec<_>>();
+    for mean in [0.4, 7.0, 45.0, 3e3, 2e6] {
+        for (u, v) in draws() {
+            let k = inverse::poisson(mean, u, v);
+            assert_discrete_quantile(&format!("Poisson({mean})"), k, u, v, |k| {
+                let (lp, lq) = ln_incomplete_gamma(k + 1.0, mean);
+                (lq, lp)
+            });
+        }
+    }
+    for (p, n) in [(0.2, 30u64), (0.97, 400), (0.5, 5_000)] {
+        let nf = n as f64;
+        for (u, v) in draws() {
+            let k = inverse::binomial(p, n, u, v) as f64;
+            assert_discrete_quantile(&format!("Binomial({n}, {p})"), k, u, v, |k| {
+                if k >= nf {
+                    return (0.0, f64::NEG_INFINITY);
+                }
+                let (ls, lf) = ln_incomplete_beta(p, k + 1.0, nf - k);
+                (lf, ls)
+            });
+        }
+    }
+    for a in [1e-3, 0.05, 0.3, 0.7, 2.0, 40.0, 3e4] {
+        for (u, v) in draws() {
+            let x = inverse::gamma(a, u, v);
+            if x < f64::MIN_POSITIVE {
+                continue;
+            }
+            let (lp, lq) = ln_incomplete_gamma(a, x);
+            let (lf, target) = if u <= v { (lp, ln(u)) } else { (lq, ln(v)) };
+            let slope = exp(a * ln(x) - x - ln_gamma(a) - lf);
+            assert!(
+                round_trip(lf, target, slope, 1e-11),
+                "gamma({a}) at u = {u}: x = {x}"
+            );
+        }
+    }
+}
+
 /// The draws by inversion: one uniform each, so a stream drawing a gamma and then a normal
 /// gives the same normal draws whatever the gamma's shape. The rejection samplers use a varying
 /// number of uniforms, so there the normals shift.
@@ -300,7 +352,7 @@ fn the_draws_fit_the_exact_distributions() {
     };
     let beta_cdf = |a: f64, b: f64| move |x: f64| exp(ln_incomplete_beta(x, a, b).0);
     for sampling in [Sampling::Inverse, Sampling::Fast] {
-        let cases: Vec<(Dist, Box<dyn Fn(f64) -> f64>)> = vec![
+        let cases: Vec<(Dist, Cdf)> = vec![
             (
                 Dist::Gamma {
                     shape: 0.3,

@@ -11,7 +11,7 @@ use stochcraft_model::{
     ElementKind, Estimate, Experiment, HealthCheck, LengthUnit, Model, MonteCarlo, Need,
     Observation, Observed, OnShiftEnd, OnTakeout, Patience, PatienceUntil, PlaceWhileOut, Power,
     ProcessingBy, ProcessingByResource, Property, PropertyType, PropertyValue, QueueLimit,
-    ResourcePool, Routing, Sampling, Scrap, Sequential, Setup, Stop, TimeInSystem, Timed, Transfer,
+    ResourcePool, Routing, Scrap, Sequential, Setup, Stop, TimeInSystem, Timed, Transfer,
 };
 
 use stochcraft_model::dmn::DecisionUse;

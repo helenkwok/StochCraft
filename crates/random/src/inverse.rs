@@ -456,22 +456,30 @@ pub fn gamma(shape: f64, u: f64, v: f64) -> f64 {
     } else {
         match wilson_hilferty {
             Some(w) => w,
+            // P = u is not small: P ≈ x^a / Γ(1 + a).
+            None if v > 0.1 => exp(((ln(u) + ln_gamma(a + 1.0)) / a).min(700.0)),
             None => {
                 // Q ≈ x^(a − 1) e^(−x) / Γ(a) far out.
                 let mut x = (-target - ln_gamma(a)).max(1.0);
                 for _ in 0..3 {
-                    x = (-target - ln_gamma(a) + (a - 1.0) * ln(x)).max(1e-300);
+                    x = (-target - ln_gamma(a) + (a - 1.0) * ln(x)).max(1.0);
                 }
                 x
             }
         }
     };
     let (mut lo, mut hi) = (0.0, f64::INFINITY);
+    let mut miss = f64::INFINITY;
     for _ in 0..200 {
+        if x <= 0.0 {
+            // Bisected below the smallest f64.
+            return 0.0;
+        }
         let (lp, lq) = ln_incomplete_gamma(a, x);
         let lf = if lower { lp } else { lq };
         let g = lf - target;
-        if g == 0.0 {
+        // Within rounding of the target: x is as good as it gets.
+        if g.abs() <= 4.0 * EPS * target.abs().max(1.0) {
             return x;
         }
         // P rises with x and Q falls.
@@ -483,8 +491,11 @@ pub fn gamma(shape: f64, u: f64, v: f64) -> f64 {
         // d ln F / d ln x = x f(x) / F, x f(x) the prefactor.
         let slope = exp(ln_gamma_front(a, x) - lf) * if lower { 1.0 } else { -1.0 };
         let dt = -g / slope;
-        let newton = if dt.is_finite() {
-            x * exp(dt.clamp(-50.0, 50.0))
+        // A step that did not halve the miss, once the root is bracketed, gives way to bisection.
+        let stalled = lo > 0.0 && hi < f64::INFINITY && g.abs() > 0.5 * miss;
+        miss = g.abs();
+        let newton = if dt.is_finite() && !stalled {
+            x * exp(dt.clamp(-5.0, 5.0))
         } else {
             f64::NAN
         };
@@ -495,7 +506,7 @@ pub fn gamma(shape: f64, u: f64, v: f64) -> f64 {
         } else if lo == 0.0 {
             x / 4.0
         } else {
-            (lo * hi).sqrt()
+            lo.sqrt() * hi.sqrt()
         };
         if (next - x).abs() <= 4.0 * EPS * next || (hi < f64::INFINITY && hi - lo <= 4.0 * EPS * hi)
         {
@@ -678,11 +689,16 @@ fn beta_low(a: f64, b: f64, u: f64, v: f64) -> f64 {
         x = 0.25;
     }
     let (mut lo, mut hi) = (0.0, 0.5 * (1.0 + 1e-7));
+    let mut miss = f64::INFINITY;
     for _ in 0..200 {
+        if x <= 0.0 {
+            return 0.0;
+        }
         let (li, lj) = ln_incomplete_beta(x, a, b);
         let lf = if lower { li } else { lj };
         let g = lf - target;
-        if g == 0.0 {
+        // Within rounding of the target: x is as good as it gets.
+        if g.abs() <= 4.0 * EPS * target.abs().max(1.0) {
             return x;
         }
         if (g < 0.0) == lower {
@@ -694,8 +710,10 @@ fn beta_low(a: f64, b: f64, u: f64, v: f64) -> f64 {
         let ln_xf = ln_beta_front(x, a, b) - log1p(-x);
         let slope = exp(ln_xf - lf) * if lower { 1.0 } else { -1.0 };
         let dt = -g / slope;
-        let newton = if dt.is_finite() {
-            x * exp(dt.clamp(-50.0, 50.0))
+        let stalled = lo > 0.0 && g.abs() > 0.5 * miss;
+        miss = g.abs();
+        let newton = if dt.is_finite() && !stalled {
+            x * exp(dt.clamp(-5.0, 5.0))
         } else {
             f64::NAN
         };
@@ -704,7 +722,7 @@ fn beta_low(a: f64, b: f64, u: f64, v: f64) -> f64 {
         } else if lo > 0.0 && hi / lo < 4.0 {
             0.5 * (lo + hi)
         } else if lo > 0.0 {
-            (lo * hi).sqrt()
+            lo.sqrt() * hi.sqrt()
         } else {
             hi / 4.0
         };
