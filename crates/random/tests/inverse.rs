@@ -154,12 +154,21 @@ fn the_truncated_normal_inverse_returns_its_probability() {
             assert!((a..=b).contains(&x), "[{a}, {b}] at {u}: {x}");
             let (lf, ls) = ln_truncated_tails(a, b, x);
             let (got, target) = if u <= v { (lf, ln(u)) } else { (ls, ln(v)) };
-            // The density over the tail on that side, times the distance x lies from the nearer
-            // end it is measured from, bounds the effect of rounding x.
-            let density = exp(-0.5 * x * x - 0.918_938_533_204_672_8)
-                / exp(got)
-                / (exp(ln_truncated_tails(a, b, b).0) - exp(ln_truncated_tails(a, b, a).0))
-                    .max(1e-300);
+            // The truncated density over the tail on that side, times |x| (or the larger end),
+            // bounds the effect of rounding x: d ln F / d ln x.
+            // ln of the interval's probability, from its nearer tail.
+            let tail_difference = |near: f64, far: f64| {
+                let (ln, lf) = (ln_normal_upper(near), ln_normal_upper(far));
+                ln + stochcraft_random::math::ln(-expm1(lf - ln))
+            };
+            let ln_z = if a >= 0.0 {
+                tail_difference(a, b)
+            } else if b <= 0.0 {
+                tail_difference(-b, -a)
+            } else {
+                ln(1.0 - exp(ln_normal_upper(-a)) - exp(ln_normal_upper(b)))
+            };
+            let density = exp(-0.5 * x * x - 0.918_938_533_204_672_8 - ln_z - got);
             let slope = density * x.abs().max(a.abs()).max(b.abs());
             if !got.is_finite() {
                 // x is at the end of the interval it was rounded to.
