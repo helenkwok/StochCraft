@@ -7,9 +7,9 @@
 use std::collections::BTreeMap;
 
 use stochcraft_model::{
-    Dist, ElementId, LengthUnit, Observation, Observed, Sampling, Sequential, SequentialMeasure,
-    TimeUnit,
+    Dist, ElementId, LengthUnit, Observation, Observed, Sequential, SequentialMeasure, TimeUnit,
 };
+use stochcraft_random::Sampling;
 
 use crate::Note;
 use crate::duration;

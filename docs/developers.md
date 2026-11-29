@@ -1203,6 +1203,46 @@ own seed:
 Because a stream depends only on its seed and key, adding or removing an element leaves every
 other stream as it was, which keeps paired comparisons paired.
 
+**How draws use a stream** (`Sampling`, `crates/random/src/inverse.rs`). Keyed streams keep
+elements apart, but within one element a scenario that changes a parameter must also leave the
+element's later draws where they were. Every stream therefore carries a `Sampling`, which every
+stream derived from it keeps, and the run sets it from the experiment's `sampling`
+(`Compiled::start` for a process model; the agents model and Monte Carlo random trials likewise):
+
+- `inverse` (the default): the gamma, beta, truncated normal, Poisson, binomial and an Erlang
+  above 64 phases are drawn as F⁻¹(u) from exactly one uniform (`Rng::uniform_pair`, which also
+  gives 1 − u exactly, so an upper tail is found from its own small probability). Each inverse is
+  Newton's method on the logarithm of the smaller tail, kept inside a bracket by bisection; the
+  module's notes give the published method for each start and each distribution function. A
+  count is the smallest k with F(k) ≥ u, from a Cornish–Fisher start and a walk of single steps
+  from the exact F there (incomplete gamma or beta), restarted from exact values when a step
+  leaves the decision closer than the sums can tell.
+- `fast`: the rejection and multiplication samplers named on each `Dist` variant (Marsaglia and
+  Tsang, Robert, Knuth, PTRS, BTRS, geometric waiting times), which use a varying number of
+  uniforms. They are what every version before 29 November 2026 drew, so `fast` gives those
+  results back.
+
+The exponential, uniform, triangular, normal (Box–Muller, always two uniforms), log-normal,
+Weibull, Erlang up to 64 phases and user distributions are drawn the same way under both.
+
+*Accuracy.* `crates/random/tests/inverse.rs` checks each inverse against quantiles computed
+independently with 60-digit arithmetic, and checks F(F⁻¹(u)) = u through StochCraft's own
+distribution functions over u from 10^-300 to 1 − 2^-53, shapes from 0.001 to 10^6, beta shapes
+below 1, Poisson means from 0.1 to 10^12 and binomials of 10^9 trials, allowing for the rounding
+of x itself (its condition number times a few units in the last place). Against the references
+the worst relative error in x is about 10^-12, at a beta with shape 0.001 whose x is near
+u^1000 (the rounding of u alone accounts for 10^-13 there); elsewhere it is below 10^-13. The
+limits that remain are listed at the top of `dist.rs`: values below the smallest `f64` are 0 (a
+gamma with shape 0.001 has half its probability below 10^-300), a beta's values within 2^-53 of 1
+are 1, and a Poisson mean of 10^15 or more is drawn from the Cornish–Fisher expansion of its
+quantile, rounded.
+
+*Speed.* `cargo run --release --manifest-path bench/Cargo.toml -- samplers` times both for each
+distribution at a few parameters; CI's benchmark job runs it. Inversion costs a few incomplete
+gamma or beta evaluations a draw, so it is several times slower than the rejection samplers
+(see the job's output for the ratios on CI's machine); for most models sampling is a small part
+of a run's time.
+
 **The chance that two streams share numbers.** Two things could make two streams use the same
 numbers:
 

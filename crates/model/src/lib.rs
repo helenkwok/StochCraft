@@ -37,7 +37,7 @@ pub use site::{Junction, JunctionKind, Place, Point, Scenery, Site, Track};
 
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
-pub use stochcraft_random::{Dist, Family, FitError, Sampling, ThreePoint, Upper};
+pub use stochcraft_random::{Dist, Family, FitError, ThreePoint, Upper};
 
 /// The id of a model element or connection. Ids follow the XML `NCName` rule that BPMN and XPDL
 /// ids obey: a letter or `_` first, then letters, digits, `.`, `-` or `_`.
@@ -1601,10 +1601,10 @@ pub struct Experiment {
     /// for each result. A StochCraft vendor extension on the scenario (`stochcraft:observed`).
     pub observed: Vec<Observation>,
     /// How the gamma, beta, truncated normal, Poisson and binomial are drawn
-    /// ([`Sampling`]): by inversion, one uniform each (the default), or by the faster rejection
-    /// methods. A StochCraft vendor extension on the scenario (`stochcraft:sampling`), written
-    /// only when it is not the default.
-    pub sampling: Sampling,
+    /// ([`stochcraft_random::Sampling`]): by inversion, one uniform each (the default), or by the
+    /// faster rejection methods. A StochCraft vendor extension on the scenario
+    /// (`stochcraft:sampling`), written only when it is not the default.
+    pub sampling: stochcraft_random::Sampling,
 }
 
 /// A measurement of the real system for one result of the model to be checked against: an
@@ -1738,7 +1738,7 @@ impl Default for Experiment {
             result_frequency: None,
             sequential: None,
             observed: Vec::new(),
-            sampling: Sampling::default(),
+            sampling: stochcraft_random::Sampling::default(),
         }
     }
 }

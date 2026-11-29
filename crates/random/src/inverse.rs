@@ -779,8 +779,7 @@ fn count(c: &impl Count, u: f64, v: f64, k0: f64, most: f64) -> f64 {
         // A bound on the sums' rounding, relative to the tail (the exact tails are good to
         // about 10^-13).
         let mut error = 1e-12;
-        let decided;
-        if lower {
+        let decided = if lower {
             // F(k − 1) = F(k) − P(k).
             if tail >= target {
                 while k > 0.0 {
@@ -805,7 +804,7 @@ fn count(c: &impl Count, u: f64, v: f64, k0: f64, most: f64) -> f64 {
                 }
             }
             let margin = error * tail.max(target);
-            decided = tail - target > margin && (k == 0.0 || target - (tail - p) > margin);
+            tail - target > margin && (k == 0.0 || target - (tail - p) > margin)
         } else {
             // S(k − 1) = S(k) + P(k); the answer is the smallest k with S(k) ≤ v.
             if tail <= target {
@@ -831,8 +830,8 @@ fn count(c: &impl Count, u: f64, v: f64, k0: f64, most: f64) -> f64 {
                 }
             }
             let margin = error * (tail + p).max(target);
-            decided = target - tail > margin && (k == 0.0 || tail + p - target > margin);
-        }
+            target - tail > margin && (k == 0.0 || tail + p - target > margin)
+        };
         if decided || attempt == 2 || !p.is_finite() {
             return k;
         }

@@ -1613,20 +1613,20 @@ impl SamplingSpec {
     }
 }
 
-impl From<stochcraft_model::Sampling> for SamplingSpec {
-    fn from(s: stochcraft_model::Sampling) -> Self {
+impl From<stochcraft_random::Sampling> for SamplingSpec {
+    fn from(s: stochcraft_random::Sampling) -> Self {
         match s {
-            stochcraft_model::Sampling::Inverse => SamplingSpec::Inverse,
-            stochcraft_model::Sampling::Fast => SamplingSpec::Fast,
+            stochcraft_random::Sampling::Inverse => SamplingSpec::Inverse,
+            stochcraft_random::Sampling::Fast => SamplingSpec::Fast,
         }
     }
 }
 
-impl From<SamplingSpec> for stochcraft_model::Sampling {
+impl From<SamplingSpec> for stochcraft_random::Sampling {
     fn from(s: SamplingSpec) -> Self {
         match s {
-            SamplingSpec::Inverse => stochcraft_model::Sampling::Inverse,
-            SamplingSpec::Fast => stochcraft_model::Sampling::Fast,
+            SamplingSpec::Inverse => stochcraft_random::Sampling::Inverse,
+            SamplingSpec::Fast => stochcraft_random::Sampling::Fast,
         }
     }
 }
