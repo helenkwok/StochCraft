@@ -3002,15 +3002,20 @@ fn scenario_extensions_are_read_from_the_scenario_and_from_its_parameters() {
     assert_eq!(new.model.experiment.length_unit, LengthUnit::Feet);
     assert_eq!(new.model.experiment.layout_scale, 2.5);
     assert_eq!(new.model.experiment.sequential, Some(Sequential::default()));
+    // The showcase draws by the fast samplers, which is written too.
+    assert_eq!(
+        new.model.experiment.sampling,
+        stochcraft_model::DrawMethod::Fast
+    );
 
-    // The same three, moved inside the parameters as older files have them.
+    // The same four, moved inside the parameters as older files have them.
     let Some(last) = text[first..].find("</bpsim:Scenario>") else {
         unreachable!("{text}")
     };
     let block = &text[first..first + last];
     assert_eq!(
         block.matches("<bpsim:VendorExtension").count(),
-        3,
+        4,
         "{block}"
     );
     let mut old = text.replace(block, "");
