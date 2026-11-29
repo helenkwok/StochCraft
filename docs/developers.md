@@ -1216,7 +1216,10 @@ stream derived from it keeps, and the run sets it from the experiment's `samplin
   module's notes give the published method for each start and each distribution function. A
   count is the smallest k with F(k) ≥ u, from a Cornish–Fisher start and a walk of single steps
   from the exact F there (incomplete gamma or beta), restarted from exact values when a step
-  leaves the decision closer than the sums can tell.
+  leaves the decision closer than the sums can tell. A start where that tail is 0 (past a
+  binomial's last count) first moves one value towards the answer, and a binomial whose rarer
+  side expects fewer than 30 successes sums its probabilities for the tails instead, which keeps
+  a huge n with a tiny p (where 1 − p rounds to 1) exact.
 - `fast`: the rejection and multiplication samplers named on each `Dist` variant (Marsaglia and
   Tsang, Robert, Knuth, PTRS, BTRS, geometric waiting times), which use a varying number of
   uniforms. They are what every version before 29 November 2026 drew, so `fast` gives those
@@ -1226,12 +1229,17 @@ The exponential, uniform, triangular, normal (Box–Muller, always two uniforms)
 Weibull, Erlang up to 64 phases and user distributions are drawn the same way under both.
 
 *Accuracy.* `crates/random/tests/inverse.rs` checks each inverse against quantiles computed
-independently with 60-digit arithmetic, and checks F(F⁻¹(u)) = u through StochCraft's own
+independently with 60-digit arithmetic (mpmath): x within 10^-15 of itself for the normal,
+2 × 10^-14 for the truncated normal, 5 × 10^-14 for the gamma and 10^-13 for the beta, plus the
+condition allowance where a tiny shape makes x about u^(1/shape) (Beta(0.001, 1) at u = 0.9 is
+off by 10^-12 of x, as rounding u alone accounts for 10^-13); and the Poisson (means 0.1, 10 and
+1,000) and binomial quantiles exactly. It also checks F(F⁻¹(u)) = u through StochCraft's own
 distribution functions over u from 10^-300 to 1 − 2^-53, shapes from 0.001 to 10^6, beta shapes
 below 1, Poisson means from 0.1 to 10^12 and binomials of 10^9 trials, allowing for the rounding
-of x itself (its condition number times a few units in the last place). Against the references
-the worst relative error in x is about 10^-12, at a beta with shape 0.001 whose x is near
-u^1000 (the rounding of u alone accounts for 10^-13 there); elsewhere it is below 10^-13. The
+of x itself (its condition number times a few units in the last place), and the same at 400
+uniforms drawn as a run draws them. For Poisson means of 10^6 and more and the largest
+binomials, those round trips use the same incomplete gamma and beta functions as the sampler,
+which were themselves checked against 60-digit values up to shape 10^6. The
 limits that remain are listed at the top of `dist.rs`: values below the smallest `f64` are 0 (a
 gamma with shape 0.001 has half its probability below 10^-300), a beta's values within 2^-53 of 1
 are 1, and a Poisson mean of 10^15 or more is drawn from the Cornish–Fisher expansion of its

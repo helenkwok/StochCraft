@@ -14,33 +14,38 @@
 //!   side is worked in that tail, by Newton's method on ln Q(x) = ln((1 − u) Q(a) + u Q(b)), the
 //!   two terms added as logarithms; an interval nearer the mean through ½ erf(x/√2), whose
 //!   differences there lose no digits.
-//! - **Gamma:** the regularised incomplete gamma functions P and Q (DLMF 8.2.4) by their power
-//!   series and Legendre's continued fraction (DLMF 8.7.1, 8.9.2), and from a shape of 10^5 by
-//!   Temme's uniform expansion (DLMF 8.12.3 to 8.12.9). Their prefactor y^a e^(−y) / Γ(a) is
+//! - **Gamma:** the regularised incomplete gamma functions P and Q (DLMF §8.2) by their power
+//!   series and Legendre's continued fraction (DLMF §8.7 and §8.9), and from a shape of 10^5 by
+//!   Temme's uniform expansion (DLMF §8.12). Their prefactor y^a e^(−y) / Γ(a) is
 //!   formed from Stirling's series from a shape of 32, so it keeps its digits at large shapes.
 //!   For a shape below 1 both P and Q come from the series, Q as 1 − y^a/Γ(1 + a) less the
 //!   series' other terms, the expansion of DiDonato and Morris ("Computation of the incomplete
-//!   gamma function ratios and their inverse", ACM TOMS 12, 1986, 377-393, eqs. 14-15). The
+//!   gamma function ratios and their inverse", ACM TOMS 12, 1986, 377-393). The
 //!   inverse is Newton's method on ln P or ln Q in ln x, kept inside a bracket by bisection, from
 //!   the Wilson–Hilferty start a (1 − 1/(9a) + z/(3√a))³ (Wilson and Hilferty, PNAS 17, 1931),
 //!   or near 0 from P ≈ x^a/Γ(1 + a).
 //! - **Beta:** the regularised incomplete beta function I_x(a, b) by its continued fraction
 //!   (DLMF 8.17.22) on the side where it converges, with the prefactor x^a (1 − x)^b / B(a, b)
 //!   from Stirling's series for large shapes; near 0, where I is close to 1 for a small first
-//!   shape, 1 − I from the hypergeometric series of I (DLMF 8.17.7). The inverse works on x below
+//!   shape, 1 − I from the hypergeometric series of I (DLMF §8.17). The inverse works on x below
 //!   ½ (or on 1 − x, by the symmetry I_x(a, b) = 1 − I_(1−x)(b, a), above it), by Newton's method
 //!   in ln x from the start of Abramowitz and Stegun 26.5.22, or near 0 from
 //!   I ≈ x^a / (a B(a, b)).
 //! - **Poisson and binomial:** the smallest whole k with F(k) ≥ u. A start from the
 //!   Cornish–Fisher expansion of the normal quantile (its skewness term), then the exact
 //!   cumulative probability there, P(X ≤ k) = Q(k + 1, mean) for a Poisson and
-//!   I_(1−p)(n − k, k + 1) for a binomial (DLMF 8.4.10 and 8.17.5), and steps of one, each
+//!   I_(1−p)(n − k, k + 1) for a binomial (DLMF §8.4 and §8.17), and steps of one, each
 //!   adding or taking away that value's probability, until u is passed. Whichever of F and
 //!   1 − F is smaller is walked, and where a step leaves the decision closer than the sums can
-//!   tell, the walk starts again from exact values there.
+//!   tell, the walk starts again from exact values there. Where that tail is 0 at the start (past
+//!   the last count), the start moves one value towards the answer first. A binomial whose
+//!   rarer side expects fewer than 30 successes has its tails summed from its probabilities
+//!   instead, outward from k: cheap there, and free of the rounding of 1 − p that a huge n with
+//!   a tiny p brings to the incomplete beta function.
 //!
-//! The results are accurate to about 10^-13 of x in the body of each distribution and 10^-12 in
-//! its tails (checked against 60-digit references; see the tests). A count is the exact discrete
+//! Against quantiles computed with 60-digit arithmetic (the tests), x is within 10^-15 of itself
+//! for the normal, 2 × 10^-14 for the truncated normal, 5 × 10^-14 for the gamma and 10^-13 for
+//! the beta, plus the problem's own conditioning where a tiny shape makes x about u^(1/shape). A count is the exact discrete
 //! quantile except where u lies within about 10^-12 of a step of F, where it may be one off.
 //! Values below the smallest `f64` are 0, as a gamma with shape 0.001 is half the time, and a
 //! beta's values within 2^-53 of 1 are 1.
@@ -607,7 +612,7 @@ fn ln_beta_by_fraction(x: f64, y: f64, a: f64, b: f64) -> f64 {
 
 /// ln(1 − I_x(a, b)) where I_x(a, b) is above ½ although x is below (a + 1)/(a + b + 2) (a
 /// small first shape). Near 0 by the series I = x^a/(a B) · (1 + Σ_(n ≥ 1) (1 − b)ₙ xⁿ a /
-/// (n! (a + n))) (DLMF 8.17.7), so 1 − I = −expm1(a ln x − ln(a B)) − x^a/(a B) · Σ; otherwise
+/// (n! (a + n))) (DLMF §8.17), so 1 − I = −expm1(a ln x − ln(a B)) − x^a/(a B) · Σ; otherwise
 /// by the fraction for y = 1 − x, unless y has rounded to 1 (x below 2^-53), where that fraction
 /// does not hold and the complement is taken from ln I itself.
 fn ln_beta_complement(x: f64, y: f64, a: f64, b: f64, li: f64) -> f64 {

@@ -698,16 +698,10 @@ const BETA: &[(f64, f64, f64, f64)] = &[
     ),
 ];
 
-/// x against the reference: within `tol` of itself (10^-12 for u in the body, 10^-10 in the
-/// tails), plus 16 units in the last place times the problem's own condition number
-/// |d ln x / d ln u| where the caller gives it (a gamma or beta with a tiny shape, whose x is
-/// about u^(1/shape)).
-fn close(name: &str, got: f64, want: f64, u: f64, condition: f64) {
-    let tol = if (1e-3..=0.999).contains(&u) {
-        1e-12
-    } else {
-        1e-10
-    };
+/// x against the reference, relative to itself, within `tol` plus 16 units in the last place
+/// times the problem's own condition number |d ln x / d ln u| where the caller gives it (a
+/// gamma or beta with a tiny shape, whose x is about u^(1/shape)).
+fn close(name: &str, got: f64, want: f64, u: f64, tol: f64, condition: f64) {
     let allowed = tol + 16.0 * f64::EPSILON * condition;
     let error = if want.abs() < 1e-300 {
         got.abs()
@@ -720,26 +714,89 @@ fn close(name: &str, got: f64, want: f64, u: f64, condition: f64) {
     );
 }
 
+/// Discrete quantiles computed independently with 60-digit arithmetic (mpmath's incomplete
+/// gamma and beta functions): (mean, u, k) and (p, n, u, k).
+const POISSON: &[(f64, f64, f64)] = &[
+    (1.000000e-01, 1e-300, 0.0),
+    (1.000000e-01, 1e-08, 0.0),
+    (1.000000e-01, 0.3, 0.0),
+    (1.000000e-01, 0.5, 0.0),
+    (1.000000e-01, 0.9, 0.0),
+    (1.000000e-01, 0.99999999, 5.0),
+    (1.000000e-01, 0.9999999999999999, 9.0),
+    (1.000000e+01, 1e-300, 0.0),
+    (1.000000e+01, 1e-08, 0.0),
+    (1.000000e+01, 0.3, 8.0),
+    (1.000000e+01, 0.5, 10.0),
+    (1.000000e+01, 0.9, 14.0),
+    (1.000000e+01, 0.99999999, 32.0),
+    (1.000000e+01, 0.9999999999999999, 45.0),
+    (1.000000e+03, 1e-300, 93.0),
+    (1.000000e+03, 1e-08, 828.0),
+    (1.000000e+03, 0.3, 983.0),
+    (1.000000e+03, 0.5, 1000.0),
+    (1.000000e+03, 0.9, 1041.0),
+    (1.000000e+03, 0.99999999, 1182.0),
+    (1.000000e+03, 0.9999999999999999, 1270.0),
+];
+
+const BINOMIAL: &[(f64, u64, f64, u64)] = &[
+    (0.3, 10, 1e-300, 0),
+    (0.3, 10, 1e-08, 0),
+    (0.3, 10, 0.3, 2),
+    (0.3, 10, 0.5, 3),
+    (0.3, 10, 0.9, 5),
+    (0.3, 10, 0.99999999, 10),
+    (0.3, 10, 0.9999999999999999, 10),
+    (0.9, 25, 1e-300, 0),
+    (0.9, 25, 1e-08, 11),
+    (0.9, 25, 0.3, 22),
+    (0.9, 25, 0.5, 23),
+    (0.9, 25, 0.9, 24),
+    (0.9, 25, 0.99999999, 25),
+    (0.9, 25, 0.9999999999999999, 25),
+    (0.01, 1000, 1e-300, 0),
+    (0.01, 1000, 1e-08, 0),
+    (0.01, 1000, 0.3, 8),
+    (0.01, 1000, 0.5, 10),
+    (0.01, 1000, 0.9, 14),
+    (0.01, 1000, 0.99999999, 32),
+    (0.01, 1000, 0.9999999999999999, 45),
+];
+
 #[test]
 fn the_inverses_match_independent_references() {
+    // The tolerances are just above the largest errors found: 10^-15 for the normal, 2 × 10^-14
+    // for the truncated normal, 5 × 10^-14 for the gamma and 10^-13 for the beta, plus each
+    // problem's condition allowance (Beta(0.001, 1) at u = 0.9, where x = u^1000, is off by
+    // 10^-12 of x).
     for &(u, x) in NORMAL {
-        close("normal", inverse::normal(u, 1.0 - u), x, u, 1.0);
+        close("normal", inverse::normal(u, 1.0 - u), x, u, 1e-15, 1.0);
     }
     for &(a, b, u, x) in TRUNCATED_NORMAL {
         let got = inverse::truncated_normal(a, b, u, 1.0 - u);
-        close(&format!("normal on [{a}, {b}]"), got, x, u, 1.0);
+        close(&format!("normal on [{a}, {b}]"), got, x, u, 2e-14, 1.0);
     }
     for &(a, u, x) in GAMMA {
-        close(
-            &format!("gamma({a})"),
-            inverse::gamma(a, u, 1.0 - u),
-            x,
-            u,
-            1.0 / a,
-        );
+        let got = inverse::gamma(a, u, 1.0 - u);
+        close(&format!("gamma({a})"), got, x, u, 5e-14, 1.0 / a);
     }
     for &(a, b, u, x) in BETA {
         let got = inverse::beta(a, b, u, 1.0 - u);
-        close(&format!("beta({a}, {b})"), got, x, u, 1.0 / a.min(b));
+        close(&format!("beta({a}, {b})"), got, x, u, 1e-13, 1.0 / a.min(b));
+    }
+    for &(mean, u, k) in POISSON {
+        assert_eq!(
+            inverse::poisson(mean, u, 1.0 - u),
+            k,
+            "Poisson({mean}) at {u}"
+        );
+    }
+    for &(p, n, u, k) in BINOMIAL {
+        assert_eq!(
+            inverse::binomial(p, n, u, 1.0 - u),
+            k,
+            "Binomial({n}, {p}) at {u}"
+        );
     }
 }
