@@ -986,7 +986,7 @@ fn showcase() -> Model {
         result_frequency: Some(1_800.0),
         sequential: None,
         observed: Vec::new(),
-        sampling: stochcraft_random::Sampling::default(),
+        sampling: stochcraft_model::DrawMethod::default(),
     })
 }
 

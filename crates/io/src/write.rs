@@ -468,8 +468,8 @@ pub(crate) fn layout_scale_element(scale: f64) -> Option<Element> {
 
 /// How distributions are drawn, as StochCraft's vendor extension ([`crate::bpsim::SAMPLING`]),
 /// unless it is the default, by inversion.
-pub(crate) fn sampling_element(sampling: stochcraft_random::Sampling) -> Option<Element> {
-    (sampling != stochcraft_random::Sampling::default())
+pub(crate) fn sampling_element(sampling: stochcraft_model::DrawMethod) -> Option<Element> {
+    (sampling != stochcraft_model::DrawMethod::default())
         .then(|| vendor_value_element(crate::bpsim::SAMPLING, sampling.name()))
 }
 

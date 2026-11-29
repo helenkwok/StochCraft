@@ -7,9 +7,9 @@
 use std::collections::BTreeMap;
 
 use stochcraft_model::{
-    Dist, ElementId, LengthUnit, Observation, Observed, Sequential, SequentialMeasure, TimeUnit,
+    Dist, DrawMethod, ElementId, LengthUnit, Observation, Observed, Sequential, SequentialMeasure,
+    TimeUnit,
 };
-use stochcraft_random::Sampling;
 
 use crate::Note;
 use crate::duration;
@@ -334,7 +334,7 @@ pub struct ScenarioSettings {
     /// Length units per drawing unit ([`LAYOUT_SCALE`]); 1 unless given.
     pub layout_scale: Option<f64>,
     /// How distributions are drawn ([`SAMPLING`]); by inversion unless given.
-    pub sampling: Sampling,
+    pub sampling: DrawMethod,
     /// Sequential replications ([`SEQUENTIAL`]); `None` without them or where turned off.
     pub sequential: Option<Sequential>,
     /// The observed data ([`OBSERVED`]); empty without any or where turned off.
@@ -739,7 +739,7 @@ fn read_extensions(exts: &[&Element], s: &mut ScenarioSettings, notes: &mut Vec<
             }
             Some(SAMPLING) => {
                 let raw = raw();
-                match Sampling::from_name(raw.trim()) {
+                match DrawMethod::from_name(raw.trim()) {
                     Some(m) => s.sampling = m,
                     None => notes.push(Note::warning(
                         None,
