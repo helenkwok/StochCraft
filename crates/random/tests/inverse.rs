@@ -104,7 +104,7 @@ fn the_beta_inverse_returns_its_probability() {
 /// side the inverse works from, as logarithms.
 fn ln_truncated_tails(a: f64, b: f64, x: f64) -> (f64, f64) {
     let log_sub = |hi: f64, lo: f64| hi + ln(-expm1(lo - hi));
-    if a >= 0.0 {
+    if a >= 1.0 {
         let (la, lb, lx) = (ln_normal_upper(a), ln_normal_upper(b), ln_normal_upper(x));
         let lz = log_sub(la, lb);
         (log_sub(la, lx) - lz, log_sub(lx, lb) - lz)
@@ -112,10 +112,23 @@ fn ln_truncated_tails(a: f64, b: f64, x: f64) -> (f64, f64) {
         let (f, s) = ln_truncated_tails(-b, -a, -x);
         (s, f)
     } else {
-        // Φ through the lower tail at −x.
-        let phi = |t: f64| exp(ln_normal_upper(-t));
-        let z = phi(b) - phi(a);
-        (ln((phi(x) - phi(a)) / z), ln((phi(b) - phi(x)) / z))
+        // Near the mean through ½ erf(t/√2) = Φ(t) − ½, whose differences keep their digits
+        // there; a difference in a tail (beyond one standard deviation) from the tail itself.
+        let half_erf =
+            |t: f64| 0.5 * stochcraft_random::math::erf(t * std::f64::consts::FRAC_1_SQRT_2);
+        let q = |t: f64| exp(ln_normal_upper(t));
+        let z = half_erf(b) - half_erf(a);
+        let below = if x < -1.0 {
+            q(-x) - q(-a)
+        } else {
+            half_erf(x) - half_erf(a)
+        };
+        let above = if x > 1.0 {
+            q(x) - q(b)
+        } else {
+            half_erf(b) - half_erf(x)
+        };
+        (ln(below / z), ln(above / z))
     }
 }
 
