@@ -44,7 +44,7 @@ fn runs_are_repeatable_within_a_target() {
 /// default (main at a0218de3), through the engine as the app runs them: the setting reaches
 /// every stream a run derives.
 #[test]
-fn fast_sampling_gives_the_results_of_earlier_versions() {
+fn fast_sampling_gives_the_results_of_earlier_versions() -> Result<(), String> {
     for (name, before) in [
         (
             "distributions.bpmn",
@@ -55,19 +55,21 @@ fn fast_sampling_gives_the_results_of_earlier_versions() {
             "deb4ab648a58804f7f8dc37a4b1af1dece459fe34e7ec5cfb1d8d280c4186998",
         ),
     ] {
-        let Some(g) = GOLDEN.iter().find(|g| g.name == name) else {
-            panic!("{name} is not a golden model");
-        };
+        let g = GOLDEN
+            .iter()
+            .find(|g| g.name == name)
+            .ok_or_else(|| format!("{name} is not a golden model"))?;
         let mut engine = Engine::new();
         engine
             .open_bytes_with(g.name, g.bytes, None, &mut |_: &str| Err("no files".into()))
-            .unwrap_or_else(|e| panic!("{name}: {e}"));
+            .map_err(|e| format!("{name}: {e}"))?;
         engine
             .execute("experiment.set", json!({ "sampling": "fast" }))
-            .unwrap_or_else(|e| panic!("{name}: {e}"));
+            .map_err(|e| format!("{name}: {e}"))?;
         let results = engine
             .execute("run", json!({ "replications": REPLICATIONS }))
-            .unwrap_or_else(|e| panic!("{name}: {e}"));
+            .map_err(|e| format!("{name}: {e}"))?;
         assert_eq!(digest(&results), before, "{name} under fast sampling");
     }
+    Ok(())
 }
