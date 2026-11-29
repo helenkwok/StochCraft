@@ -76,8 +76,8 @@ pub struct Rng {
 /// other distribution is drawn the same way under both.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Sampling {
-    Inverse,
     #[default]
+    Inverse,
     Fast,
 }
 

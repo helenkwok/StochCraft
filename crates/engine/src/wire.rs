@@ -1602,8 +1602,8 @@ impl From<TimeUnit> for TimeUnitSpec {
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum SamplingSpec {
-    Inverse,
     #[default]
+    Inverse,
     Fast,
 }
 
