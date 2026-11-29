@@ -4726,11 +4726,15 @@ type Share<'a> = (&'a [usize], u32);
 
 /// Whether `f` holds for some way to meet every one of `rest`, each by one of its alternatives
 /// (of more than no units): the needs of each way to choose them, the first requirement's turning
-/// fastest, while there are at most `limit` ways. With more, `f` is asked once, of a weaker way
-/// that any choice meets: each requirement taking the fewest units any of its alternatives needs
-/// from any pool any of them names. So a `false` still means that no choice will do. `false` when
-/// a requirement has no alternative.
-fn any_way(limit: usize, rest: &[Vec<Alternative>], mut f: impl FnMut(&[Share]) -> bool) -> bool {
+/// fastest, while there are at most `limit` ways. With more, `f` is asked once, of the weaker way
+/// of [`relaxed`] with what `free` has now, which any choice that could be met meets. So a `false`
+/// still means that no choice will do. `false` when a requirement has no alternative.
+fn any_way(
+    limit: usize,
+    rest: &[Vec<Alternative>],
+    free: &[i64],
+    mut f: impl FnMut(&[Share]) -> bool,
+) -> bool {
     let choices: Vec<Vec<&Alternative>> = rest
         .iter()
         .map(|r| r.iter().filter(|alt| alt.quantity > 0).collect())
@@ -4738,23 +4742,11 @@ fn any_way(limit: usize, rest: &[Vec<Alternative>], mut f: impl FnMut(&[Share]) 
     if choices.iter().any(Vec::is_empty) {
         return false;
     }
-    let combinations = choices.iter().try_fold(1_usize, |n, c| {
-        n.checked_mul(c.len()).filter(|&n| n <= limit)
-    });
-    let Some(combinations) = combinations else {
-        let relaxed: Vec<(Vec<usize>, u32)> = choices
-            .iter()
-            .map(|c| {
-                let mut pools: Vec<usize> =
-                    c.iter().flat_map(|alt| alt.pools.iter().copied()).collect();
-                pools.sort_unstable();
-                pools.dedup();
-                let fewest = c.iter().map(|alt| alt.quantity).min().unwrap_or(0);
-                (pools, fewest)
-            })
-            .collect();
-        let way: Vec<Share> = relaxed.iter().map(|(p, q)| (p.as_slice(), *q)).collect();
-        return f(&way);
+    let Some(combinations) = ways(limit, rest) else {
+        let Some(relaxed) = relaxed(rest, free) else {
+            return false;
+        };
+        return f(&shares(&relaxed));
     };
     // Counts through the choices like an odometer.
     let mut pick = vec![0_usize; choices.len()];
@@ -4778,6 +4770,48 @@ fn any_way(limit: usize, rest: &[Vec<Alternative>], mut f: impl FnMut(&[Share]) 
     false
 }
 
+/// How many ways there are to choose one alternative (of more than no units) for each of `rest`,
+/// when there are at most `limit`; `None` when there are more, and [`any_way`] checks only the
+/// weaker way of [`relaxed`].
+fn ways(limit: usize, rest: &[Vec<Alternative>]) -> Option<usize> {
+    rest.iter().try_fold(1_usize, |n, r| {
+        n.checked_mul(r.iter().filter(|alt| alt.quantity > 0).count())
+            .filter(|&n| n <= limit)
+    })
+}
+
+/// A weaker way to meet every one of `rest`, which any choice of their alternatives that could
+/// be met from `free` meets: each requirement taking the fewest units that any of its usable
+/// alternatives needs, from any pool of those. An alternative is usable when its own pools have
+/// at least its units free: one that cannot be met even alone is part of no take, so leaving it
+/// out never refuses a take that could be met, and keeps it from lending a later requirement a
+/// pool it could only take too few units from. `None` when a requirement has no usable
+/// alternative. Fewer units free anywhere can only leave fewer alternatives usable, so whether
+/// this way can be met only ever turns false as more units are taken.
+fn relaxed(rest: &[Vec<Alternative>], free: &[i64]) -> Option<Vec<(Vec<usize>, u32)>> {
+    rest.iter()
+        .map(|r| {
+            let usable: Vec<&Alternative> = r
+                .iter()
+                .filter(|alt| alt.quantity > 0 && have(&alt.pools, free) >= i64::from(alt.quantity))
+                .collect();
+            let fewest = usable.iter().map(|alt| alt.quantity).min()?;
+            let mut pools: Vec<usize> = usable
+                .iter()
+                .flat_map(|alt| alt.pools.iter().copied())
+                .collect();
+            pools.sort_unstable();
+            pools.dedup();
+            Some((pools, fewest))
+        })
+        .collect()
+}
+
+/// The needs of [`relaxed`] as [`Share`]s.
+fn shares(relaxed: &[(Vec<usize>, u32)]) -> Vec<Share<'_>> {
+    relaxed.iter().map(|(p, q)| (p.as_slice(), *q)).collect()
+}
+
 /// Whether `current` (the pools a requirement still takes from, and the units it still needs)
 /// and every one of `rest` can be met together from `free`: for some way to choose the
 /// alternatives of `rest` ([`any_way`]), [`shared_out`] says the free units can be shared out
@@ -4794,7 +4828,7 @@ fn feasible(limit: usize, current: Option<Share>, rest: &[Vec<Alternative>], fre
     if room(None, rest, free).is_none() {
         return false;
     }
-    any_way(limit, rest, |way| {
+    any_way(limit, rest, free, |way| {
         let needs: Vec<Share> = current.into_iter().chain(way.iter().copied()).collect();
         shared_out(&needs, free)
     })
@@ -4932,7 +4966,12 @@ fn fill(
             *f += i64::from(n);
         }
         taken.truncate(mark);
-        // Only with the weaker check ([`any_way`]) can a step it lets through fail.
+        // Only with the weaker check ([`any_way`]) can a step it lets through fail. Even with
+        // the cap of [`largest`] it can, and then the amounts below are tried in turn: the weaker
+        // way can be met where no choice of alternatives can, and telling those apart exactly is
+        // trying the choices, too many here to try. Two later requirements each taking half of
+        // pool `p` or else the one unit of another pool, and a third needing that unit, leave
+        // every amount up to half of `p` open to the weaker check, though only taking none works.
         let Some(fewer) = n.checked_sub(1) else {
             return false;
         };
@@ -4953,6 +4992,14 @@ fn fill(
 /// billion units: `at_least(m)` (taking `m` from `p` and the rest of `left` from any of the
 /// pools) holds for every `m` up to the largest number and none above. Over the ways to choose,
 /// the largest of their largest numbers is the one wanted.
+///
+/// With too many ways to choose, the one weaker way of [`relaxed`] is fixed from what is free
+/// before any is taken, so the same holds for it. But it still counts alternatives that taking
+/// from `p` would leave unusable, so first `most` is capped at the largest number after whose
+/// taking the weaker way, made again from what is then left, can still be met with the rest of
+/// `left` from any of the pools. That holds for every number up to it and none above (taking more
+/// only leaves fewer units and alternatives), so it too is found by halving, and no take that
+/// could be met is above it.
 fn largest(
     limit: usize,
     (p, others): (usize, &[usize]),
@@ -4968,8 +5015,37 @@ fn largest(
     // No more than leaves each of `rest` able to be met alone.
     let most = u32::try_from(room(Some(p), rest, free)?).map_or(most, |r| most.min(r));
     let pools: Vec<usize> = std::iter::once(p).chain(others.iter().copied()).collect();
+    let most = if ways(limit, rest).is_some() {
+        most
+    } else {
+        let could = |m: u32| {
+            let mut after = free.to_vec();
+            if let Some(f) = after.get_mut(p) {
+                *f -= i64::from(m);
+            }
+            relaxed(rest, &after).is_some_and(|way| {
+                let needs: Vec<Share> = std::iter::once((pools.as_slice(), left - m))
+                    .chain(shares(&way))
+                    .collect();
+                shared_out(&needs, &after)
+            })
+        };
+        if !could(0) {
+            return None;
+        }
+        let (mut lo, mut hi) = (0, most);
+        while lo < hi {
+            let mid = lo + (hi - lo).div_ceil(2);
+            if could(mid) {
+                lo = mid;
+            } else {
+                hi = mid - 1;
+            }
+        }
+        lo
+    };
     let mut best: Option<u32> = None;
-    any_way(limit, rest, |way| {
+    any_way(limit, rest, free, |way| {
         // With `m` taken from `p`, whether `left - m` from `from` and all of `way` can be met.
         let meets = |m: u32, from: &[usize]| {
             let mut after = free.to_vec();
@@ -6342,6 +6418,68 @@ mod tests {
         assert!(start.elapsed() < std::time::Duration::from_millis(250));
         assert_eq!(taken, vec![(1, 1_000_000_000), (0, 1_000_000_000)]);
         assert_eq!(free, vec![0, 0]);
+    }
+
+    #[test]
+    fn a_range_of_amounts_is_passed_over_at_once_with_too_many_ways_to_choose() {
+        // Pools 0 and 1 of a billion units each and pool 2 of one. The first need takes a
+        // billion from pool 0 or 1; the second a billion from pool 0 or else the one unit of
+        // pool 2; the third that unit; then thirteen each take a unit of its own pool or else of
+        // another, 2^14 ways to choose, more than are tried one by one. The weaker check over all
+        // of them at once would let the second need take a single unit of pool 0, so every amount
+        // the first takes from pool 0 would seem to leave a way, and be tried one unit fewer at a
+        // time. Leaving out the billion from pool 0 once fewer are free there shows that none
+        // can work: the first takes all of pool 1, the second all of pool 0.
+        const N: u32 = 1_000_000_000;
+        let mut free = vec![i64::from(N), i64::from(N), 1];
+        free.extend([1_i64; 26]);
+        let mut needs = vec![
+            vec![alt(0..2, N)],
+            vec![alt(0..1, N), alt(2..3, 1)],
+            vec![alt(2..3, 1)],
+        ];
+        needs.extend((0..13).map(|i| {
+            let p = 3 + 2 * i;
+            vec![alt(p..p + 1, 1), alt(p + 1..p + 2, 1)]
+        }));
+        let mut taken = Taken::new();
+        let start = std::time::Instant::now();
+        assert!(take_all(&needs, &mut free, &mut taken));
+        assert!(start.elapsed() < std::time::Duration::from_millis(250));
+        let mut want: Taken = vec![(1, N), (0, N), (2, 1)];
+        want.extend((0..13).map(|i| (3 + 2 * i, 1)));
+        assert_eq!(taken, want);
+        assert!(free[..3].iter().all(|&f| f == 0));
+        assert_eq!(free.iter().sum::<i64>(), 13);
+    }
+
+    #[test]
+    fn the_cap_from_the_weaker_check_keeps_every_take_that_works() {
+        // Pools 0 and 1 of ten units and pool 2 of one. Ten from pool 0 or 1; six from pool 0 or
+        // eight from pool 1; three from pool 1 or one from pool 2; one from pool 2. Taking more
+        // than 4 from pool 0 can leave the weaker check a way but no take, and at 8 the cap and
+        // the weaker way fixed beforehand disagree; 4, the most that works, is still found.
+        let needs = vec![
+            vec![alt(0..2, 10)],
+            vec![alt(0..1, 6), alt(1..2, 8)],
+            vec![alt(1..2, 3), alt(2..3, 1)],
+            vec![alt(2..3, 1)],
+        ];
+        let free = vec![10_i64, 10, 1];
+        let mut want_free = free.clone();
+        let mut want = Taken::new();
+        assert!(take_all_unit_step(&needs, &mut want_free, &mut want));
+        assert_eq!(want, vec![(0, 4), (1, 6), (0, 6), (1, 3), (2, 1)]);
+        for limit in [MAX_COMBINATIONS, 1, 0] {
+            let mut got_free = free.clone();
+            let mut got = Taken::new();
+            assert!(
+                take_within(limit, &needs, &mut got_free, &mut got),
+                "{limit}"
+            );
+            assert_eq!(got, want, "{limit}");
+            assert_eq!(got_free, want_free, "{limit}");
+        }
     }
 
     #[test]
