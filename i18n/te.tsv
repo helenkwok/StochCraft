@@ -1611,3 +1611,6 @@ connection	Flow	ప్రవాహం
 	The warm-up now is {value}.	ఇప్పుడు ప్రారంభ సర్దుబాటు సమయం {value}.
 	Later times, which fewer runs reached, are left out.	తక్కువ అమలులు చేరిన తర్వాతి సమయాలు వదిలివేయబడ్డాయి.
 	New warm-up	కొత్త ప్రారంభ సర్దుబాటు సమయం
+	By inversion	విలోమం ద్వారా
+	Fast	వేగంగా
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	విలోమం ప్రతి మూలకం యాదృచ్ఛిక సంఖ్యలను దృశ్యాల మధ్య ఒకేలా ఉంచుతుంది, కాబట్టి పోలికలు న్యాయంగా ఉంటాయి. వేగంగా అనేది త్వరితమైనది, 29 నవంబర్ 2026కి ముందటి వెర్షన్ల సంఖ్యలను ఇస్తుంది.

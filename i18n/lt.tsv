@@ -1611,3 +1611,6 @@ connection	Flow	Srautas
 	The warm-up now is {value}.	Dabar įšilimo laikotarpis yra {value}.
 	Later times, which fewer runs reached, are left out.	Vėlesni laikai, kuriuos pasiekė mažiau vykdymų, praleisti.
 	New warm-up	Naujas įšilimo laikotarpis
+	By inversion	Atvirkštiniu būdu
+	Fast	Greitas
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Atvirkštinis būdas išlaiko kiekvieno elemento atsitiktinius skaičius suderintus tarp scenarijų, todėl palyginimai yra sąžiningi. Greitas yra spartesnis ir duoda versijų iki 2026 m. lapkričio 29 d. skaičius.

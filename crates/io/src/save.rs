@@ -27,8 +27,8 @@ use crate::write::{
     observed_off_element, on_shift_end_element, own_marker, patience_element, planned_element,
     power_element, probability_element, processing_by_element, processing_by_resource_element,
     property_element, quantity_element, quantity_param, queue_capacity_element, rework_element,
-    routing_element, scenario_extensions, scenario_parameters, scrap_element, sequential_element,
-    sequential_off_element, size, start_param, starting_element, stop_element,
+    routing_element, sampling_element, scenario_extensions, scenario_parameters, scrap_element,
+    sequential_element, sequential_off_element, size, start_param, starting_element, stop_element,
     time_in_system_element, timer_param, transfer_element, transport_element, turned_away_element,
     units_param, vendor_value_element,
 };
@@ -3457,6 +3457,15 @@ impl Editor {
                     crate::bpsim::LAYOUT_SCALE,
                     &trim_float(a.layout_scale),
                 )),
+                &prefix,
+                &ns,
+            );
+        }
+        if b.sampling != a.sampling {
+            set_scenario_extension(
+                s,
+                crate::bpsim::SAMPLING,
+                sampling_element(a.sampling),
                 &prefix,
                 &ns,
             );

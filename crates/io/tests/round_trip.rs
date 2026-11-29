@@ -214,6 +214,7 @@ pub fn showcase() -> Model {
         result_frequency: Some(1_800.0),
         sequential: None,
         observed: Vec::new(),
+        sampling: stochcraft_model::Sampling::Fast,
     });
     model.name = "Showcase & <friends>".into();
     model

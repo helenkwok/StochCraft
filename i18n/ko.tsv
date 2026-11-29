@@ -1611,3 +1611,6 @@ connection	Flow	흐름
 	The warm-up now is {value}.	현재 준비 기간은 {value}입니다.
 	Later times, which fewer runs reached, are left out.	더 적은 실행만 도달한 이후 시점은 제외했습니다.
 	New warm-up	새 준비 기간
+	By inversion	역변환
+	Fast	빠르게
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	역변환은 각 요소의 난수를 시나리오 사이에서 맞춰 두므로 비교가 공정합니다. 빠르게는 더 빠르며 2026년 11월 29일 이전 버전의 숫자를 냅니다.

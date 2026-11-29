@@ -1,25 +1,41 @@
 //! The distributions of BPSim 2.0 (section 6.3.5 of the specification), plus a constant.
 //!
+//! How the gamma, beta, truncated normal, Poisson, binomial and an Erlang above 64 phases are
+//! drawn depends on the stream's [`Sampling`]. By inversion (the default) each draw is
+//! x = F⁻¹(u) from exactly one uniform ([`crate::inverse`]), so a stream stays in step whatever
+//! the parameters; `Fast` draws them by the rejection and multiplication methods named on each
+//! variant, with a varying number of uniforms. The other distributions are drawn the same way
+//! under both.
+//!
 //! Every sampler draws its distribution exactly, up to floating-point rounding and these limits:
 //!
-//! - A Poisson count with a mean of 10^15 or more is a rounded normal draw, an approximation
-//!   whose relative error in shape is of order 1/√mean.
+//! - Uniforms carry 53 bits, so a draw that transforms uniforms directly never reaches the
+//!   outermost 2^-53 (about 1.1 × 10^-16) of probability: an exponential stops at 53 ln 2 ≈
+//!   36.7 means, and a normal (also inside the log-normal and, under `Fast`, the gamma) at about
+//!   8.57 standard deviations. The inverse samplers reach the same 2^-53 at each end, their
+//!   uniforms lying strictly inside (0, 1).
+//! - The inverse samplers' x is accurate to about 10^-13 of itself in the body and 10^-12 in the
+//!   tails (against 60-digit references), and a count is the exact discrete quantile except where
+//!   u lies within about 10^-12 of a step of the distribution function. Values below the smallest
+//!   `f64` are drawn as 0 (a gamma with shape 0.001 has half its probability below 10^-300), and a
+//!   beta's values within 2^-53 of 1 as 1.
+//! - A Poisson count with a mean of 10^15 or more is not exact: by inversion it is the
+//!   Cornish–Fisher expansion of the quantile to its skewness term, rounded (within about 1 of
+//!   the exact count, whose spread is above 3 × 10^7); under `Fast` a rounded normal draw, an
+//!   approximation whose relative error in shape is of order 1/√mean.
 //! - A count above 2^53 (about 9 × 10^15, so a binomial with that many expected successes) cannot
-//!   be held to the unit in an `f64`; such a draw is rounded to a value an `f64` can hold.
-//! - Uniforms carry 53 bits, so a draw that transforms uniforms directly (inversion, Box–Muller,
-//!   the gamma's step for a shape below 1) never reaches the outermost 2^-53 (about 1.1 × 10^-16) of
-//!   probability: an exponential stops at 53 ln 2 ≈ 36.7 means, and a normal (also inside the
-//!   log-normal and the gamma) at about 8.57 standard deviations.
-//! - The acceptance tests of the transformed rejection samplers (Poisson and binomial from 10)
-//!   compute the probabilities from ln Γ (Lanczos, about 15 significant digits) and Stirling's
-//!   series, so the counts follow those probabilities to that precision.
+//!   be held to the unit in an `f64`; such a draw is rounded to a value an `f64` can hold (by
+//!   inversion, the binomial is then the same expansion as the Poisson's).
+//! - The acceptance tests of the transformed rejection samplers (`Fast`: Poisson and binomial
+//!   from 10) compute the probabilities from ln Γ (Lanczos, about 15 significant digits) and
+//!   Stirling's series, so the counts follow those probabilities to that precision.
 //!
 //! No sampler panics: parameters that [`Dist::check`] rejects give a safe value (the lower bound,
 //! or 0) instead. Where the specification leaves a parameter's meaning open, the choice made here
 //! is stated on the variant.
 
-use crate::Rng;
 use crate::math::{cos, erf, erfc, exp, ln, powf, sin};
+use crate::{Rng, Sampling, inverse};
 
 /// A probability distribution, as a model describes a duration, a count or a property.
 #[derive(Debug, Clone, PartialEq)]
@@ -38,8 +54,9 @@ pub enum Dist {
     /// model's validation warns about a time drawn from one that is below 0 more than 1% of the
     /// time (`normal_often_negative`).
     Normal { mean: f64, std_dev: f64 },
-    /// Normal restricted to [min, max]. Exact rejection after Robert (1995), choosing a normal,
-    /// uniform or exponential proposal by where the interval lies.
+    /// Normal restricted to [min, max]. By inversion, Φ⁻¹ over [Φ(min), Φ(max)] worked in the
+    /// nearer tail; `Fast`, exact rejection after Robert (1995), choosing a normal, uniform or
+    /// exponential proposal by where the interval lies.
     TruncatedNormal {
         mean: f64,
         std_dev: f64,
@@ -49,13 +66,14 @@ pub enum Dist {
     /// Log-normal whose own mean and standard deviation are given (not those of its logarithm,
     /// which BPSim leaves unstated; this is the reading practitioners expect).
     LogNormal { mean: f64, std_dev: f64 },
-    /// Gamma with shape k and scale θ (mean kθ). Marsaglia and Tsang (2000), with the
-    /// shape-below-one boost.
+    /// Gamma with shape k and scale θ (mean kθ). By inversion of the regularised incomplete gamma
+    /// function; `Fast`, Marsaglia and Tsang (2000), with the shape-below-one boost.
     Gamma { shape: f64, scale: f64 },
     /// Beta on [`min`, `max`] (BPSim's on [0, 1]: `min` 0 and `max` 1, see [`Dist::beta`]).
     /// BPSim names its parameters `shape` and `scale`; they are taken as the two shape
-    /// parameters α = `shape`, β = `scale`, so the mean is min + (max − min) α / (α + β). A
-    /// draw on [0, 1] is a ratio of two gammas, and for a shape below 0.1 the same ratio formed
+    /// parameters α = `shape`, β = `scale`, so the mean is min + (max − min) α / (α + β). By
+    /// inversion of the regularised incomplete beta function; under `Fast` a draw on [0, 1] is a
+    /// ratio of two gammas, and for a shape below 0.1 the same ratio formed
     /// from their logs; it is then stretched to the range (min + (max − min) x, which leaves a
     /// draw on [0, 1] exactly as it was).
     Beta {
@@ -64,19 +82,22 @@ pub enum Dist {
         min: f64,
         max: f64,
     },
-    /// Erlang: the sum of `k` exponentials, with overall mean `mean`.
+    /// Erlang: the sum of `k` exponentials, with overall mean `mean`; above 64 phases, a gamma
+    /// with shape `k` (by inversion, or by Marsaglia and Tsang under `Fast`).
     Erlang { mean: f64, k: u64 },
     /// Weibull with shape k and scale λ. Inversion.
     Weibull { shape: f64, scale: f64 },
-    /// Poisson count with this mean. Below a mean of 10, Knuth's multiplication method. From 10,
+    /// Poisson count with this mean. By inversion, the smallest count whose cumulative
+    /// probability reaches u, searched from a Cornish–Fisher start. Under `Fast`: below a mean
+    /// of 10, Knuth's multiplication method. From 10,
     /// the transformed rejection method PTRS (Hörmann, "The transformed rejection method for
     /// generating Poisson random variables", Insurance: Mathematics and Economics 12, 1993,
     /// 39-45), whose cost does not grow with the mean. From a mean of 10^15, where adding 1 to
     /// a count in a `f64` starts to fail, a rounded normal draw (the relative error of its
     /// shape is of order 1/sqrt(mean)).
     Poisson { mean: f64 },
-    /// Binomial count of successes in `trials` with success `probability`. Geometric waiting
-    /// times while trials × min(probability, 1 − probability) is below 10 (cost grows with that
+    /// Binomial count of successes in `trials` with success `probability`. By inversion, as the
+    /// Poisson is. Under `Fast`: geometric waiting times while trials × min(probability, 1 − probability) is below 10 (cost grows with that
     /// product), using symmetry above probability 0.5. From 10, the transformed rejection
     /// method BTRS (Hörmann, "The generation of binomial random variates", Journal of
     /// Statistical Computation and Simulation 46, 1993, 101-110), whose cost does not grow with
@@ -518,7 +539,7 @@ fn entropy_excess(x: f64) -> f64 {
 
 /// ln k! − (k ln k − k + ½ ln(2πk)), by its asymptotic series, for k ≥ 32 (the next term is
 /// below 10^-17 there).
-fn stirling_tail(k: f64) -> f64 {
+pub(crate) fn stirling_tail(k: f64) -> f64 {
     let i = 1.0 / k;
     let i2 = i * i;
     i * (1.0 / 12.0 - i2 * (1.0 / 360.0 - i2 * (1.0 / 1260.0 - i2 / 1680.0)))
@@ -782,13 +803,19 @@ impl Dist {
         }
     }
 
-    /// Draws one value. Parameters [`Dist::check`] rejects give the lower bound or 0, never a panic.
+    /// Draws one value, by the stream's [`Sampling`]. Parameters [`Dist::check`] rejects give
+    /// the lower bound or 0, never a panic.
     pub fn sample(&self, rng: &mut Rng) -> f64 {
         if let Dist::User { points, discrete } = self {
             return sample_user(rng, points, *discrete);
         }
         if self.check().is_err() {
             return self.fallback();
+        }
+        if rng.sampling() == Sampling::Inverse
+            && let Some(x) = self.sample_by_inversion(rng)
+        {
+            return x;
         }
         match self {
             Dist::Constant(v) => v.max(0.0),
@@ -837,6 +864,51 @@ impl Dist {
             } => binomial(rng, *probability, *trials) as f64,
             Dist::User { points, discrete } => sample_user(rng, points, *discrete),
         }
+    }
+
+    /// A draw of the gamma, beta, truncated normal, Poisson, binomial or Erlang above
+    /// [`ERLANG_BY_SUM`] phases as F⁻¹(u), from exactly one uniform ([`crate::inverse`]);
+    /// `None` for the other distributions, which every [`Sampling`] draws alike. The parameters
+    /// have passed [`Dist::check`].
+    fn sample_by_inversion(&self, rng: &mut Rng) -> Option<f64> {
+        let draw = match self {
+            Dist::Gamma { .. }
+            | Dist::Beta { .. }
+            | Dist::TruncatedNormal { .. }
+            | Dist::Poisson { .. }
+            | Dist::Binomial { .. } => rng.uniform_pair(),
+            Dist::Erlang { k, .. } if *k > ERLANG_BY_SUM => rng.uniform_pair(),
+            _ => return None,
+        };
+        let (u, v) = draw;
+        Some(match self {
+            Dist::Gamma { shape, scale } => scale * inverse::gamma(*shape, u, v),
+            Dist::Erlang { mean, k } => {
+                let k = *k as f64;
+                mean / k * inverse::gamma(k, u, v)
+            }
+            Dist::Beta {
+                shape,
+                scale,
+                min,
+                max,
+            } => min + (max - min) * inverse::beta(*shape, *scale, u, v),
+            Dist::TruncatedNormal {
+                mean,
+                std_dev,
+                min,
+                max,
+            } => {
+                let (a, b) = ((min - mean) / std_dev, (max - mean) / std_dev);
+                (mean + std_dev * inverse::truncated_normal(a, b, u, v)).clamp(*min, *max)
+            }
+            Dist::Poisson { mean } => inverse::poisson(*mean, u, v),
+            Dist::Binomial {
+                probability,
+                trials,
+            } => inverse::binomial(*probability, *trials, u, v) as f64,
+            _ => return None,
+        })
     }
 
     fn fallback(&self) -> f64 {
@@ -1385,7 +1457,7 @@ mod tests {
             (40.0, 7.0, 34),
         ] {
             let d = Dist::beta(a, b);
-            let (mut r1, mut r2) = (Rng::new(seed), Rng::new(seed));
+            let (mut r1, mut r2) = (Rng::new(seed).with_sampling(Sampling::Fast), Rng::new(seed));
             for _ in 0..2_000 {
                 assert_eq!(
                     d.sample(&mut r1).to_bits(),
@@ -1778,7 +1850,7 @@ mod tests {
     fn small_counts_keep_their_fixed_seed_draws() {
         for mean in [0.0, 0.3, 2.0, 3.5, 9.0, 9.999_999] {
             for seed in 0..40 {
-                let (mut a, mut b) = (Rng::new(seed), Rng::new(seed));
+                let (mut a, mut b) = (Rng::new(seed).with_sampling(Sampling::Fast), Rng::new(seed));
                 let d = Dist::Poisson { mean };
                 for _ in 0..50 {
                     assert_eq!(d.sample(&mut a), old_poisson(&mut b, mean), "mean {mean}");
@@ -1797,7 +1869,7 @@ mod tests {
             (0.4, 1),
         ] {
             for seed in 0..40 {
-                let (mut a, mut b) = (Rng::new(seed), Rng::new(seed));
+                let (mut a, mut b) = (Rng::new(seed).with_sampling(Sampling::Fast), Rng::new(seed));
                 let d = Dist::Binomial {
                     probability,
                     trials,
@@ -1907,8 +1979,9 @@ mod tests {
         top: u64,
         draws: usize,
         seed: u64,
+        sampling: Sampling,
     ) -> (f64, usize) {
-        let mut rng = Rng::new(seed);
+        let mut rng = Rng::new(seed).with_sampling(sampling);
         let mut counts = vec![0usize; top as usize + 1];
         for _ in 0..draws {
             if let Some(c) = counts.get_mut(d.sample(&mut rng) as usize) {
@@ -1930,8 +2003,16 @@ mod tests {
         (chi, cells)
     }
 
+    /// Both ways of drawing counts (the transformed rejection methods and inversion) fit the
+    /// exact probabilities.
     #[test]
     fn the_transformed_methods_fit_their_distributions() {
+        for sampling in [Sampling::Fast, Sampling::Inverse] {
+            counts_fit_their_distributions(sampling);
+        }
+    }
+
+    fn counts_fit_their_distributions(sampling: Sampling) {
         let draws = 400_000;
         let check = |name: String, (chi, cells): (f64, usize)| {
             // Chi-squared with cells − 1 degrees of freedom: its mean plus 8 standard
@@ -1951,8 +2032,9 @@ mod tests {
                 top,
                 draws,
                 seed,
+                sampling,
             );
-            check(format!("Poisson({mean})"), fit);
+            check(format!("Poisson({mean}), {sampling:?}"), fit);
         }
         for (p, n, seed) in [
             (0.3, 40u64, 41u64),
@@ -1966,15 +2048,21 @@ mod tests {
             };
             let pmf = |k: u64| exp(ln_binomial_pmf(k as f64, n as f64, p));
             check(
-                format!("Binomial({n}, {p})"),
-                chi_squared(&d, pmf, n, draws, seed),
+                format!("Binomial({n}, {p}), {sampling:?}"),
+                chi_squared(&d, pmf, n, draws, seed, sampling),
             );
         }
     }
 
     #[test]
     fn a_binomial_of_u64_max_trials_returns() {
-        let mut rng = Rng::new(51);
+        for sampling in [Sampling::Fast, Sampling::Inverse] {
+            a_binomial_of_u64_max_trials_returns_by(sampling);
+        }
+    }
+
+    fn a_binomial_of_u64_max_trials_returns_by(sampling: Sampling) {
+        let mut rng = Rng::new(51).with_sampling(sampling);
         let max = u64::MAX;
         // Waiting times: a mean of 1.8 successes.
         let d = Dist::Binomial {

@@ -1611,3 +1611,6 @@ connection	Flow	Ағын
 	The warm-up now is {value}.	Қазір қыздыру кезеңі {value}.
 	Later times, which fewer runs reached, are left out.	Азырақ іске қосу жеткен кейінгі уақыттар алынып тасталды.
 	New warm-up	Жаңа қыздыру кезеңі
+	By inversion	Кері түрлендіру арқылы
+	Fast	Жылдам
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Кері түрлендіру әр элементтің кездейсоқ сандарын сценарийлер арасында сәйкес ұстайды, сондықтан салыстырулар әділ болады. Жылдам әдіс тезірек және 2026 жылғы 29 қарашаға дейінгі нұсқалардың сандарын береді.

@@ -1632,6 +1632,7 @@ impl Engine {
             "length_unit": wire::LengthUnitSpec::from(x.length_unit),
             "warmup": x.warmup,
             "duration": x.duration,
+            "sampling": wire::SamplingSpec::from(x.sampling),
             "random_streams": "one xoshiro256** stream per replication, seeded from the experiment seed and the replication index; each element draws from its own stream",
             "uncertainty": "95% Student-t confidence interval of the mean across independent replications (half_width); std_dev is the sample standard deviation across replications",
             "warnings": wire::diagnostics(&self.model, warnings),

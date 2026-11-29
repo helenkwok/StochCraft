@@ -692,6 +692,7 @@ impl App {
             ui,
             t("Changing the time unit does not convert the times already in the model."),
         ));
+        self.sampling_row(ui, &schema, &x, &unit);
         self.stop_row(ui, model);
         self.sequential_row(ui, model);
         self.observed_section(ui, model);
@@ -710,6 +711,38 @@ impl App {
         for pr in problems {
             self.problem_row(ui, p, pr, true);
         }
+    }
+
+    /// How the gamma, beta, truncated normal, Poisson and binomial are drawn, with one line on
+    /// what the choice means.
+    fn sampling_row(&mut self, ui: &mut egui::Ui, schema: &Value, x: &Value, unit: &str) {
+        let mut cx = form::Cx {
+            time_unit: unit,
+            numbers: &self.numbers,
+            drafts: &mut self.drafts,
+            calendars: &[],
+        };
+        // The file leaves the sampling out when it is by inversion.
+        let current = if x["sampling"].is_null() {
+            json!("inverse")
+        } else {
+            x["sampling"].clone()
+        };
+        if let Some(v) = form::field(
+            ui,
+            &mut cx,
+            Schema::new(schema),
+            "x/sampling",
+            "sampling",
+            &current,
+            false,
+        ) {
+            self.execute("experiment.set", json!({ "sampling": v }));
+        }
+        ui.label(theme::weak(
+            ui,
+            t("By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026."),
+        ));
     }
 
     pub(crate) fn problem_row(

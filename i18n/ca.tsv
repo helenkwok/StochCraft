@@ -1611,3 +1611,6 @@ connection	Flow	Flux
 	The warm-up now is {value}.	L'escalfament ara és de {value}.
 	Later times, which fewer runs reached, are left out.	S'ometen els instants posteriors, als quals van arribar menys execucions.
 	New warm-up	Escalfament nou
+	By inversion	Per inversió
+	Fast	Ràpid
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	La inversió manté els nombres aleatoris de cada element sincronitzats entre escenaris, de manera que les comparacions són justes. Ràpid és més ràpid i dona els nombres de les versions anteriors al 29 de novembre de 2026.

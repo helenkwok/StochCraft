@@ -1611,3 +1611,6 @@ connection	Flow	Alur
 	The warm-up now is {value}.	Pemanasan sekarang {value}.
 	Later times, which fewer runs reached, are left out.	Waktu yang lebih akhir, yang dicapai lebih sedikit eksekusi, dihilangkan.
 	New warm-up	Pemanasan baru
+	By inversion	Dengan inversi
+	Fast	Cepat
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inversi menjaga bilangan acak setiap elemen tetap selaras antarskenario, sehingga perbandingan adil. Cepat lebih cepat dan memberikan bilangan versi sebelum 29 November 2026.

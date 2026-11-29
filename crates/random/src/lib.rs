@@ -12,10 +12,14 @@
 //! reported ([`ByteHandle::exhausted`]) rather than the bytes reused.
 //!
 //! [`Dist`] holds the distributions of the BPSim 2.0 specification (WfMC, 2016), each sampled by
-//! the published method named on its variant. The samplers are exact up to floating-point
-//! rounding and the limits listed at the top of `dist.rs`: a Poisson mean of 10^15 or more is
-//! drawn as a rounded normal, counts above 2^53 are rounded, and no draw reaches the outermost
-//! 2^-53 of probability. [`estimate`] fits them to experts' three-point estimates.
+//! the published method named on its variant. A stream's [`Sampling`] says whether the gamma,
+//! beta, truncated normal, Poisson and binomial are drawn by inversion, one uniform each (the
+//! default, [`inverse`]), or by the faster rejection methods. The samplers are exact up to
+//! floating-point rounding and the limits listed at the top of `dist.rs`: a Poisson mean of
+//! 10^15 or more is drawn from an expansion of its quantile (by inversion) or a rounded normal
+//! (`Fast`), counts above 2^53 are rounded, the inverses are accurate to about 10^-13 of x (values
+//! below the smallest `f64` are 0), and no draw reaches the outermost 2^-53 of probability.
+//! [`estimate`] fits them to experts' three-point estimates.
 //!
 //! How streams are keyed, and the chance that two of them share their numbers, is in
 //! docs/developers.md ("Random numbers"); the generator's empirical tests are in
@@ -56,6 +60,43 @@ impl SplitMix64 {
 #[derive(Debug, Clone)]
 pub struct Rng {
     src: Source,
+    /// How [`Dist::sample`] turns this stream's uniforms into draws; every stream derived from
+    /// it ([`StreamRoot`], [`Rng::derive`], [`Rng::fork`]) keeps it.
+    sampling: Sampling,
+}
+
+/// How a distribution is drawn from a stream ([`Rng::set_sampling`]).
+///
+/// `Inverse`, the default, draws the gamma, beta, truncated normal, Poisson and binomial
+/// (and so the Erlang above 64 phases) by inverting their distribution functions: one uniform
+/// for each draw, x = F⁻¹(u), so an element's stream stays in step between scenarios whatever
+/// their parameters, which common random numbers rely on. `Fast` draws them by the rejection
+/// and multiplication methods named on [`Dist`]'s variants, which use a varying number of
+/// uniforms: quicker, but a change of parameter shifts every later draw of the stream. Every
+/// other distribution is drawn the same way under both.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Sampling {
+    Inverse,
+    #[default]
+    Fast,
+}
+
+impl Sampling {
+    /// Its name in files and commands: `inverse` or `fast`.
+    pub fn name(self) -> &'static str {
+        match self {
+            Sampling::Inverse => "inverse",
+            Sampling::Fast => "fast",
+        }
+    }
+
+    pub fn from_name(s: &str) -> Option<Self> {
+        match s {
+            "inverse" => Some(Sampling::Inverse),
+            "fast" => Some(Sampling::Fast),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -203,7 +244,32 @@ impl Rng {
     pub(crate) fn from_state(s: [u64; 4]) -> Self {
         Self {
             src: Source::Xoshiro(s),
+            sampling: Sampling::default(),
         }
+    }
+
+    /// How distributions are drawn from this stream and every stream derived from it later.
+    pub fn sampling(&self) -> Sampling {
+        self.sampling
+    }
+
+    /// Sets how distributions are drawn from this stream ([`Sampling`]).
+    pub fn set_sampling(&mut self, sampling: Sampling) {
+        self.sampling = sampling;
+    }
+
+    /// This stream, drawing distributions by `sampling`.
+    pub fn with_sampling(mut self, sampling: Sampling) -> Self {
+        self.sampling = sampling;
+        self
+    }
+
+    /// A uniform strictly inside (0, 1), and 1 minus it, both exact: what the inverse samplers
+    /// draw through, so an upper tail is worked from its own small probability. One draw.
+    #[inline]
+    pub fn uniform_pair(&mut self) -> (f64, f64) {
+        let u = open_unit(self.next_u64());
+        (u, 1.0 - u)
     }
 
     /// A stream over `len` bytes of `data` from byte `start` (as many as `data` has there, if
@@ -218,6 +284,7 @@ impl Rng {
         let feed = Feed::File { data, start, len };
         Self {
             src: Source::Bytes(ByteHandle::new(feed, 0x9e37_79b9_7f4a_7c15)),
+            sampling: Sampling::default(),
         }
     }
 
@@ -228,6 +295,7 @@ impl Rng {
     pub fn pilot(seed: u64) -> Self {
         Self {
             src: Source::Bytes(ByteHandle::new(Feed::Pilot, seed)),
+            sampling: Sampling::default(),
         }
     }
 
@@ -308,9 +376,10 @@ impl Rng {
         if let Source::Bytes(h) = &self.src {
             return Rng {
                 src: Source::Bytes(h.clone()),
+                sampling: self.sampling,
             };
         }
-        Rng::new(self.next_u64())
+        Rng::new(self.next_u64()).with_sampling(self.sampling)
     }
 
     /// The stream for a sub-stream marked by `salt`, seeded from this one's next output without
@@ -318,7 +387,9 @@ impl Rng {
     /// same cursor, reading nothing.
     pub fn derive(&self, salt: u64) -> Rng {
         match &self.src {
-            Source::Xoshiro(_) => Rng::new(self.clone().next_u64() ^ salt),
+            Source::Xoshiro(_) => {
+                Rng::new(self.clone().next_u64() ^ salt).with_sampling(self.sampling)
+            }
             Source::Bytes(_) => self.clone(),
         }
     }
@@ -338,7 +409,7 @@ impl Rng {
 /// Where a set of keyed sub-streams comes from: one draw of a parent stream, under which each is
 /// [`Rng::keyed`] by its name, or, over bytes, the parent's cursor itself.
 #[derive(Debug, Clone)]
-pub struct StreamRoot(Root);
+pub struct StreamRoot(Root, Sampling);
 
 #[derive(Debug, Clone)]
 enum Root {
@@ -350,26 +421,30 @@ impl StreamRoot {
     /// The root under `parent`: its next draw (over bytes, its cursor, reading nothing).
     pub fn new(parent: &mut Rng) -> Self {
         if let Source::Bytes(h) = &parent.src {
-            return Self(Root::Bytes(h.clone()));
+            return Self(Root::Bytes(h.clone()), parent.sampling);
         }
-        Self(Root::Base(parent.next_u64()))
+        Self(Root::Base(parent.next_u64()), parent.sampling)
     }
 
     /// The root under `parent`'s next draw, without drawing it, mixed with `salt` (over bytes,
     /// its cursor, reading nothing).
     pub fn peek(parent: &Rng, salt: u64) -> Self {
         match &parent.src {
-            Source::Xoshiro(_) => Self(Root::Base(parent.clone().next_u64() ^ salt)),
-            Source::Bytes(h) => Self(Root::Bytes(h.clone())),
+            Source::Xoshiro(_) => Self(
+                Root::Base(parent.clone().next_u64() ^ salt),
+                parent.sampling,
+            ),
+            Source::Bytes(h) => Self(Root::Bytes(h.clone()), parent.sampling),
         }
     }
 
     /// The sub-stream named `key`.
     pub fn keyed(&self, key: &str) -> Rng {
         match &self.0 {
-            Root::Base(base) => Rng::keyed(*base, key),
+            Root::Base(base) => Rng::keyed(*base, key).with_sampling(self.1),
             Root::Bytes(h) => Rng {
                 src: Source::Bytes(h.clone()),
+                sampling: self.1,
             },
         }
     }
@@ -386,6 +461,7 @@ mod dist;
 pub use dist::{Dist, DistError, Requirement, ln_binomial_pmf, ln_gamma, ln_poisson_pmf};
 pub mod estimate;
 pub mod fit;
+pub mod inverse;
 pub use estimate::{Family, FitError, ThreePoint, Upper};
 
 /// Machine-checked properties (Kani, `cargo kani -p stochcraft-random`; see docs/developers.md).

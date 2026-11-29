@@ -68,7 +68,7 @@ use std::sync::Arc;
 
 use stochcraft_des::EventQueue;
 use stochcraft_model::expr::Value;
-use stochcraft_random::{Rng, math};
+use stochcraft_random::{Rng, Sampling, math};
 use stochcraft_stats::Summary;
 use stochcraft_stats::spread::quantile;
 
@@ -273,6 +273,8 @@ pub struct Model {
     pub save_every: Option<f64>,
     pub microstep_limit: u64,
     pub retest_limit: u64,
+    /// How the agents' expressions draw distributions ([`Sampling`]); by inversion unless set.
+    pub sampling: Sampling,
 }
 
 impl Default for Model {
@@ -291,6 +293,7 @@ impl Model {
             save_every: None,
             microstep_limit: crate::DEFAULT_MICROSTEP_LIMIT,
             retest_limit: DEFAULT_RETEST_LIMIT,
+            sampling: Sampling::default(),
         }
     }
 
@@ -677,6 +680,7 @@ pub struct Simulation {
     values: Vec<Vec<f64>>,
     microstep_limit: u64,
     retest_limit: u64,
+    sampling: Sampling,
 }
 
 impl fmt::Debug for Simulation {
@@ -933,6 +937,7 @@ impl Simulation {
             times: Vec::new(),
             microstep_limit: model.microstep_limit,
             retest_limit: model.retest_limit,
+            sampling: model.sampling,
         };
         for (p, pop) in model.populations.iter().enumerate() {
             for _ in 0..pop.count {
@@ -942,7 +947,8 @@ impl Simulation {
         }
         if let Some(env) = &model.environment {
             let agent = Agent::new(Arc::clone(env), seed, "environment")
-                .with_microstep_limit(model.microstep_limit);
+                .with_microstep_limit(model.microstep_limit)
+                .with_sampling(model.sampling);
             sim.env = Some(agent);
             sim.act(Who::Env, Op::Start)?;
             sim.propagate()?;
@@ -1233,7 +1239,9 @@ impl Simulation {
         };
         let serial = pop.agents.len() as u64;
         let key = format!("{}/{serial}", pop.name);
-        let mut agent = Agent::new(Arc::clone(&pop.chart), seed, key).with_microstep_limit(limit);
+        let mut agent = Agent::new(Arc::clone(&pop.chart), seed, key)
+            .with_microstep_limit(limit)
+            .with_sampling(self.sampling);
         if let Some(net) = &mut pop.net
             && let (Some(range), Some((w, h))) = (net.range, net.size)
         {

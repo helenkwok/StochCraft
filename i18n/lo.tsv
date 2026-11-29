@@ -1611,3 +1611,6 @@ connection	Flow	ເສັ້ນທາງ
 	The warm-up now is {value}.	ຕອນນີ້ໄລຍະອຸ່ນເຄື່ອງແມ່ນ {value}.
 	Later times, which fewer runs reached, are left out.	ເວລາຕໍ່ມາ ທີ່ການຈຳລອງໜ້ອຍກວ່າໄປເຖິງ ຖືກລະໄວ້.
 	New warm-up	ໄລຍະອຸ່ນເຄື່ອງໃໝ່
+	By inversion	ດ້ວຍການປີ້ນກັບ
+	Fast	ໄວ
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	ການປີ້ນກັບຮັກສາຕົວເລກສຸ່ມຂອງແຕ່ລະອົງປະກອບໃຫ້ກົງກັນລະຫວ່າງສະຖານະການ ເພື່ອໃຫ້ການປຽບທຽບຍຸຕິທຳ. ໄວແມ່ນໄວກວ່າ ແລະ ໃຫ້ຕົວເລກຂອງລຸ້ນກ່ອນວັນທີ 29 ພະຈິກ 2026.

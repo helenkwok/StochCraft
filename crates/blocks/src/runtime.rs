@@ -183,6 +183,8 @@ impl Compiled {
     }
 
     fn start(&self, mut rng: Rng, warmup: f64, duration: f64) -> Live<'_> {
+        // Every stream of the run is derived from this one and draws as the experiment says.
+        rng.set_sampling(self.model.experiment.sampling);
         let clean = |t: f64| if t.is_finite() && t > 0.0 { t } else { 0.0 };
         let (warmup, duration) = (clean(warmup), clean(duration));
         let elements = &self.model.elements;

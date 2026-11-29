@@ -11,7 +11,7 @@ use stochcraft_model::{
     ElementKind, Estimate, Experiment, HealthCheck, LengthUnit, Model, MonteCarlo, Need,
     Observation, Observed, OnShiftEnd, OnTakeout, Patience, PatienceUntil, PlaceWhileOut, Power,
     ProcessingBy, ProcessingByResource, Property, PropertyType, PropertyValue, QueueLimit,
-    ResourcePool, Routing, Scrap, Sequential, Setup, Stop, TimeInSystem, Timed, Transfer,
+    ResourcePool, Routing, Sampling, Scrap, Sequential, Setup, Stop, TimeInSystem, Timed, Transfer,
 };
 
 use stochcraft_model::dmn::DecisionUse;
@@ -351,6 +351,9 @@ pub(crate) fn scenario_extensions(x: &Experiment) -> Vec<Element> {
     if let Some(u) = layout_scale_element(x.layout_scale) {
         out.push(u);
     }
+    if let Some(m) = sampling_element(x.sampling) {
+        out.push(m);
+    }
     if let Some(q) = &x.sequential {
         out.push(sequential_element(q));
     }
@@ -461,6 +464,13 @@ pub(crate) fn length_unit_element(unit: LengthUnit) -> Option<Element> {
 pub(crate) fn layout_scale_element(scale: f64) -> Option<Element> {
     ((scale - 1.0).abs() > f64::EPSILON)
         .then(|| vendor_value_element(crate::bpsim::LAYOUT_SCALE, &num(scale)))
+}
+
+/// How distributions are drawn, as StochCraft's vendor extension ([`crate::bpsim::SAMPLING`]),
+/// unless it is the default, by inversion.
+pub(crate) fn sampling_element(sampling: Sampling) -> Option<Element> {
+    (sampling != Sampling::default())
+        .then(|| vendor_value_element(crate::bpsim::SAMPLING, sampling.name()))
 }
 
 /// Sequential replications as StochCraft's vendor extension ([`crate::bpsim::SEQUENTIAL`]):

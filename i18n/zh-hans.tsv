@@ -1611,3 +1611,6 @@ connection	Flow	顺序流
 	The warm-up now is {value}.	当前预热期为 {value}。
 	Later times, which fewer runs reached, are left out.	较少运行到达的后续时刻已略去。
 	New warm-up	新预热期
+	By inversion	逆变换
+	Fast	快速
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	逆变换让每个元素的随机数在各情景之间保持同步，比较因此公平。快速更快，并给出 2026 年 11 月 29 日之前版本的数字。

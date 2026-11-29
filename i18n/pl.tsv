@@ -1611,3 +1611,6 @@ connection	Flow	Przepływ
 	The warm-up now is {value}.	Rozgrzewka wynosi teraz {value}.
 	Later times, which fewer runs reached, are left out.	Późniejsze chwile, do których dotarło mniej uruchomień, pominięto.
 	New warm-up	Nowa rozgrzewka
+	By inversion	Przez odwracanie
+	Fast	Szybko
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Odwracanie utrzymuje liczby losowe każdego elementu w zgodzie między scenariuszami, więc porównania są uczciwe. Szybko działa szybciej i daje liczby wersji sprzed 29 listopada 2026.
