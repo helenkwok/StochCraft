@@ -89,7 +89,9 @@ pub fn fetch() -> Result<(), String> {
         eprintln!("{name}: downloaded, checksum matches");
     }
     let unpacked = dir.join("guide");
-    if examples().is_none() {
+    // A folder restored from another cache (CI's target directory) can be there without its
+    // files, so the files themselves are checked, not the folder.
+    if !unpacked_whole() {
         let _ = std::fs::remove_dir_all(&unpacked);
         let mut unzip = Command::new("unzip");
         unzip
@@ -100,12 +102,25 @@ pub fn fetch() -> Result<(), String> {
         run(unzip, "unzip")?;
     }
     match examples() {
-        Some(e) => {
+        Some(e) if unpacked_whole() => {
             eprintln!("examples: {}", e.display());
             Ok(())
         }
+        Some(_) => Err("the guide's Examples folder lacks a file the tests read".into()),
         None => Err("the guide's zip has no Examples folder".into()),
     }
+}
+
+/// The reference files the tests read, which an unpacked guide must hold.
+const NEEDED: [&str; 3] = [
+    "Car Repair Process v2.0.0.bpmn",
+    "Car Repair Process v2.0.0_results.bpsim",
+    "Technical Support Process v2.0.0.bpmn",
+];
+
+/// Whether the guide is unpacked with every file the tests read.
+fn unpacked_whole() -> bool {
+    examples().is_some_and(|e| NEEDED.iter().all(|f| e.join(f).is_file()))
 }
 
 /// The unpacked `Examples` folder, if present.
