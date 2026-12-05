@@ -452,11 +452,10 @@ pub fn gamma_scaled(shape: f64, scale: f64, u: f64, v: f64) -> f64 {
 /// the series −γ + ζ(2)a/2 − ζ(3)a²/3 + ζ(4)a³/4 is used, its next term below 10^-20.
 fn ln_gamma_1p_over(a: f64) -> f64 {
     if a < 1e-5 {
-        const EULER: f64 = 0.577_215_664_901_532_9;
         const ZETA_2: f64 = 1.644_934_066_848_226_4;
         const ZETA_3: f64 = 1.202_056_903_159_594_2;
         const ZETA_4: f64 = 1.082_323_233_711_138_2;
-        -EULER + a * (ZETA_2 / 2.0 - a * (ZETA_3 / 3.0 - a * ZETA_4 / 4.0))
+        -std::f64::consts::EULER_GAMMA + a * (ZETA_2 / 2.0 - a * (ZETA_3 / 3.0 - a * ZETA_4 / 4.0))
     } else {
         ln_gamma(1.0 + a) / a
     }
