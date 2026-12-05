@@ -62,6 +62,9 @@ const STIRLING_FROM: f64 = 32.0;
 /// The shape from which the series and the continued fraction are not used: they need about
 /// √(80a) terms near y = a, so Temme's expansion takes over.
 const LARGE_SHAPE: f64 = 1e5;
+/// Beta shapes both above this have a spread below the resolution of an `f64` (relative
+/// 10^-18), and their quantile is their mean.
+const CONCENTRATED_FROM: f64 = 1e36;
 
 /// ln(e^x + e^y).
 fn log_add(x: f64, y: f64) -> f64 {
@@ -432,6 +435,18 @@ pub(crate) fn ln_incomplete_gamma_by_terms(a: f64, y: f64) -> (f64, f64) {
     (log1m_exp(ln_q), ln_q)
 }
 
+/// The Gamma(`shape`, `scale`) quantile at u, v = 1 − u: `scale` times [`gamma`], except where
+/// that quantile is below the smallest `f64` (a tiny shape) and the scaled one need not be. There
+/// x is so small that P = x^a / Γ(1 + a) to the last digit, so the scaled quantile is taken from
+/// ln x = (ln u + ln Γ(1 + a)) / a with ln(scale) added before it is rounded.
+pub fn gamma_scaled(shape: f64, scale: f64, u: f64, v: f64) -> f64 {
+    let x = gamma(shape, u, v);
+    if x > 0.0 {
+        return scale * x;
+    }
+    exp((ln(u) + ln_gamma(shape + 1.0)) / shape + ln(scale))
+}
+
 /// The Gamma(`shape`, 1) quantile at u, v = 1 − u.
 pub fn gamma(shape: f64, u: f64, v: f64) -> f64 {
     let a = shape;
@@ -506,14 +521,21 @@ pub fn gamma(shape: f64, u: f64, v: f64) -> f64 {
         };
         let next = if newton > lo && newton < hi {
             newton
+        } else if newton == x && (hi == f64::INFINITY || lo == 0.0) {
+            // Not yet bracketed, but the step is below one unit in the last place of x (a shape
+            // so large that its spread is below x's resolution): x is the quantile as rounded.
+            return x;
         } else if hi == f64::INFINITY {
-            x * 4.0
+            // Never past the largest f64, so an infinity is never taken as converged.
+            (x * 4.0).min(f64::MAX)
         } else if lo == 0.0 {
             x / 4.0
         } else {
             lo.sqrt() * hi.sqrt()
         };
-        if (next - x).abs() <= 4.0 * EPS * next || (hi < f64::INFINITY && hi - lo <= 4.0 * EPS * hi)
+        if next.is_finite()
+            && ((next - x).abs() <= 4.0 * EPS * next
+                || (hi < f64::INFINITY && hi - lo <= 4.0 * EPS * hi))
         {
             return next;
         }
@@ -667,6 +689,17 @@ fn ln_incomplete_beta_at(x: f64, y: f64, a: f64, b: f64) -> (f64, f64) {
 
 /// The Beta(`a`, `b`) quantile on [0, 1] at u, v = 1 − u.
 pub fn beta(a: f64, b: f64, u: f64, v: f64) -> f64 {
+    if a.min(b) > CONCENTRATED_FROM {
+        // The spread, relative to x and to 1 − x, is below 1/√min(a, b) < 10^-18, so even 40
+        // standard deviations out (u = 10^-300) is within half a unit in the last place of the
+        // mean a/(a + b), formed here from the shapes' ratio so that a + b cannot overflow.
+        return if a <= b {
+            let r = a / b;
+            r / (1.0 + r)
+        } else {
+            1.0 / (1.0 + b / a)
+        };
+    }
     // At or below ½ when u is at most I_½: solved for x there, and above it for 1 − x, so that
     // the variable solved for keeps its digits.
     let (li, lj) = ln_incomplete_beta(0.5, a, b);
@@ -845,6 +878,11 @@ impl Count for BinomialCount {
     }
 }
 
+/// A count search whose target is more than e^700 times the tail at its start walks the tail in
+/// logarithms until it is within e^350 of the target, before scaling by it.
+const REBASE_ABOVE: f64 = 700.0;
+const REBASE_TO: f64 = 350.0;
+
 /// The smallest whole k from 0 to `most` with F(k) ≥ u (v = 1 − u), from the start `k0`.
 fn count(c: &impl Count, u: f64, v: f64, k0: f64, most: f64) -> f64 {
     let lower = u <= v;
@@ -867,8 +905,26 @@ fn count(c: &impl Count, u: f64, v: f64, k0: f64, most: f64) -> f64 {
             }
             return k;
         }
+        let ln_target = if lower { ln(u) } else { ln(v) };
+        if ln_target - reference > REBASE_ABOVE && (if lower { k < most } else { k > 0.0 }) {
+            // The target is too far above the tail here to be scaled by it (e^709 overflows),
+            // as from a start far from the answer: the tail is walked towards it as a logarithm,
+            // F(k + 1) = F(k) + P(k + 1) or S(k − 1) = S(k) + P(k), and the search starts again
+            // from exact values there.
+            let mut tail = reference;
+            while ln_target - tail > REBASE_TO && (if lower { k < most } else { k > 0.0 }) {
+                if lower {
+                    k += 1.0;
+                    tail = log_add(tail, c.ln_pmf(k));
+                } else {
+                    tail = log_add(tail, c.ln_pmf(k));
+                    k -= 1.0;
+                }
+            }
+            continue;
+        }
         attempt += 1;
-        let target = exp(if lower { ln(u) } else { ln(v) } - reference);
+        let target = exp(ln_target - reference);
         let mut tail = 1.0;
         let mut p = exp(c.ln_pmf(k) - reference);
         // A bound on the sums' rounding, relative to the tail (the exact tails are good to

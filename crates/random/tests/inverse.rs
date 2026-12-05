@@ -356,7 +356,10 @@ fn ks(mut xs: Vec<f64>, cdf: impl Fn(f64) -> f64) -> f64 {
     xs.iter()
         .enumerate()
         .map(|(i, &x)| {
+            // A NaN distance would be passed over by the fold below, so none is let through.
+            assert!(x.is_finite(), "a draw is not finite: {x}");
             let f = cdf(x);
+            assert!(f.is_finite(), "F({x}) is not finite: {f}");
             (f - i as f64 / n).max((i + 1) as f64 / n - f)
         })
         .fold(0.0, f64::max)
@@ -468,7 +471,16 @@ fn inverted_counts_fit_their_probabilities() {
         let mut rng = Rng::new(77).with_sampling(Sampling::Inverse);
         let mut counts = vec![0usize; top as usize + 1];
         for _ in 0..draws {
-            if let Some(c) = counts.get_mut(d.sample(&mut rng) as usize) {
+            let x = d.sample(&mut rng);
+            // A cast would send NaN to 0 and cut a fraction off, so each draw is checked first.
+            assert!(
+                x.is_finite() && x >= 0.0 && x.fract() == 0.0,
+                "{d:?}: {x} is not a count"
+            );
+            if let Dist::Binomial { trials, .. } = d {
+                assert!(x <= trials as f64, "{d:?}: {x} is above the trials");
+            }
+            if let Some(c) = counts.get_mut(x as usize) {
                 *c += 1;
             }
         }
@@ -502,6 +514,42 @@ fn unrepresentable_quantiles_round_to_the_nearest_f64() {
     // A beta whose second shape is tiny is within 2^-53 of 1 nearly always.
     let x = inverse::beta(1.0, 1e-3, 0.5, 0.5);
     assert_eq!(x, 1.0);
+}
+
+/// Extreme parameters that pass the distributions' checks: a scaled gamma quantile that is
+/// representable although the unit one is not, shapes so large that a + b or 4x overflows, and a
+/// count search whose start is e^2983 away from its target.
+#[test]
+fn extreme_parameters_give_the_representable_quantile() {
+    // Gamma(0.001, 10^300) at 0.4: the unit quantile is below the smallest f64, the scaled one
+    // about 10^-98, with P = (y / scale)^a / Γ(1 + a) there.
+    let (a, scale, u) = (1e-3, 1e300, 0.4);
+    assert_eq!(inverse::gamma(a, u, 1.0 - u), 0.0);
+    let y = inverse::gamma_scaled(a, scale, u, 1.0 - u);
+    assert!(y > 1e-100 && y < 1e-96, "{y}");
+    let ln_p = a * (ln(y) - ln(scale)) - ln_gamma(1.0 + a);
+    assert!(
+        (ln_p - ln(u)).abs() < 1e-12,
+        "ln P {ln_p} against {}",
+        ln(u)
+    );
+    // Gamma(10^308): its spread (10^154) is below x's resolution, so every quantile is the shape.
+    for u in [0.25, 0.75] {
+        assert_eq!(inverse::gamma(1e308, u, 1.0 - u), 1e308, "at {u}");
+        let y = inverse::gamma_scaled(1e308, 1e-308, u, 1.0 - u);
+        assert!((y - 1.0).abs() < 1e-15, "at {u}: {y}");
+    }
+    // Beta shapes whose sum overflows: the quantile is the mean.
+    for u in [1e-300, 0.3, 0.5, 0.9] {
+        assert_eq!(inverse::beta(1e308, 1e308, u, 1.0 - u), 0.5, "at {u}");
+        let x = inverse::beta(1e308, 5e307, u, 1.0 - u);
+        assert!((x - 2.0 / 3.0).abs() < 1e-15, "at {u}: {x}");
+    }
+    // Binomial(100, 1 − 2^-53) at 10^-300: F(79) ≈ e^-722.4 < 10^-300 ≤ F(80) ≈ e^-687.0.
+    assert_eq!(
+        inverse::binomial(1.0 - f64::EPSILON / 2.0, 100, 1e-300, 1.0),
+        80
+    );
 }
 
 /// Quantiles to 17 significant digits, computed independently with 60-digit arithmetic (mpmath's

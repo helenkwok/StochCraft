@@ -883,7 +883,7 @@ impl Dist {
         };
         let (u, v) = draw;
         Some(match self {
-            Dist::Gamma { shape, scale } => scale * inverse::gamma(*shape, u, v),
+            Dist::Gamma { shape, scale } => inverse::gamma_scaled(*shape, *scale, u, v),
             Dist::Erlang { mean, k } => {
                 let k = *k as f64;
                 mean / k * inverse::gamma(k, u, v)
@@ -1985,7 +1985,16 @@ mod tests {
         let mut rng = Rng::new(seed).with_sampling(sampling);
         let mut counts = vec![0usize; top as usize + 1];
         for _ in 0..draws {
-            if let Some(c) = counts.get_mut(d.sample(&mut rng) as usize) {
+            let x = d.sample(&mut rng);
+            // A cast would send NaN to 0 and cut a fraction off, so each draw is checked first.
+            assert!(
+                x.is_finite() && x >= 0.0 && x.fract() == 0.0,
+                "{d:?}: {x} is not a count"
+            );
+            if let Dist::Binomial { trials, .. } = d {
+                assert!(x <= *trials as f64, "{d:?}: {x} is above the trials");
+            }
+            if let Some(c) = counts.get_mut(x as usize) {
                 *c += 1;
             }
         }
