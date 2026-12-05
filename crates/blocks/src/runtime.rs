@@ -4689,7 +4689,9 @@ fn requirements(model: &Model, needs: &[Requirement]) -> Vec<Vec<Alternative>> {
 /// its first alternative the free units can meet that leaves a way to meet all the later ones
 /// (with what it leaves), and so on. So the first way in that order is taken, and an earlier
 /// requirement takes its next alternative only when its first would leave a later one unmet.
-/// `false`, with `free` and `taken` as they were, when there is no way to meet them all now.
+/// `false`, with `free` and `taken` as they were, when there is no way to meet them all now, or
+/// (with more ways to choose than are tried one by one) when the bounded search of [`fill`]
+/// misses the one there is.
 fn take_all(requirements: &[Vec<Alternative>], free: &mut [i64], taken: &mut Taken) -> bool {
     take_within(MAX_COMBINATIONS, requirements, free, taken)
 }
@@ -4698,6 +4700,18 @@ fn take_all(requirements: &[Vec<Alternative>], free: &mut [i64], taken: &mut Tak
 /// by one ([`any_way`]).
 fn take_within(
     limit: usize,
+    requirements: &[Vec<Alternative>],
+    free: &mut [i64],
+    taken: &mut Taken,
+) -> bool {
+    let mut tries = MAX_RETRIES;
+    take_bounded(limit, &mut tries, requirements, free, taken)
+}
+
+/// [`take_within`], with `tries` the steps down to fewer units still allowed ([`fill`]).
+fn take_bounded(
+    limit: usize,
+    tries: &mut u32,
     requirements: &[Vec<Alternative>],
     free: &mut [i64],
     taken: &mut Taken,
@@ -4716,12 +4730,15 @@ fn take_within(
                 rest,
                 free,
             )
-            && fill(limit, &alt.pools, alt.quantity, rest, free, taken)
+            && fill(limit, tries, &alt.pools, alt.quantity, rest, free, taken)
     })
 }
 
 /// Most ways to choose one alternative for each requirement that [`any_way`] tries one by one.
 const MAX_COMBINATIONS: usize = 4096;
+/// Most takes that the weaker check let through but that fail, in one [`take_within`], before
+/// [`fill`] stops stepping down one unit at a time and tries only none from each pool.
+const MAX_RETRIES: u32 = 64;
 
 /// What a requirement takes: the pools it takes from and the units it needs from them.
 type Share<'a> = (&'a [usize], u32);
@@ -4938,6 +4955,7 @@ fn shared_out(needs: &[(&[usize], u32)], free: &[i64]) -> bool {
 /// unit at a time. `false`, with `free` and `taken` as they were, when no spread meets them all.
 fn fill(
     limit: usize,
+    tries: &mut u32,
     pools: &[usize],
     left: u32,
     rest: &[Vec<Alternative>],
@@ -4945,7 +4963,7 @@ fn fill(
     taken: &mut Taken,
 ) -> bool {
     if left == 0 {
-        return take_within(limit, rest, free, taken);
+        return take_bounded(limit, tries, rest, free, taken);
     }
     let Some((&p, others)) = pools.split_first() else {
         return false;
@@ -4959,7 +4977,7 @@ fn fill(
             *f -= i64::from(n);
             taken.push((p, n));
         }
-        if fill(limit, others, left - n, rest, free, taken) {
+        if fill(limit, tries, others, left - n, rest, free, taken) {
             return true;
         }
         if n > 0
@@ -4974,10 +4992,13 @@ fn fill(
         // trying the choices, too many here to try. Two later requirements each taking half of
         // pool `p` or else the one unit of another pool, and a third needing that unit, leave
         // every amount up to half of `p` open to the weaker check, though only taking none works.
+        // So after `MAX_RETRIES` such failures, only none from `p` is tried, once: the search
+        // ends in a few flows, and a take it then misses waits for the pools to change.
         let Some(fewer) = n.checked_sub(1) else {
             return false;
         };
-        most = fewer;
+        *tries = tries.saturating_sub(1);
+        most = if *tries == 0 { 0 } else { fewer };
     }
     false
 }
@@ -6449,6 +6470,37 @@ mod tests {
         assert!(take_all(&needs, &mut free, &mut taken));
         assert!(start.elapsed() < std::time::Duration::from_millis(250));
         let mut want: Taken = vec![(1, N), (0, N), (2, 1)];
+        want.extend((0..13).map(|i| (3 + 2 * i, 1)));
+        assert_eq!(taken, want);
+        assert!(free[..3].iter().all(|&f| f == 0));
+        assert_eq!(free.iter().sum::<i64>(), 13);
+    }
+
+    #[test]
+    fn the_steps_down_that_the_weaker_check_lets_through_are_bounded() {
+        // Pools 0 and 1 of a billion units each and pool 2 of one. A billion from pool 0 or 1;
+        // twice half a billion from pool 0 or else the one unit of pool 2; that unit; then
+        // thirteen each taking a unit of its own pool or else of another, more ways to choose
+        // than are tried one by one. Every amount up to half a billion from pool 0 passes the
+        // weaker check, though only none works; after the bounded steps down, none is tried.
+        const N: u32 = 1_000_000_000;
+        let mut free = vec![i64::from(N), i64::from(N), 1];
+        free.extend([1_i64; 26]);
+        let mut needs = vec![
+            vec![alt(0..2, N)],
+            vec![alt(0..1, N / 2), alt(2..3, 1)],
+            vec![alt(0..1, N / 2), alt(2..3, 1)],
+            vec![alt(2..3, 1)],
+        ];
+        needs.extend((0..13).map(|i| {
+            let p = 3 + 2 * i;
+            vec![alt(p..p + 1, 1), alt(p + 1..p + 2, 1)]
+        }));
+        let mut taken = Taken::new();
+        let start = std::time::Instant::now();
+        assert!(take_all(&needs, &mut free, &mut taken));
+        assert!(start.elapsed() < std::time::Duration::from_millis(250));
+        let mut want: Taken = vec![(1, N), (0, N / 2), (0, N / 2), (2, 1)];
         want.extend((0..13).map(|i| (3 + 2 * i, 1)));
         assert_eq!(taken, want);
         assert!(free[..3].iter().all(|&f| f == 0));
