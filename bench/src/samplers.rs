@@ -104,8 +104,12 @@ pub fn run(draws: u64, rounds: usize) -> bool {
         "distribution", "fast", "inverse", "ratio"
     );
     for (name, d) in cases() {
+        let (mean, var) = (
+            d.mean().unwrap_or(f64::NAN),
+            d.variance().unwrap_or(f64::NAN),
+        );
+        let tol = 6.0 * (var / draws as f64).sqrt() + 1e-12 * mean.abs();
         let (mut fast, mut inverse) = (Vec::new(), Vec::new());
-        let (mut fast_mean, mut inverse_mean) = (0.0, 0.0);
         for round in 0..rounds.max(1) {
             let seed = 2026 + round as u64;
             let order = if round % 2 == 0 {
@@ -115,12 +119,19 @@ pub fn run(draws: u64, rounds: usize) -> bool {
             };
             for s in order {
                 let (t, m) = time(&d, s, seed, draws);
-                if s == Sampling::Fast {
+                let how = if s == Sampling::Fast {
                     fast.push(t);
-                    fast_mean = m;
+                    "fast"
                 } else {
                     inverse.push(t);
-                    inverse_mean = m;
+                    "inverse"
+                };
+                // Every round's mean is checked, so a later round cannot hide an earlier failure.
+                if m.is_nan() || (m - mean).abs() > tol {
+                    println!(
+                        "  check FAILED: {name} {how} mean {m} against {mean} (round {round})"
+                    );
+                    ok = false;
                 }
             }
         }
@@ -132,17 +143,6 @@ pub fn run(draws: u64, rounds: usize) -> bool {
             per(i),
             i / f
         );
-        let (mean, var) = (
-            d.mean().unwrap_or(f64::NAN),
-            d.variance().unwrap_or(f64::NAN),
-        );
-        let tol = 6.0 * (var / draws as f64).sqrt() + 1e-12 * mean.abs();
-        for (how, m) in [("fast", fast_mean), ("inverse", inverse_mean)] {
-            if m.is_nan() || (m - mean).abs() > tol {
-                println!("  check FAILED: {name} {how} mean {m} against {mean}");
-                ok = false;
-            }
-        }
     }
     if ok {
         println!("  check: every mean within six standard errors of the distribution's");
