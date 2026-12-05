@@ -1611,3 +1611,6 @@ connection	Flow	ஓட்டம்
 	The warm-up now is {value}.	இப்போது தொடக்கச் சீராக்க நேரம் {value}.
 	Later times, which fewer runs reached, are left out.	குறைவான இயக்கங்கள் அடைந்த பிந்தைய நேரங்கள் விடப்பட்டுள்ளன.
 	New warm-up	புதிய தொடக்கச் சீராக்க நேரம்
+	By inversion	தலைகீழாக்கம் மூலம்
+	Fast	வேகமாக
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	தலைகீழாக்கம் ஒவ்வொரு உறுப்பின் சீரற்ற எண்களையும் சூழ்நிலைகளுக்கு இடையே ஒத்திசைவாக வைக்கிறது, எனவே ஒப்பீடுகள் நியாயமானவை. வேகமான முறை விரைவானது, 29 நவம்பர் 2026க்கு முந்தைய பதிப்புகளின் எண்களைத் தரும்.

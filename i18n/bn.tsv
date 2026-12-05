@@ -1611,3 +1611,6 @@ connection	Flow	প্রবাহ
 	The warm-up now is {value}.	এখন প্রাথমিক প্রস্তুতিকাল {value}।
 	Later times, which fewer runs reached, are left out.	পরের যে সময়গুলোতে কম পুনরাবৃত্তি পৌঁছেছে, সেগুলো বাদ দেওয়া হয়েছে।
 	New warm-up	নতুন প্রাথমিক প্রস্তুতিকাল
+	By inversion	বিপরীতকরণ দিয়ে
+	Fast	দ্রুত
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	বিপরীতকরণ প্রতিটি উপাদানের দৈব সংখ্যা পরিস্থিতিগুলোর মধ্যে মিলিয়ে রাখে, তাই তুলনা ন্যায্য হয়। দ্রুত পদ্ধতিটি দ্রুততর এবং ২৯ নভেম্বর ২০২৬-এর আগের সংস্করণের সংখ্যা দেয়।

@@ -1611,3 +1611,6 @@ connection	Flow	Flöde
 	The warm-up now is {value}.	Uppvärmningen är nu {value}.
 	Later times, which fewer runs reached, are left out.	Senare tidpunkter, som färre körningar nådde, är utelämnade.
 	New warm-up	Ny uppvärmning
+	By inversion	Genom invertering
+	Fast	Snabb
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Invertering håller varje elements slumptal i takt mellan scenarier, så att jämförelser blir rättvisa. Snabb är snabbare och ger talen från versioner före 29 november 2026.

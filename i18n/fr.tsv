@@ -1611,3 +1611,6 @@ connection	Flow	Flux
 	The warm-up now is {value}.	Le préchauffage est maintenant de {value}.
 	Later times, which fewer runs reached, are left out.	Les instants ultérieurs, atteints par moins d'exécutions, sont omis.
 	New warm-up	Nouveau préchauffage
+	By inversion	Par inversion
+	Fast	Rapide
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	L'inversion garde les nombres aléatoires de chaque élément synchronisés d'un scénario à l'autre, pour des comparaisons équitables. Rapide est plus rapide et donne les nombres des versions antérieures au 29 novembre 2026.

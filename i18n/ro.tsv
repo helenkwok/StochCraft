@@ -1611,3 +1611,6 @@ connection	Flow	Flux
 	The warm-up now is {value}.	Perioada de încălzire este acum {value}.
 	Later times, which fewer runs reached, are left out.	Momentele ulterioare, atinse de mai puține rulări, sunt omise.
 	New warm-up	Perioadă de încălzire nouă
+	By inversion	Prin inversare
+	Fast	Rapid
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inversarea păstrează numerele aleatoare ale fiecărui element sincronizate între scenarii, astfel încât comparațiile sunt corecte. Rapid este mai iute și dă numerele versiunilor dinainte de 29 noiembrie 2026.

@@ -1611,3 +1611,6 @@ connection	Flow	Flyt
 	The warm-up now is {value}.	Oppvarmingen er nå {value}.
 	Later times, which fewer runs reached, are left out.	Senere tidspunkter, som færre kjøringer nådde, er utelatt.
 	New warm-up	Ny oppvarming
+	By inversion	Ved invertering
+	Fast	Rask
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Invertering holder hvert elements tilfeldige tall i takt mellom scenarier, slik at sammenligninger blir rettferdige. Rask er raskere og gir tallene fra versjoner før 29. november 2026.

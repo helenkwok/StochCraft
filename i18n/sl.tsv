@@ -1611,3 +1611,6 @@ connection	Flow	Tok
 	The warm-up now is {value}.	Ogrevanje je zdaj {value}.
 	Later times, which fewer runs reached, are left out.	Kasnejši časi, do katerih je prišlo manj zagonov, so izpuščeni.
 	New warm-up	Novo ogrevanje
+	By inversion	Z inverzijo
+	Fast	Hitro
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inverzija ohranja naključna števila vsakega elementa med scenariji usklajena, zato so primerjave poštene. Hitro je hitrejše in da števila različic pred 29. novembrom 2026.

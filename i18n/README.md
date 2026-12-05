@@ -1159,6 +1159,14 @@ fields (`“Service time”`) are named in the messages by their own rows.
   replace. Not checked against any other source and not reviewed by native speakers; the least
   certain are lo, th, ta, te, bn, ka, kk and sq.
 
+- The rows for the Sampling setting on the model page (the choices "By inversion" and "Fast" and
+  the line under them on keeping each element's random numbers in step between scenarios) were
+  machine-drafted from the plain meaning of the English. They reuse each catalog's existing row
+  for "Sampling" and its own words for scenario and random numbers; "By inversion" takes the
+  inverse-transform method's usual name where the language has one (逆関数法, 逆变换, 역변환).
+  Not checked against any other source and not reviewed by native speakers; the least certain
+  are lo, th, ta, te, bn, ka and kk.
+
 **Adding or changing a string:** add the English in the code through `i18n::t` (or `tf`, `tn`),
 then add its row to each catalog here, or leave it out to show English until it is translated.
 Right-to-left languages are not offered until the layout is mirrored.

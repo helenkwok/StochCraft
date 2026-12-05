@@ -1611,3 +1611,6 @@ connection	Flow	Luồng
 	The warm-up now is {value}.	Giai đoạn khởi động hiện là {value}.
 	Later times, which fewer runs reached, are left out.	Các thời điểm sau, mà ít lần chạy đạt tới hơn, được bỏ qua.
 	New warm-up	Giai đoạn khởi động mới
+	By inversion	Bằng phép nghịch đảo
+	Fast	Nhanh
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Phép nghịch đảo giữ các số ngẫu nhiên của mỗi phần tử đồng bộ giữa các kịch bản, nên việc so sánh là công bằng. Nhanh thì nhanh hơn và cho các số của phiên bản trước ngày 29 tháng 11 năm 2026.

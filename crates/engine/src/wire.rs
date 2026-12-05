@@ -1594,6 +1594,43 @@ impl From<TimeUnit> for TimeUnitSpec {
     }
 }
 
+/// How the gamma, beta, truncated normal, Poisson and binomial are drawn. `inverse` (the
+/// default): by inverting the distribution function, one uniform number each, so an element's
+/// stream stays in step between scenarios whatever their parameters (common random numbers).
+/// `fast`: by the rejection methods StochCraft used before 29 November 2026, quicker but using a
+/// varying number of uniforms; it gives the numbers of those versions back.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum SamplingSpec {
+    #[default]
+    Inverse,
+    Fast,
+}
+
+impl SamplingSpec {
+    fn is_default(&self) -> bool {
+        *self == SamplingSpec::default()
+    }
+}
+
+impl From<stochcraft_model::DrawMethod> for SamplingSpec {
+    fn from(s: stochcraft_model::DrawMethod) -> Self {
+        match s {
+            stochcraft_model::DrawMethod::Inverse => SamplingSpec::Inverse,
+            stochcraft_model::DrawMethod::Fast => SamplingSpec::Fast,
+        }
+    }
+}
+
+impl From<SamplingSpec> for stochcraft_model::DrawMethod {
+    fn from(s: SamplingSpec) -> Self {
+        match s {
+            SamplingSpec::Inverse => stochcraft_model::DrawMethod::Inverse,
+            SamplingSpec::Fast => stochcraft_model::DrawMethod::Fast,
+        }
+    }
+}
+
 /// The units lengths are in.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 pub enum LengthUnitSpec {
@@ -2301,6 +2338,10 @@ pub struct ExperimentDoc {
     /// `observation.add`, `observation.set` and `observation.remove`.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub observed: Vec<ObservationSpec>,
+    /// How the gamma, beta, truncated normal, Poisson and binomial are drawn; left out when
+    /// `inverse`, the default.
+    #[serde(default, skip_serializing_if = "SamplingSpec::is_default")]
+    pub sampling: SamplingSpec,
 }
 
 /// A real measurement for one result of the model to be checked against, in the result's own
@@ -2531,6 +2572,7 @@ impl From<&Experiment> for ExperimentDoc {
             result_frequency: x.result_frequency,
             sequential: x.sequential.as_ref().map(Into::into),
             observed: x.observed.iter().map(Into::into).collect(),
+            sampling: x.sampling.into(),
         }
     }
 }
@@ -2550,6 +2592,7 @@ impl From<ExperimentDoc> for Experiment {
             result_frequency: x.result_frequency,
             sequential: x.sequential.map(Into::into),
             observed: x.observed.into_iter().map(Into::into).collect(),
+            sampling: x.sampling.into(),
         }
     }
 }

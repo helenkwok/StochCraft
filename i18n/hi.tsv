@@ -1611,3 +1611,6 @@ connection	Flow	प्रवाह
 	The warm-up now is {value}.	अब वार्म-अप {value} है।
 	Later times, which fewer runs reached, are left out.	बाद के समय, जहाँ कम रन पहुँचे, छोड़ दिए गए हैं।
 	New warm-up	नया वार्म-अप
+	By inversion	व्युत्क्रम से
+	Fast	तेज़
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	व्युत्क्रम हर तत्व की यादृच्छिक संख्याओं को परिदृश्यों के बीच एक साथ रखता है, ताकि तुलनाएँ निष्पक्ष हों। तेज़ अधिक तेज़ है और 29 नवंबर 2026 से पहले के संस्करणों की संख्याएँ देता है।
