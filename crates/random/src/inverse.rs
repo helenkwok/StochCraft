@@ -57,6 +57,8 @@ const EPS: f64 = f64::EPSILON;
 const LN_HALF: f64 = -std::f64::consts::LN_2;
 /// Below e^(−745) a positive `f64` underflows to 0.
 const LN_SMALLEST: f64 = -745.0;
+/// ln of the smallest normal f64, 2^-1022.
+const LN_MIN_NORMAL: f64 = -708.396_418_532_264_1;
 /// From this shape the prefactors are formed from Stirling's series.
 const STIRLING_FROM: f64 = 32.0;
 /// The shape from which the series and the continued fraction are not used: they need about
@@ -445,7 +447,8 @@ pub fn gamma_scaled(shape: f64, scale: f64, u: f64, v: f64) -> f64 {
     if x >= f64::MIN_POSITIVE {
         return scale * x;
     }
-    exp(ln(u) / shape + ln_gamma_1p_over(shape) + ln(scale))
+    let ln_u = if u <= v { ln(u) } else { log1p(-v) };
+    exp(ln_u / shape + ln_gamma_1p_over(shape) + ln(scale))
 }
 
 /// ln Γ(1 + a) / a. Below 10^-5, 1 + a would lose a's last digits (and is 1 below 2^-53), so
@@ -488,6 +491,12 @@ pub fn gamma(shape: f64, u: f64, v: f64) -> f64 {
             None => small,
         }
     } else {
+        // A tiny shape puts even a P near 1 below the smallest normal f64, where
+        // P = x^a / Γ(1 + a) to the last digit (and Q is 1 − P to too few digits to solve).
+        let ln_small = log1p(-v) / a + ln_gamma_1p_over(a);
+        if ln_small < LN_MIN_NORMAL {
+            return exp(ln_small);
+        }
         match wilson_hilferty {
             Some(w) => w,
             // P = u is not small: P ≈ x^a / Γ(1 + a).
