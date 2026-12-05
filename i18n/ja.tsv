@@ -1615,3 +1615,6 @@ connection	Flow	フロー
 	The warm-up now is {value}.	現在のウォームアップは {value} です。
 	Later times, which fewer runs reached, are left out.	より少ない実行しか到達しなかった後の時点は除いています。
 	New warm-up	新しいウォームアップ
+	By inversion	逆関数法
+	Fast	高速
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	逆関数法では各要素の乱数がシナリオ間で揃うため、比較が公平になります。高速はより速く、2026年11月29日より前のバージョンと同じ数値になります。

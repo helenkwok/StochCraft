@@ -42,6 +42,11 @@
 
 use crate::Dist;
 use crate::dist::ln_gamma;
+use crate::inverse::ln_incomplete_gamma;
+#[cfg(test)]
+use crate::inverse::{
+    erfcx, ln_incomplete_gamma_by_terms, ln_incomplete_gamma_large, temme_c_closed, temme_c_series,
+};
 use crate::math::{exp, ln};
 
 /// Fewest values offered a fit, unless the caller asks for another number.
@@ -504,149 +509,6 @@ fn ln_density(dist: &Dist, x: f64) -> Option<f64> {
         }
         _ => return None,
     })
-}
-
-/// ln P(a, y) and ln Q(a, y), the regularised lower and upper incomplete gamma functions, for
-/// a, y > 0. P by its power series when y < a + 1, otherwise Q by Legendre's continued fraction
-/// in its even (contracted) form, evaluated by the modified Lentz method; the other as the
-/// complement (Abramowitz and Stegun, *Handbook of Mathematical Functions*, chapter 6). From
-/// `LARGE_SHAPE` up, by Temme's uniform expansion instead.
-fn ln_incomplete_gamma(a: f64, y: f64) -> (f64, f64) {
-    if a >= LARGE_SHAPE {
-        ln_incomplete_gamma_large(a, y)
-    } else {
-        ln_incomplete_gamma_by_terms(a, y)
-    }
-}
-
-/// The shape from which the series and the continued fraction are not used: they need about
-/// √(80a) terms near y = a, and a ln y − y − ln Γ(a) loses digits as a grows.
-const LARGE_SHAPE: f64 = 1e5;
-
-/// ln P(a, y) and ln Q(a, y) for a large by Temme's uniform asymptotic expansion (DLMF 8.12.1
-/// to 8.12.9): with λ = y/a, μ = λ − 1 and η = sign(μ)·√(2(μ − ln λ)),
-/// Q = ½ erfc(η√(a/2)) + S and P = ½ erfc(−η√(a/2)) − S, where
-/// S ≈ e^(−aη²/2) / √(2πa) · (c₀(η) + c₁(η)/a), c₀ = 1/μ − 1/η and
-/// c₁ = 1/η³ − 1/μ³ − 1/μ² − 1/(12μ). Near η = 0, where those differences lose digits, c₀ and c₁
-/// by their Taylor series (DLMF 8.12.11 to 8.12.14, with g₁ = 1/12 from 5.11.3). The terms left
-/// out are of order c₂/a² of S, c₂(0) = 25/6048 (DLMF 8.12.17).
-fn ln_incomplete_gamma_large(a: f64, y: f64) -> (f64, f64) {
-    let mu = y / a - 1.0;
-    // μ − ln(1 + μ), by its series where the subtraction would lose digits.
-    let half_eta2 = if mu.abs() < 0.1 {
-        let (mut power, mut sum) = (mu * mu, 0.0);
-        for n in 2..60 {
-            let term = power / f64::from(n);
-            sum += term;
-            if term.abs() <= sum * 1e-17 {
-                break;
-            }
-            power *= -mu;
-        }
-        sum
-    } else {
-        mu - libm::log1p(mu)
-    };
-    let eta = (2.0 * half_eta2).sqrt().copysign(mu);
-    let (c0, c1) = if eta.abs() < 1e-2 {
-        temme_c_series(eta)
-    } else {
-        temme_c_closed(mu, eta)
-    };
-    // The smaller side, Q above the mean and P below it, is e^(−aη²/2) times a bracket, with
-    // ½ erfc(w) = e^(−w²) · ½ erfcx(w) and w² = aη²/2: its logarithm stays finite in a far tail,
-    // where erfc and S themselves underflow.
-    let w = eta.abs() * (a / 2.0).sqrt();
-    let correction = (c0 + c1 / a) / (2.0 * std::f64::consts::PI * a).sqrt();
-    let bracket = 0.5 * erfcx(w) + if eta >= 0.0 { correction } else { -correction };
-    let ln_small = ln(bracket.max(0.0)) - a * half_eta2;
-    let ln_large = libm::log1p(-exp(ln_small));
-    if eta >= 0.0 {
-        (ln_large, ln_small)
-    } else {
-        (ln_small, ln_large)
-    }
-}
-
-/// Temme's c₀(η) and c₁(η) by their Taylor series about η = 0 (DLMF 8.12.11 to 8.12.14).
-fn temme_c_series(eta: f64) -> (f64, f64) {
-    (
-        -1.0 / 3.0 + eta * (1.0 / 12.0 + eta * (-2.0 / 135.0 + eta * (1.0 / 864.0 + eta / 2835.0))),
-        -1.0 / 540.0 + eta * (-1.0 / 288.0 + eta / 378.0),
-    )
-}
-
-/// Temme's c₀(η) and c₁(η) in closed form (DLMF 8.12.9), μ = λ − 1.
-fn temme_c_closed(mu: f64, eta: f64) -> (f64, f64) {
-    (
-        1.0 / mu - 1.0 / eta,
-        1.0 / (eta * eta * eta) - 1.0 / (mu * mu * mu) - 1.0 / (mu * mu) - 1.0 / (12.0 * mu),
-    )
-}
-
-/// The scaled complementary error function e^(w²) erfc(w) for w ≥ 0: directly below 10, where
-/// erfc(w) is still far from underflow, and above it by the asymptotic series
-/// 1/(w√π) · Σ (−1)ⁿ (2n − 1)!! / (2w²)ⁿ (DLMF 7.12.1).
-fn erfcx(w: f64) -> f64 {
-    if w < 10.0 {
-        return libm::erfc(w) * exp(w * w);
-    }
-    let r = 1.0 / (2.0 * w * w);
-    let (mut term, mut sum) = (1.0, 1.0);
-    for n in 1..30 {
-        term *= -f64::from(2 * n - 1) * r;
-        sum += term;
-        if term.abs() < 1e-17 {
-            break;
-        }
-    }
-    sum / (w * std::f64::consts::PI.sqrt())
-}
-
-/// [`ln_incomplete_gamma`] by the series and the continued fraction, for a below `LARGE_SHAPE`.
-fn ln_incomplete_gamma_by_terms(a: f64, y: f64) -> (f64, f64) {
-    let ln_front = a * ln(y) - y - ln_gamma(a);
-    if y < a + 1.0 {
-        let mut term = 1.0 / a;
-        let mut sum = term;
-        for n in 1..100_000 {
-            term *= y / (a + f64::from(n));
-            sum += term;
-            if term < sum * 1e-17 {
-                break;
-            }
-        }
-        let ln_p = ln_front + ln(sum);
-        (ln_p, libm::log1p(-exp(ln_p)))
-    } else {
-        const TINY: f64 = 1e-300;
-        let mut f = y + 1.0 - a;
-        if f.abs() < TINY {
-            f = TINY;
-        }
-        let (mut c, mut d) = (f, 0.0);
-        for n in 1..100_000 {
-            let nf = f64::from(n);
-            let an = -nf * (nf - a);
-            let bn = y + 2.0 * nf + 1.0 - a;
-            d = bn + an * d;
-            if d.abs() < TINY {
-                d = TINY;
-            }
-            c = bn + an / c;
-            if c.abs() < TINY {
-                c = TINY;
-            }
-            d = 1.0 / d;
-            let delta = c * d;
-            f *= delta;
-            if (delta - 1.0).abs() < 1e-16 {
-                break;
-            }
-        }
-        let ln_q = ln_front - ln(f);
-        (libm::log1p(-exp(ln_q)), ln_q)
-    }
 }
 
 /// The digamma function ψ(x) for x > 0: the recurrence ψ(x) = ψ(x + 1) − 1/x up to x ≥ 10, then

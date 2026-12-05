@@ -579,7 +579,8 @@ pub(crate) fn run(e: &mut Engine, p: Value) -> Result<Value, CommandError> {
         ));
     }
     let files = read_files(a, &doc.files, x.time_unit.seconds())?;
-    let model = build(a, &files).map_err(model_error)?;
+    let mut model = build(a, &files).map_err(model_error)?;
+    model.sampling = x.sampling;
     let mut runs: Vec<Run> = Vec::new();
     for r in 0..replications {
         let run = model

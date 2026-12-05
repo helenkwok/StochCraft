@@ -1615,3 +1615,6 @@ connection	Flow	Folyamat
 	The warm-up now is {value}.	A bemelegítés most {value}.
 	Later times, which fewer runs reached, are left out.	A későbbi időpontok, amelyeket kevesebb futás ért el, kimaradnak.
 	New warm-up	Új bemelegítés
+	By inversion	Inverzióval
+	Fast	Gyors
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Az inverzió az egyes elemek véletlen számait a forgatókönyvek között összhangban tartja, így az összehasonlítások méltányosak. A gyors gyorsabb, és a 2026. november 29. előtti verziók számait adja.

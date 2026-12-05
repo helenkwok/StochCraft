@@ -1615,3 +1615,6 @@ connection	Flow	Stroom
 	The warm-up now is {value}.	De opwarmperiode is nu {value}.
 	Later times, which fewer runs reached, are left out.	Latere tijdstippen, die minder uitvoeringen bereikten, zijn weggelaten.
 	New warm-up	Nieuwe opwarmperiode
+	By inversion	Door inversie
+	Fast	Snel
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inversie houdt de toevalsgetallen van elk element tussen scenario's gelijk op, zodat vergelijkingen eerlijk zijn. Snel is sneller en geeft de getallen van versies van vóór 29 november 2026.

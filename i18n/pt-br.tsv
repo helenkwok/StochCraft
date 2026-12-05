@@ -1615,3 +1615,6 @@ connection	Flow	Fluxo
 	The warm-up now is {value}.	O aquecimento agora é de {value}.
 	Later times, which fewer runs reached, are left out.	Os instantes posteriores, alcançados por menos execuções, foram omitidos.
 	New warm-up	Novo aquecimento
+	By inversion	Por inversão
+	Fast	Rápido
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	A inversão mantém os números aleatórios de cada elemento sincronizados entre cenários, para que as comparações sejam justas. Rápido é mais veloz e dá os números das versões anteriores a 29 de novembro de 2026.

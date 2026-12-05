@@ -1615,3 +1615,6 @@ connection	Flow	Rrjedhë
 	The warm-up now is {value}.	Ngrohja tani është {value}.
 	Later times, which fewer runs reached, are left out.	Kohët e mëvonshme, që i arritën më pak ekzekutime, janë lënë jashtë.
 	New warm-up	Ngrohje e re
+	By inversion	Me përmbysje
+	Fast	Shpejt
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Përmbysja i mban numrat e rastësishëm të çdo elementi të përputhur ndërmjet skenarëve, që krahasimet të jenë të drejta. Shpejt është më i shpejtë dhe jep numrat e versioneve para 29 nëntorit 2026.

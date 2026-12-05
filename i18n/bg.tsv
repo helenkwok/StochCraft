@@ -1615,3 +1615,6 @@ connection	Flow	Поток
 	The warm-up now is {value}.	Загряването сега е {value}.
 	Later times, which fewer runs reached, are left out.	По-късните моменти, достигнати от по-малко изпълнения, са изпуснати.
 	New warm-up	Ново загряване
+	By inversion	Чрез обръщане
+	Fast	Бързо
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Обръщането държи случайните числа на всеки елемент в синхрон между сценариите, така че сравненията са честни. Бързото е по-бързо и дава числата на версиите отпреди 29 ноември 2026 г.

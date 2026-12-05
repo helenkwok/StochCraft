@@ -1615,3 +1615,6 @@ connection	Flow	Flujo
 	The warm-up now is {value}.	El calentamiento ahora es de {value}.
 	Later times, which fewer runs reached, are left out.	Se omiten los instantes posteriores, a los que llegaron menos ejecuciones.
 	New warm-up	Nuevo calentamiento
+	By inversion	Por inversión
+	Fast	Rápido
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	La inversión mantiene sincronizados los números aleatorios de cada elemento entre escenarios, para que las comparaciones sean justas. Rápido es más veloz y da los números de las versiones anteriores al 29 de noviembre de 2026.

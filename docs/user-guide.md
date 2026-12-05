@@ -427,6 +427,22 @@ With nothing selected, the **Experiment** section of the inspector sets how the 
 - **Time unit:** the unit for every time in the model. Changing it does not convert the times
   already in the model.
 - **Length unit:** the unit for conveyor lengths (metres unless set).
+- **Sampling:** how times and counts from a gamma, beta, truncated normal, Poisson or binomial
+  distribution (and an Erlang of more than 64 stages) are drawn.
+  - **By inversion** (the default) turns one random number into each draw, so every block's
+    random numbers stay in step from one scenario to the next even when a scenario changes a
+    distribution's parameters. Comparisons between scenarios on the same seed (common random
+    numbers) are then as sharp as they can be.
+  - **Fast** draws them by rejection methods, which use a varying number of random numbers per
+    draw: a little quicker, but a changed parameter moves every later draw of that block.
+  - **Results from 29 November 2026 on differ** from earlier versions for models with these
+    distributions, though they are equally valid: earlier versions drew them the fast way. To get
+    an earlier version's numbers back, set **Sampling** to **Fast**. Every other distribution
+    (exponential, uniform, triangular, normal, log-normal, Weibull, data points) is drawn as
+    before either way. The setting is saved in the file only when it is **Fast**. It also applies
+    to agent-based models and to the random trials of Monte Carlo models (set it with
+    `experiment.set`, `{"sampling": "fast"}`); Latin hypercube, antithetic and Sobol trials always
+    go through the inverse.
 - **Ends early:** stop each run when enough entities have left a block, or when a task
   empties, instead of after its duration.
 - **How many runs:** **Exactly that many**, or **More until precise enough**: the runs set above

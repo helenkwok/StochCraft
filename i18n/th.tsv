@@ -1615,3 +1615,6 @@ connection	Flow	โฟลว์
 	The warm-up now is {value}.	ตอนนี้ระยะอุ่นเครื่องคือ {value}
 	Later times, which fewer runs reached, are left out.	เวลาหลังจากนั้นที่การรันไปถึงน้อยกว่าถูกตัดออก
 	New warm-up	ระยะอุ่นเครื่องใหม่
+	By inversion	ด้วยการผกผัน
+	Fast	เร็ว
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	การผกผันทำให้ตัวเลขสุ่มของแต่ละองค์ประกอบสอดคล้องกันระหว่างสถานการณ์ การเปรียบเทียบจึงยุติธรรม แบบเร็วทำงานเร็วกว่าและให้ตัวเลขเดียวกับรุ่นก่อนวันที่ 29 พฤศจิกายน 2026

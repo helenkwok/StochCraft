@@ -1615,3 +1615,6 @@ connection	Flow	Tok
 	The warm-up now is {value}.	Zahřívání je nyní {value}.
 	Later times, which fewer runs reached, are left out.	Pozdější časy, kterých dosáhlo méně běhů, jsou vynechány.
 	New warm-up	Nové zahřívání
+	By inversion	Inverzí
+	Fast	Rychle
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inverze udržuje náhodná čísla každého prvku mezi scénáři v souladu, takže srovnání jsou spravedlivá. Rychlé je rychlejší a dává čísla verzí před 29. listopadem 2026.

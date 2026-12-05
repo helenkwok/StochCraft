@@ -3498,6 +3498,19 @@ impl Editor {
                 &ns,
             );
         }
+        if b.sampling != a.sampling {
+            // Written even for inversion, so it overrides what an inherited scenario says.
+            set_scenario_extension(
+                s,
+                crate::bpsim::SAMPLING,
+                Some(vendor_value_element(
+                    crate::bpsim::SAMPLING,
+                    a.sampling.name(),
+                )),
+                &prefix,
+                &ns,
+            );
+        }
         if b.sequential != a.sequential {
             // Turned off: said only where an inherited scenario would otherwise turn them on.
             let written = match &a.sequential {

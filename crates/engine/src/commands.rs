@@ -757,6 +757,12 @@ pub struct ExperimentSet {
     /// fixed number again.
     #[serde(default, deserialize_with = "some")]
     pub sequential: Option<Option<wire::SequentialSpec>>,
+    /// How the gamma, beta, truncated normal, Poisson and binomial are drawn: `inverse` (one
+    /// uniform number each, so streams stay in step between scenarios; the default) or `fast`
+    /// (the quicker rejection methods of versions before 29 November 2026, which give their
+    /// numbers back).
+    #[serde(default)]
+    pub sampling: Option<wire::SamplingSpec>,
 }
 
 /// A three-point estimate to fit an element's time distribution to: a source's time between
@@ -2514,6 +2520,9 @@ fn experiment_set(e: &mut Engine, p: Value) -> Result<Value, CommandError> {
     x.duration = p.duration.unwrap_or(x.duration);
     x.replications = p.replications.unwrap_or(x.replications);
     x.seed = p.seed.unwrap_or(x.seed);
+    if let Some(m) = p.sampling {
+        x.sampling = m.into();
+    }
     if let Some(s) = p.start {
         x.start = s.map(|s| s.0);
     }
@@ -2527,6 +2536,7 @@ fn experiment_set(e: &mut Engine, p: Value) -> Result<Value, CommandError> {
         x.sequential = sequential(e.model(), q.clone())?;
     }
     let given = [
+        p.sampling.is_some(),
         p.sequential.is_some(),
         p.stop.is_some(),
         p.start.is_some(),

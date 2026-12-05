@@ -1615,3 +1615,6 @@ connection	Flow	Voog
 	The warm-up now is {value}.	Soojendus on nüüd {value}.
 	Later times, which fewer runs reached, are left out.	Hilisemad ajahetked, milleni jõudis vähem käivitusi, on välja jäetud.
 	New warm-up	Uus soojendus
+	By inversion	Pööramisega
+	Fast	Kiire
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Pööramine hoiab iga elemendi juhuslikud arvud stsenaariumide vahel kooskõlas, nii et võrdlused on ausad. Kiire on kiirem ja annab 29. novembrile 2026 eelnenud versioonide arvud.

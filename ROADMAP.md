@@ -1244,6 +1244,14 @@ From DES practice at NASA, NNSA and the Aerospace Corporation (docs/research.md)
 - **Common random numbers and the model's shape:** each element's streams are keyed by its id
   and their purpose (#152, M2.9), so a sweep's points share their streams, and so does a variant
   that adds, removes or reorders an element, for every element it leaves in place (#70).
+- **Common random numbers and a changed parameter.** **Done:** the gamma, beta, truncated
+  normal, Poisson and binomial (and an Erlang above 64 phases) are drawn by inversion, one
+  uniform each, so a scenario that changes their parameters leaves the rest of each element's
+  stream in step (Law, *Simulation Modeling and Analysis*, 5th ed., §8.1, p. 428, and §8.2.1, p. 436, on
+  synchronisation). The rejection samplers stay as the experiment's `sampling: fast`, which gives
+  the results of versions before 29 November 2026. Inverses checked against 60-digit references
+  (about 10^-13 of x, 10^-12 at the worst conditioned); see docs/developers.md, "How draws use a
+  stream".
 - **Sensitivity:** `experiment.sensitivity` moves each parameter down and up by a fraction,
   one at a time, and ranks the results' elasticities. Every sweep and sensitivity analysis is
   recorded, with the model's digest, in the `sensitivity` list of later runs' records

@@ -1615,3 +1615,6 @@ connection	Flow	Verbindung
 	The warm-up now is {value}.	Die Einschwingphase beträgt jetzt {value}.
 	Later times, which fewer runs reached, are left out.	Spätere Zeitpunkte, die weniger Läufe erreichten, sind ausgelassen.
 	New warm-up	Neue Einschwingphase
+	By inversion	Durch Inversion
+	Fast	Schnell
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Die Inversion hält die Zufallszahlen jedes Elements zwischen Szenarien im Gleichschritt, damit Vergleiche fair sind. Schnell ist schneller und liefert die Zahlen der Versionen vor dem 29. November 2026.
