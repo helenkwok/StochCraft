@@ -62,8 +62,8 @@ const STIRLING_FROM: f64 = 32.0;
 /// The shape from which the series and the continued fraction are not used: they need about
 /// √(80a) terms near y = a, so Temme's expansion takes over.
 const LARGE_SHAPE: f64 = 1e5;
-/// Beta shapes both above this have a spread below the resolution of an `f64` (relative
-/// 10^-18), and their quantile is their mean.
+/// Gamma shapes, and beta shapes both, above this have a spread below the resolution of an
+/// `f64` (relative 10^-18).
 const CONCENTRATED_FROM: f64 = 1e36;
 
 /// ln(e^x + e^y).
@@ -436,12 +436,13 @@ pub(crate) fn ln_incomplete_gamma_by_terms(a: f64, y: f64) -> (f64, f64) {
 }
 
 /// The Gamma(`shape`, `scale`) quantile at u, v = 1 − u: `scale` times [`gamma`], except where
-/// that quantile is below the smallest `f64` (a tiny shape) and the scaled one need not be. There
-/// x is so small that P = x^a / Γ(1 + a) to the last digit, so the scaled quantile is taken from
-/// ln x = (ln u + ln Γ(1 + a)) / a with ln(scale) added before it is rounded.
+/// that quantile is below the smallest normal `f64` (a tiny shape), so 0 or short of digits,
+/// and the scaled one need not be. There x is so small that P = x^a / Γ(1 + a) to the last
+/// digit, so the scaled quantile is taken from ln x = (ln u + ln Γ(1 + a)) / a with ln(scale)
+/// added before it is rounded.
 pub fn gamma_scaled(shape: f64, scale: f64, u: f64, v: f64) -> f64 {
     let x = gamma(shape, u, v);
-    if x > 0.0 {
+    if x >= f64::MIN_POSITIVE {
         return scale * x;
     }
     exp((ln(u) + ln_gamma(shape + 1.0)) / shape + ln(scale))
@@ -521,9 +522,10 @@ pub fn gamma(shape: f64, u: f64, v: f64) -> f64 {
         };
         let next = if newton > lo && newton < hi {
             newton
-        } else if newton == x && (hi == f64::INFINITY || lo == 0.0) {
-            // Not yet bracketed, but the step is below one unit in the last place of x (a shape
-            // so large that its spread is below x's resolution): x is the quantile as rounded.
+        } else if a > CONCENTRATED_FROM && newton == x && (hi == f64::INFINITY || lo == 0.0) {
+            // Not yet bracketed, but the step is below one unit in the last place of x, the
+            // shape so large that its spread is below x's resolution: x is the quantile as
+            // rounded (expanding the bracket from near the largest f64 would overflow).
             return x;
         } else if hi == f64::INFINITY {
             // Never past the largest f64, so an infinity is never taken as converged.

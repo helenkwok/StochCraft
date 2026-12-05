@@ -193,7 +193,8 @@ pub const LAYOUT_SCALE: &str = "stochcraft:layoutScale";
 pub const LENGTH_UNIT: &str = "stochcraft:lengthUnit";
 
 /// How the gamma, beta, truncated normal, Poisson and binomial are drawn: `stochcraft:sampling`
-/// on the scenario, `inverse` (by inversion, one uniform each; the default, and left out) or
+/// on the scenario, `inverse` (by inversion, one uniform each; the default, left out unless it
+/// overrides an inherited scenario's) or
 /// `fast` (by rejection, as StochCraft drew them before 29 November 2026).
 pub const SAMPLING: &str = "stochcraft:sampling";
 

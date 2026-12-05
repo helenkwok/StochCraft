@@ -1606,7 +1606,8 @@ pub struct Experiment {
     /// How the gamma, beta, truncated normal, Poisson and binomial are drawn
     /// ([`stochcraft_random::Sampling`]): by inversion, one uniform each (the default), or by the
     /// faster rejection methods. A StochCraft vendor extension on the scenario
-    /// (`stochcraft:sampling`), written only when it is not the default.
+    /// (`stochcraft:sampling`), written only when it is not the default, or when a saved
+    /// scenario changes it, so that it overrides an inherited scenario's.
     pub sampling: DrawMethod,
 }
 
