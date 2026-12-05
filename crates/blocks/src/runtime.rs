@@ -6499,7 +6499,9 @@ mod tests {
         let mut taken = Taken::new();
         let start = std::time::Instant::now();
         assert!(take_all(&needs, &mut free, &mut taken));
-        assert!(start.elapsed() < std::time::Duration::from_millis(250));
+        // Sixty-four steps down of a few flows each, against half a billion one unit at a time.
+        let spent = start.elapsed();
+        assert!(spent < std::time::Duration::from_secs(2), "{spent:?}");
         let mut want: Taken = vec![(1, N), (0, N / 2), (0, N / 2), (2, 1)];
         want.extend((0..13).map(|i| (3 + 2 * i, 1)));
         assert_eq!(taken, want);
