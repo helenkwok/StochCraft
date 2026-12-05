@@ -111,11 +111,27 @@ pub fn fetch() -> Result<(), String> {
     }
 }
 
-/// The reference files the tests read, which an unpacked guide must hold.
-const NEEDED: [&str; 3] = [
+/// The reference files the tests read (`crates/io/tests/reference.rs`), which an unpacked guide
+/// must hold: every model, as BPMN and as XPDL, and the three results files. A folder missing
+/// any of them (an interrupted unzip) is unpacked again.
+const NEEDED: [&str; 17] = [
+    "Car Repair Process v1.0.1.bpmn",
+    "Car Repair Process v1.0.1.xpdl",
     "Car Repair Process v2.0.0.bpmn",
+    "Car Repair Process v2.0.0.xpdl",
     "Car Repair Process v2.0.0_results.bpsim",
+    "Loan Process v1.0.bpmn",
+    "Loan Process v1.0.xpdl",
+    "Loan Process v2.0.0.bpmn",
+    "Loan Process v2.0.0.xpdl",
+    "Loan Process v2.0.0_results.bpsim",
+    "Technical Support Process v1.0.1.bpmn",
+    "Technical Support Process v1.0.1.xpdl",
+    "Technical Support Process v1.0.bpmn",
+    "Technical Support Process v1.0.xpdl",
     "Technical Support Process v2.0.0.bpmn",
+    "Technical Support Process v2.0.0.xpdl",
+    "Technical Support Process v2.0.0_results.bpsim",
 ];
 
 /// Whether the guide is unpacked with every file the tests read.
