@@ -533,6 +533,12 @@ fn extreme_parameters_give_the_representable_quantile() {
         "ln P {ln_p} against {}",
         ln(u)
     );
+    // Gamma(10^-19, 10^300) near 1: 1 + a rounds to 1, yet ln Γ(1 + a) / a → −γ must stay.
+    let (a, scale, v) = (1e-19, 1e300, f64::EPSILON / 2.0);
+    let u = 1.0 - v;
+    let y = inverse::gamma_scaled(a, scale, u, v);
+    let want = ln(u) / a - 0.577_215_664_901_532_9 + ln(scale);
+    assert!((ln(y) - want).abs() < 1e-9, "ln y {} against {want}", ln(y));
     // Gamma(10^308): its spread (10^154) is below x's resolution, so every quantile is the shape.
     for u in [0.25, 0.75] {
         assert_eq!(inverse::gamma(1e308, u, 1.0 - u), 1e308, "at {u}");

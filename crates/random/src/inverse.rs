@@ -438,14 +438,28 @@ pub(crate) fn ln_incomplete_gamma_by_terms(a: f64, y: f64) -> (f64, f64) {
 /// The Gamma(`shape`, `scale`) quantile at u, v = 1 − u: `scale` times [`gamma`], except where
 /// that quantile is below the smallest normal `f64` (a tiny shape), so 0 or short of digits,
 /// and the scaled one need not be. There x is so small that P = x^a / Γ(1 + a) to the last
-/// digit, so the scaled quantile is taken from ln x = (ln u + ln Γ(1 + a)) / a with ln(scale)
+/// digit, so the scaled quantile is taken from ln x = ln u / a + ln Γ(1 + a) / a with ln(scale)
 /// added before it is rounded.
 pub fn gamma_scaled(shape: f64, scale: f64, u: f64, v: f64) -> f64 {
     let x = gamma(shape, u, v);
     if x >= f64::MIN_POSITIVE {
         return scale * x;
     }
-    exp((ln(u) + ln_gamma(shape + 1.0)) / shape + ln(scale))
+    exp(ln(u) / shape + ln_gamma_1p_over(shape) + ln(scale))
+}
+
+/// ln Γ(1 + a) / a. Below 10^-5, 1 + a would lose a's last digits (and is 1 below 2^-53), so
+/// the series −γ + ζ(2)a/2 − ζ(3)a²/3 + ζ(4)a³/4 is used, its next term below 10^-20.
+fn ln_gamma_1p_over(a: f64) -> f64 {
+    if a < 1e-5 {
+        const EULER: f64 = 0.577_215_664_901_532_9;
+        const ZETA_2: f64 = 1.644_934_066_848_226_4;
+        const ZETA_3: f64 = 1.202_056_903_159_594_2;
+        const ZETA_4: f64 = 1.082_323_233_711_138_2;
+        -EULER + a * (ZETA_2 / 2.0 - a * (ZETA_3 / 3.0 - a * ZETA_4 / 4.0))
+    } else {
+        ln_gamma(1.0 + a) / a
+    }
 }
 
 /// The Gamma(`shape`, 1) quantile at u, v = 1 − u.
