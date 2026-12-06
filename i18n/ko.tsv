@@ -1541,6 +1541,8 @@ connection	Flow	흐름
 	Share of arrivals lost or turned away	도착 손실 또는 거절 비율
 	{label}: {value}	{label}: {value}
 	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: 계산할 수 없습니다. 합산하는 결과 중 하나가 이 실행에 없습니다
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: 계산할 수 없습니다. 합산하는 모든 결과에 값이 있는 실행이 없습니다
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	둘 다 같은 파일의 같은 위치에서 난수를 읽었으므로 각 실행은 짝이 되는 실행과 같은 난수에서 시작하고 실행들은 쌍으로 비교됩니다. 추출할 때마다 파일의 다음 난수를 가져오므로, 변경으로 인해 어떤 사건이 어떤 난수를 읽는지가 달라질 수 있고 우연한 차이가 덜 상쇄될 수 있습니다. 구간은 이를 반영합니다.
 	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	기준선과 이 실행은 난수를 서로 다른 곳(시드, 다른 파일, 또는 한 파일에서 겹치지 않는 부분)에서 가져왔으므로 독립 실행으로 취급되며 구간이 더 넓습니다.
 	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	기준선과 이 실행은 같은 난수 파일에서 서로 겹치는 부분을 읽었지만 실행별로 대응하지는 않으므로, 독립도 대응도 아니어서 성립하는 구간이 없습니다. 평균만 비교합니다. 둘 다 파일의 같은 위치에서 읽거나, 겹치지 않는 부분에서 읽으세요.

@@ -484,8 +484,13 @@ The **Results** tab shows, from the top:
    neither. A model that names the one result its question asks for (a headline, the
    `stochcraft:headline` vendor extension on its scenario) has it first: several results added
    up in each run, such as the patients waiting in hospital for either kind of care, with its
-   95% interval and what it adds up. It is also the first row of the CSV export and the
-   `headline` of the results for agents. A task whose full waiting room sends arrivals down a
+   95% interval and what it adds up. Only runs with a value for every result count, so the
+   results add up; where fewer runs than the run has gave one, it says how many ("n = 9 of
+   10"). Where none did, or a result it names is missing (a block removed since), it says why
+   instead of showing a number. It is also the first row of the CSV export (with the reason, as
+   metric `headline:no_result` or `headline:no_complete_replication`, and no numbers, when it
+   cannot be worked out) and the `headline` of the results for agents (then with `missing`
+   instead of the numbers). A task whose full waiting room sends arrivals down a
    way for those turned away shows **Share turned away** rather than **Share of arrivals lost**,
    since they go on in the model.
 3. **How sure are these numbers?** The key measure known least well, with a button to **Use N

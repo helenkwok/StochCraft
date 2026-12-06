@@ -1541,6 +1541,8 @@ connection	Flow	フロー
 	Share of arrivals lost or turned away	到着数の損失・受入拒否割合
 	{label}: {value}	{label}：{value}
 	{label}: {value} ({terms})	{label}：{value}（{terms}）
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}：計算できません。合計する結果の一つがこの実行にありません
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}：計算できません。合計するすべての結果に値がある実行が一つもありません
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	どちらも同じファイルの同じ位置から乱数を読み込んだため、各実行は対になる実行と同じ乱数から始まり、実行は対応のある比較になります。抽出のたびにファイルの次の乱数を取るため、変更によってどの事象がどの乱数を読むかがずれることがあり、偶然による差が打ち消されにくくなる場合があります。信頼区間はそれを織り込んでいます。
 	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	ベースラインとこの実行は、乱数を別々の場所（乱数シード、別のファイル、または同じファイルの重ならない部分）から取ったため、独立した実行として扱われ、信頼区間は広くなります。
 	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	ベースラインとこの実行は、乱数ファイルの重なり合う部分を読み込んでいますが、実行ごとには対応していません。そのため独立でも対応ありでもなく、成り立つ信頼区間がないので、平均値だけを比較します。両方をファイルの同じ位置から、または重ならない部分から読み込んでください。

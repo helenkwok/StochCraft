@@ -1090,7 +1090,11 @@ fields (`“Service time”`) are named in the messages by their own rows.
   "discharge to assess" in all of them.
 - The rows for a model's headline result ("{label}: {value}" and "{label}: {value} ({terms})")
   keep the English punctuation, with a space before the colon in French and full-width
-  punctuation in Japanese and both Chinese catalogs. Not reviewed by native speakers.
+  punctuation in Japanese and both Chinese catalogs. Not reviewed by native speakers. The two
+  rows for a headline that cannot be worked out (a result it adds up is missing from the run, or
+  no run has a value for every result) were machine-drafted from the plain meaning of the
+  English, with each catalog's own words for run and result; not checked against any other
+  source and not reviewed by native speakers; the least certain are lo, th, ta, te, bn, ka and kk.
 - The row for "Share turned away" (the share of arrivals a task with a way for those turned away
   sends down it, shown instead of "Share of arrivals lost" there) was machine-drafted from each
   catalog's own "Turned away" and its wording of the other shares ("Share balked"). Not checked

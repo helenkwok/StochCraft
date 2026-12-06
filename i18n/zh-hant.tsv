@@ -1541,6 +1541,8 @@ connection	Flow	順序流
 	Share of arrivals lost or turned away	到達流失或拒絕比例
 	{label}: {value}	{label}：{value}
 	{label}: {value} ({terms})	{label}：{value}（{terms}）
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}：無法計算，因為它相加的某個結果在本次執行中缺少
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}：無法計算，因為沒有任何一次執行對它相加的每個結果都有值
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	兩者都從同一個檔案的同一位置讀取隨機數，因此每次執行與其配對的執行從相同的隨機數開始，各次執行以配對方式比較。每次抽取都會取檔案中接下來的隨機數，所以一項變更可能改變哪個事件讀取哪個隨機數，由偶然造成的差異可能抵消得較少；區間已把這一點納入考量。
 	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	基準和此次執行從不同的位置（隨機種子、另一個檔案，或同一檔案中互不重疊的部分）取得隨機數，因此以獨立執行處理，區間較寬。
 	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	基準和此次執行讀取了同一個隨機數檔案中互相重疊的部分，但並非逐次執行對應，因此既不是獨立的也不是配對的，沒有任何區間成立：只比較平均值。請從檔案中的同一位置讀取兩者，或從互不重疊的部分讀取。

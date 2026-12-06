@@ -3057,41 +3057,88 @@ pub fn results(
 }
 
 /// The model's headline result ([`stochcraft_model::Headline`]) as JSON: its `label`; the sum of
-/// its terms in each replication where every term has a value, summarised across those
-/// replications (`mean`, `half_width`, `std_dev`, `n`), so its interval is that of the sum; and
-/// each term (`element`, `name`, `metric`, `mean`, `half_width`) over the same replications.
-/// `None` without a headline, or
-/// where a term names a block or result the run does not have (never a partial sum).
+/// its terms in each replication where every term and their sum are finite, summarised across
+/// those replications (`mean`, `half_width`, `std_dev`, `n`), so its interval is that of the sum;
+/// and each term (`element`, `name`, `metric`, `mean`, `half_width`) over the same replications.
+/// `None` without a headline. Where it cannot be worked out it has no numbers (never a zero or a
+/// partial sum) but says why, in `missing`: `no_result` where a term names a block or result the
+/// run does not have (that term in `term`, as `element` and `metric`), and
+/// `no_complete_replication` where no replication has a finite value for every term.
 pub fn headline(model: &Model, summary: &ExperimentSummary) -> Option<Value> {
     let h = model.experiment.headline.as_ref()?;
+    Some(match headline_sum(h, summary) {
+        Ok(v) => v,
+        Err(HeadlineMissing::NoResult(term)) => json!({
+            "label": h.label,
+            "missing": "no_result",
+            "term": { "element": term.element.as_str(), "metric": term.metric },
+        }),
+        Err(HeadlineMissing::NoCompleteReplication) => json!({
+            "label": h.label,
+            "missing": "no_complete_replication",
+        }),
+    })
+}
+
+/// Why a headline cannot be worked out: see [`headline`]'s `missing`.
+enum HeadlineMissing<'a> {
+    NoResult(&'a stochcraft_model::HeadlineTerm),
+    NoCompleteReplication,
+}
+
+/// The headline `h` worked out from `summary`, as [`headline`] gives it, or why it cannot be.
+fn headline_sum<'a>(
+    h: &'a stochcraft_model::Headline,
+    summary: &ExperimentSummary,
+) -> Result<Value, HeadlineMissing<'a>> {
     let mut columns: Vec<(&stochcraft_blocks::ElementSummary, &[Option<f64>])> = Vec::new();
     for term in &h.terms {
-        let e = summary.elements.iter().find(|e| e.id == term.element)?;
-        let metric = Metric::from_name(&term.metric)?;
-        let samples = e.samples(metric)?;
+        let found = summary
+            .elements
+            .iter()
+            .find(|e| e.id == term.element)
+            .and_then(|e| Some((e, e.samples(Metric::from_name(&term.metric)?)?)));
+        let Some((e, samples)) = found else {
+            return Err(HeadlineMissing::NoResult(term));
+        };
         if columns
             .first()
             .is_some_and(|(_, c)| c.len() != samples.len())
         {
-            return None;
+            // The terms' replications cannot be matched up, so none has every term.
+            return Err(HeadlineMissing::NoCompleteReplication);
         }
         columns.push((e, samples));
     }
-    // The replications where every term has a value: the sum and each term are summarised over
-    // these alone, so the terms' means add up to the headline's.
-    let n = columns.first()?.1.len();
+    // The replications where every term and their sum are finite: the sum and each term are
+    // summarised over these alone (a summary leaves out values that are not finite), so they all
+    // use the same replications and the terms' means add up to the headline's.
+    let n = columns.first().map_or(0, |(_, c)| c.len());
     let complete: Vec<usize> = (0..n)
-        .filter(|&i| columns.iter().all(|(_, c)| c[i].is_some()))
+        .filter(|&i| {
+            columns
+                .iter()
+                .all(|(_, c)| c[i].is_some_and(f64::is_finite))
+                && columns
+                    .iter()
+                    .filter_map(|(_, c)| c[i])
+                    .sum::<f64>()
+                    .is_finite()
+        })
         .collect();
     let of = |c: &[Option<f64>]| -> Vec<f64> { complete.iter().filter_map(|&i| c[i]).collect() };
     let sums: Vec<f64> = complete
         .iter()
         .map(|&i| columns.iter().filter_map(|(_, c)| c[i]).sum())
         .collect();
-    let s = stochcraft_stats::Summary::of(&sums)?;
+    let Some(s) = stochcraft_stats::Summary::of(&sums) else {
+        return Err(HeadlineMissing::NoCompleteReplication);
+    };
     let mut terms = Vec::new();
     for (term, (e, c)) in h.terms.iter().zip(&columns) {
-        let t = stochcraft_stats::Summary::of(&of(c))?;
+        let Some(t) = stochcraft_stats::Summary::of(&of(c)) else {
+            return Err(HeadlineMissing::NoCompleteReplication);
+        };
         terms.push(json!({
             "element": term.element.as_str(),
             "name": e.name,
@@ -3100,7 +3147,7 @@ pub fn headline(model: &Model, summary: &ExperimentSummary) -> Option<Value> {
             "half_width": t.half_width,
         }));
     }
-    Some(json!({
+    Ok(json!({
         "label": h.label,
         "mean": s.mean,
         "half_width": s.half_width,
@@ -3300,7 +3347,8 @@ pub fn label_prior_run(csv: &str, results: &Value) -> String {
 /// them. Where a result's replications split into two outcomes, the last six columns give the
 /// cut, each group's count and mean, and which group of results that split the same runs it is in
 /// (empty otherwise). A model's headline result comes first, as a row of kind and metric
-/// `headline` with its label as the name and no element.
+/// `headline` with its label as the name and no element; one that could not be worked out has
+/// no numbers, and metric `headline:<why>` with the reason its `missing` gives.
 pub fn results_csv(results: &Value) -> String {
     let text = |v: &Value| csv_field(&text_cell(v.as_str().unwrap_or("")));
     let mut out = String::from(
@@ -3308,7 +3356,13 @@ pub fn results_csv(results: &Value) -> String {
          split_cut,split_low_n,split_low_mean,split_high_n,split_high_mean,split_group\n",
     );
     let h = &results["headline"];
-    if h.is_object() {
+    if let Some(missing) = h["missing"].as_str() {
+        out.push_str(&format!(
+            ",{},headline,{},,,,,,,,,,\n",
+            text(&h["label"]),
+            csv_field(&format!("headline:{missing}")),
+        ));
+    } else if h.is_object() {
         out.push_str(&format!(
             ",{},headline,headline,{},{},{},{},,,,,,\n",
             text(&h["label"]),
@@ -3737,8 +3791,10 @@ mod tests {
 
     #[test]
     fn the_headline_and_its_terms_use_the_same_replications() {
-        // A has a value in both replications, B only in the first: the headline is the sum in
-        // that one alone (1 + 2), and each term is summarised over it too, so they add up.
+        // A has a value in every replication, B only in the first and third, and in the third
+        // B's is not finite; in the fourth both are, but their sum is not. The headline is the
+        // sum in the first alone (1 + 2), and each term is summarised over it too, so they add
+        // up.
         let term = |id: &str, values: Vec<Option<f64>>| {
             let known: Vec<f64> = values.iter().flatten().copied().collect();
             stochcraft_blocks::ElementSummary {
@@ -3755,10 +3811,10 @@ mod tests {
             }
         };
         let s = ExperimentSummary {
-            replications: 2,
+            replications: 4,
             elements: vec![
-                term("a", vec![Some(1.0), Some(99.0)]),
-                term("b", vec![Some(2.0), None]),
+                term("a", vec![Some(1.0), Some(99.0), Some(5.0), Some(f64::MAX)]),
+                term("b", vec![Some(2.0), None, Some(f64::NAN), Some(f64::MAX)]),
             ],
             stopped: None,
             stop_times: vec![],
@@ -3779,6 +3835,29 @@ mod tests {
         assert_eq!((&h["mean"], &h["n"]), (&json!(3.0), &json!(1)));
         assert_eq!(h["terms"][0]["mean"], json!(1.0));
         assert_eq!(h["terms"][1]["mean"], json!(2.0));
+        assert!(h.get("missing").is_none(), "{h}");
+
+        // With no replication complete, it says so and has no numbers, never a partial sum.
+        let mut none = s.clone();
+        none.elements[1] = term("b", vec![None, None, Some(f64::INFINITY), None]);
+        let h = headline(&model, &none).unwrap_or(Value::Null);
+        assert_eq!(h["missing"], json!("no_complete_replication"), "{h}");
+        assert_eq!(h["label"], json!("Both"));
+        assert!(h.get("mean").is_none() && h.get("terms").is_none(), "{h}");
+
+        // A term whose block is not in the run: which one, and no numbers.
+        let mut gone = s.clone();
+        gone.elements.truncate(1);
+        let h = headline(&model, &gone).unwrap_or(Value::Null);
+        assert_eq!(h["missing"], json!("no_result"), "{h}");
+        assert_eq!(
+            h["term"],
+            json!({ "element": "b", "metric": "mean_contents" })
+        );
+        assert!(h.get("mean").is_none(), "{h}");
+
+        // Without a headline, none.
+        assert!(headline(&Model::default(), &s).is_none());
     }
 
     #[test]
@@ -3804,6 +3883,15 @@ mod tests {
             lines
                 .get(2)
                 .is_some_and(|l| l.starts_with("a,A,delay,mean_contents,196.0")),
+            "{csv}"
+        );
+        // One that could not be worked out: its reason, and no numbers.
+        let mut missing = r.clone();
+        missing["headline"] = json!({ "label": "Waiting", "missing": "no_complete_replication" });
+        let csv = results_csv(&missing);
+        assert_eq!(
+            csv.lines().nth(1),
+            Some(",Waiting,headline,headline:no_complete_replication,,,,,,,,,,"),
             "{csv}"
         );
         // Without a headline, no such row.

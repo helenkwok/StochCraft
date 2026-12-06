@@ -1185,10 +1185,27 @@ const LIMITS_BLOCKED: f64 = 0.05;
 /// The model's headline result (the engine's `headline`) as a finding, with the block of its
 /// first term: its label, its mean with its 95% interval, and, where it adds up more than one
 /// result, each of them, as "Patients still in hospital: 198 ± 5 (Waiting for a nursing home
-/// 196 + Waiting for care at home 2.1)". `None` without one.
+/// 196 + Waiting for care at home 2.1)". Where fewer runs gave it than the run has, it says how
+/// many ("198 ± 5, n = 9 of 10"). Where it could not be worked out (the engine's `missing`), it
+/// says why, with no number. `None` without one.
 fn headline(results: &Value, time: &str) -> Option<(String, String)> {
     let h = &results["headline"];
     let label = h["label"].as_str()?;
+    if let Some(missing) = h["missing"].as_str() {
+        let text = if missing == "no_result" {
+            tf(
+                "{label}: cannot be worked out, since a result it adds up is missing from this run",
+                &[("label", label)],
+            )
+        } else {
+            tf(
+                "{label}: cannot be worked out, since no run has a value for every result it adds up",
+                &[("label", label)],
+            )
+        };
+        let block = h["term"]["element"].as_str().unwrap_or("").to_owned();
+        return Some((text, block));
+    }
     let mean = h["mean"].as_f64()?;
     let terms = h["terms"].as_array()?;
     let first = terms.first()?;
@@ -1206,6 +1223,11 @@ fn headline(results: &Value, time: &str) -> Option<(String, String)> {
         "" => value,
         "%" => format!("{value}%"),
         u => format!("{value} {u}"),
+    };
+    // How many runs gave it, where fewer than the run has.
+    let value = match n_of(results, h) {
+        n if n.is_empty() => value,
+        n => format!("{value}, {n}"),
     };
     let block = first["element"].as_str().unwrap_or("").to_owned();
     if terms.len() == 1 {
@@ -1426,7 +1448,8 @@ pub fn findings(ui: &mut egui::Ui, results: &Value) {
     for (text, block) in answers {
         ui.horizontal_wrapped(|ui| {
             ui.label(text);
-            if ui.link(t("See the numbers")).clicked() {
+            // A headline that could not be worked out may have no block to show.
+            if !block.is_empty() && ui.link(t("See the numbers")).clicked() {
                 ui.ctx()
                     .data_mut(|d| d.insert_temp(scroll_target(), block.clone()));
             }
@@ -1592,6 +1615,31 @@ mod tests {
                 "a"
             )),
             "{answers:?}"
+        );
+        // Where fewer runs gave it than the run has, it says how many.
+        let mut fewer = results.clone();
+        fewer["replications"] = serde_json::json!(25);
+        assert_eq!(
+            super::answers(&fewer)
+                .first()
+                .map(|(text, _)| text.as_str()),
+            Some(
+                "Patients still in hospital: 198 ± 5, n = 20 of 25 (Waiting A 196 + Waiting B 2.1)"
+            ),
+        );
+        // Where it could not be worked out, it says why, with no number.
+        let mut missing = results.clone();
+        missing["headline"] = serde_json::json!({
+            "label": "Patients still in hospital",
+            "missing": "no_complete_replication",
+        });
+        assert_eq!(
+            super::answers(&missing)
+                .first()
+                .map(|(text, _)| text.as_str()),
+            Some(
+                "Patients still in hospital: cannot be worked out, since no run has a value for every result it adds up"
+            ),
         );
         // Without one, nothing is said of it.
         let mut none = results.clone();
