@@ -1596,6 +1596,10 @@ connection	Flow	Flyt
 	How often is one machine down, and how much work does that cost?	Hvor ofte står én maskin stille, og hvor mye arbeid koster det?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Går 90 timer, står stille 4.5: maskinen arbeider 95.2 % av tiden, og en feil inntreffer hver 94.5. time. Halveres reparasjonstiden, stiger det til 97.6 %.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} står stille {down} av tiden (oppetid {up}); ingenting venter på den.
+	Study room seats	Plasser i en lesesal
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Studenter som finner alle plassene opptatt, går igjen; ankomster og opphold kommer fra ekte tellinger i en universitetslesesal over 44 arbeidsdager (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Hvor mange plasser trenger en lesesal?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Plassene avviser studenter i stedet for å sette dem i kø, og bare gjennomsnittlig oppholdstid betyr noe. Ut fra gjennomsnittsdagen avviser 20 plasser under 3 %; de virkelige rolige og travle dagene gjør det til omtrent 1 av 10, og 28 plasser får det under 1 %.
 	Choose a warm-up	Velg en oppvarming
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welchs plott: gjennomsnittet av kjøringene på hvert registrerte tidspunkt, glattet med et glidende gjennomsnitt. Angi oppvarmingen der kurven flater ut; MSER-5s kutt er bare et utgangspunkt.
 	Number inside	Antall inne

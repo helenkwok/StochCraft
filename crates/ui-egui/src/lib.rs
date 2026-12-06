@@ -634,6 +634,26 @@ pub const EXAMPLES: &[Example] = &[
             featured: false,
         },
     },
+    Example {
+        title: "Study room seats",
+        about: "Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).",
+        file: "study-room.bpmn",
+        bytes: include_bytes!("../../../tests/models/study-room.bpmn"),
+        card: start::Card {
+            question: "How many seats does a study room need?",
+            industry: start::Industry::PublicServices,
+            topics: &[start::Topic::Staffing],
+            teaches: "Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.",
+            minutes: 3,
+            proof: Some(start::Proof::Theory),
+            flow: &[
+                start::Glyph::Arrivals,
+                start::Glyph::Resource,
+                start::Glyph::Departures,
+            ],
+            featured: false,
+        },
+    },
 ];
 
 /// A built-in example model.

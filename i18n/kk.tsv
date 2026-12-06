@@ -1596,6 +1596,10 @@ connection	Flow	Ағын
 	How often is one machine down, and how much work does that cost?	Бір станок қаншалықты жиі тоқтап қалады және бұл қанша жұмысқа тұрады?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	90 сағат жұмыс істейді, 4.5 сағат тұрады: станок уақыттың 95.2%-ында жұмыс істейді, ал бұзылу әр 94.5 сағат сайын болады. Жөндеу уақытын екі есе қысқарту оны 97.6%-ға жеткізеді.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} уақыттың {down} бөлігінде тұрады (дайындық {up}); оны ешнәрсе күтпейді.
+	Study room seats	Оқу залының орындары
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Барлық орынның бос емес екенін көрген студенттер кетіп қалады; келулер мен болу ұзақтығы университеттің оқу залында 44 жұмыс күні бойы жүргізілген нақты санақтан алынған (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Оқу залына қанша орын керек?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Орындар студенттерді кезекке қоймай, қабылдамайды және тек орташа болу ұзақтығы маңызды. Орташа күн бойынша 20 орын 3%-дан азын қабылдамайды; нақты тыныш және қарбалас күндер мұны шамамен 10-нан 1-ге жеткізеді, ал 28 орын оны 1%-дан төмен түсіреді.
 	Choose a warm-up	Қыздыру кезеңін таңдау
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Уэлч графигі: әр жазылған уақыттағы іске қосулардың орташасы, жылжымалы орташамен тегістелген. Қыздыру кезеңін қисық теңесетін жерге орнатыңыз; MSER-5 кесуі тек бастапқы нүкте.
 	Number inside	Ішіндегі саны

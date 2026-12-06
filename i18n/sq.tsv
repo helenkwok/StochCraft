@@ -1596,6 +1596,10 @@ connection	Flow	Rrjedhë
 	How often is one machine down, and how much work does that cost?	Sa shpesh ndalet një makinë dhe sa punë kushton kjo?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Punon 90 orë, ndalet 4.5: makina punon 95.2% të kohës dhe një prishje ndodh çdo 94.5 orë. Përgjysmimi i kohës së riparimit e ngre në 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} është i ndalur {down} të kohës (disponueshmëria {up}); asgjë nuk e pret.
+	Study room seats	Vendet në një sallë studimi
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Studentët që i gjejnë të gjitha vendet të zëna largohen; ardhjet dhe qëndrimet vijnë nga numërime të vërteta në një sallë studimi universitare gjatë 44 ditëve pune (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Sa vende i duhen një salle studimi?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Vendet i refuzojnë studentët në vend që t'i vënë në radhë, dhe ka rëndësi vetëm qëndrimi mesatar. Sipas ditës mesatare, 20 vende refuzojnë më pak se 3%; ditët e vërteta të qeta dhe të ngarkuara e çojnë në rreth 1 në 10, dhe 28 vende e ulin nën 1%.
 	Choose a warm-up	Zgjidhni ngrohjen
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Grafiku i Welch-it: mesatarja e ekzekutimeve në çdo kohë të regjistruar, e zbutur me një mesatare lëvizëse. Caktoni ngrohjen aty ku kurba niveluhet; prerja e MSER-5 është vetëm një pikënisje.
 	Number inside	Numri brenda
