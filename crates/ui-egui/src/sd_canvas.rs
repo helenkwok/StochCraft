@@ -1052,6 +1052,56 @@ impl App {
         let mut focused: Option<usize> = None;
         let mut started: Option<(usize, Pos2)> = None;
         let mut dragging = Vec2::ZERO;
+        // Whether a flow's pipe runs across (rather than up and down) where its valve is.
+        let across = |v: &Var, c: Pos2| {
+            v.pipe
+                .windows(2)
+                .map(|w| {
+                    let (a, b) = (view.pos(w[0].0, w[0].1), view.pos(w[1].0, w[1].1));
+                    (
+                        distance_to_segment(c, a, b),
+                        (b.y - a.y).abs() <= (b.x - a.x).abs(),
+                    )
+                })
+                .min_by(|a, b| a.0.total_cmp(&b.0))
+                .is_none_or(|(_, h)| h)
+        };
+        // The names' backgrounds, in the diagram's own colour so links passing under a name do
+        // not hide it: painted before any shape, so a name never covers another shape or the
+        // keyboard's ring. A name goes under its shape, or beside a valve on a pipe that runs up
+        // and down, so it does not cut the pipe.
+        let mut names: Vec<Option<(std::sync::Arc<egui::Galley>, Pos2)>> =
+            vars.iter().map(|_| None).collect();
+        for &i in &order {
+            let v = &vars[i];
+            if !v.placed {
+                continue;
+            }
+            let c = centre(v);
+            let s = size(v);
+            let g = painter.layout(
+                v.name.clone(),
+                font.clone(),
+                p.text,
+                (110.0 * view.zoom).max(40.0),
+            );
+            let gap = 4.0 * view.zoom;
+            let pos = match v.kind {
+                Kind::Flow if !across(v, c) => {
+                    Pos2::new(c.x + s.x / 2.0 + gap, c.y - g.size().y / 2.0)
+                }
+                Kind::Flow => Pos2::new(c.x - g.size().x / 2.0, c.y + 12.0 * view.zoom),
+                _ => Pos2::new(c.x - g.size().x / 2.0, c.y + s.y / 2.0 + gap),
+            };
+            painter.rect_filled(
+                Rect::from_min_size(pos, g.size()).expand(1.0),
+                2.0,
+                p.canvas,
+            );
+            if let Some(slot) = names.get_mut(i) {
+                *slot = Some((g, pos));
+            }
+        }
         for &i in &order {
             let v = &vars[i];
             if !v.placed {
@@ -1068,11 +1118,6 @@ impl App {
                 p.raised
             };
             let body = Rect::from_center_size(c, s);
-            // Where the name goes: under the shape.
-            let name_at = match v.kind {
-                Kind::Flow => c.y + 12.0 * view.zoom,
-                _ => body.bottom() + 4.0 * view.zoom,
-            };
             match v.kind {
                 Kind::Stock => {
                     painter.rect_filled(body, 2.0, fill);
@@ -1083,20 +1128,8 @@ impl App {
                 }
                 Kind::Flow => {
                     // A bow-tie across the pipe: two triangles meeting at the valve's centre.
-                    let horizontal = v
-                        .pipe
-                        .windows(2)
-                        .map(|w| {
-                            let (a, b) = (view.pos(w[0].0, w[0].1), view.pos(w[1].0, w[1].1));
-                            (
-                                distance_to_segment(c, a, b),
-                                (b.y - a.y).abs() <= (b.x - a.x).abs(),
-                            )
-                        })
-                        .min_by(|a, b| a.0.total_cmp(&b.0))
-                        .is_none_or(|(_, h)| h);
                     let r = s.x / 2.0 * 0.8;
-                    let tris = if horizontal {
+                    let tris = if across(v, c) {
                         [
                             vec![c + Vec2::new(-r, -r), c + Vec2::new(-r, r), c],
                             vec![c + Vec2::new(r, -r), c + Vec2::new(r, r), c],
@@ -1112,20 +1145,9 @@ impl App {
                     }
                 }
             }
-            let g = painter.layout(
-                v.name.clone(),
-                font.clone(),
-                p.text,
-                (110.0 * view.zoom).max(40.0),
-            );
-            // On the diagram's own colour, so links passing under a name do not hide it.
-            let name_pos = Pos2::new(c.x - g.size().x / 2.0, name_at);
-            painter.rect_filled(
-                Rect::from_min_size(name_pos, g.size()).expand(1.0),
-                2.0,
-                p.canvas,
-            );
-            painter.galley(name_pos, g, p.text);
+            if let Some(Some((g, pos))) = names.get(i) {
+                painter.galley(*pos, g.clone(), p.text);
+            }
 
             // Only the part inside the diagram takes the pointer, and at least a finger's width.
             let hit = Rect::from_center_size(c, s.max(Vec2::splat(16.0))).intersect(rect);

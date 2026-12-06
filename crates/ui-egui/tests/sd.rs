@@ -886,6 +886,42 @@ fn the_stop_condition_is_edited_on_the_model_tab_and_explained_in_the_results() 
         stop_when(&mut h),
         json!({ "variable": "u10", "above": 1000.0 })
     );
+
+    // Escape gives up a changed draft instead of committing it.
+    h.get_by_role_and_label(Role::TextInput, "Stop when")
+        .click();
+    settle(&mut h);
+    h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A);
+    h.get_by_role_and_label(Role::TextInput, "Stop when")
+        .type_text("u10 > 7");
+    settle(&mut h);
+    h.key_press(egui::Key::Escape);
+    settle(&mut h);
+    assert_eq!(
+        stop_when(&mut h),
+        json!({ "variable": "u10", "above": 1000.0 })
+    );
+    let field = h.get_by_role_and_label(Role::TextInput, "Stop when");
+    assert_eq!(
+        field.accesskit_node().value().as_deref(),
+        Some("u10 > 1000")
+    );
+
+    // A refused draft and its message go when the model changes under them, as by an undo.
+    type_into(&mut h, Role::TextInput, "Stop when", "u10 >= 5");
+    h.get_by_label_contains("Write the condition as a variable, > or <, and a number");
+    h.state_mut().execute("undo", json!({})).expect("undo");
+    settle(&mut h);
+    assert_eq!(
+        h.query_all_by_label_contains("Write the condition as a variable")
+            .count(),
+        0
+    );
+    let field = h.get_by_role_and_label(Role::TextInput, "Stop when");
+    assert_eq!(
+        field.accesskit_node().value().as_deref(),
+        Some("u10 > 10000")
+    );
 }
 
 /// u' = u^2 from 20, past its blow-up at 0.05: at a step of 0.001 it overflows after 0.051.

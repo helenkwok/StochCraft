@@ -1157,9 +1157,20 @@ impl App {
             ))
             .wrap(),
         );
+        // A draft (and its refusal) typed against another revision of the model, as after an
+        // undo, is given up: the field shows the model's condition again.
+        if self
+            .sd
+            .stop_draft
+            .as_ref()
+            .is_some_and(|(r, _)| *r != revision)
+        {
+            self.sd.stop_draft = None;
+            self.sd.stop_refused = None;
+        }
         let mut text = match &self.sd.stop_draft {
-            Some((r, s)) if *r == revision => s.clone(),
-            _ => current.to_owned(),
+            Some((_, s)) => s.clone(),
+            None => current.to_owned(),
         };
         let r = ui.add(
             egui::TextEdit::singleline(&mut text)
@@ -1170,7 +1181,9 @@ impl App {
         crate::form::field_outline(ui, &r);
         r.widget_info(|| egui::WidgetInfo::labeled(egui::Role::TextInput, true, label));
         let mut out = None;
-        if r.has_focus() && ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+        // Escape can take the focus away before the field is drawn, so it shows as the focus
+        // lost: either way it gives the draft up rather than committing it.
+        if (r.has_focus() || r.lost_focus()) && ui.input(|i| i.key_pressed(egui::Key::Escape)) {
             self.sd.stop_draft = None;
             self.sd.stop_refused = None;
             r.surrender_focus();
