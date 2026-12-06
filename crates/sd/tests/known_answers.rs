@@ -1228,6 +1228,60 @@ fn a_stop_condition_is_kept_through_a_write_and_a_read() {
 }
 
 #[test]
+fn a_stop_condition_is_read_by_its_namespace_not_its_prefix() {
+    let w = StopWhen {
+        variable: "u".to_owned(),
+        above: true,
+        value: 1000.0,
+    };
+    let text = write_xmile(&blow_up(2.5e-5, Some(w.clone())));
+    let ours = "<stochcraft:stop_when variable=\"u\" above=\"1000\"/>";
+    assert!(text.contains(ours), "{text}");
+    // Another prefix bound to StochCraft's namespace is read the same.
+    let renamed = text
+        .replace("xmlns:stochcraft=", "xmlns:sc=")
+        .replace("stochcraft:", "sc:");
+    let back = read_xmile(&renamed).unwrap();
+    assert_eq!(back.model.specs.stop_when, Some(w));
+    assert!(back.notes.is_empty(), "{:?}", back.notes);
+    // The same local name in another tool's namespace is that tool's: not read, and said so.
+    let foreign = text.replace(
+        ours,
+        "<other:stop_when xmlns:other=\"urn:other\" mode=\"manual\"/>",
+    );
+    let back = read_xmile(&foreign).unwrap();
+    assert_eq!(back.model.specs.stop_when, None);
+    assert!(
+        back.notes.iter().any(|n| n.contains("<other:stop_when>")),
+        "{:?}",
+        back.notes
+    );
+}
+
+#[test]
+fn a_crossing_between_values_near_the_largest_number_does_not_overflow() {
+    // `a` goes from -1e308 to 1e308 in one step: both finite, but their difference is not. The
+    // straight line between them meets 0 half way.
+    let mut m = model(
+        1.0,
+        1.0,
+        Method::Euler,
+        vec![
+            Variable::stock("s", "0", &[], &[]),
+            Variable::aux("a", "1e308 * (2 * TIME - 1)"),
+        ],
+    );
+    m.specs.stop_when = Some(StopWhen {
+        variable: "a".to_owned(),
+        above: true,
+        value: 0.0,
+    });
+    let s = once(&m).stopped.unwrap();
+    assert_eq!(s.reason, StopReason::Condition);
+    assert_eq!((s.time, s.crossing), (1.0, Some(0.5)));
+}
+
+#[test]
 fn a_stop_condition_follows_a_rename_and_holds_back_a_removal() {
     let w = StopWhen {
         variable: "growth".to_owned(),
@@ -1283,6 +1337,25 @@ fn runs_in_replications_that_end_early_are_shown_to_the_last_time_all_reached() 
     assert!(
         r.warnings.iter().any(|w| w.contains("20 of 20 runs ended")),
         "{:?}",
+        r.warnings
+    );
+    // In hours asked for in minutes, the warning gives the end in minutes, as the results do.
+    m.specs.time_units = "Hours".to_owned();
+    let r = go(
+        &m,
+        &RunOptions {
+            replications: Some(20),
+            seed: 3,
+            time_unit: Some("Minutes".to_owned()),
+            ..RunOptions::default()
+        },
+    );
+    let minutes = r.times.last().copied().unwrap();
+    assert!((minutes - 60.0 * end).abs() < 1e-9, "{minutes}");
+    let said = format!("the results end at {minutes} {},", r.time_unit);
+    assert!(
+        r.warnings.iter().any(|w| w.contains(&said)),
+        "{said} in {:?}",
         r.warnings
     );
 }

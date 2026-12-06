@@ -327,12 +327,17 @@ fn read_specs(s: &Element, notes: &mut Notes) -> Result<SimSpecs, SdError> {
         };
     }
     for c in s.elements() {
+        // StochCraft's own extensions, by the namespace the file binds their prefix to (any
+        // prefix will do); an element of the same name in another namespace is another tool's.
+        let ours = c.ns.as_deref() == Some(EXTENSION_NAMESPACE);
         match (&c.prefix, c.name.as_str()) {
             (None, "start" | "stop" | "dt") => {}
             (None, "pause") => notes.add("the <pause> setting is not kept".to_owned()),
             (None, "run") => notes.add("the <run> setting is not kept".to_owned()),
-            (Some(_), "save_step") => specs.save_step = Some(number(&c.text(), "<save_step>")?),
-            (Some(_), "stop_when") => specs.stop_when = Some(read_stop_when(c)?),
+            (Some(_), "save_step") if ours => {
+                specs.save_step = Some(number(&c.text(), "<save_step>")?);
+            }
+            (Some(_), "stop_when") if ours => specs.stop_when = Some(read_stop_when(c)?),
             (Some(p), n) => notes.add(format!("the extension element <{p}:{n}> is not kept")),
             (None, n) => {
                 return Err(unsupported(format!(

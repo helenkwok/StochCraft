@@ -354,7 +354,10 @@ the first step where it holds; a stock or flow that stops being a finite number 
 last step where all were. Either way the results' `stopped` gives the reason (`condition` or
 `not_finite`), the time the results end at, the crossing interpolated between the last two
 steps (for a condition), the variables that were not finite and when (for `not_finite`), and a
-`message`. `run` refuses such a model and names `sd.run`. `sd.new` starts an empty model
+`message`. With replications, `stopped` is the run that ended first (its `time` and `crossing`)
+and `runs` how many ended early, while the shared results end at the last saved time every run
+reached: the last entry of `times` can be earlier than `stopped.time` when that run stopped
+between saving intervals. `run` refuses such a model and names `sd.run`. `sd.new` starts an empty model
 (name, start, stop, `dt`, method, time unit) and `sd.variable.add`, `sd.variable.set` (with
 `rename`), `sd.variable.remove`, `sd.specs.set` and `sd.layout.set` edit the open one. An edit is
 compiled before it is kept: a bad equation, a name that is not there or an algebraic loop is

@@ -942,7 +942,11 @@ fn simulate(
                 .and_then(|(bt, row, _)| row.get(*i).map(|bv| (*bt, *bv)))
             {
                 Some((bt, bv)) if v != bv => {
-                    let at = bt + (t - bt) * (w.value - bv) / (v - bv);
+                    // Each divided by the largest size first, so the differences cannot
+                    // overflow (-1e308 to 1e308 is not an infinite step).
+                    let s = v.abs().max(bv.abs()).max(w.value.abs());
+                    let fraction = (w.value / s - bv / s) / (v / s - bv / s);
+                    let at = bt + (t - bt) * fraction;
                     if at.is_finite() { at.clamp(bt, t) } else { t }
                 }
                 _ => t,
@@ -1274,16 +1278,7 @@ impl SdJob {
                 runs: early.len() as u64,
                 ..(*s).clone()
             });
-        if self.runs.len() > 1
-            && !early.is_empty()
-            && let Some(end) = times.last()
-        {
-            warnings.insert(format!(
-                "{} of {} runs ended before the stop time: the results end at {end}, the last saved time every run reached",
-                early.len(),
-                self.runs.len()
-            ));
-        }
+        let ended_early = (early.len(), self.runs.len());
 
         // The halved-step check, on the mean paths of the stocks.
         let mut dt_check = None;
@@ -1348,6 +1343,21 @@ impl SdJob {
                 check.dt *= factor;
                 check.half_dt *= factor;
             }
+        }
+        // Said after the times are converted, so the end is in the unit the results are in.
+        let (early_runs, all_runs) = ended_early;
+        if all_runs > 1
+            && early_runs > 0
+            && let Some(end) = times.last()
+        {
+            let end = if unit.is_empty() {
+                format!("{end}")
+            } else {
+                format!("{end} {unit}")
+            };
+            warnings.insert(format!(
+                "{early_runs} of {all_runs} runs ended before the stop time: the results end at {end}, the last saved time every run reached"
+            ));
         }
         Ok(SdResults {
             name: p.name.clone(),
