@@ -1420,6 +1420,9 @@ unit	yr	वर्ष
 	Can't tell yet: more runs would decide	अभी बताया नहीं जा सकता: और रन से निर्णय हो जाता
 	No result	कोई परिणाम नहीं
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	ऐसे ब्लॉक के लिए प्रेक्षित डेटा दिया गया है जो मौजूद नहीं है, इसलिए जाँचने के लिए कोई परिणाम नहीं है। इसे हटाएँ, या कोई मौजूदा ब्लॉक चुनें।
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	मुख्य परिणाम {block} का {result} जोड़ता है, पर यह ब्लॉक मौजूद नहीं है। इसे मुख्य परिणाम से हटाएँ, या कोई मौजूदा ब्लॉक चुनें।
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	मुख्य परिणाम {block} का {result} जोड़ता है, जो StochCraft का दिया कोई परिणाम नहीं है। रन में दिखने वाले परिणामों में से कोई एक चुनें।
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	मुख्य परिणाम {block} का {result} और {other} का {result2} जोड़ता है, जो अलग-अलग तरह की संख्याएँ हैं, जैसे एक हिस्सा और एक गिनती। केवल एक ही तरह के परिणाम जोड़ें।
 	The estimated chance that {output} is more than {value} is {percent}.	{output} के {value} से अधिक होने की अनुमानित संभावना {percent} है।
 	The estimated chance that {output} is less than {value} is {percent}.	{output} के {value} से कम होने की अनुमानित संभावना {percent} है।
 	Their interval has no width, which no estimate has, so the plain result stands.	उनके अंतराल की कोई चौड़ाई नहीं है, जो किसी अनुमान की नहीं होती, इसलिए सामान्य परिणाम ही रहता है।

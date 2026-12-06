@@ -1420,6 +1420,9 @@ unit	yr	år
 	Can't tell yet: more runs would decide	Kan endnu ikke afgøres: flere kørsler ville afgøre det
 	No result	Intet resultat
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Der er angivet observerede data for en blok, som ikke findes, så der er intet resultat at kontrollere dem mod. Fjern dem, eller vælg en blok, der findes.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Hovedresultatet lægger {result} for {block} sammen, men den blok findes ikke. Fjern det fra hovedresultatet, eller vælg en blok, der findes.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Hovedresultatet lægger {result} for {block} sammen, hvilket ikke er et resultat, StochCraft giver. Vælg et af de resultater, kørslen viser.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Hovedresultatet lægger {result} for {block} og {result2} for {other} sammen, som er forskellige slags tal, fx en andel og et antal. Læg kun resultater af én slags sammen.
 	The estimated chance that {output} is more than {value} is {percent}.	Den anslåede sandsynlighed for, at {output} er over {value}, er {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Den anslåede sandsynlighed for, at {output} er under {value}, er {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Deres interval har ingen bredde, hvilket intet estimat har, så det almindelige resultat står ved magt.

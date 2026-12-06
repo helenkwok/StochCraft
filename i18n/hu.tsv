@@ -1420,6 +1420,9 @@ unit	yr	év
 	Can't tell yet: more runs would decide	Még nem eldönthető: több futás eldöntené
 	No result	Nincs eredmény
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Megfigyelt adatok vannak megadva egy nem létező blokkhoz, ezért nincs eredmény, amellyel összevethetők lennének. Távolítsa el őket, vagy válasszon egy létező blokkot.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	A fő eredmény összeadja a(z) {block} {result} eredményét, de ez a blokk nem létezik. Távolítsa el a fő eredményből, vagy válasszon egy létező blokkot.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	A fő eredmény összeadja a(z) {block} {result} eredményét, ami nem olyan eredmény, amelyet a StochCraft ad. Válasszon a futás által mutatott eredmények közül.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	A fő eredmény összeadja a(z) {block} {result} és a(z) {other} {result2} eredményét, amelyek különböző fajta számok, például egy arány és egy darabszám. Csak egyféle eredményeket adjon össze.
 	The estimated chance that {output} is more than {value} is {percent}.	Annak becsült valószínűsége, hogy {output} nagyobb, mint {value}: {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Annak becsült valószínűsége, hogy {output} kisebb, mint {value}: {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Az intervallumuknak nincs szélessége, ami egyetlen becslésnek sincs, ezért az egyszerű eredmény marad.

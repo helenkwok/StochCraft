@@ -1420,6 +1420,9 @@ unit	yr	年
 	Can't tell yet: more runs would decide	暂时无法判断：更多次运行才能判断
 	No result	无结果
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	为一个不存在的区块给出了观测数据，因此没有可核对的结果。请移除它，或选择一个存在的区块。
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	主要结果相加了 {block} 的 {result}，但该区块不存在。请将其从主要结果中移除，或选择一个存在的区块。
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	主要结果相加了 {block} 的 {result}，这不是 StochCraft 给出的结果。请选择运行所显示的结果之一。
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	主要结果相加了 {block} 的 {result} 和 {other} 的 {result2}，它们是不同种类的数，例如比例和计数。请只相加同一种类的结果。
 	The estimated chance that {output} is more than {value} is {percent}.	{output} 大于 {value} 的估计概率为 {percent}。
 	The estimated chance that {output} is less than {value} is {percent}.	{output} 小于 {value} 的估计概率为 {percent}。
 	Their interval has no width, which no estimate has, so the plain result stands.	它们的区间没有宽度，而任何估计都不会如此，因此保留普通结果。

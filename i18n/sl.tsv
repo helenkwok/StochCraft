@@ -1420,6 +1420,9 @@ unit	yr	l.
 	Can't tell yet: more runs would decide	Še ni mogoče reči: več zagonov bi odločilo
 	No result	Ni rezultata
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Opazovani podatki so podani za blok, ki ne obstaja, zato ni rezultata, s katerim bi jih preverili. Odstranite jih ali izberite blok, ki obstaja.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Glavni rezultat sešteva {result} bloka {block}, ki ne obstaja. Odstranite ga iz glavnega rezultata ali izberite blok, ki obstaja.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Glavni rezultat sešteva {result} bloka {block}, kar ni rezultat, ki ga StochCraft poroča. Izberite enega od rezultatov, ki jih prikazuje zagon.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Glavni rezultat sešteva {result} bloka {block} in {result2} bloka {other}, ki sta različni vrsti števil, na primer delež in število. Seštevajte le rezultate ene vrste.
 	The estimated chance that {output} is more than {value} is {percent}.	Ocenjena verjetnost, da je {output} večji od {value}, je {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Ocenjena verjetnost, da je {output} manjši od {value}, je {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Njihov interval nima širine, česar nobena ocena nima, zato ostane navadni rezultat.

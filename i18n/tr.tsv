@@ -1420,6 +1420,9 @@ unit	yr	yıl
 	Can't tell yet: more runs would decide	Henüz söylenemez: daha fazla çalıştırma karar verdirirdi
 	No result	Sonuç yok
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Var olmayan bir blok için gözlenen veriler verilmiş, bu yüzden onları denetleyecek bir sonuç yok. Kaldırın ya da var olan bir blok seçin.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Ana sonuç {block} bloğunun {result} sonucunu topluyor, ancak bu blok yok. Onu ana sonuçtan kaldırın ya da var olan bir blok seçin.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Ana sonuç {block} bloğunun {result} sonucunu topluyor, bu StochCraft'ın verdiği bir sonuç değil. Çalıştırmanın gösterdiği sonuçlardan birini seçin.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Ana sonuç {block} bloğunun {result} ve {other} bloğunun {result2} sonuçlarını topluyor; bunlar pay ve sayı gibi farklı türde sayılar. Yalnızca tek türden sonuçları toplayın.
 	The estimated chance that {output} is more than {value} is {percent}.	{output} değerinin {value} değerinden büyük olma olasılığı tahminen {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	{output} değerinin {value} değerinden küçük olma olasılığı tahminen {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Aralıklarının genişliği yok, bu hiçbir tahminde olmaz, bu yüzden sade sonuç geçerli kalır.

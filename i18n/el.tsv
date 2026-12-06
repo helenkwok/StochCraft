@@ -1420,6 +1420,9 @@ unit	yr	έτ
 	Can't tell yet: more runs would decide	Δεν μπορεί να κριθεί ακόμη: περισσότερες εκτελέσεις θα έκριναν
 	No result	Κανένα αποτέλεσμα
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Έχουν δοθεί παρατηρούμενα δεδομένα για μπλοκ που δεν υπάρχει, οπότε δεν υπάρχει αποτέλεσμα για να ελεγχθούν. Αφαιρέστε τα ή επιλέξτε μπλοκ που υπάρχει.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Το κύριο αποτέλεσμα αθροίζει {result} του {block}, ενός μπλοκ που δεν υπάρχει. Αφαιρέστε το από το κύριο αποτέλεσμα ή επιλέξτε μπλοκ που υπάρχει.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Το κύριο αποτέλεσμα αθροίζει {result} του {block}, που δεν είναι αποτέλεσμα που αναφέρει το StochCraft. Επιλέξτε ένα από τα αποτελέσματα που δείχνει η εκτέλεση.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Το κύριο αποτέλεσμα αθροίζει {result} του {block} και {result2} του {other}, που είναι διαφορετικά είδη αριθμών, π.χ. ένα ποσοστό και ένα πλήθος. Αθροίστε μόνο αποτελέσματα ενός είδους.
 	The estimated chance that {output} is more than {value} is {percent}.	Η εκτιμώμενη πιθανότητα το {output} να είναι μεγαλύτερο από {value} είναι {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Η εκτιμώμενη πιθανότητα το {output} να είναι μικρότερο από {value} είναι {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Το διάστημά τους δεν έχει πλάτος, κάτι που καμία εκτίμηση δεν έχει, οπότε μένει το απλό αποτέλεσμα.

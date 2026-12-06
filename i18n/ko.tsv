@@ -1420,6 +1420,9 @@ unit	yr	년
 	Can't tell yet: more runs would decide	아직 판단할 수 없음: 실행 횟수를 늘리면 판단할 수 있음
 	No result	결과 없음
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	존재하지 않는 블록에 관측 데이터가 지정되어 있어 대조할 결과가 없습니다. 제거하거나 존재하는 블록을 선택하세요.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	주요 결과가 {block}의 {result}을(를) 합산하지만 이 블록은 존재하지 않습니다. 주요 결과에서 제거하거나 존재하는 블록을 선택하세요.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	주요 결과가 {block}의 {result}을(를) 합산하지만 이는 StochCraft가 제공하는 결과가 아닙니다. 실행에 표시되는 결과 중 하나를 선택하세요.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	주요 결과가 {block}의 {result}와(과) {other}의 {result2}을(를) 합산하지만, 이는 비율과 개수처럼 종류가 다른 수입니다. 한 종류의 결과만 합산하세요.
 	The estimated chance that {output} is more than {value} is {percent}.	{output}이(가) {value}보다 클 확률의 추정값은 {percent}입니다.
 	The estimated chance that {output} is less than {value} is {percent}.	{output}이(가) {value}보다 작을 확률의 추정값은 {percent}입니다.
 	Their interval has no width, which no estimate has, so the plain result stands.	구간의 폭이 없는데, 어떤 추정치에도 그런 일은 없으므로 기존 결과를 그대로 씁니다.

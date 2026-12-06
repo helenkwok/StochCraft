@@ -1095,6 +1095,10 @@ fields (`“Service time”`) are named in the messages by their own rows.
   no run has a value for every result) were machine-drafted from the plain meaning of the
   English, with each catalog's own words for run and result; not checked against any other
   source and not reviewed by native speakers; the least certain are lo, th, ta, te, bn, ka and kk.
+  The three messages about a headline's terms (a block that does not exist, a result StochCraft
+  does not report, results of different kinds) were machine-drafted the same way; "headline" is
+  rendered as the language's plain words for "main result", and the block and result names are
+  data, left as they are. Not reviewed by native speakers.
 - The row for "Share turned away" (the share of arrivals a task with a way for those turned away
   sends down it, shown instead of "Share of arrivals lost" there) was machine-drafted from each
   catalog's own "Turned away" and its wording of the other shares ("Share balked"). Not checked

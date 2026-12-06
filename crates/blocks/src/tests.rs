@@ -569,3 +569,82 @@ fn a_mix_whose_shares_overflow_is_refused() {
             .any(|d| matches!(&d.problem, Problem::BadProperty { name, .. } if name == "type"))
     );
 }
+
+/// A headline's metrics: one that is no result is a warning, a term of another kind than the
+/// first an error naming both, and terms of one kind nothing; [`compile`] refuses a headline
+/// that mixes kinds, and a missing block is [`Model::validate`]'s warning.
+#[test]
+fn a_headline_adds_up_known_results_of_one_kind() {
+    let mut m = Builder::new();
+    let src = m.source("arrivals", Dist::exponential_rate(0.75), None);
+    let desk = m.server("desk", 1, Dist::exponential_rate(1.0));
+    let out = m.sink("out");
+    m.connect(src, desk);
+    m.connect(desk, out);
+    let with = |terms: &[(&str, &str)]| {
+        m.build(Experiment {
+            headline: Some(stochcraft_model::Headline {
+                label: "Total".into(),
+                terms: terms
+                    .iter()
+                    .map(|(e, metric)| stochcraft_model::HeadlineTerm {
+                        element: ElementId::unchecked(e),
+                        metric: (*metric).into(),
+                    })
+                    .collect(),
+            }),
+            ..Experiment::default()
+        })
+    };
+    let one_kind = with(&[("desk", "mean_queue_length"), ("desk", "mean_in_service")]);
+    assert!(headline_problems(&one_kind).is_empty());
+    assert!(compile(&one_kind).is_ok());
+
+    let unknown = with(&[("desk", "mean_queue_length"), ("desk", "speed")]);
+    let found = headline_problems(&unknown);
+    assert!(
+        matches!(
+            found.as_slice(),
+            [Diagnostic { severity: Severity::Warning, problem: Problem::HeadlineUnknownMetric { metric }, .. }]
+                if metric == "speed"
+        ),
+        "{found:?}"
+    );
+
+    let mixed = with(&[
+        ("desk", "utilisation"),
+        ("out", "entered"),
+        ("desk", "time_failed"),
+    ]);
+    let found = headline_problems(&mixed);
+    assert!(
+        matches!(
+            found.as_slice(),
+            [Diagnostic {
+                severity: Severity::Error,
+                at: Some(at),
+                problem: Problem::HeadlineMixedUnits { metric, other, other_metric },
+            }] if at.as_str() == "out"
+                && metric == "entered"
+                && other.as_str() == "desk"
+                && other_metric == "utilisation"
+        ),
+        "{found:?}"
+    );
+    assert!(compile(&mixed).is_err_and(|ds| {
+        ds.iter()
+            .any(|d| d.problem.code() == "headline_mixed_units")
+    }));
+
+    let gone = with(&[("desk", "mean_contents"), ("ghost", "mean_contents")]);
+    assert!(headline_problems(&gone).is_empty());
+    assert!(
+        gone.validate()
+            .iter()
+            .any(|d| d.severity == Severity::Warning
+                && d.at.as_ref().is_some_and(|a| a.as_str() == "ghost")
+                && d.problem.code() == "headline_no_block"),
+        "{:?}",
+        gone.validate()
+    );
+}

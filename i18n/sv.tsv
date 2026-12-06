@@ -1420,6 +1420,9 @@ unit	yr	år
 	Can't tell yet: more runs would decide	Går inte att avgöra än: fler körningar skulle avgöra det
 	No result	Inget resultat
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Observerade data har angetts för ett block som inte finns, så det finns inget resultat att kontrollera dem mot. Ta bort dem, eller välj ett block som finns.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Huvudresultatet summerar {result} för {block}, ett block som inte finns. Ta bort det från huvudresultatet, eller välj ett block som finns.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Huvudresultatet summerar {result} för {block}, vilket inte är ett resultat som StochCraft ger. Välj ett av resultaten som körningen visar.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Huvudresultatet summerar {result} för {block} och {result2} för {other}, som är olika slags tal, till exempel en andel och ett antal. Summera bara resultat av ett slag.
 	The estimated chance that {output} is more than {value} is {percent}.	Den uppskattade sannolikheten att {output} är över {value} är {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Den uppskattade sannolikheten att {output} är under {value} är {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Deras intervall har ingen bredd, vilket ingen skattning har, så det vanliga resultatet står kvar.

@@ -1420,6 +1420,9 @@ unit	yr	J.
 	Can't tell yet: more runs would decide	Noch nicht zu entscheiden: mehr Läufe würden entscheiden
 	No result	Kein Ergebnis
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Für einen Block, den es nicht gibt, sind beobachtete Daten angegeben, daher gibt es kein Ergebnis, gegen das sie geprüft werden könnten. Entfernen Sie sie, oder wählen Sie einen vorhandenen Block.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Das Hauptergebnis addiert {result} von {block}, einem Block, den es nicht gibt. Entfernen Sie es aus dem Hauptergebnis, oder wählen Sie einen vorhandenen Block.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Das Hauptergebnis addiert {result} von {block}, das kein Ergebnis ist, das StochCraft ausgibt. Wählen Sie eines der Ergebnisse, die der Lauf zeigt.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Das Hauptergebnis addiert {result} von {block} und {result2} von {other}, die verschiedene Arten von Zahlen sind, etwa ein Anteil und eine Anzahl. Addieren Sie nur Ergebnisse einer Art.
 	The estimated chance that {output} is more than {value} is {percent}.	Die geschätzte Wahrscheinlichkeit, dass {output} über {value} liegt, beträgt {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Die geschätzte Wahrscheinlichkeit, dass {output} unter {value} liegt, beträgt {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Ihr Intervall hat keine Breite, die keine Schätzung hat, daher bleibt das einfache Ergebnis bestehen.

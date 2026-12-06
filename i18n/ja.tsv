@@ -1420,6 +1420,9 @@ unit	yr	年
 	Can't tell yet: more runs would decide	まだ判定できません。実行回数を増やせば判定できます
 	No result	結果なし
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	存在しないブロックに観測データが指定されているため、照合する結果がありません。削除するか、存在するブロックを選んでください。
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	主要結果は {block} の {result} を合計しますが、そのブロックは存在しません。主要結果から削除するか、存在するブロックを選んでください。
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	主要結果は {block} の {result} を合計しますが、これは StochCraft が出力する結果ではありません。実行で表示される結果のいずれかを選んでください。
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	主要結果は {block} の {result} と {other} の {result2} を合計しますが、これらは割合と件数のように種類の異なる数です。同じ種類の結果だけを合計してください。
 	The estimated chance that {output} is more than {value} is {percent}.	{output} が {value} を超える確率の推定値は {percent} です。
 	The estimated chance that {output} is less than {value} is {percent}.	{output} が {value} を下回る確率の推定値は {percent} です。
 	Their interval has no width, which no estimate has, so the plain result stands.	区間の幅がなく、これはどんな推定にもあり得ないため、通常の結果をそのまま使います。

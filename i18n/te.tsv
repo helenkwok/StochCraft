@@ -1420,6 +1420,9 @@ unit	yr	సం.
 	Can't tell yet: more runs would decide	ఇంకా చెప్పలేము: మరిన్ని అమలులు నిర్ణయిస్తాయి
 	No result	ఫలితం లేదు
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	ఉనికిలో లేని బ్లాక్ కోసం పరిశీలించిన డేటా ఇవ్వబడింది, కాబట్టి దాన్ని తనిఖీ చేయడానికి ఫలితం ఏదీ లేదు. దాన్ని తొలగించండి, లేదా ఉన్న ఒక బ్లాక్ ఎంచుకోండి.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	ముఖ్య ఫలితం {block} యొక్క {result}ను కూడుతుంది, కానీ ఆ బ్లాక్ లేదు. దాన్ని ముఖ్య ఫలితం నుండి తొలగించండి, లేదా ఉన్న ఒక బ్లాక్ ఎంచుకోండి.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	ముఖ్య ఫలితం {block} యొక్క {result}ను కూడుతుంది, ఇది StochCraft ఇచ్చే ఫలితం కాదు. అమలు చూపే ఫలితాలలో ఒకదాన్ని ఎంచుకోండి.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	ముఖ్య ఫలితం {block} యొక్క {result}ను, {other} యొక్క {result2}ను కూడుతుంది, ఇవి వాటా, లెక్క వంటి వేర్వేరు రకాల సంఖ్యలు. ఒకే రకం ఫలితాలను మాత్రమే కూడండి.
 	The estimated chance that {output} is more than {value} is {percent}.	{output} {value} కంటే ఎక్కువ ఉండే అంచనా సంభావ్యత {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	{output} {value} కంటే తక్కువ ఉండే అంచనా సంభావ్యత {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	వాటి అంతరానికి వెడల్పు లేదు, ఏ అంచనాకూ ఉండదు, కాబట్టి సాధారణ ఫలితమే ఉంటుంది.

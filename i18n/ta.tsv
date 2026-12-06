@@ -1420,6 +1420,9 @@ unit	yr	ஆண்டு
 	Can't tell yet: more runs would decide	இன்னும் சொல்ல முடியாது: மேலும் இயக்கங்கள் முடிவு செய்யும்
 	No result	முடிவு இல்லை
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	இல்லாத தொகுதிக்கு கவனிக்கப்பட்ட தரவு கொடுக்கப்பட்டுள்ளது, எனவே அதைச் சரிபார்க்க முடிவு எதுவும் இல்லை. அதை அகற்றவும், அல்லது இருக்கும் தொகுதியைத் தேர்ந்தெடுக்கவும்.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	முதன்மை முடிவு {block} இன் {result} ஐக் கூட்டுகிறது, ஆனால் அந்தத் தொகுதி இல்லை. அதை முதன்மை முடிவிலிருந்து அகற்றவும், அல்லது இருக்கும் தொகுதியைத் தேர்ந்தெடுக்கவும்.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	முதன்மை முடிவு {block} இன் {result} ஐக் கூட்டுகிறது, இது StochCraft தரும் முடிவு அல்ல. இயக்கம் காட்டும் முடிவுகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	முதன்மை முடிவு {block} இன் {result} ஐயும் {other} இன் {result2} ஐயும் கூட்டுகிறது, இவை பங்கு, எண்ணிக்கை போன்ற வெவ்வேறு வகை எண்கள். ஒரே வகை முடிவுகளை மட்டும் கூட்டவும்.
 	The estimated chance that {output} is more than {value} is {percent}.	{output} {value}-ஐ விட அதிகமாக இருப்பதற்கான மதிப்பிடப்பட்ட நிகழ்தகவு {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	{output} {value}-ஐ விட குறைவாக இருப்பதற்கான மதிப்பிடப்பட்ட நிகழ்தகவு {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	அவற்றின் இடைவெளிக்கு அகலமே இல்லை, எந்த மதிப்பீட்டுக்கும் அப்படி இருக்காது, எனவே சாதாரண முடிவே நிலைக்கிறது.

@@ -1420,6 +1420,9 @@ unit	yr	р.
 	Can't tell yet: more runs would decide	Поки що не можна сказати: більше запусків дало б відповідь
 	No result	Немає результату
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Спостережені дані задано для блока, якого немає, тому немає результату, з яким їх можна звірити. Видаліть їх або виберіть наявний блок.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Головний результат сумує {result} блока {block}, якого немає. Видаліть його з головного результату або виберіть наявний блок.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Головний результат сумує {result} блока {block}, а такого результату StochCraft не видає. Виберіть один із результатів, які показує запуск.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Головний результат сумує {result} блока {block} і {result2} блока {other}, а це числа різного виду, наприклад частка й кількість. Сумуйте лише результати одного виду.
 	The estimated chance that {output} is more than {value} is {percent}.	Оцінена ймовірність того, що {output} більше за {value}, становить {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Оцінена ймовірність того, що {output} менше за {value}, становить {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Їхній інтервал не має ширини, чого не буває в оцінки, тому залишається звичайний результат.

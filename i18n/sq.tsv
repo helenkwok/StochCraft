@@ -1420,6 +1420,9 @@ unit	yr	v
 	Can't tell yet: more runs would decide	Ende nuk mund të thuhet: më shumë ekzekutime do ta vendosnin
 	No result	Pa rezultat
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Janë dhënë të dhëna të vëzhguara për një bllok që nuk ekziston, kështu që nuk ka rezultat me të cilin të kontrollohen. Hiqini ose zgjidhni një bllok që ekziston.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Rezultati kryesor mbledh {result} të {block}, një bllok që nuk ekziston. Hiqeni nga rezultati kryesor ose zgjidhni një bllok që ekziston.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Rezultati kryesor mbledh {result} të {block}, që nuk është rezultat që jep StochCraft. Zgjidhni një nga rezultatet që tregon ekzekutimi.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Rezultati kryesor mbledh {result} të {block} dhe {result2} të {other}, që janë numra të llojeve të ndryshme, si një pjesë dhe një numërim. Mblidhni vetëm rezultate të një lloji.
 	The estimated chance that {output} is more than {value} is {percent}.	Gjasa e vlerësuar që {output} të jetë më e madhe se {value} është {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Gjasa e vlerësuar që {output} të jetë më e vogël se {value} është {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Intervali i tyre nuk ka gjerësi, gjë që asnjë vlerësim nuk e ka, ndaj mbetet rezultati i thjeshtë.

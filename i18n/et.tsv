@@ -1420,6 +1420,9 @@ unit	yr	a
 	Can't tell yet: more runs would decide	Veel ei saa öelda: rohkem käivitamisi annaks vastuse
 	No result	Tulemust pole
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Vaadeldud andmed on antud plokile, mida pole olemas, seega pole tulemust, mille vastu neid kontrollida. Eemalda need või vali plokk, mis on olemas.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Põhitulemus liidab ploki {block} tulemuse {result}, kuid seda plokki pole olemas. Eemalda see põhitulemusest või vali plokk, mis on olemas.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Põhitulemus liidab ploki {block} tulemuse {result}, mis ei ole StochCrafti antav tulemus. Vali üks tulemustest, mida käivitamine näitab.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Põhitulemus liidab ploki {block} tulemuse {result} ja ploki {other} tulemuse {result2}, mis on eri liiki arvud, näiteks osakaal ja arv. Liida ainult ühte liiki tulemusi.
 	The estimated chance that {output} is more than {value} is {percent}.	Hinnanguline tõenäosus, et {output} on suurem kui {value}, on {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Hinnanguline tõenäosus, et {output} on väiksem kui {value}, on {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Nende vahemikul pole laiust, mida ühelgi hinnangul ei ole, seega jääb tavatulemus kehtima.

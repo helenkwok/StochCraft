@@ -1420,6 +1420,9 @@ unit	yr	a
 	Can't tell yet: more runs would decide	Încă nu se poate stabili: mai multe rulări ar decide
 	No result	Niciun rezultat
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Pentru un bloc care nu există sunt indicate date observate, deci nu există niciun rezultat cu care să fie verificate. Elimină-le sau alege un bloc existent.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Rezultatul principal adună {result} al blocului {block}, care nu există. Elimină-l din rezultatul principal sau alege un bloc existent.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Rezultatul principal adună {result} al blocului {block}, care nu este un rezultat raportat de StochCraft. Alege unul dintre rezultatele pe care le arată rularea.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Rezultatul principal adună {result} al blocului {block} și {result2} al blocului {other}, care sunt numere de tipuri diferite, de exemplu o pondere și un număr. Adună doar rezultate de un singur tip.
 	The estimated chance that {output} is more than {value} is {percent}.	Probabilitatea estimată ca {output} să fie mai mare decât {value} este {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Probabilitatea estimată ca {output} să fie mai mică decât {value} este {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Intervalul lor nu are lățime, ceea ce nicio estimare nu are, așa că rămâne rezultatul simplu.

@@ -1420,6 +1420,9 @@ unit	yr	বছর
 	Can't tell yet: more runs would decide	এখনো বলা যায় না: আরও পুনরাবৃত্তি সিদ্ধান্ত দিত
 	No result	কোনো ফলাফল নেই
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	যে ব্লক নেই তার জন্য পর্যবেক্ষিত ডেটা দেওয়া হয়েছে, তাই মিলিয়ে দেখার মতো কোনো ফলাফল নেই। এটি সরান, অথবা এমন একটি ব্লক বেছে নিন যা আছে।
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	মূল ফলাফলটি {block}-এর {result} যোগ করে, কিন্তু এই ব্লক নেই। এটি মূল ফলাফল থেকে সরান, অথবা এমন একটি ব্লক বেছে নিন যা আছে।
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	মূল ফলাফলটি {block}-এর {result} যোগ করে, যা StochCraft দেয় এমন কোনো ফলাফল নয়। পুনরাবৃত্তিতে দেখানো ফলাফলগুলোর একটি বেছে নিন।
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	মূল ফলাফলটি {block}-এর {result} এবং {other}-এর {result2} যোগ করে, যা ভিন্ন ধরনের সংখ্যা, যেমন একটি অংশ ও একটি গণনা। কেবল এক ধরনের ফলাফল যোগ করুন।
 	The estimated chance that {output} is more than {value} is {percent}.	{output} {value}-এর বেশি হওয়ার আনুমানিক সম্ভাবনা {percent}।
 	The estimated chance that {output} is less than {value} is {percent}.	{output} {value}-এর কম হওয়ার আনুমানিক সম্ভাবনা {percent}।
 	Their interval has no width, which no estimate has, so the plain result stands.	এদের ব্যবধানের কোনো প্রস্থ নেই, যা কোনো আনুমানিক মানের থাকে না, তাই সাধারণ ফলাফলই থাকছে।

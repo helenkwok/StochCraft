@@ -1420,6 +1420,9 @@ unit	yr	j
 	Can't tell yet: more runs would decide	Nog niet te beslissen: meer uitvoeringen zouden beslissen
 	No result	Geen resultaat
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Er zijn waargenomen gegevens opgegeven voor een blok dat niet bestaat, dus er is geen resultaat om ze aan te toetsen. Verwijder ze, of kies een blok dat bestaat.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Het hoofdresultaat telt {result} van {block} op, een blok dat niet bestaat. Verwijder het uit het hoofdresultaat, of kies een blok dat bestaat.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Het hoofdresultaat telt {result} van {block} op, wat geen resultaat is dat StochCraft geeft. Kies een van de resultaten die de uitvoering toont.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Het hoofdresultaat telt {result} van {block} en {result2} van {other} op, die verschillende soorten getallen zijn, zoals een aandeel en een aantal. Tel alleen resultaten van één soort op.
 	The estimated chance that {output} is more than {value} is {percent}.	De geschatte kans dat {output} groter is dan {value} is {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	De geschatte kans dat {output} kleiner is dan {value} is {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Hun interval heeft geen breedte, wat geen schatting heeft, dus het gewone resultaat blijft staan.

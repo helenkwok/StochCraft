@@ -1420,6 +1420,9 @@ unit	yr	r.
 	Can't tell yet: more runs would decide	Zatiaľ sa nedá určiť: viac behov by rozhodlo
 	No result	Žiadny výsledok
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Pozorované údaje sú zadané pre blok, ktorý neexistuje, takže nie je výsledok, s ktorým by sa dali porovnať. Odstráňte ich alebo vyberte existujúci blok.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Hlavný výsledok sčítava {result} bloku {block}, ktorý neexistuje. Odstráňte ho z hlavného výsledku alebo vyberte existujúci blok.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Hlavný výsledok sčítava {result} bloku {block}, čo nie je výsledok, ktorý StochCraft vykazuje. Vyberte jeden z výsledkov, ktoré beh zobrazuje.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Hlavný výsledok sčítava {result} bloku {block} a {result2} bloku {other}, čo sú rôzne druhy čísel, napríklad podiel a počet. Sčítavajte len výsledky jedného druhu.
 	The estimated chance that {output} is more than {value} is {percent}.	Odhadovaná pravdepodobnosť, že {output} bude väčšie ako {value}, je {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Odhadovaná pravdepodobnosť, že {output} bude menšie ako {value}, je {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Ich interval nemá žiadnu šírku, čo žiadny odhad nemá, preto zostáva obyčajný výsledok.

@@ -490,7 +490,11 @@ The **Results** tab shows, from the top:
    instead of showing a number. It is also the first row of the CSV export (with the reason, as
    metric `headline:no_result` or `headline:no_complete_replication`, and no numbers, when it
    cannot be worked out) and the `headline` of the results for agents (then with `missing`
-   instead of the numbers). A task whose full waiting room sends arrivals down a
+   instead of the numbers). Checking the model warns of a headline result for a block that does
+   not exist (`headline_no_block`) or that StochCraft does not report
+   (`headline_unknown_metric`), and refuses one that adds up different kinds of number, such as
+   a share and a count, or a time and a count (`headline_mixed_units`). A task whose full
+   waiting room sends arrivals down a
    way for those turned away shows **Share turned away** rather than **Share of arrivals lost**,
    since they go on in the model.
 3. **How sure are these numbers?** The key measure known least well, with a button to **Use N

@@ -1420,6 +1420,9 @@ unit	yr	m.
 	Can't tell yet: more runs would decide	Dar negalima pasakyti: daugiau vykdymų leistų nuspręsti
 	No result	Rezultato nėra
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Stebėti duomenys nurodyti blokui, kurio nėra, todėl nėra rezultato, su kuriuo juos būtų galima palyginti. Pašalinkite juos arba pasirinkite esamą bloką.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Pagrindinis rezultatas sumuoja bloko {block} rezultatą {result}, bet tokio bloko nėra. Pašalinkite jį iš pagrindinio rezultato arba pasirinkite esamą bloką.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Pagrindinis rezultatas sumuoja bloko {block} rezultatą {result}, kurio StochCraft nepateikia. Pasirinkite vieną iš rezultatų, kuriuos rodo vykdymas.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Pagrindinis rezultatas sumuoja bloko {block} rezultatą {result} ir bloko {other} rezultatą {result2}, kurie yra skirtingų rūšių skaičiai, pvz., dalis ir kiekis. Sumuokite tik vienos rūšies rezultatus.
 	The estimated chance that {output} is more than {value} is {percent}.	Numatoma tikimybė, kad {output} yra didesnis nei {value}, yra {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Numatoma tikimybė, kad {output} yra mažesnis nei {value}, yra {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Jų intervalas neturi pločio, o jokio įverčio taip nebūna, todėl lieka įprastas rezultatas.

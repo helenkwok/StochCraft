@@ -1420,6 +1420,9 @@ unit	yr	ປີ
 	Can't tell yet: more runs would decide	ຍັງບອກບໍ່ໄດ້: ຮອບຈຳລອງເພີ່ມຈະຕັດສິນໄດ້
 	No result	ບໍ່ມີຜົນໄດ້ຮັບ
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	ໄດ້ໃຫ້ຂໍ້ມູນທີ່ສັງເກດໄດ້ສຳລັບບລັອກທີ່ບໍ່ມີ ດັ່ງນັ້ນຈຶ່ງບໍ່ມີຜົນໄດ້ຮັບໃຫ້ກວດສອບ. ລຶບມັນ ຫຼື ເລືອກບລັອກທີ່ມີຢູ່.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	ຜົນໄດ້ຮັບຫຼັກລວມ {result} ຂອງ {block} ເຊິ່ງເປັນບລັອກທີ່ບໍ່ມີ. ລຶບມັນອອກຈາກຜົນໄດ້ຮັບຫຼັກ ຫຼື ເລືອກບລັອກທີ່ມີຢູ່.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	ຜົນໄດ້ຮັບຫຼັກລວມ {result} ຂອງ {block} ເຊິ່ງບໍ່ແມ່ນຜົນໄດ້ຮັບທີ່ StochCraft ລາຍງານ. ເລືອກໜຶ່ງໃນຜົນໄດ້ຮັບທີ່ຮອບຈຳລອງສະແດງ.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	ຜົນໄດ້ຮັບຫຼັກລວມ {result} ຂອງ {block} ແລະ {result2} ຂອງ {other} ເຊິ່ງເປັນຕົວເລກຕ່າງປະເພດກັນ ເຊັ່ນ ສັດສ່ວນ ແລະ ຈຳນວນນັບ. ລວມສະເພາະຜົນໄດ້ຮັບປະເພດດຽວກັນ.
 	The estimated chance that {output} is more than {value} is {percent}.	ຄວາມເປັນໄປໄດ້ໂດຍປະມານທີ່ {output} ຈະຫຼາຍກວ່າ {value} ແມ່ນ {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	ຄວາມເປັນໄປໄດ້ໂດຍປະມານທີ່ {output} ຈະນ້ອຍກວ່າ {value} ແມ່ນ {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	ຊ່ວງຂອງມັນບໍ່ມີຄວາມກວ້າງ ຊຶ່ງບໍ່ມີການຄາດຄະເນໃດມີ ສະນັ້ນຜົນລັບທຳມະດາຈຶ່ງຍັງຢູ່.
