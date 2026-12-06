@@ -127,16 +127,32 @@ impl OutputSummary {
         }
     }
 
-    /// The summary's unit from the output's: a squared unit (`m²`, `m^2`) loses its square, any
-    /// other is put under a root (`√(USD)`), and none stays none.
+    /// The summary's unit from the output's: a unit squared as a whole (`m²`, `m^2`, `(m/s)²`)
+    /// loses its square, any other is put under a root (`√(USD)`, `√(m²/s²)`), and none stays
+    /// none.
     pub fn unit(self, unit: &str) -> String {
         match self {
             OutputSummary::Rms => {
                 let u = unit.trim();
                 if u.is_empty() {
                     String::new()
-                } else if let Some(base) = u.strip_suffix('²').or_else(|| u.strip_suffix("^2")) {
-                    base.trim_end().to_owned()
+                } else if let Some(base) = u
+                    .strip_suffix('²')
+                    .or_else(|| u.strip_suffix("^2"))
+                    .map(str::trim_end)
+                    .and_then(|b| {
+                        // The square must take in the whole unit: one plain symbol, or a
+                        // bracketed expression.
+                        let inner = b.strip_prefix('(').and_then(|i| i.strip_suffix(')'));
+                        match inner {
+                            Some(i) if !i.contains(['(', ')']) => Some(i.trim()),
+                            Some(_) => None,
+                            None => b.chars().all(char::is_alphanumeric).then_some(b),
+                        }
+                    })
+                    .filter(|b| !b.is_empty())
+                {
+                    base.to_owned()
                 } else {
                     format!("√({u})")
                 }
@@ -271,6 +287,10 @@ mod tests {
         assert_eq!(rms.unit("m²"), "m");
         assert_eq!(rms.unit("m^2"), "m");
         assert_eq!(rms.unit("USD"), "√(USD)");
+        // Only a square of the whole unit goes: a composite one stays under the root.
+        assert_eq!(rms.unit("m²/s²"), "√(m²/s²)");
+        assert_eq!(rms.unit("kg m²"), "√(kg m²)");
+        assert_eq!(rms.unit("(m/s)²"), "m/s");
         assert_eq!(rms.unit(""), "");
         // √38.0689 = 6.17; the delta method: 0.8 / (2 × 6.17).
         let (v, hw) = rms.of(38.0689, Some(0.8)).unwrap_or_default();

@@ -259,7 +259,11 @@ pub(crate) fn finding_across(o: &Value, basis: &Value) -> Option<(String, Option
             None if pairs => t("No interval: too few pairs of trials for one.").to_owned(),
             None => t("No interval: too few batches of trials for one.").to_owned(),
         };
-        return Some((sentence, Some(sure)));
+        // A root mean square asked for leads even so, with the target's chance beneath it.
+        return Some(match rms_headline(o, name, unit) {
+            Some(headline) => (headline, Some(format!("{sentence} {sure}"))),
+            None => (sentence, Some(sure)),
+        });
     }
     let (low, high, mean) = (
         percentile(o, "5")?,
@@ -292,42 +296,53 @@ pub(crate) fn finding_across(o: &Value, basis: &Value) -> Option<(String, Option
             ],
         ),
     };
-    // A squared quantity asked to be summarised by its root mean square: that is the finding,
-    // in the quantity's own unit, and the mean of the squares the line beneath it. It is worked
-    // out from the mean shown (a controlled one where the controls helped).
-    if o["summary"]["kind"] == "rms"
-        && let Some((rms, hw)) =
-            stochcraft_model::OutputSummary::Rms.of(mean, o["half_width"].as_f64())
-    {
-        let rms_unit = stochcraft_model::OutputSummary::Rms.unit(unit);
-        let headline = match hw {
-            Some(hw) => {
-                let (m, h) = rounded(rms, hw);
-                tf(
-                    "The root mean square of {output} is {value} ± {half_width}.",
-                    &[
-                        ("output", name),
-                        ("value", &with_unit(m, &rms_unit)),
-                        ("half_width", &h),
-                    ],
-                )
-            }
-            None => tf(
-                "The root mean square of {output} is {value}.",
-                &[
-                    ("output", name),
-                    ("value", &with_unit(value_text(rms), &rms_unit)),
-                ],
-            ),
-        };
-        return Some((headline, Some(sentence)));
-    }
     // Every value the same: no interval to give, and no claim that the mean is exact.
     let sure = (o["no_variation"] == true).then(|| {
         t("No variation was observed, so there is no interval for the mean; a rare event the trials did not reach could still move it.")
             .to_owned()
     });
+    // A squared quantity asked to be summarised by its root mean square: that is the finding,
+    // and the mean of the squares the line beneath it, with the warning where nothing varied.
+    if let Some(headline) = rms_headline(o, name, unit) {
+        let below = match sure {
+            Some(warning) => format!("{sentence} {warning}"),
+            None => sentence,
+        };
+        return Some((headline, Some(below)));
+    }
     Some((sentence, sure))
+}
+
+/// The root mean square of output `o`, named `name`, as a sentence in the quantity's own unit,
+/// where its summary asks for one (`summary="rms"`); worked out from the mean shown, a controlled
+/// one where the controls helped.
+fn rms_headline(o: &Value, name: &str, unit: &str) -> Option<String> {
+    if o["summary"]["kind"] != "rms" {
+        return None;
+    }
+    let (rms, hw) =
+        stochcraft_model::OutputSummary::Rms.of(o["mean"].as_f64()?, o["half_width"].as_f64())?;
+    let rms_unit = stochcraft_model::OutputSummary::Rms.unit(unit);
+    Some(match hw {
+        Some(hw) => {
+            let (m, h) = rounded(rms, hw);
+            tf(
+                "The root mean square of {output} is {value} ± {half_width}.",
+                &[
+                    ("output", name),
+                    ("value", &with_unit(m, &rms_unit)),
+                    ("half_width", &h),
+                ],
+            )
+        }
+        None => tf(
+            "The root mean square of {output} is {value}.",
+            &[
+                ("output", name),
+                ("value", &with_unit(value_text(rms), &rms_unit)),
+            ],
+        ),
+    })
 }
 
 /// Whether output `o` (of a run's results or of the model) is a working step, which the

@@ -54,7 +54,8 @@ teaches, and, where its answer has been checked, a tag: **Checked against queuei
 the bottleneck?**, **How many people or machines?**, …) and the **Industry** list narrow the
 cards; **See all examples** shows every example, the reference models too, under a heading per
 field (Services, Manufacturing, Logistics and warehousing, Healthcare, … and Reference last).
-**Search examples** above the cards looks through every example, featured or not: type words from
+Choosing a field shows all of its examples, featured or not. **Search examples** above the cards
+looks through every example too: type words from
 a title, a question or what an example teaches, such as *parcel*, *beds* or *breakdown*, in
 English or in the window's language; every word must match. Esc in the box, or the **×** beside
 it, clears the search. Every example with a tag has a test that
