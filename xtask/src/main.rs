@@ -23,7 +23,8 @@ cargo xtask <command>
                   the crates a change since REV touches, plus the crates that depend on them,
                   and the CI flags: everything, heavy (#[ignore]d tests affected), wasm
   wasm            cargo check of every layered crate for wasm32-unknown-unknown
-  golden          the golden-results test (stochcraft-testkit) built for wasm32-wasip1 and run
+  golden          the golden-results test (stochcraft-testkit) built for wasm32-wasip1 with
+                  release optimisation and SIMD, as the web build is, and run
                   under Node's WASI (xtask/wasi-run.mjs): the pinned results must match there too
   fetch-bpsim     download the BPSim reference models and XML Schema from bpsim.org into
                   target/bpsim (checked against pinned SHA-256; never committed)
@@ -228,13 +229,16 @@ fn copy_dir(from: &Path, to: &Path) -> Result<usize, String> {
 }
 
 /// The golden results on wasm32-wasip1. Node (22 or later) runs the test binary through its
-/// built-in WASI, so no other runtime is needed; GitHub's runners have Node.
+/// built-in WASI, so no other runtime is needed; GitHub's runners have Node. Built with release
+/// optimisation, as the web build is: only optimised code is vectorised with the SIMD that
+/// `.cargo/config.toml` turns on, so this checks the pinned results under that code.
 fn cmd_golden() -> Result<(), String> {
     let runner = root().join("xtask").join("wasi-run.mjs");
     let mut c = cargo();
     c.args(["--config", &wasi_runner(&runner)]).args([
         "test",
         "--locked",
+        "--release",
         "-p",
         "stochcraft-testkit",
         "--target",
