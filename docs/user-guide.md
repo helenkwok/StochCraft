@@ -82,6 +82,7 @@ The examples are also under **File ▸ Open Example**:
 | **Web service with health checks** | Do health checks that restart busy servers make the queue worse? Checked against the service's exact Markov chain. |
 | **Bank with an ATM and cashiers** | Are five cashiers enough when half the customers use the ATM first? From Borshchev and Grigoryev, *The Big Book of Simulation Modeling*, Example 2.2; checked by flow balance (cashiers 91% busy) and, at the one ATM, the Pollaczek–Khinchine wait. A second scenario adds a sixth cashier. |
 | **Hospital beds** | How many beds so that fewer than 1 in 50 patients are turned away? Checked against Erlang B, with log-normal stays and, in a second scenario, exponential ones of the same mean; a third has 28 beds. |
+| **Delayed discharge** | How many patients who are fit to leave are still in hospital, waiting for care? From Boyle, Currie, Lamas Fernandez, Nguyen and Halpenny, OR Society Simulation Workshop 2023: 114 patients a day are fit to leave, 18.52% needing a nursing home and the rest care at home. They go to discharge-to-assess (D2A) places, 75 inpatient beds or 500 home places, and those who find none free wait in hospital. A nursing home accepts a patient on a given day with chance 1/7, care at home with chance 1/3, and each refusal costs 2 days, so stays average 13 and 5 days. The paper's "1 year with an 8-week warm-up" is read as 365 days in all (309 measured after 56 of warm-up); the exact values are for the steady state, so that reading does not change them. Each D2A service is a loss system, checked against Erlang B, which holds for any stay: 202.14 patients wait in hospital on average. Fifteen scenarios (350 to 650 home places, a nursing home accepting 1 day in 5 to 1 in 10, care at home 1 in 2 to 1 in 5, 85 and 95 inpatient beds) are each checked on the wait they change. The results lead with the answer, the patients still in hospital for either kind of care added up in each run (a headline result), and say "Share turned away" at the D2A tasks, since those patients wait in hospital rather than leave. The paper's tables are 0.3 to 3.5 above these exact values (205 for the baseline). Its text gives each wait 1 day, but only 2 days per refusal gives its tables; its p Σ i(1 − p)^i equals (1 − p)/p, not 1/p; and its Table 2 rows for 550 and 650 places are identical. |
 | **Study room seats** | How many seats does a study room need? From real counts in a university study room (Schwee et al., *Scientific Data*, 2019; room 2 of the OU44 building, 44 workdays, 09:00–12:00 UTC): 24.92 students come in an hour and stay 33.1 minutes on average. Those who find every seat taken leave, so Erlang B gives the share turned away, whatever the shape of the stays. Sized on the average day, 20 seats turn away 2.67%. But days differ: quiet days (9.64 an hour, stays of 40.8 minutes), typical days (23.21, 38.5) and busy days (42.14, 28.0), each about a third of the days, are scenarios with 20 seats, and over all days they turn away 9.81% of students, about 1 in 10. Two more scenarios give the busy day 24 and 28 seats; over all days 24 seats turn away 3.63% and 28 seats 0.94%. Each scenario is checked against Erlang B, and the mix against 9.81%. |
 | **Machine repair crew** | How many fitters keep six machines running? Checked against the finite-source queue M/M/R//6, with one, two or three fitters as scenarios. |
 | **Repairmen with spares** | How many spares and repairmen keep ten machines running? Crane and Iglehart's example (Winter Simulation Conference, 1973): ten machines must run, four spares wait and cannot fail while they wait, three repairmen; a machine fails once an hour on average and a repair takes 15 minutes. Checked against the birth–death chain of the number broken, which gives the paper's 3.47 broken on average, and from it 9.29 running (the paper does not print that one). Scenarios with two or four repairmen, and with no spares or eight, are checked on the machines broken and running; a fourth repairman keeps 9.70 machines running, about as many as four more spares (9.71). |
@@ -480,7 +481,22 @@ The **Results** tab shows, from the top:
    in the system is waiting and where, and what leaves against what arrives. **See the numbers**
    scrolls to the block behind each one. If the runs split into two different outcomes (some
    lines collapse while others recover), it says so instead of reporting a mean that fits
-   neither.
+   neither. A model that names the one result its question asks for (a headline, the
+   `stochcraft:headline` vendor extension on its scenario) has it first: several results added
+   up in each run, such as the patients waiting in hospital for either kind of care, with its
+   95% interval and what it adds up. Only runs with a value for every result count, so the
+   results add up; where fewer runs than the run has gave one, it says how many ("n = 9 of
+   10"). Where none did, or a result it names is missing (a block removed since), it says why
+   instead of showing a number. It is also the first row of the CSV export (with the reason, as
+   metric `headline:no_result` or `headline:no_complete_replication`, and no numbers, when it
+   cannot be worked out) and the `headline` of the results for agents (then with `missing`
+   instead of the numbers). Checking the model warns of a headline result for a block that does
+   not exist (`headline_no_block`) or that StochCraft does not report
+   (`headline_unknown_metric`), and refuses one that adds up different kinds of number, such as
+   a share and a count, or a time and a count (`headline_mixed_units`). A task whose full
+   waiting room sends arrivals down a
+   way for those turned away shows **Share turned away** rather than **Share of arrivals lost**,
+   since they go on in the model.
 3. **How sure are these numbers?** The key measure known least well, with a button to **Use N
    runs** that brings it to about ± 5%, a button to **Set a warm-up** when the start from empty
    pulls the means away, and how many key measures are already settled. A time or a count is

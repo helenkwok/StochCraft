@@ -94,6 +94,8 @@ pub(crate) fn availability_leads(results: &Value) -> bool {
 /// One bar: the block's name, mean, half-width and replications.
 struct Bar {
     name: String,
+    /// The block has a way for those turned away (the engine's `turns_away`).
+    turns_away: bool,
     mean: f64,
     half_width: f64,
     n: u64,
@@ -110,6 +112,7 @@ fn bars(results: &Value, m: &Measure) -> Vec<Bar> {
             let mean = v["mean"].as_f64()?;
             let id = e["id"].as_str().unwrap_or("");
             Some(Bar {
+                turns_away: e["turns_away"].as_bool() == Some(true),
                 name: e["name"]
                     .as_str()
                     .filter(|n| !n.is_empty())
@@ -686,10 +689,20 @@ fn chart(ui: &mut egui::Ui, m: &Measure, bars: &[Bar], unit: &str, width: f32) {
     } else {
         String::new()
     };
-    let title = if suffix.is_empty() {
-        t(m.title).to_owned()
+    // Losses that go on by a way for those turned away are not lost: a chart of only those
+    // says so, and one that mixes them with losses names both.
+    let turned = bars.iter().filter(|b| b.turns_away).count();
+    let name = if m.metric != "loss_probability" || turned == 0 {
+        t(m.title)
+    } else if turned == bars.len() {
+        t("Share turned away")
     } else {
-        format!("{} ({})", t(m.title), suffix.trim())
+        t("Share of arrivals lost or turned away")
+    };
+    let title = if suffix.is_empty() {
+        name.to_owned()
+    } else {
+        format!("{} ({})", name, suffix.trim())
     };
     ui.label(theme::strong(title).size(13.0));
     ui.add_space(4.0);

@@ -508,6 +508,26 @@ fn samples() -> Vec<Diagnostic> {
         found(Some("ghost"), Problem::BadObservation),
         found(
             Some("ghost"),
+            Problem::HeadlineNoBlock {
+                metric: "entered".into(),
+            },
+        ),
+        found(
+            task,
+            Problem::HeadlineUnknownMetric {
+                metric: "speed".into(),
+            },
+        ),
+        found(
+            task,
+            Problem::HeadlineMixedUnits {
+                metric: "utilisation".into(),
+                other: id("n3"),
+                other_metric: "entered".into(),
+            },
+        ),
+        found(
+            Some("ghost"),
             Problem::BadStarting {
                 reason: StartingFault::NoSuchBlock,
             },
@@ -642,6 +662,7 @@ const NO_BLOCK_NAME: &[&str] = &[
     "duplicate_id",
     "bad_stop_missing",
     "bad_observation",
+    "headline_no_block",
     "bad_starting_missing",
     "no_source",
     "no_sink",

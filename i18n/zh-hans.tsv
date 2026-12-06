@@ -1420,6 +1420,9 @@ unit	yr	年
 	Can't tell yet: more runs would decide	暂时无法判断：更多次运行才能判断
 	No result	无结果
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	为一个不存在的区块给出了观测数据，因此没有可核对的结果。请移除它，或选择一个存在的区块。
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	主要结果相加了 {block} 的 {result}，但该区块不存在。请将其从主要结果中移除，或选择一个存在的区块。
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	主要结果相加了 {block} 的 {result}，这不是 StochCraft 给出的结果。请选择运行所显示的结果之一。
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	主要结果相加了 {block} 的 {result} 和 {other} 的 {result2}，它们是不同种类的数，例如比例和计数。请只相加同一种类的结果。
 	The estimated chance that {output} is more than {value} is {percent}.	{output} 大于 {value} 的估计概率为 {percent}。
 	The estimated chance that {output} is less than {value} is {percent}.	{output} 小于 {value} 的估计概率为 {percent}。
 	Their interval has no width, which no estimate has, so the plain result stands.	它们的区间没有宽度，而任何估计都不会如此，因此保留普通结果。
@@ -1533,6 +1536,16 @@ connection	Flow	顺序流
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	十台机器必须运转，四台备用机待命，三名维修工修理出故障的机器（Crane 和 Iglehart，Winter Simulation Conference，1973）。
 	How many spares and repairmen keep ten machines running?	需要多少台备用机和多少名维修工，才能让十台机器保持运转？
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	待命的备用机不会故障：平均 3.47 台机器在故障中，9.29 台在运转。增加第四名维修工的效果与再增加四台备用机相当。
+	Delayed discharge	延迟出院
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	可以出院的患者需要养老护理院或居家照护；找不到出院评估名额的患者留在医院等待 (Boyle et al., OR Society Simulation Workshop, 2023)。
+	How many patients who are fit to leave are still in hospital, waiting for care?	有多少可以出院的患者仍在医院等待照护？
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	出院评估名额会拒收患者而不是让他们排队：约 202 人在医院等待，只有平均停留时长起作用。再加十张住院床位约减少 10 人。
+	Share turned away	拒绝比例
+	Share of arrivals lost or turned away	到达流失或拒绝比例
+	{label}: {value}	{label}：{value}
+	{label}: {value} ({terms})	{label}：{value}（{terms}）
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}：无法计算，因为它相加的某个结果在本次运行中缺失
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}：无法计算，因为没有任何一次运行对它相加的每个结果都有值
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	两者都从同一个文件的同一位置读取随机数，因此每次运行与其配对的运行从相同的随机数开始，各次运行按配对比较。每次抽取都会取文件中接下来的随机数，所以一项更改可能改变哪个事件读取哪个随机数，由偶然造成的差异可能抵消得较少；区间已把这一点考虑在内。
 	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	基线和此次运行从不同的位置（随机种子、另一个文件，或同一文件中互不重叠的部分）获取随机数，因此按独立运行处理，区间更宽。
 	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	基线和此次运行读取了同一个随机数文件中相互重叠的部分，但并非逐次运行对应，因此既不是独立的也不是配对的，没有任何区间成立：只比较均值。请从文件中的同一位置读取两者，或从互不重叠的部分读取。
