@@ -1596,6 +1596,10 @@ connection	Flow	Voog
 	How often is one machine down, and how much work does that cost?	Kui tihti seisab üks masin ja kui palju tööd see maksab?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Töötab 90 tundi, seisab 4.5: masin töötab 95.2% ajast ja rike juhtub iga 94.5 tunni järel. Poole lühem remont tõstab selle 97.6%-ni.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} seisab {down} ajast (käideldavus {up}); keegi ei oota seda.
+	Study room seats	Lugemissaali kohad
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Üliõpilased, kes leiavad kõik kohad hõivatuna, lahkuvad; saabumised ja viibimisajad pärinevad tegelikest loendustest ülikooli lugemissaalis 44 tööpäeva jooksul (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Mitu kohta on lugemissaalil vaja?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Kohad lükkavad üliõpilased tagasi, mitte ei pane neid järjekorda, ja loeb ainult keskmine viibimisaeg. Keskmise päeva järgi lükkab 20 kohta tagasi alla 3%; tegelikud vaiksed ja tihedad päevad teevad sellest umbes 1 kümnest ning 28 kohta viib selle alla 1%.
 	Choose a warm-up	Vali soojendus
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welchi graafik: käivituste keskmine igal salvestatud ajahetkel, silutud libiseva keskmisega. Määra soojendus sinna, kus kõver ühtlustub; MSER-5 lõige on vaid lähtekoht.
 	Number inside	Arv sees

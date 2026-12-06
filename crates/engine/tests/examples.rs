@@ -9,6 +9,8 @@
 //! - the bank of Borshchev and Grigoryev's Example 2.2 against flow balance and, at its one ATM,
 //!   Pollaczek–Khinchine;
 //! - hospital beds against Erlang B, which holds for any length of stay;
+//! - the seats of a study room (Schwee et al., 2019) against Erlang B on each kind of day, and
+//!   the students turned away over all days against the arrival-weighted mix;
 //! - the machine repair crew against the finite-source chain M/M/R//6;
 //! - inspection with rework against the product form of its Jackson network;
 //! - the project's finish against the maximum of its activities' exponential durations;
@@ -498,6 +500,95 @@ fn hospital_beds_match_erlang_b_for_any_length_of_stay() {
         covers(&r, "beds", "utilisation", a * (1.0 - b) / f64::from(beds));
     }
     assert!(erlang_b(28, a) < 0.02 && erlang_b(27, a) > 0.02);
+}
+
+/// Seats in a university study room, from room-level counts (Schwee et al., *Scientific Data* 6,
+/// 287, 2019, doi 10.1038/s41597-019-0274-4): room 2 of the OU44 building, 32 seats, with the
+/// students coming in each minute counted by camera on 44 workdays, 09:00–12:00 UTC. On all days
+/// 24.92 come in an hour and 13.76 are inside on average, so by Little's law a stay averages 33.1
+/// minutes. Students who find every seat taken leave: a loss system, so Erlang B gives the share
+/// turned away, which depends on the stay only through its mean (exponential stays are as good
+/// as any). Sized on the average day (offered load 13.75), 20 seats turn away 2.67%. The days
+/// split into thirds by arrivals: quiet (14 days, 9.64 an hour, stays of 40.8 minutes), typical
+/// (16, 23.21, 38.5) and busy (14, 42.14, 28.0). With each about a third of the days, the share of
+/// all students turned away is the mean of the three weighted by arrivals: 9.81% with 20 seats,
+/// 3.63% with 24 and 0.94% with 28. On a quiet day 20 seats turn away about 1 in 80,000, too few
+/// to measure in a run, so that day is checked on its utilisation, a (1 − B) / c, and on losing
+/// fewer than 1 in 1,000. The three kinds of day run with their own seeds, so the half-width of
+/// the mix is the root of the sum of the squared weighted half-widths.
+#[test]
+fn study_room_seats_match_erlang_b_on_each_kind_of_day() {
+    let file = "study-room.bpmn";
+    // Each kind of day at 20 seats: its arrivals an hour, Erlang B and loss result.
+    let mut days = Vec::new();
+    let mut loads = Vec::new();
+    for (seed, (scenario, per_hour, stay, seats)) in [
+        (None, 24.92, 33.1, 20),
+        (Some("quiet-day"), 9.64, 40.8, 20),
+        (Some("typical-day"), 23.21, 38.5, 20),
+        (Some("busy-day"), 42.14, 28.0, 20),
+        (Some("busy-day-24-seats"), 42.14, 28.0, 24),
+        (Some("busy-day-28-seats"), 42.14, 28.0, 28),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let m = model_of(file, scenario);
+        let gap = interarrival(&m, "students");
+        assert!(
+            (60.0 / gap - per_hour).abs() < 1e-6,
+            "{scenario:?}: {}",
+            60.0 / gap
+        );
+        let (mean_stay, c) = server(&m, "seats");
+        assert!(
+            (mean_stay - stay).abs() < 1e-12,
+            "{scenario:?}: {mean_stay}"
+        );
+        assert_eq!(c, seats, "{scenario:?}");
+        let a = mean_stay / gap;
+        let b = erlang_b(c, a);
+        let mut e = open_scenario(
+            file,
+            scenario,
+            json!({ "replications": 20, "warmup": 500.0, "duration": 100_000.0, "seed": seed + 1 }),
+        );
+        let r = ok(&mut e, "run", json!({}));
+        covers(&r, "seats", "utilisation", a * (1.0 - b) / f64::from(c));
+        let lost = result(&r, "seats", "loss_probability");
+        if b > 1e-3 {
+            covers(&r, "seats", "loss_probability", b);
+        } else {
+            assert!(lost.0 < 1e-3, "{scenario:?}: {lost:?}, theory {b}");
+        }
+        if scenario.is_some() && seats == 20 {
+            days.push((per_hour, b, lost));
+            loads.push((per_hour, a));
+        }
+    }
+    // Students turned away over all days, each kind of day weighted by its arrivals.
+    let total: f64 = days.iter().map(|d| d.0).sum();
+    let theory: f64 = days.iter().map(|(w, b, _)| w * b).sum::<f64>() / total;
+    let mean: f64 = days.iter().map(|(w, _, l)| w * l.0).sum::<f64>() / total;
+    let hw = days
+        .iter()
+        .map(|(w, _, l)| (w * l.1 / total) * (w * l.1 / total))
+        .sum::<f64>()
+        .sqrt();
+    eprintln!("all days loss_probability: {mean} ± {hw}, theory {theory}");
+    assert!(
+        (mean - theory).abs() <= SQRT_2 * hw,
+        "{mean} ± {hw}, theory {theory}"
+    );
+    // The lesson: the average day says under 3% with 20 seats, the mix of days about 1 in 10;
+    // 24 seats bring the mix under 4% and 28 under 1%.
+    let mix = |c: u32| loads.iter().map(|(w, a)| w * erlang_b(c, *a)).sum::<f64>() / total;
+    assert!((theory - mix(20)).abs() < 1e-12);
+    let average = erlang_b(20, 33.1 * 24.92 / 60.0);
+    assert!((average - 0.0267).abs() < 5e-5, "{average}");
+    assert!((mix(20) - 0.0981).abs() < 5e-5, "{}", mix(20));
+    assert!((mix(24) - 0.0363).abs() < 5e-5, "{}", mix(24));
+    assert!((mix(28) - 0.0094).abs() < 5e-5, "{}", mix(28));
 }
 
 /// The machine repair crew, M/M/R//6: six machines each run for an exponential time of mean 4
