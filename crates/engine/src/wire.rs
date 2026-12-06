@@ -3745,10 +3745,10 @@ mod tests {
                 id: ElementId::unchecked(id),
                 name: id.to_uppercase(),
                 kind: "server",
-                metrics: vec![(
-                    Metric::MeanContents,
-                    stochcraft_stats::Summary::of(&known).expect("values"),
-                )],
+                metrics: stochcraft_stats::Summary::of(&known)
+                    .map(|s| (Metric::MeanContents, s))
+                    .into_iter()
+                    .collect(),
                 properties: vec![],
                 samples: vec![(Metric::MeanContents, values)],
                 time_on_histogram: None,
@@ -3775,7 +3775,7 @@ mod tests {
                 })
                 .to_vec(),
         });
-        let h = headline(&model, &s).expect("a headline");
+        let h = headline(&model, &s).unwrap_or(Value::Null);
         assert_eq!((&h["mean"], &h["n"]), (&json!(3.0), &json!(1)));
         assert_eq!(h["terms"][0]["mean"], json!(1.0));
         assert_eq!(h["terms"][1]["mean"], json!(2.0));
