@@ -1625,3 +1625,7 @@ connection	Flow	Flöde
 	By inversion	Genom invertering
 	Fast	Snabb
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Invertering håller varje elements slumptal i takt mellan scenarier, så att jämförelser blir rättvisa. Snabb är snabbare och ger talen från versioner före 29 november 2026.
+	A station's lifts	En stations hissar
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Två hissar på en tunnelbanestation som går sönder och repareras som tunnelbanehissarna i New York gjorde 2015–2026 (data från MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Hur många timmar i månaden saknar en station en fungerande hiss?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	En hiss är ur funktion 26 timmar i månaden. Med två hissar är båda ur funktion mindre än 1 timme i månaden. Långa eller korta reparationer ger samma svar: bara den genomsnittliga reparationstiden räknas.

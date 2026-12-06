@@ -637,6 +637,26 @@ pub const EXAMPLES: &[Example] = &[
         },
     },
     Example {
+        title: "A station's lifts",
+        about: "Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).",
+        file: "station-lifts.bpmn",
+        bytes: include_bytes!("../../../tests/models/station-lifts.bpmn"),
+        card: start::Card {
+            question: "How many hours a month is a station without a working lift?",
+            industry: start::Industry::PublicServices,
+            topics: &[start::Topic::Breakdown, start::Topic::Change],
+            teaches: "One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.",
+            minutes: 2,
+            proof: Some(start::Proof::Probability),
+            flow: &[
+                start::Glyph::Arrivals,
+                start::Glyph::Resource,
+                start::Glyph::Departures,
+            ],
+            featured: false,
+        },
+    },
+    Example {
         title: "Study room seats",
         about: "Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).",
         file: "study-room.bpmn",

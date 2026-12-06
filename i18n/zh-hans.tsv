@@ -1625,3 +1625,7 @@ connection	Flow	顺序流
 	By inversion	逆变换
 	Fast	快速
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	逆变换让每个元素的随机数在各情景之间保持同步，比较因此公平。快速更快，并给出 2026 年 11 月 29 日之前版本的数字。
+	A station's lifts	车站的电梯
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	地铁站的两部电梯，像 2015 年至 2026 年纽约市地铁的电梯那样发生故障并得到修理（MTA 数据，data.ny.gov）。
+	How many hours a month is a station without a working lift?	一个车站每月有多少小时没有一部能用的电梯？
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	一部电梯每月停用 26 小时。有两部电梯时，两部同时停用每月不到 1 小时。修理时间长短不一，答案都一样：只有平均修理时间才算数。

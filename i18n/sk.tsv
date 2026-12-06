@@ -1625,3 +1625,7 @@ connection	Flow	Tok
 	By inversion	Inverziou
 	Fast	Rýchlo
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inverzia udržiava náhodné čísla každého prvku medzi scenármi v súlade, takže porovnania sú spravodlivé. Rýchlo je rýchlejšie a dáva čísla verzií pred 29. novembrom 2026.
+	A station's lifts	Výťahy jednej stanice
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dva výťahy v stanici metra, ktoré sa pokazia a opravujú tak ako výťahy newyorského metra v rokoch 2015 až 2026 (údaje MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Koľko hodín mesačne je stanica bez funkčného výťahu?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Jeden výťah je mimo prevádzky 26 hodín mesačne. S dvoma výťahmi sú oba mimo prevádzky menej ako 1 hodinu mesačne. Dlhé aj krátke opravy dávajú rovnakú odpoveď: počíta sa len priemerný čas opravy.

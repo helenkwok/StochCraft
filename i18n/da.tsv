@@ -1625,3 +1625,7 @@ connection	Flow	Flow
 	By inversion	Ved invertering
 	Fast	Hurtig
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Invertering holder hvert elements tilfældige tal i takt mellem scenarier, så sammenligninger er fair. Hurtig er hurtigere og giver tallene fra versioner før 29. november 2026.
+	A station's lifts	En stations elevatorer
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	To elevatorer på en metrostation, der går i stykker og repareres, som New York Citys metroelevatorer gjorde fra 2015 til 2026 (data fra MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Hvor mange timer om måneden er en station uden en elevator, der virker?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Én elevator er ude af drift 26 timer om måneden. Med to elevatorer er begge ude af drift under 1 time om måneden. Lange eller korte reparationer giver samme svar: kun den gennemsnitlige reparationstid tæller.

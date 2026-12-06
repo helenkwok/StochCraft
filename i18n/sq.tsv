@@ -1625,3 +1625,7 @@ connection	Flow	Rrjedhë
 	By inversion	Me përmbysje
 	Fast	Shpejt
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Përmbysja i mban numrat e rastësishëm të çdo elementi të përputhur ndërmjet skenarëve, që krahasimet të jenë të drejta. Shpejt është më i shpejtë dhe jep numrat e versioneve para 29 nëntorit 2026.
+	A station's lifts	Ashensorët e një stacioni
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dy ashensorë në një stacion metroje që prishen dhe riparohen ashtu si ashensorët e metrosë së Nju Jorkut nga 2015 deri në 2026 (të dhëna të MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Sa orë në muaj mbetet një stacion pa asnjë ashensor që punon?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Një ashensor është i prishur 26 orë në muaj. Me dy ashensorë, të dy janë të prishur më pak se 1 orë në muaj. Riparimet e gjata apo të shkurtra japin të njëjtën përgjigje: ka rëndësi vetëm koha mesatare e riparimit.

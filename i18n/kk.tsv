@@ -1625,3 +1625,7 @@ connection	Flow	Ағын
 	By inversion	Кері түрлендіру арқылы
 	Fast	Жылдам
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Кері түрлендіру әр элементтің кездейсоқ сандарын сценарийлер арасында сәйкес ұстайды, сондықтан салыстырулар әділ болады. Жылдам әдіс тезірек және 2026 жылғы 29 қарашаға дейінгі нұсқалардың сандарын береді.
+	A station's lifts	Станция лифтілері
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Метро станциясындағы екі лифт: олар 2015–2026 жылдардағы Нью-Йорк метросының лифтілері сияқты бұзылып, жөнделеді (MTA деректері, data.ny.gov).
+	How many hours a month is a station without a working lift?	Станция айына неше сағат жұмыс істейтін лифтісіз қалады?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Бір лифт айына 26 сағат істен шыққан. Екі лифт болса, екеуі бірге айына 1 сағаттан аз істен шыққан. Жөндеу ұзақ па, қысқа ма, жауап бірдей: тек жөндеудің орташа уақыты маңызды.

@@ -1625,3 +1625,7 @@ connection	Flow	흐름
 	By inversion	역변환
 	Fast	빠르게
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	역변환은 각 요소의 난수를 시나리오 사이에서 맞춰 두므로 비교가 공정합니다. 빠르게는 더 빠르며 2026년 11월 29일 이전 버전의 숫자를 냅니다.
+	A station's lifts	역의 엘리베이터
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	지하철역의 엘리베이터 두 대. 2015년부터 2026년까지 뉴욕시 지하철 엘리베이터처럼 고장 나고 수리된다 (MTA 자료, data.ny.gov).
+	How many hours a month is a station without a working lift?	역에 작동하는 엘리베이터가 한 대도 없는 시간은 한 달에 몇 시간인가?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	엘리베이터 한 대는 한 달에 26시간 멈춰 있다. 두 대이면 둘 다 멈춰 있는 시간은 한 달에 1시간도 안 된다. 수리가 길든 짧든 답은 같다. 중요한 것은 평균 수리 시간뿐이다.

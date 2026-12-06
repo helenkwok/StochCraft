@@ -1625,3 +1625,7 @@ connection	Flow	ప్రవాహం
 	By inversion	విలోమం ద్వారా
 	Fast	వేగంగా
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	విలోమం ప్రతి మూలకం యాదృచ్ఛిక సంఖ్యలను దృశ్యాల మధ్య ఒకేలా ఉంచుతుంది, కాబట్టి పోలికలు న్యాయంగా ఉంటాయి. వేగంగా అనేది త్వరితమైనది, 29 నవంబర్ 2026కి ముందటి వెర్షన్ల సంఖ్యలను ఇస్తుంది.
+	A station's lifts	ఒక స్టేషన్ లిఫ్టులు
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	ఒక సబ్‌వే స్టేషన్‌లోని రెండు లిఫ్టులు; 2015 నుంచి 2026 వరకు న్యూయార్క్ నగర సబ్‌వే లిఫ్టులు పాడై మరమ్మతు అయినట్లే ఇవీ పాడై మరమ్మతు అవుతాయి (MTA డేటా, data.ny.gov).
+	How many hours a month is a station without a working lift?	నెలకు ఎన్ని గంటలు ఒక స్టేషన్‌లో పనిచేసే లిఫ్టు ఉండదు?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ఒక లిఫ్టు నెలకు 26 గంటలు పనిచేయదు. రెండు లిఫ్టులు ఉంటే, రెండూ ఒకేసారి పనిచేయని సమయం నెలకు 1 గంట కన్నా తక్కువ. మరమ్మతులు పొడవైనవైనా చిన్నవైనా సమాధానం ఒకటే: సగటు మరమ్మతు సమయం మాత్రమే ముఖ్యం.

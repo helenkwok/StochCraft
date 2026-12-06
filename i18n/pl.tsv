@@ -1625,3 +1625,7 @@ connection	Flow	Przepływ
 	By inversion	Przez odwracanie
 	Fast	Szybko
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Odwracanie utrzymuje liczby losowe każdego elementu w zgodzie między scenariuszami, więc porównania są uczciwe. Szybko działa szybciej i daje liczby wersji sprzed 29 listopada 2026.
+	A station's lifts	Windy na stacji
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dwie windy na stacji metra, które psują się i są naprawiane tak jak windy nowojorskiego metra w latach 2015–2026 (dane MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Ile godzin w miesiącu stacja nie ma działającej windy?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Jedna winda nie działa 26 godzin w miesiącu. Przy dwóch windach obie nie działają krócej niż 1 godzinę w miesiącu. Długie czy krótkie naprawy dają tę samą odpowiedź: liczy się tylko średni czas naprawy.

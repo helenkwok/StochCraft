@@ -1625,3 +1625,7 @@ connection	Flow	Akış
 	By inversion	Ters dönüşümle
 	Fast	Hızlı
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Ters dönüşüm her öğenin rastgele sayılarını senaryolar arasında uyumlu tutar, böylece karşılaştırmalar adil olur. Hızlı daha çabuktur ve 29 Kasım 2026 öncesi sürümlerin sayılarını verir.
+	A station's lifts	Bir istasyonun asansörleri
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Bir metro istasyonunda, New York metrosunun asansörlerinin 2015'ten 2026'ya kadar yaptığı gibi arızalanan ve onarılan iki asansör (MTA verileri, data.ny.gov).
+	How many hours a month is a station without a working lift?	Bir istasyon ayda kaç saat çalışan asansörsüz kalır?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Bir asansör ayda 26 saat arızalıdır. İki asansörle ikisi birden ayda 1 saatten az arızalıdır. Uzun ya da kısa onarımlar aynı cevabı verir: yalnızca ortalama onarım süresi önemlidir.

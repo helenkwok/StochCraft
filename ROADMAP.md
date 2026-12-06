@@ -5185,6 +5185,25 @@ are.
       second, from a failure rate rounded to 0.011, and its "one failure allowed" 0.944 is an
       approximation; neither is used. Its Fig. 10 shows about 0.98 for the Toshiba effect size
       of its network study, where its text computes 0.79.
+  - **A station's lifts** (`station-lifts.bpmn`, "Public services"): MTA New York City Transit,
+    "Subway Elevator and Escalator Availability: Beginning 2015" (data.ny.gov, dataset
+    rc78-7x78). Over 420 subway elevators from January 2015 to October 2026 (46,400
+    elevator-months), availability 0.9642 and 3.246 outages per elevator a month (1.563
+    unscheduled, 1.683 scheduled) in a mean month of 730 hours: a mean time between outages of
+    0.9642 · 730 / 3.246 = 216.8 hours and a mean outage of (1 − 0.9642) · 730 / 3.246 = 8.05
+    hours. Only these derived figures are used; no data file is in the repository. A station has
+    two lifts (a server with two units, `stochcraft:breakdown`), each failing in elapsed time and
+    repaired on its own, so they are independent alternating renewal processes. Passengers
+    arrive at random (one an hour), take no time and are turned away when no lift works (no
+    waiting room), so by PASTA the share turned away is the share of time with no lift:
+    (1 − A)² = 0.0012818 (0.94 hours a month) with two lifts, 1 − A = 0.035802 (26.1 hours a
+    month) with one. `crates/engine/tests/examples.rs` checks that share and each lift's
+    availability and time failed. Scenarios: one lift; repairs log-normal with the same mean and
+    σ = 1.52 on the log scale (standard deviation 24.25 hours; in the data the median month's
+    downtime per outage is about a third of the mean), whose answer is the same, because the
+    share of time down depends on the repair time only through its mean; and repairs of 4.025
+    hours (half), with no lift 0.00033223 of the time (0.24 hours a month). The engine reports no
+    "share of time every unit is down" directly (#354), hence the passengers.
 - **An example from building occupancy data:** checked the same way.
   - **Study room seats** (`study-room.bpmn`, "Public services"): J. H. Schwee, A. Johansen,
     B. N. Jørgensen, M. B. Kjærgaard, C. G. Mattera, F. C. Sangogboye and C. Veje, "Room-level

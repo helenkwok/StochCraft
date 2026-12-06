@@ -1625,3 +1625,7 @@ connection	Flow	Flyt
 	By inversion	Ved invertering
 	Fast	Rask
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Invertering holder hvert elements tilfeldige tall i takt mellom scenarier, slik at sammenligninger blir rettferdige. Rask er raskere og gir tallene fra versjoner før 29. november 2026.
+	A station's lifts	Heisene på en stasjon
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	To heiser på en T-banestasjon som går i stykker og repareres slik T-baneheisene i New York gjorde fra 2015 til 2026 (data fra MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Hvor mange timer i måneden er en stasjon uten en heis som virker?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Én heis står 26 timer i måneden. Med to heiser står begge mindre enn 1 time i måneden. Lange eller korte reparasjoner gir samme svar: bare den gjennomsnittlige reparasjonstiden teller.

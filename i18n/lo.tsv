@@ -1625,3 +1625,7 @@ connection	Flow	ເສັ້ນທາງ
 	By inversion	ດ້ວຍການປີ້ນກັບ
 	Fast	ໄວ
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	ການປີ້ນກັບຮັກສາຕົວເລກສຸ່ມຂອງແຕ່ລະອົງປະກອບໃຫ້ກົງກັນລະຫວ່າງສະຖານະການ ເພື່ອໃຫ້ການປຽບທຽບຍຸຕິທຳ. ໄວແມ່ນໄວກວ່າ ແລະ ໃຫ້ຕົວເລກຂອງລຸ້ນກ່ອນວັນທີ 29 ພະຈິກ 2026.
+	A station's lifts	ລິບຂອງສະຖານີ
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	ລິບສອງໂຕຢູ່ສະຖານີລົດໄຟໃຕ້ດິນ ທີ່ເພ ແລະ ຖືກສ້ອມແປງຄືກັບລິບຂອງລົດໄຟໃຕ້ດິນນະຄອນນິວຢອກ ແຕ່ປີ 2015 ຫາ 2026 (ຂໍ້ມູນຂອງ MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	ໃນໜຶ່ງເດືອນ ສະຖານີບໍ່ມີລິບທີ່ໃຊ້ງານໄດ້ຈັກຊົ່ວໂມງ?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ລິບໜຶ່ງໂຕເພ 26 ຊົ່ວໂມງຕໍ່ເດືອນ. ເມື່ອມີລິບສອງໂຕ ທັງສອງເພພ້ອມກັນບໍ່ເຖິງ 1 ຊົ່ວໂມງຕໍ່ເດືອນ. ການສ້ອມແປງຍາວ ຫຼື ສັ້ນ ໃຫ້ຄຳຕອບດຽວກັນ: ມີແຕ່ເວລາສ້ອມແປງສະເລ່ຍທີ່ສຳຄັນ.
