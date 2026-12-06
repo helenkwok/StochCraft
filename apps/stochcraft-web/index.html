@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StochCraft</title>
   <meta name="description" content="Discrete-event simulation in the browser: open a BPMN or XPDL model with BPSim data, run it and read the results.">
-  <link data-trunk rel="rust" data-bin="stochcraft-web" data-wasm-opt="z" />
-  <link data-trunk rel="rust" data-bin="stochcraft-worker" data-type="worker" data-loader-shim data-wasm-opt="z" />
+  <link data-trunk rel="rust" data-bin="stochcraft-web" data-wasm-opt="z" data-wasm-opt-params="--enable-simd" />
+  <link data-trunk rel="rust" data-bin="stochcraft-worker" data-type="worker" data-loader-shim data-wasm-opt="z" data-wasm-opt-params="--enable-simd" />
   <link data-trunk rel="copy-file" href="sw.js" />
   <link data-trunk rel="copy-file" href="manifest.webmanifest" />
   <link data-trunk rel="copy-file" href="icon.svg" />
