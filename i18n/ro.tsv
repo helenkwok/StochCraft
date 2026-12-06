@@ -1614,3 +1614,7 @@ connection	Flow	Flux
 	By inversion	Prin inversare
 	Fast	Rapid
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inversarea păstrează numerele aleatoare ale fiecărui element sincronizate între scenarii, astfel încât comparațiile sunt corecte. Rapid este mai iute și dă numerele versiunilor dinainte de 29 noiembrie 2026.
+	A station's lifts	Lifturile unei stații
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Două lifturi într-o stație de metrou, care se defectează și sunt reparate așa cum au fost lifturile metroului din New York între 2015 și 2026 (date MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Câte ore pe lună rămâne o stație fără niciun lift funcțional?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Un lift este defect 26 de ore pe lună. Cu două lifturi, ambele sunt defecte mai puțin de 1 oră pe lună. Reparațiile lungi sau scurte dau același răspuns: contează doar timpul mediu de reparație.

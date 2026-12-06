@@ -1614,3 +1614,7 @@ connection	Flow	Alur
 	By inversion	Dengan inversi
 	Fast	Cepat
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inversi menjaga bilangan acak setiap elemen tetap selaras antarskenario, sehingga perbandingan adil. Cepat lebih cepat dan memberikan bilangan versi sebelum 29 November 2026.
+	A station's lifts	Lift di sebuah stasiun
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dua lift di stasiun kereta bawah tanah yang rusak dan diperbaiki seperti lift kereta bawah tanah Kota New York dari 2015 sampai 2026 (data MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Berapa jam sebulan sebuah stasiun tidak punya lift yang berfungsi?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Satu lift rusak 26 jam sebulan. Dengan dua lift, keduanya rusak bersamaan kurang dari 1 jam sebulan. Perbaikan yang lama atau singkat memberi jawaban yang sama: hanya waktu perbaikan rata-rata yang berpengaruh.

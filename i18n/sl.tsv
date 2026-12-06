@@ -1614,3 +1614,7 @@ connection	Flow	Tok
 	By inversion	Z inverzijo
 	Fast	Hitro
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inverzija ohranja naključna števila vsakega elementa med scenariji usklajena, zato so primerjave poštene. Hitro je hitrejše in da števila različic pred 29. novembrom 2026.
+	A station's lifts	Dvigala na postaji
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dve dvigali na postaji podzemne železnice, ki se kvarita in ju popravljajo tako kot dvigala newyorške podzemne železnice od leta 2015 do 2026 (podatki MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Koliko ur na mesec je postaja brez delujočega dvigala?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Eno dvigalo ne deluje 26 ur na mesec. Z dvema dvigaloma ne delujeta obe manj kot 1 uro na mesec. Dolga ali kratka popravila dajo enak odgovor: šteje le povprečni čas popravila.

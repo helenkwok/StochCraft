@@ -1614,3 +1614,7 @@ connection	Flow	Luồng
 	By inversion	Bằng phép nghịch đảo
 	Fast	Nhanh
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Phép nghịch đảo giữ các số ngẫu nhiên của mỗi phần tử đồng bộ giữa các kịch bản, nên việc so sánh là công bằng. Nhanh thì nhanh hơn và cho các số của phiên bản trước ngày 29 tháng 11 năm 2026.
+	A station's lifts	Thang máy của một nhà ga
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Hai thang máy ở một ga tàu điện ngầm, hỏng và được sửa giống như thang máy của tàu điện ngầm Thành phố New York từ 2015 đến 2026 (dữ liệu của MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Mỗi tháng một nhà ga không có thang máy nào hoạt động trong bao nhiêu giờ?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Một thang máy hỏng 26 giờ mỗi tháng. Với hai thang máy, cả hai cùng hỏng chưa đến 1 giờ mỗi tháng. Sửa lâu hay sửa nhanh đều cho cùng một đáp án: chỉ thời gian sửa trung bình là quan trọng.

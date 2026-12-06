@@ -1614,3 +1614,7 @@ connection	Flow	Fluxo
 	By inversion	Por inversión
 	Fast	Rápido
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	A inversión mantén sincronizados os números aleatorios de cada elemento entre escenarios, para que as comparacións sexan xustas. Rápido é máis veloz e dá os números das versións anteriores ao 29 de novembro de 2026.
+	A station's lifts	Os ascensores dunha estación
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dous ascensores nunha estación de metro que se avarían e se reparan como o fixeron os ascensores do metro de Nova York de 2015 a 2026 (datos da MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Cantas horas ao mes está unha estación sen ningún ascensor que funcione?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Un ascensor está avariado 26 horas ao mes. Con dous ascensores, ambos están avariados menos de 1 hora ao mes. Reparacións longas ou curtas dan a mesma resposta: só conta o tempo medio de reparación.

@@ -1614,3 +1614,7 @@ connection	Flow	Flux
 	By inversion	Par inversion
 	Fast	Rapide
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	L'inversion garde les nombres aléatoires de chaque élément synchronisés d'un scénario à l'autre, pour des comparaisons équitables. Rapide est plus rapide et donne les nombres des versions antérieures au 29 novembre 2026.
+	A station's lifts	Les ascenseurs d'une station
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Deux ascenseurs dans une station de métro, qui tombent en panne et sont réparés comme l'ont été les ascenseurs du métro de New York de 2015 à 2026 (données de la MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Combien d'heures par mois une station reste-t-elle sans ascenseur en service ?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Un ascenseur est en panne 26 heures par mois. Avec deux ascenseurs, les deux sont en panne moins d'1 heure par mois. Des réparations longues ou courtes donnent la même réponse : seule compte la durée moyenne de réparation.

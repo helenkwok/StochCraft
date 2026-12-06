@@ -1167,6 +1167,14 @@ fields (`“Service time”`) are named in the messages by their own rows.
   Not checked against any other source and not reviewed by native speakers; the least certain
   are lo, th, ta, te, bn, ka and kk.
 
+- The rows for the station-lifts example (its title, the line about it, its question and what it
+  teaches) were machine-drafted from the plain meaning of the English. "Lift" is the language's
+  everyday word for a passenger lift (elevator), "subway" its word for an underground railway,
+  and New York takes the language's usual spelling; MTA and data.ny.gov stay in Latin script, and
+  numbers are written as each catalog writes them in the one-machine-availability rows. Not
+  checked against any other source and not reviewed by native speakers; the least certain are
+  lo, th, ta, te, bn, ka, kk, hi and sq.
+
 **Adding or changing a string:** add the English in the code through `i18n::t` (or `tf`, `tn`),
 then add its row to each catalog here, or leave it out to show English until it is translated.
 Right-to-left languages are not offered until the layout is mirrored.

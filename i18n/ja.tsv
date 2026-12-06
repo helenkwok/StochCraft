@@ -1614,3 +1614,7 @@ connection	Flow	フロー
 	By inversion	逆関数法
 	Fast	高速
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	逆関数法では各要素の乱数がシナリオ間で揃うため、比較が公平になります。高速はより速く、2026年11月29日より前のバージョンと同じ数値になります。
+	A station's lifts	駅のエレベーター
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	地下鉄駅のエレベーター 2 基。2015 年から 2026 年のニューヨーク市地下鉄のエレベーターと同じように故障し、修理される（MTA のデータ、data.ny.gov）。
+	How many hours a month is a station without a working lift?	駅で動くエレベーターが 1 基もない時間は、月に何時間か？
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	エレベーター 1 基は月に 26 時間止まっている。2 基あれば、両方が止まるのは月に 1 時間未満。修理が長くても短くても答えは同じで、効くのは平均修理時間だけだ。

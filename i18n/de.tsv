@@ -1614,3 +1614,7 @@ connection	Flow	Verbindung
 	By inversion	Durch Inversion
 	Fast	Schnell
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Die Inversion hält die Zufallszahlen jedes Elements zwischen Szenarien im Gleichschritt, damit Vergleiche fair sind. Schnell ist schneller und liefert die Zahlen der Versionen vor dem 29. November 2026.
+	A station's lifts	Die Aufzüge einer Station
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Zwei Aufzüge in einer U-Bahn-Station, die so ausfallen und repariert werden wie die Aufzüge der New Yorker U-Bahn von 2015 bis 2026 (Daten der MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Wie viele Stunden im Monat hat eine Station keinen funktionierenden Aufzug?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Ein Aufzug ist 26 Stunden im Monat außer Betrieb. Mit zwei Aufzügen sind beide weniger als 1 Stunde im Monat außer Betrieb. Lange oder kurze Reparaturen ergeben dieselbe Antwort: Nur die mittlere Reparaturzeit zählt.
