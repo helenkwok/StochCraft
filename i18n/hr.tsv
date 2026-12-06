@@ -1596,6 +1596,10 @@ connection	Flow	Tok
 	How often is one machine down, and how much work does that cost?	Koliko često jedan stroj ne radi i koliko posla to košta?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Radi 90 sati, stoji 4.5: stroj radi 95.2 % vremena, a kvar se javlja svakih 94.5 sati. Upola kraći popravak podiže to na 97.6 %.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} ne radi {down} vremena (raspoloživost {up}); ništa ne čeka na njega.
+	Study room seats	Mjesta u čitaonici
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Studenti koji zateknu sva mjesta zauzeta odlaze; dolasci i boravci potječu iz stvarnih brojanja u sveučilišnoj čitaonici tijekom 44 radna dana (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Koliko mjesta treba čitaonici?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Mjesta odbijaju studente umjesto da ih stave u red, i važan je samo prosječni boravak. Prema prosječnom danu 20 mjesta odbija manje od 3 %; stvarni mirni i prometni dani to dižu na oko 1 od 10, a 28 mjesta to spušta ispod 1 %.
 	Choose a warm-up	Odaberite zagrijavanje
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welchov graf: prosjek pokretanja u svakom zabilježenom trenutku, izglađen pomičnim prosjekom. Postavite zagrijavanje gdje se krivulja izravnava; rez MSER-5 samo je polazna točka.
 	Number inside	Broj unutra
@@ -1611,3 +1615,10 @@ connection	Flow	Tok
 	The warm-up now is {value}.	Zagrijavanje je sada {value}.
 	Later times, which fewer runs reached, are left out.	Kasniji trenuci, do kojih je stiglo manje pokretanja, izostavljeni su.
 	New warm-up	Novo zagrijavanje
+	By inversion	Inverzijom
+	Fast	Brzo
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inverzija drži slučajne brojeve svakog elementa usklađenima između scenarija, pa su usporedbe poštene. Brzo je brže i daje brojeve verzija prije 29. studenoga 2026.
+	A station's lifts	Dizala jedne postaje
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dva dizala na postaji podzemne željeznice koja se kvare i popravljaju kao dizala njujorške podzemne željeznice od 2015. do 2026. (podaci MTA-a, data.ny.gov).
+	How many hours a month is a station without a working lift?	Koliko sati mjesečno je postaja bez ispravnog dizala?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Jedno dizalo ne radi 26 sati mjesečno. S dva dizala oba ne rade manje od 1 sata mjesečno. Dugi ili kratki popravci daju isti odgovor: važno je samo prosječno vrijeme popravka.

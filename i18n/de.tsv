@@ -1596,6 +1596,10 @@ connection	Flow	Verbindung
 	How often is one machine down, and how much work does that cost?	Wie oft steht eine Maschine still, und wie viel Arbeit kostet das?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	90 Stunden in Betrieb, 4.5 Stunden still: Die Maschine arbeitet 95.2 % der Zeit, und alle 94.5 Stunden tritt ein Ausfall auf. Halbiert man die Reparaturzeit, steigt der Wert auf 97.6 %.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} steht {down} der Zeit still (Verfügbarkeit {up}); nichts wartet auf sie.
+	Study room seats	Plätze im Lernraum
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Studierende, die alle Plätze belegt vorfinden, gehen wieder; Ankünfte und Aufenthaltsdauern stammen aus echten Zählungen in einem Lernraum einer Universität an 44 Werktagen (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Wie viele Plätze braucht ein Lernraum?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Plätze weisen Studierende ab, statt sie warten zu lassen, und nur die mittlere Aufenthaltsdauer zählt. Nach dem Durchschnittstag weisen 20 Plätze weniger als 3 % ab; mit den echten ruhigen und vollen Tagen ist es etwa 1 von 10, und 28 Plätze drücken es unter 1 %.
 	Choose a warm-up	Einschwingphase wählen
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welch-Diagramm: der Mittelwert der Läufe zu jedem aufgezeichneten Zeitpunkt, geglättet mit einem gleitenden Mittelwert. Legen Sie die Einschwingphase dort fest, wo die Kurve abflacht; der Schnitt von MSER-5 ist nur ein Ausgangspunkt.
 	Number inside	Anzahl im System
@@ -1611,3 +1615,10 @@ connection	Flow	Verbindung
 	The warm-up now is {value}.	Die Einschwingphase beträgt jetzt {value}.
 	Later times, which fewer runs reached, are left out.	Spätere Zeitpunkte, die weniger Läufe erreichten, sind ausgelassen.
 	New warm-up	Neue Einschwingphase
+	By inversion	Durch Inversion
+	Fast	Schnell
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Die Inversion hält die Zufallszahlen jedes Elements zwischen Szenarien im Gleichschritt, damit Vergleiche fair sind. Schnell ist schneller und liefert die Zahlen der Versionen vor dem 29. November 2026.
+	A station's lifts	Die Aufzüge einer Station
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Zwei Aufzüge in einer U-Bahn-Station, die so ausfallen und repariert werden wie die Aufzüge der New Yorker U-Bahn von 2015 bis 2026 (Daten der MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Wie viele Stunden im Monat hat eine Station keinen funktionierenden Aufzug?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Ein Aufzug ist 26 Stunden im Monat außer Betrieb. Mit zwei Aufzügen sind beide weniger als 1 Stunde im Monat außer Betrieb. Lange oder kurze Reparaturen ergeben dieselbe Antwort: Nur die mittlere Reparaturzeit zählt.

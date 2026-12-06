@@ -9,6 +9,8 @@
 //! - the bank of Borshchev and Grigoryev's Example 2.2 against flow balance and, at its one ATM,
 //!   Pollaczek–Khinchine;
 //! - hospital beds against Erlang B, which holds for any length of stay;
+//! - the seats of a study room (Schwee et al., 2019) against Erlang B on each kind of day, and
+//!   the students turned away over all days against the arrival-weighted mix;
 //! - the machine repair crew against the finite-source chain M/M/R//6;
 //! - inspection with rework against the product form of its Jackson network;
 //! - the project's finish against the maximum of its activities' exponential durations;
@@ -33,11 +35,15 @@
 //!   scenario of `mm1.bpmn`, after Wagner, same workshop), against Pollaczek–Khinchine.
 //! - one machine's availability (Hristova, Denev and Tsankov, 2024) against the alternating
 //!   renewal share MTBF / (MTBF + MTTR) of time up and the failures an hour.
+//! - a station's two lifts, with failures and repairs from New York City subway elevator data,
+//!   against the share of time both independent lifts are down, (1 − A)², read as the share of
+//!   passengers turned away.
 //!
 //! The first five files were written by `stochcraft-cli new -t <name>`; the others were built with
 //! the same engine commands and saved, with their comparison scenarios (each inheriting the first)
 //! added by hand, as in `mm1.bpmn`. The starting contents of the prison and of Penny Fab were
-//! added by hand too, and the repairmen-with-spares file was written by hand in the same form. The
+//! added by hand too, and the repairmen-with-spares and station-lifts files were written by hand in
+//! the same form. The
 //! zeta queue was assembled from the output of `tools/zeta-gaps/generate.py`.
 //!
 //! Each check allows √2 times the 95% half-width, since several checks read the same runs (as in
@@ -502,6 +508,95 @@ fn hospital_beds_match_erlang_b_for_any_length_of_stay() {
         covers(&r, "beds", "utilisation", a * (1.0 - b) / f64::from(beds));
     }
     assert!(erlang_b(28, a) < 0.02 && erlang_b(27, a) > 0.02);
+}
+
+/// Seats in a university study room, from room-level counts (Schwee et al., *Scientific Data* 6,
+/// 287, 2019, doi 10.1038/s41597-019-0274-4): room 2 of the OU44 building, 32 seats, with the
+/// students coming in each minute counted by camera on 44 workdays, 09:00–12:00 UTC. On all days
+/// 24.92 come in an hour and 13.76 are inside on average, so by Little's law a stay averages 33.1
+/// minutes. Students who find every seat taken leave: a loss system, so Erlang B gives the share
+/// turned away, which depends on the stay only through its mean (exponential stays are as good
+/// as any). Sized on the average day (offered load 13.75), 20 seats turn away 2.67%. The days
+/// split into thirds by arrivals: quiet (14 days, 9.64 an hour, stays of 40.8 minutes), typical
+/// (16, 23.21, 38.5) and busy (14, 42.14, 28.0). With each about a third of the days, the share of
+/// all students turned away is the mean of the three weighted by arrivals: 9.81% with 20 seats,
+/// 3.63% with 24 and 0.94% with 28. On a quiet day 20 seats turn away about 1 in 80,000, too few
+/// to measure in a run, so that day is checked on its utilisation, a (1 − B) / c, and on losing
+/// fewer than 1 in 1,000. The three kinds of day run with their own seeds, so the half-width of
+/// the mix is the root of the sum of the squared weighted half-widths.
+#[test]
+fn study_room_seats_match_erlang_b_on_each_kind_of_day() {
+    let file = "study-room.bpmn";
+    // Each kind of day at 20 seats: its arrivals an hour, Erlang B and loss result.
+    let mut days = Vec::new();
+    let mut loads = Vec::new();
+    for (seed, (scenario, per_hour, stay, seats)) in [
+        (None, 24.92, 33.1, 20),
+        (Some("quiet-day"), 9.64, 40.8, 20),
+        (Some("typical-day"), 23.21, 38.5, 20),
+        (Some("busy-day"), 42.14, 28.0, 20),
+        (Some("busy-day-24-seats"), 42.14, 28.0, 24),
+        (Some("busy-day-28-seats"), 42.14, 28.0, 28),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let m = model_of(file, scenario);
+        let gap = interarrival(&m, "students");
+        assert!(
+            (60.0 / gap - per_hour).abs() < 1e-6,
+            "{scenario:?}: {}",
+            60.0 / gap
+        );
+        let (mean_stay, c) = server(&m, "seats");
+        assert!(
+            (mean_stay - stay).abs() < 1e-12,
+            "{scenario:?}: {mean_stay}"
+        );
+        assert_eq!(c, seats, "{scenario:?}");
+        let a = mean_stay / gap;
+        let b = erlang_b(c, a);
+        let mut e = open_scenario(
+            file,
+            scenario,
+            json!({ "replications": 20, "warmup": 500.0, "duration": 100_000.0, "seed": seed + 1 }),
+        );
+        let r = ok(&mut e, "run", json!({}));
+        covers(&r, "seats", "utilisation", a * (1.0 - b) / f64::from(c));
+        let lost = result(&r, "seats", "loss_probability");
+        if b > 1e-3 {
+            covers(&r, "seats", "loss_probability", b);
+        } else {
+            assert!(lost.0 < 1e-3, "{scenario:?}: {lost:?}, theory {b}");
+        }
+        if scenario.is_some() && seats == 20 {
+            days.push((per_hour, b, lost));
+            loads.push((per_hour, a));
+        }
+    }
+    // Students turned away over all days, each kind of day weighted by its arrivals.
+    let total: f64 = days.iter().map(|d| d.0).sum();
+    let theory: f64 = days.iter().map(|(w, b, _)| w * b).sum::<f64>() / total;
+    let mean: f64 = days.iter().map(|(w, _, l)| w * l.0).sum::<f64>() / total;
+    let hw = days
+        .iter()
+        .map(|(w, _, l)| (w * l.1 / total) * (w * l.1 / total))
+        .sum::<f64>()
+        .sqrt();
+    eprintln!("all days loss_probability: {mean} ± {hw}, theory {theory}");
+    assert!(
+        (mean - theory).abs() <= SQRT_2 * hw,
+        "{mean} ± {hw}, theory {theory}"
+    );
+    // The lesson: the average day says under 3% with 20 seats, the mix of days about 1 in 10;
+    // 24 seats bring the mix under 4% and 28 under 1%.
+    let mix = |c: u32| loads.iter().map(|(w, a)| w * erlang_b(c, *a)).sum::<f64>() / total;
+    assert!((theory - mix(20)).abs() < 1e-12);
+    let average = erlang_b(20, 33.1 * 24.92 / 60.0);
+    assert!((average - 0.0267).abs() < 5e-5, "{average}");
+    assert!((mix(20) - 0.0981).abs() < 5e-5, "{}", mix(20));
+    assert!((mix(24) - 0.0363).abs() < 5e-5, "{}", mix(24));
+    assert!((mix(28) - 0.0094).abs() < 5e-5, "{}", mix(28));
 }
 
 /// The machine repair crew, M/M/R//6: six machines each run for an exponential time of mean 4
@@ -1552,4 +1647,111 @@ fn one_machine_matches_its_availability() {
             down / mttr
         );
     }
+}
+
+/// A station's lifts. MTA New York City Transit's "Subway Elevator and Escalator Availability:
+/// Beginning 2015" (data.ny.gov, dataset rc78-7x78) gives, over 420 subway elevators from
+/// January 2015 to October 2026 (46,400 elevator-months), an availability of 0.9642 and 3.246
+/// outages per elevator a month (1.563 unscheduled and 1.683 scheduled) in a mean month of
+/// 730 hours. So an outage lasts (1 − 0.9642) · 730 / 3.246 = 8.05 hours on average, and an
+/// elevator runs 0.9642 · 730 / 3.246 = 216.8 hours between outages: the model's mean time to
+/// failure (exponential) and mean repair (exponential, or log-normal in the scenario "repairs like
+/// the data").
+///
+/// Each lift fails and is repaired on its own, idle or not, so each is an alternating renewal
+/// process, down the share 1 − A = MTTR / (MTBF + MTTR) of the time whatever the repair time's
+/// distribution beyond its mean; and the two lifts are independent, so both are down
+/// (1 − A)² of the time. Passengers come at random (Poisson, one an hour), take no time, and are
+/// turned away when no lift works (no waiting room): Poisson arrivals see time averages, so the
+/// share turned away is the share of time with no lift, 0.035802 with one lift (26.1 hours a
+/// month) and 0.0012818 with two (0.94 hours a month). The lifts' availability is A and their
+/// time failed 1 − A, with one lift or two.
+fn check_lifts(scenario: Option<&str>, lifts: u32, repair: f64, duration: f64) {
+    let mtbf = 216.8;
+    let m = model_of("station-lifts.bpmn", scenario);
+    let (service, units) = server(&m, "lifts");
+    assert!(service == 0.0 && units == lifts, "{scenario:?}");
+    assert!(
+        (interarrival(&m, "passengers") - 1.0).abs() < 1e-12,
+        "{scenario:?}"
+    );
+    let (queue, b) = match m.element(&ElementId::unchecked("lifts")).map(|e| &e.kind) {
+        Some(ElementKind::Server {
+            queue_capacity,
+            breakdown,
+            ..
+        }) => (*queue_capacity, breakdown.clone()),
+        _ => (None, None),
+    };
+    assert_eq!(queue, Some(0), "{scenario:?}: a waiting room");
+    let b = b.unwrap_or_else(|| panic!("{scenario:?}: no breakdown"));
+    let mean = |d: &Dist| d.mean().unwrap_or(f64::NAN);
+    assert!(
+        (mean(&b.time_to_failure) - mtbf).abs() < 1e-12,
+        "{scenario:?}"
+    );
+    assert!((mean(&b.repair) - repair).abs() < 1e-12, "{scenario:?}");
+    let down = repair / (mtbf + repair);
+    assert!(lifts == 1 || lifts == 2, "{lifts} lifts");
+    let none = if lifts == 2 { down * down } else { down };
+    let mut e = open_scenario(
+        "station-lifts.bpmn",
+        scenario,
+        json!({ "replications": 20, "warmup": 1_000.0, "duration": duration }),
+    );
+    let r = ok(&mut e, "run", json!({}));
+    covers(&r, "lifts", "availability", 1.0 - down);
+    covers(&r, "lifts", "time_failed", down);
+    covers(&r, "lifts", "loss_probability", none);
+    let (lost, hw) = result(&r, "lifts", "loss_probability");
+    eprintln!(
+        "{scenario:?}: no lift {:.2} ± {:.2} hours a month, theory {:.2}",
+        lost * 730.0,
+        hw * 730.0,
+        none * 730.0
+    );
+}
+
+/// The station's lifts with exponential repairs: two lifts (no lift 0.94 hours a month), one lift
+/// (26.1 hours a month), and two lifts repaired in half the time, 4.025 hours, so each is down
+/// 0.018227 of the time and both 0.00033223 (0.24 hours a month, a quarter as long).
+#[test]
+fn a_station_with_two_lifts_is_without_one_as_independent_availability_says() {
+    let (mtbf, mttr) = (216.8_f64, 8.05_f64);
+    // The data's figures: availability 0.9642, 3.246 outages in 730 hours.
+    assert!((mtbf / (mtbf + mttr) - 0.9642).abs() < 5e-5);
+    assert!(((1.0 - 0.9642) * 730.0 / 3.246 - mttr).abs() < 5e-3);
+    assert!((0.9642 * 730.0 / 3.246 - mtbf).abs() < 5e-2);
+    let one = mttr / (mtbf + mttr);
+    assert!((one * 730.0 - 26.1).abs() < 0.05 && (one * one * 730.0 - 0.94).abs() < 0.005);
+    check_lifts(None, 2, mttr, 100_000.0);
+    check_lifts(Some("one-lift"), 1, mttr, 20_000.0);
+    check_lifts(Some("quick-repair"), 2, mttr / 2.0, 100_000.0);
+}
+
+/// The station's two lifts with repairs as spread out as the data's: log-normal with the same
+/// mean, 8.05 hours, and σ = 1.52 on the log scale, so the median repair is
+/// e^(−σ²/2) = 0.31 of the mean (in the data, months with only unscheduled outages average 12.5
+/// hours an outage, the median month 3.95). The file gives a log-normal by its own mean and
+/// standard deviation, 8.05 · √(e^(σ²) − 1) = 24.25 hours. The share of time with no lift is
+/// still (1 − A)², since an alternating renewal process's share of time down depends on its
+/// repair time only through the mean; the longer repairs make the runs vary more, so they are
+/// twice as long.
+#[test]
+fn spread_out_lift_repairs_leave_a_station_without_one_as_long() {
+    let (mean, sd) = (8.05_f64, 24.25_f64);
+    let sigma = stochcraft_random::math::ln(1.0 + (sd / mean) * (sd / mean)).sqrt();
+    assert!((sigma - 1.52).abs() < 1e-3, "{sigma}");
+    let m = model_of("station-lifts.bpmn", Some("repairs-like-the-data"));
+    match m.element(&ElementId::unchecked("lifts")).map(|e| &e.kind) {
+        Some(ElementKind::Server {
+            breakdown: Some(b), ..
+        }) => assert!(
+            matches!(b.repair, Dist::LogNormal { mean: mu, std_dev: s } if mu == mean && s == sd),
+            "{:?}",
+            b.repair
+        ),
+        _ => panic!("lifts: no breakdown"),
+    }
+    check_lifts(Some("repairs-like-the-data"), 2, mean, 200_000.0);
 }

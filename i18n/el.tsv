@@ -1596,6 +1596,10 @@ connection	Flow	Ροή
 	How often is one machine down, and how much work does that cost?	Πόσο συχνά είναι εκτός λειτουργίας ένα μηχάνημα και πόση δουλειά κοστίζει αυτό;
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Σε λειτουργία 90 ώρες, εκτός 4.5: το μηχάνημα δουλεύει το 95.2% του χρόνου και μια βλάβη συμβαίνει κάθε 94.5 ώρες. Αν ο χρόνος επισκευής μειωθεί στο μισό, το ποσοστό ανεβαίνει στο 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} είναι εκτός λειτουργίας το {down} του χρόνου (διαθεσιμότητα {up}), και τίποτα δεν περιμένει γι' αυτό.
+	Study room seats	Θέσεις σε αίθουσα μελέτης
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Οι φοιτητές που βρίσκουν όλες τις θέσεις πιασμένες φεύγουν· οι αφίξεις και οι παραμονές προέρχονται από πραγματικές καταμετρήσεις σε πανεπιστημιακή αίθουσα μελέτης σε 44 εργάσιμες ημέρες (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Πόσες θέσεις χρειάζεται μια αίθουσα μελέτης;
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Οι θέσεις δεν βάζουν τους φοιτητές σε ουρά αλλά τους αποκλείουν, και μετράει μόνο η μέση διάρκεια παραμονής. Με βάση τη μέση ημέρα, 20 θέσεις αποκλείουν λιγότερο από 3%· οι πραγματικές ήσυχες και πολυσύχναστες ημέρες το ανεβάζουν σε περίπου 1 στους 10, και 28 θέσεις το ρίχνουν κάτω από 1%.
 	Choose a warm-up	Επιλογή προθέρμανσης
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Διάγραμμα Welch: ο μέσος όρος των εκτελέσεων σε κάθε καταγεγραμμένη χρονική στιγμή, εξομαλυμένος με κινητό μέσο όρο. Ορίστε την προθέρμανση εκεί όπου η καμπύλη ισορροπεί· η τομή του MSER-5 είναι μόνο σημείο εκκίνησης.
 	Number inside	Πλήθος εντός
@@ -1611,3 +1615,10 @@ connection	Flow	Ροή
 	The warm-up now is {value}.	Η προθέρμανση είναι τώρα {value}.
 	Later times, which fewer runs reached, are left out.	Οι μεταγενέστερες στιγμές, στις οποίες έφτασαν λιγότερες εκτελέσεις, παραλείπονται.
 	New warm-up	Νέα προθέρμανση
+	By inversion	Με αντιστροφή
+	Fast	Γρήγορη
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Η αντιστροφή κρατά συγχρονισμένους τους τυχαίους αριθμούς κάθε στοιχείου μεταξύ σεναρίων, ώστε οι συγκρίσεις να είναι δίκαιες. Η γρήγορη είναι ταχύτερη και δίνει τους αριθμούς των εκδόσεων πριν από τις 29 Νοεμβρίου 2026.
+	A station's lifts	Οι ανελκυστήρες ενός σταθμού
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Δύο ανελκυστήρες σε σταθμό μετρό που χαλάνε και επισκευάζονται όπως οι ανελκυστήρες του μετρό της Νέας Υόρκης από το 2015 έως το 2026 (δεδομένα της MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Πόσες ώρες τον μήνα μένει ένας σταθμός χωρίς ανελκυστήρα σε λειτουργία;
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Ένας ανελκυστήρας είναι εκτός λειτουργίας 26 ώρες τον μήνα. Με δύο ανελκυστήρες, είναι και οι δύο εκτός λειτουργίας λιγότερο από 1 ώρα τον μήνα. Μεγάλες ή μικρές επισκευές δίνουν την ίδια απάντηση: μετράει μόνο ο μέσος χρόνος επισκευής.

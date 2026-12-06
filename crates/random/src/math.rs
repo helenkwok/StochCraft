@@ -43,6 +43,18 @@ pub fn atan2(y: f64, x: f64) -> f64 {
     libm::atan2(y, x)
 }
 
+/// ln(1 + x), accurate for x near 0.
+#[inline]
+pub fn log1p(x: f64) -> f64 {
+    libm::log1p(x)
+}
+
+/// e^x − 1, accurate for x near 0.
+#[inline]
+pub fn expm1(x: f64) -> f64 {
+    libm::expm1(x)
+}
+
 /// The error function.
 #[inline]
 pub fn erf(x: f64) -> f64 {

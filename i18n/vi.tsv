@@ -1596,6 +1596,10 @@ connection	Flow	Luồng
 	How often is one machine down, and how much work does that cost?	Một máy dừng thường xuyên đến mức nào, và việc đó làm mất bao nhiêu công việc?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Chạy 90 giờ, dừng 4.5 giờ: máy làm việc 95.2% thời gian và cứ 94.5 giờ lại có một lần hỏng. Rút ngắn thời gian sửa một nửa thì tỷ lệ này tăng lên 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} dừng {down} thời gian (độ sẵn sàng {up}); không có gì chờ nó.
+	Study room seats	Chỗ ngồi phòng tự học
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Sinh viên thấy mọi chỗ ngồi đều đã có người thì bỏ đi; lượt đến và thời gian ở lại lấy từ số đếm thực tế tại một phòng tự học của trường đại học trong 44 ngày làm việc (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Một phòng tự học cần bao nhiêu chỗ ngồi?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Chỗ ngồi từ chối sinh viên chứ không xếp họ vào hàng đợi, và chỉ thời gian ở lại trung bình là quan trọng. Theo ngày trung bình, 20 chỗ từ chối dưới 3%; những ngày vắng và đông thực tế đẩy con số lên khoảng 1 trên 10, và 28 chỗ đưa nó xuống dưới 1%.
 	Choose a warm-up	Chọn giai đoạn khởi động
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Biểu đồ Welch: giá trị trung bình của các lần chạy tại mỗi thời điểm được ghi, làm mượt bằng trung bình trượt. Đặt giai đoạn khởi động nơi đường cong ổn định; điểm cắt của MSER-5 chỉ là điểm xuất phát.
 	Number inside	Số bên trong
@@ -1611,3 +1615,10 @@ connection	Flow	Luồng
 	The warm-up now is {value}.	Giai đoạn khởi động hiện là {value}.
 	Later times, which fewer runs reached, are left out.	Các thời điểm sau, mà ít lần chạy đạt tới hơn, được bỏ qua.
 	New warm-up	Giai đoạn khởi động mới
+	By inversion	Bằng phép nghịch đảo
+	Fast	Nhanh
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Phép nghịch đảo giữ các số ngẫu nhiên của mỗi phần tử đồng bộ giữa các kịch bản, nên việc so sánh là công bằng. Nhanh thì nhanh hơn và cho các số của phiên bản trước ngày 29 tháng 11 năm 2026.
+	A station's lifts	Thang máy của một nhà ga
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Hai thang máy ở một ga tàu điện ngầm, hỏng và được sửa giống như thang máy của tàu điện ngầm Thành phố New York từ 2015 đến 2026 (dữ liệu của MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Mỗi tháng một nhà ga không có thang máy nào hoạt động trong bao nhiêu giờ?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Một thang máy hỏng 26 giờ mỗi tháng. Với hai thang máy, cả hai cùng hỏng chưa đến 1 giờ mỗi tháng. Sửa lâu hay sửa nhanh đều cho cùng một đáp án: chỉ thời gian sửa trung bình là quan trọng.
