@@ -1596,6 +1596,10 @@ connection	Flow	Tok
 	How often is one machine down, and how much work does that cost?	Ako často stojí jeden stroj a koľko práce to stojí?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	V prevádzke 90 hodín, mimo prevádzky 4.5: stroj pracuje 95.2 % času a porucha nastane každých 94.5 hodiny. Polovičná doba opravy to zvýši na 97.6 %.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} stojí {down} času (dostupnosť {up}); nič naň nečaká.
+	Study room seats	Miesta v študovni
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Študenti, ktorí nájdu všetky miesta obsadené, odídu; príchody a dĺžky pobytu pochádzajú zo skutočných počtov v univerzitnej študovni za 44 pracovných dní (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Koľko miest potrebuje študovňa?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Miesta študentov odmietajú, namiesto aby ich nechali čakať v rade, a záleží len na priemernej dĺžke pobytu. Podľa priemerného dňa odmietne 20 miest menej ako 3 %; skutočné pokojné a rušné dni z toho urobia asi 1 z 10 a 28 miest to zníži pod 1 %.
 	Choose a warm-up	Zvoliť zahrievanie
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welchov graf: priemer behov v každom zaznamenanom čase, vyhladený kĺzavým priemerom. Nastavte zahrievanie tam, kde sa krivka vyrovná; rez MSER-5 je len východiskový bod.
 	Number inside	Počet vnútri

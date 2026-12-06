@@ -1596,6 +1596,10 @@ connection	Flow	Alur
 	How often is one machine down, and how much work does that cost?	Seberapa sering satu mesin berhenti, dan berapa banyak pekerjaan yang hilang karenanya?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Hidup 90 jam, mati 4.5 jam: mesin bekerja 95.2% dari waktu dan kerusakan terjadi setiap 94.5 jam. Memangkas waktu perbaikan setengahnya menaikkan angka itu menjadi 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} berhenti {down} dari waktu (ketersediaan {up}); tidak ada yang menunggunya.
+	Study room seats	Kursi ruang belajar
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Mahasiswa yang mendapati semua kursi terisi akan pergi; kedatangan dan lama tinggal berasal dari hitungan nyata di ruang belajar sebuah universitas selama 44 hari kerja (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Berapa kursi yang dibutuhkan ruang belajar?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Kursi menolak mahasiswa alih-alih membuat mereka mengantre, dan hanya rata-rata lama tinggal yang berpengaruh. Menurut hari rata-rata, 20 kursi menolak kurang dari 3%; hari sepi dan ramai yang sebenarnya membuatnya sekitar 1 dari 10, dan 28 kursi menurunkannya di bawah 1%.
 	Choose a warm-up	Pilih pemanasan
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Plot Welch: rata-rata eksekusi pada setiap waktu yang dicatat, dihaluskan dengan rata-rata bergerak. Tetapkan pemanasan di tempat kurva mendatar; potongan MSER-5 hanya titik awal.
 	Number inside	Jumlah di dalam

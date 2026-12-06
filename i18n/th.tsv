@@ -1596,6 +1596,10 @@ connection	Flow	โฟลว์
 	How often is one machine down, and how much work does that cost?	เครื่องจักรหนึ่งเครื่องหยุดบ่อยแค่ไหน และทำให้เสียงานไปเท่าใด
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	ทำงาน 90 ชั่วโมง หยุด 4.5 ชั่วโมง: เครื่องทำงาน 95.2% ของเวลา และเกิดเหตุขัดข้องทุก 94.5 ชั่วโมง ถ้าลดเวลาซ่อมลงครึ่งหนึ่ง จะเพิ่มเป็น 97.6%
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} หยุด {down} ของเวลา (ความพร้อมใช้งาน {up}) และไม่มีอะไรรออยู่
+	Study room seats	ที่นั่งในห้องอ่านหนังสือ
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	นักศึกษาที่พบว่าที่นั่งเต็มทุกที่จะกลับไป เวลามาถึงและระยะเวลาที่อยู่มาจากการนับจริงในห้องอ่านหนังสือของมหาวิทยาลัยตลอด 44 วันทำการ (Schwee et al., Scientific Data, 2019)
+	How many seats does a study room need?	ห้องอ่านหนังสือต้องมีที่นั่งกี่ที่?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	ที่นั่งปฏิเสธนักศึกษาแทนที่จะให้เข้าคิว และมีเพียงระยะเวลาที่อยู่เฉลี่ยที่มีผล ตามวันเฉลี่ย 20 ที่นั่งปฏิเสธน้อยกว่า 3% แต่วันที่เงียบและวันที่คนแน่นจริงทำให้เป็นราว 1 ใน 10 และ 28 ที่นั่งทำให้ต่ำกว่า 1%
 	Choose a warm-up	เลือกระยะอุ่นเครื่อง
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	กราฟของ Welch: ค่าเฉลี่ยของการรันในแต่ละเวลาที่บันทึก ปรับให้เรียบด้วยค่าเฉลี่ยเคลื่อนที่ กำหนดระยะอุ่นเครื่องตรงที่เส้นโค้งคงที่ จุดตัดของ MSER-5 เป็นเพียงจุดเริ่มต้น
 	Number inside	จำนวนภายใน
