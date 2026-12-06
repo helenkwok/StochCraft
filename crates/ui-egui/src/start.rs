@@ -388,9 +388,9 @@ fn examples(
     } else {
         grid(ui, p, &list, action);
     }
-    // A search already looks through every example.
+    // A search, or a field chosen, already shows every example it finds, featured or not.
     let hidden = cards.iter().filter(|c| !c.card.featured).count();
-    if hidden > 0 && terms.is_empty() {
+    if hidden > 0 && terms.is_empty() && start.industry.is_none() {
         let label = if start.all {
             t("Show the featured examples only").to_owned()
         } else {
