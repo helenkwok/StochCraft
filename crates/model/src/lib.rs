@@ -1619,8 +1619,8 @@ pub struct Experiment {
 /// and then summarised across them like any other result, so its interval is that of the sum.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Headline {
-    /// What it is, in the model's own words (such as "Patients fit to leave still in
-    /// hospital").
+    /// What it is, in the model's own words (such as "Average number of patients fit to leave
+    /// still in hospital").
     pub label: String,
     pub terms: Vec<HeadlineTerm>,
 }

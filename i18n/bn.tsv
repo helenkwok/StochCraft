@@ -1538,6 +1538,7 @@ connection	Flow	প্রবাহ
 	How many patients who are fit to leave are still in hospital, waiting for care?	হাসপাতাল ছাড়ার উপযুক্ত কতজন রোগী এখনও সেবার অপেক্ষায় হাসপাতালে আছে?
 	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	ছাড়পত্র-পরবর্তী মূল্যায়নের জায়গা রোগীদের সারিতে না রেখে ফিরিয়ে দেয়: প্রায় 202 জন হাসপাতালে অপেক্ষা করে, এবং কেবল গড় অবস্থানকালই গুরুত্বপূর্ণ। আরও দশটি ভর্তি শয্যা প্রায় 10 জন কমায়।
 	Share turned away	ফিরিয়ে দেওয়াদের অনুপাত
+	Share of arrivals lost or turned away	হারানো বা ফিরিয়ে দেওয়া আগমনের অনুপাত
 	{label}: {value}	{label}: {value}
 	{label}: {value} ({terms})	{label}: {value} ({terms})
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	দুটিই একই ফাইলের একই জায়গা থেকে তাদের যদৃচ্ছ সংখ্যা পড়েছে, তাই প্রতিটি পুনরাবৃত্তি তার জোড়ার মতো একই সংখ্যা থেকে শুরু করে এবং পুনরাবৃত্তিগুলো জোড়ায় জোড়ায় তুলনা করা হয়। প্রতিটি টানে ফাইলের পরবর্তী সংখ্যাগুলো নেওয়া হয়, তাই কোনো পরিবর্তন কোন ঘটনা কোন সংখ্যা পড়বে তা সরিয়ে দিতে পারে এবং দৈবক্রমের পার্থক্যের কম অংশ কাটাকাটি হতে পারে; ব্যবধান সেটি বিবেচনা করে।

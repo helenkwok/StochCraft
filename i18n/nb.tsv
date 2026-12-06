@@ -1538,6 +1538,7 @@ connection	Flow	Flyt
 	How many patients who are fit to leave are still in hospital, waiting for care?	Hvor mange pasienter som er klare for utskrivning, er fortsatt på sykehuset og venter på pleie?
 	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Plasser for utskrivning med vurdering avviser pasienter i stedet for å sette dem i kø: rundt 202 venter på sykehuset, og bare gjennomsnittlig oppholdstid betyr noe. Ti senger til fjerner rundt 10.
 	Share turned away	Andel avvist
+	Share of arrivals lost or turned away	Andel tapte eller avviste ankomster
 	{label}: {value}	{label}: {value}
 	{label}: {value} ({terms})	{label}: {value} ({terms})
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Begge leste de tilfeldige tallene sine fra den samme filen på det samme stedet, så hver kjøring starter fra de samme tallene som sin partner, og kjøringene sammenlignes parvis. Hvert trekk tar de neste tallene i filen, så en endring kan flytte hvilken hendelse som leser hvilket tall, og mindre av den tilfeldige forskjellen utlignes kanskje; intervallet tar hensyn til det.

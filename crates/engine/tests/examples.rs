@@ -1510,7 +1510,10 @@ fn delayed_discharge_matches_erlang_b() {
     // The headline, the card's question: both hospital waits together, added up in each
     // replication, so its interval is that of the sum. Its mean is the sum of the two means.
     let label = m.experiment.headline.as_ref().map(|h| h.label.as_str());
-    assert_eq!(label, Some("Patients fit to leave still in hospital"));
+    assert_eq!(
+        label,
+        Some("Average number of patients fit to leave still in hospital")
+    );
     let h = &r["headline"];
     let (mean, hw) = (
         h["mean"].as_f64().unwrap_or(f64::NAN),

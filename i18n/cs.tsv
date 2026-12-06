@@ -1538,6 +1538,7 @@ connection	Flow	Tok
 	How many patients who are fit to leave are still in hospital, waiting for care?	Kolik pacientů připravených k propuštění je stále v nemocnici a čeká na péči?
 	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Místa pro propuštění s posouzením pacienty odmítají, místo aby je nechala čekat ve frontě: asi 202 jich čeká v nemocnici a záleží jen na průměrné délce pobytu. Deset lůžek navíc ubere asi 10.
 	Share turned away	Podíl odmítnutých
+	Share of arrivals lost or turned away	Podíl ztracených nebo odmítnutých příchodů
 	{label}: {value}	{label}: {value}
 	{label}: {value} ({terms})	{label}: {value} ({terms})
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Oba četly svá náhodná čísla ze stejného souboru na stejném místě, takže každý běh začíná ze stejných čísel jako jeho protějšek a běhy se porovnávají po párech. Každé losování bere další čísla v souboru, takže změna může posunout, která událost čte které číslo, a méně náhodného rozdílu se může vyrušit; interval s tím počítá.

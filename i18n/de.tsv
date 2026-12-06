@@ -1538,6 +1538,7 @@ connection	Flow	Verbindung
 	How many patients who are fit to leave are still in hospital, waiting for care?	Wie viele entlassfähige Patienten sind noch im Krankenhaus und warten auf Pflege?
 	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Plätze für die Entlassung mit Bedarfsprüfung weisen Patienten ab, statt sie warten zu lassen: Etwa 202 warten im Krankenhaus, und nur die mittlere Verweildauer zählt. Zehn stationäre Betten mehr senken das um etwa 10.
 	Share turned away	Anteil abgewiesen
+	Share of arrivals lost or turned away	Anteil verlorener oder abgewiesener Ankünfte
 	{label}: {value}	{label}: {value}
 	{label}: {value} ({terms})	{label}: {value} ({terms})
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Beide lasen ihre Zufallszahlen aus derselben Datei an derselben Stelle, sodass jeder Lauf von denselben Zahlen ausgeht wie sein Gegenstück und die Läufe paarweise verglichen werden. Jede Ziehung nimmt die nächsten Zahlen in der Datei, daher kann eine Änderung verschieben, welches Ereignis welche Zahl liest, und es hebt sich womöglich weniger vom zufälligen Unterschied auf; das Intervall berücksichtigt das.

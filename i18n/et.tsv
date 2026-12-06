@@ -1538,6 +1538,7 @@ connection	Flow	Voog
 	How many patients who are fit to leave are still in hospital, waiting for care?	Mitu väljakirjutamiseks valmis patsienti on endiselt haiglas ja ootab hooldust?
 	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Hindamisega väljakirjutamise kohad lükkavad patsiendid tagasi, mitte ei pane neid järjekorda: umbes 202 ootab haiglas ja loeb ainult keskmine viibimisaeg. Kümme voodikohta rohkem vähendab seda umbes 10 võrra.
 	Share turned away	Tagasi lükatute osakaal
+	Share of arrivals lost or turned away	Kaotatud või tagasi lükatud saabumiste osakaal
 	{label}: {value}	{label}: {value}
 	{label}: {value} ({terms})	{label}: {value} ({terms})
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Mõlemad lugesid oma juhuslikud arvud samast failist samast kohast, nii et iga käivitamine algab samadest arvudest kui tema paariline ja käivitamisi võrreldakse paaris. Iga valik võtab faili järgmised arvud, mistõttu muudatus võib nihutada, milline sündmus millist arvu loeb, ja juhuslikust erinevusest võib vähem ära taanduda; vahemik arvestab seda.

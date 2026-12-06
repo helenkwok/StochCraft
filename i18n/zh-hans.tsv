@@ -1538,6 +1538,7 @@ connection	Flow	顺序流
 	How many patients who are fit to leave are still in hospital, waiting for care?	有多少可以出院的患者仍在医院等待照护？
 	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	出院评估名额会拒收患者而不是让他们排队：约 202 人在医院等待，只有平均停留时长起作用。再加十张住院床位约减少 10 人。
 	Share turned away	拒绝比例
+	Share of arrivals lost or turned away	到达流失或拒绝比例
 	{label}: {value}	{label}：{value}
 	{label}: {value} ({terms})	{label}：{value}（{terms}）
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	两者都从同一个文件的同一位置读取随机数，因此每次运行与其配对的运行从相同的随机数开始，各次运行按配对比较。每次抽取都会取文件中接下来的随机数，所以一项更改可能改变哪个事件读取哪个随机数，由偶然造成的差异可能抵消得较少；区间已把这一点考虑在内。

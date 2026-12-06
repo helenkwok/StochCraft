@@ -1538,6 +1538,7 @@ connection	Flow	ເສັ້ນທາງ
 	How many patients who are fit to leave are still in hospital, waiting for care?	ມີຄົນເຈັບທີ່ພ້ອມອອກໂຮງໝໍຈັກຄົນທີ່ຍັງຢູ່ໂຮງໝໍເພື່ອລໍຖ້າການເບິ່ງແຍງ?
 	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	ບ່ອນອອກໂຮງໝໍພ້ອມການປະເມີນປະຕິເສດຄົນເຈັບແທນທີ່ຈະໃຫ້ເຂົ້າແຖວຄອຍ: ປະມານ 202 ຄົນລໍຖ້າຢູ່ໂຮງໝໍ, ແລະ ມີພຽງໄລຍະພັກສະເລ່ຍທີ່ມີຜົນ. ຕຽງເພີ່ມອີກສິບຕຽງຫຼຸດລົງປະມານ 10.
 	Share turned away	ສັດສ່ວນທີ່ຖືກປະຕິເສດ
+	Share of arrivals lost or turned away	ສັດສ່ວນການມາຮອດທີ່ສູນເສຍ ຫຼື ຖືກປະຕິເສດ
 	{label}: {value}	{label}: {value}
 	{label}: {value} ({terms})	{label}: {value} ({terms})
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	ທັງສອງອ່ານຕົວເລກສຸ່ມຈາກໄຟລ໌ດຽວກັນໃນຕຳແໜ່ງດຽວກັນ, ແຕ່ລະຮອບຈຶ່ງເລີ່ມຈາກຕົວເລກຊຸດດຽວກັນກັບຄູ່ຂອງມັນ ແລະ ປຽບທຽບຮອບແບບຈັບຄູ່. ການສຸ່ມແຕ່ລະຄັ້ງຈະເອົາຕົວເລກຖັດໄປໃນໄຟລ໌, ການປ່ຽນແປງຈຶ່ງອາດເຮັດໃຫ້ເຫດການໃດອ່ານຕົວເລກໃດເລື່ອນໄປ ແລະ ຄວາມແຕກຕ່າງຈາກການສຸ່ມອາດຖືກຕັດກັນໄດ້ໜ້ອຍລົງ; ຊ່ວງກໍພິຈາລະນາເລື່ອງນີ້ນຳ.

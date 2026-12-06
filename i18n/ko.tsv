@@ -1538,6 +1538,7 @@ connection	Flow	흐름
 	How many patients who are fit to leave are still in hospital, waiting for care?	퇴원할 수 있는데도 돌봄을 기다리며 병원에 남아 있는 환자는 몇 명인가?
 	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	퇴원 후 평가 자리는 환자를 대기시키지 않고 돌려보냄. 약 202명이 병원에서 기다리며, 평균 체류 기간만 영향을 줌. 입원형 병상을 10개 늘리면 약 10명 줄어듦.
 	Share turned away	거절 비율
+	Share of arrivals lost or turned away	도착 손실 또는 거절 비율
 	{label}: {value}	{label}: {value}
 	{label}: {value} ({terms})	{label}: {value} ({terms})
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	둘 다 같은 파일의 같은 위치에서 난수를 읽었으므로 각 실행은 짝이 되는 실행과 같은 난수에서 시작하고 실행들은 쌍으로 비교됩니다. 추출할 때마다 파일의 다음 난수를 가져오므로, 변경으로 인해 어떤 사건이 어떤 난수를 읽는지가 달라질 수 있고 우연한 차이가 덜 상쇄될 수 있습니다. 구간은 이를 반영합니다.

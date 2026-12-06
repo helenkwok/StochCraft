@@ -3059,37 +3059,47 @@ pub fn results(
 /// The model's headline result ([`stochcraft_model::Headline`]) as JSON: its `label`; the sum of
 /// its terms in each replication where every term has a value, summarised across those
 /// replications (`mean`, `half_width`, `std_dev`, `n`), so its interval is that of the sum; and
-/// each term (`element`, `name`, `metric`, `mean`, `half_width`). `None` without a headline, or
+/// each term (`element`, `name`, `metric`, `mean`, `half_width`) over the same replications.
+/// `None` without a headline, or
 /// where a term names a block or result the run does not have (never a partial sum).
 pub fn headline(model: &Model, summary: &ExperimentSummary) -> Option<Value> {
     let h = model.experiment.headline.as_ref()?;
-    let mut sums: Vec<Option<f64>> = Vec::new();
-    let mut terms = Vec::new();
-    for (k, term) in h.terms.iter().enumerate() {
+    let mut columns: Vec<(&stochcraft_blocks::ElementSummary, &[Option<f64>])> = Vec::new();
+    for term in &h.terms {
         let e = summary.elements.iter().find(|e| e.id == term.element)?;
         let metric = Metric::from_name(&term.metric)?;
         let samples = e.samples(metric)?;
-        let s = e.metric(metric)?;
-        if k == 0 {
-            sums = samples.to_vec();
-        } else {
-            if samples.len() != sums.len() {
-                return None;
-            }
-            for (sum, x) in sums.iter_mut().zip(samples) {
-                *sum = sum.zip(*x).map(|(a, b)| a + b);
-            }
+        if columns
+            .first()
+            .is_some_and(|(_, c)| c.len() != samples.len())
+        {
+            return None;
         }
+        columns.push((e, samples));
+    }
+    // The replications where every term has a value: the sum and each term are summarised over
+    // these alone, so the terms' means add up to the headline's.
+    let n = columns.first()?.1.len();
+    let complete: Vec<usize> = (0..n)
+        .filter(|&i| columns.iter().all(|(_, c)| c[i].is_some()))
+        .collect();
+    let of = |c: &[Option<f64>]| -> Vec<f64> { complete.iter().filter_map(|&i| c[i]).collect() };
+    let sums: Vec<f64> = complete
+        .iter()
+        .map(|&i| columns.iter().filter_map(|(_, c)| c[i]).sum())
+        .collect();
+    let s = stochcraft_stats::Summary::of(&sums)?;
+    let mut terms = Vec::new();
+    for (term, (e, c)) in h.terms.iter().zip(&columns) {
+        let t = stochcraft_stats::Summary::of(&of(c))?;
         terms.push(json!({
             "element": term.element.as_str(),
             "name": e.name,
             "metric": term.metric,
-            "mean": s.mean,
-            "half_width": s.half_width,
+            "mean": t.mean,
+            "half_width": t.half_width,
         }));
     }
-    let values: Vec<f64> = sums.into_iter().flatten().collect();
-    let s = stochcraft_stats::Summary::of(&values)?;
     Some(json!({
         "label": h.label,
         "mean": s.mean,
@@ -3723,6 +3733,52 @@ mod tests {
                 on_shift_end: OnShiftEndSpec::Finish,
             })
         );
+    }
+
+    #[test]
+    fn the_headline_and_its_terms_use_the_same_replications() {
+        // A has a value in both replications, B only in the first: the headline is the sum in
+        // that one alone (1 + 2), and each term is summarised over it too, so they add up.
+        let term = |id: &str, values: Vec<Option<f64>>| {
+            let known: Vec<f64> = values.iter().flatten().copied().collect();
+            stochcraft_blocks::ElementSummary {
+                id: ElementId::unchecked(id),
+                name: id.to_uppercase(),
+                kind: "server",
+                metrics: vec![(
+                    Metric::MeanContents,
+                    stochcraft_stats::Summary::of(&known).expect("values"),
+                )],
+                properties: vec![],
+                samples: vec![(Metric::MeanContents, values)],
+                time_on_histogram: None,
+            }
+        };
+        let s = ExperimentSummary {
+            replications: 2,
+            elements: vec![
+                term("a", vec![Some(1.0), Some(99.0)]),
+                term("b", vec![Some(2.0), None]),
+            ],
+            stopped: None,
+            stop_times: vec![],
+            measured: vec![],
+            series: None,
+        };
+        let mut model = Model::default();
+        model.experiment.headline = Some(stochcraft_model::Headline {
+            label: "Both".into(),
+            terms: ["a", "b"]
+                .map(|e| stochcraft_model::HeadlineTerm {
+                    element: ElementId::unchecked(e),
+                    metric: "mean_contents".into(),
+                })
+                .to_vec(),
+        });
+        let h = headline(&model, &s).expect("a headline");
+        assert_eq!((&h["mean"], &h["n"]), (&json!(3.0), &json!(1)));
+        assert_eq!(h["terms"][0]["mean"], json!(1.0));
+        assert_eq!(h["terms"][1]["mean"], json!(2.0));
     }
 
     #[test]

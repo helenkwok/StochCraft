@@ -689,14 +689,15 @@ fn chart(ui: &mut egui::Ui, m: &Measure, bars: &[Bar], unit: &str, width: f32) {
     } else {
         String::new()
     };
-    // Losses that all go on by a way for those turned away are not lost.
-    let name = if m.metric == "loss_probability"
-        && !bars.is_empty()
-        && bars.iter().all(|b| b.turns_away)
-    {
+    // Losses that go on by a way for those turned away are not lost: a chart of only those
+    // says so, and one that mixes them with losses names both.
+    let turned = bars.iter().filter(|b| b.turns_away).count();
+    let name = if m.metric != "loss_probability" || turned == 0 {
+        t(m.title)
+    } else if turned == bars.len() {
         t("Share turned away")
     } else {
-        t(m.title)
+        t("Share of arrivals lost or turned away")
     };
     let title = if suffix.is_empty() {
         name.to_owned()

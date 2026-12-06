@@ -1538,6 +1538,7 @@ connection	Flow	प्रवाह
 	How many patients who are fit to leave are still in hospital, waiting for care?	छुट्टी के लिए तैयार कितने मरीज़ अब भी अस्पताल में देखभाल की प्रतीक्षा कर रहे हैं?
 	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	छुट्टी-बाद आकलन की जगहें मरीज़ों को कतार में रखने के बजाय लौटा देती हैं: लगभग 202 अस्पताल में प्रतीक्षा करते हैं, और केवल औसत ठहराव मायने रखता है। दस और भर्ती बिस्तर लगभग 10 कम करते हैं।
 	Share turned away	लौटाई गईं का अनुपात
+	Share of arrivals lost or turned away	हानि हुए या लौटाए गए आगमन का अनुपात
 	{label}: {value}	{label}: {value}
 	{label}: {value} ({terms})	{label}: {value} ({terms})
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	दोनों ने अपनी यादृच्छिक संख्याएँ एक ही फ़ाइल से, एक ही जगह से पढ़ीं, इसलिए हर रन अपने जोड़ीदार वाली ही संख्याओं से शुरू होता है और रन की तुलना जोड़ियों में होती है। हर बार फ़ाइल की अगली संख्याएँ ली जाती हैं, इसलिए कोई बदलाव यह खिसका सकता है कि कौन-सी घटना कौन-सी संख्या पढ़ती है, और संयोग-जनित अंतर का कम हिस्सा कट सकता है; अंतराल इसे ध्यान में रखता है।

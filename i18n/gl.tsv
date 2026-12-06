@@ -1538,6 +1538,7 @@ connection	Flow	Fluxo
 	How many patients who are fit to leave are still in hospital, waiting for care?	Cantos pacientes listos para a alta seguen no hospital, agardando atención?
 	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	As prazas de alta con valoración rexeitan os pacientes en vez de poñelos en cola: uns 202 agardan no hospital, e só importa a estadía media. Dez camas de ingreso máis restan uns 10.
 	Share turned away	Proporción rexeitada
+	Share of arrivals lost or turned away	Proporción de chegadas perdidas ou rexeitadas
 	{label}: {value}	{label}: {value}
 	{label}: {value} ({terms})	{label}: {value} ({terms})
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Ambas liron os seus números aleatorios do mesmo ficheiro no mesmo lugar, así que cada execución parte dos mesmos números ca súa parella e as execucións compáranse por parellas. Cada extracción toma os números seguintes do ficheiro, así que un cambio pode desprazar que evento le que número e pode anularse menos da diferenza debida ao azar; o intervalo téno en conta.

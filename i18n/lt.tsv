@@ -1538,6 +1538,7 @@ connection	Flow	Srautas
 	How many patients who are fit to leave are still in hospital, waiting for care?	Kiek išrašyti pasiruošusių pacientų vis dar yra ligoninėje ir laukia priežiūros?
 	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Išrašymo su vertinimu vietos pacientus atmeta, o ne stato į eilę: apie 202 laukia ligoninėje, ir svarbi tik vidutinė buvimo trukmė. Dešimt papildomų stacionaro lovų sumažina apie 10.
 	Share turned away	Atmestųjų dalis
+	Share of arrivals lost or turned away	Prarastų arba atmestų atvykimų dalis
 	{label}: {value}	{label}: {value}
 	{label}: {value} ({terms})	{label}: {value} ({terms})
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Abu skaitė savo atsitiktinius skaičius iš to paties failo toje pačioje vietoje, todėl kiekvienas vykdymas prasideda nuo tų pačių skaičių kaip jo pora ir vykdymai lyginami poromis. Kiekvienas traukimas ima kitus failo skaičius, todėl pakeitimas gali pastumti, kuris įvykis kurį skaičių skaito, ir mažesnė atsitiktinio skirtumo dalis gali panaikinti save; intervalas tai įvertina.

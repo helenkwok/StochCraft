@@ -345,7 +345,7 @@
   A scenario that inherits another inherits it, or replaces it with its own.
 
     <bpsim:VendorExtension name="stochcraft:headline" xmlns:stochcraft="…">
-      <stochcraft:headline name="Patients fit to leave still in hospital">
+      <stochcraft:headline name="Average number of patients fit to leave still in hospital">
         <stochcraft:term element="hospital_nursing_home" metric="mean_contents"/>
         <stochcraft:term element="hospital_care_at_home" metric="mean_contents"/>
       </stochcraft:headline>

@@ -1538,6 +1538,7 @@ connection	Flow	Przepływ
 	How many patients who are fit to leave are still in hospital, waiting for care?	Ilu pacjentów gotowych do wypisu wciąż jest w szpitalu, czekając na opiekę?
 	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Miejsca wypisu z oceną potrzeb odsyłają pacjentów zamiast ustawiać ich w kolejce: około 202 czeka w szpitalu i liczy się tylko średni czas pobytu. Dziesięć łóżek stacjonarnych więcej zmniejsza tę liczbę o około 10.
 	Share turned away	Odsetek odrzuceń
+	Share of arrivals lost or turned away	Odsetek utraconych lub odrzuconych przybyć
 	{label}: {value}	{label}: {value}
 	{label}: {value} ({terms})	{label}: {value} ({terms})
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Oba odczytały swoje liczby losowe z tego samego pliku w tym samym miejscu, więc każde uruchomienie zaczyna od tych samych liczb co jego para, a uruchomienia są porównywane parami. Każde losowanie bierze kolejne liczby z pliku, więc zmiana może przesunąć to, które zdarzenie czyta którą liczbę, i mniej przypadkowej różnicy może się znieść; przedział to uwzględnia.
