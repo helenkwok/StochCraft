@@ -1353,7 +1353,7 @@ impl SdJob {
             let end = if unit.is_empty() {
                 format!("{end}")
             } else {
-                format!("{end} {unit}")
+                format!("{end} ({unit})")
             };
             warnings.insert(format!(
                 "{early_runs} of {all_runs} runs ended before the stop time: the results end at {end}, the last saved time every run reached"

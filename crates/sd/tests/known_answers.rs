@@ -1352,7 +1352,7 @@ fn runs_in_replications_that_end_early_are_shown_to_the_last_time_all_reached() 
     );
     let minutes = r.times.last().copied().unwrap();
     assert!((minutes - 60.0 * end).abs() < 1e-9, "{minutes}");
-    let said = format!("the results end at {minutes} {},", r.time_unit);
+    let said = format!("the results end at {minutes} ({}),", r.time_unit);
     assert!(
         r.warnings.iter().any(|w| w.contains(&said)),
         "{said} in {:?}",
