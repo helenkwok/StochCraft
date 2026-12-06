@@ -9,6 +9,7 @@
 //! - `devstone [MAX] [STEP]`: DEVStone LI, HI and HO for every width and depth in `STEP..=MAX`.
 //! - `models`: all three with their defaults.
 //! - `rng [DRAWS] [ROUNDS]`: the generator against a frozen copy of its pre-byte-file self.
+//! - `samplers [DRAWS] [ROUNDS]`: drawing by inversion against the rejection samplers.
 //!
 //! Workloads (λ = 0.9, μ = 1, N customers, then the queue drains; theory W = 10):
 //! - `store`: an arrival process puts timestamps into an unbounded FIFO store and one server
@@ -24,6 +25,7 @@
 mod devstone;
 mod hold;
 mod rng;
+mod samplers;
 mod tandem;
 
 use std::cell::{Cell, RefCell};
@@ -209,6 +211,17 @@ fn main() -> ExitCode {
             .unwrap_or(50_000_000);
         let rounds = args.get(2).and_then(|a| a.parse().ok()).unwrap_or(9);
         if rng::run(draws, rounds) {
+            return ExitCode::SUCCESS;
+        }
+        return ExitCode::FAILURE;
+    }
+    if which == "samplers" {
+        let draws = args
+            .get(1)
+            .and_then(|a| a.parse().ok())
+            .unwrap_or(1_000_000);
+        let rounds = args.get(2).and_then(|a| a.parse().ok()).unwrap_or(5);
+        if samplers::run(draws, rounds) {
             return ExitCode::SUCCESS;
         }
         return ExitCode::FAILURE;

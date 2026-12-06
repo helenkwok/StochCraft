@@ -497,6 +497,8 @@ pub fn check(mc: &MonteCarlo) -> Vec<Problem> {
 pub struct Compiled {
     seed: u64,
     sampling: Sampling,
+    /// How random trials draw each input's distribution (`stochcraft_random::Sampling`).
+    draws: stochcraft_random::Sampling,
     inputs: Vec<McInput>,
     outputs: Vec<(McOutput, Expr)>,
     /// Where each name's value is in a trial's values: inputs, then outputs.
@@ -552,6 +554,7 @@ pub fn compile(mc: &MonteCarlo, seed: u64) -> Result<Compiled, Vec<Problem>> {
     Ok(Compiled {
         seed,
         sampling: mc.sampling,
+        draws: stochcraft_random::Sampling::default(),
         inputs: mc.inputs.clone(),
         outputs,
         names,
@@ -603,6 +606,14 @@ impl Compiled {
         self.seed
     }
 
+    /// Random trials draw each input's distribution by `draws`: by inversion, one uniform each
+    /// (the default), or by the faster rejection methods (`stochcraft_random::Sampling`). Latin
+    /// hypercube, antithetic and Sobol trials always go through the quantile functions.
+    pub fn drawing(mut self, draws: stochcraft_random::Sampling) -> Self {
+        self.draws = draws;
+        self
+    }
+
     /// Whether trials within a batch are dependent (Latin hypercube sampling, or correlations
     /// that reorder them), so that intervals come from batch means and runs are whole batches.
     pub fn batched(&self) -> bool {
@@ -648,7 +659,7 @@ impl Compiled {
                 } else {
                     format!("mc/{}/input/{}", job.index, input.name)
                 };
-                let mut rng = Rng::keyed(self.seed, &key);
+                let mut rng = Rng::keyed(self.seed, &key).with_sampling(self.draws);
                 match self.sampling {
                     Sampling::Random => (0..n).map(|_| draw(&input.dist, &mut rng)).collect(),
                     Sampling::LatinHypercube => {

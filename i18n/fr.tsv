@@ -1610,6 +1610,10 @@ connection	Flow	Flux
 	How often is one machine down, and how much work does that cost?	À quelle fréquence une machine est-elle à l'arrêt, et combien de travail cela coûte-t-il ?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	En marche 90 heures, à l'arrêt 4.5 : la machine travaille 95.2 % du temps et une panne survient toutes les 94.5 heures. Une réparation deux fois plus courte porte ce taux à 97.6 %.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} est à l'arrêt {down} du temps (disponibilité {up}) ; rien n'attend devant elle.
+	Study room seats	Places d'une salle d'étude
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Les étudiants qui trouvent toutes les places prises repartent ; les arrivées et les durées de présence viennent de comptages réels dans une salle d'étude universitaire sur 44 jours ouvrés (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Combien de places faut-il à une salle d'étude ?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Les places refusent les étudiants au lieu de les faire attendre, et seule la durée moyenne de présence compte. Selon le jour moyen, 20 places en refusent moins de 3 % ; les vrais jours calmes et chargés portent ce chiffre à environ 1 sur 10, et 28 places le ramènent sous 1 %.
 	Choose a warm-up	Choisir un préchauffage
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Graphique de Welch : la moyenne des exécutions à chaque instant enregistré, lissée par une moyenne mobile. Définissez le préchauffage là où la courbe se stabilise ; la coupure de MSER-5 n'est qu'un point de départ.
 	Number inside	Nombre présent
@@ -1625,3 +1629,10 @@ connection	Flow	Flux
 	The warm-up now is {value}.	Le préchauffage est maintenant de {value}.
 	Later times, which fewer runs reached, are left out.	Les instants ultérieurs, atteints par moins d'exécutions, sont omis.
 	New warm-up	Nouveau préchauffage
+	By inversion	Par inversion
+	Fast	Rapide
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	L'inversion garde les nombres aléatoires de chaque élément synchronisés d'un scénario à l'autre, pour des comparaisons équitables. Rapide est plus rapide et donne les nombres des versions antérieures au 29 novembre 2026.
+	A station's lifts	Les ascenseurs d'une station
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Deux ascenseurs dans une station de métro, qui tombent en panne et sont réparés comme l'ont été les ascenseurs du métro de New York de 2015 à 2026 (données de la MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Combien d'heures par mois une station reste-t-elle sans ascenseur en service ?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Un ascenseur est en panne 26 heures par mois. Avec deux ascenseurs, les deux sont en panne moins d'1 heure par mois. Des réparations longues ou courtes donnent la même réponse : seule compte la durée moyenne de réparation.

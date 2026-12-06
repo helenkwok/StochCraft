@@ -179,6 +179,7 @@ pub fn label(name: &str) -> String {
         "seed" => t("Seed"),
         "time_unit" => t("Time unit"),
         "length_unit" => t("Length unit"),
+        "sampling" => t("Sampling"),
         "length" => t("Length"),
         "speed" => t("Speed"),
         "accumulating" => t("Accumulating"),
@@ -258,6 +259,8 @@ pub fn choice_label(tag: &str) -> String {
         "km" => t("kilometres").into(),
         "in" => t("inches").into(),
         "ft" => t("feet").into(),
+        "inverse" => t("By inversion").into(),
+        "fast" => t("Fast").into(),
         other => label(other),
     }
 }

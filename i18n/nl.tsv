@@ -1610,6 +1610,10 @@ connection	Flow	Stroom
 	How often is one machine down, and how much work does that cost?	Hoe vaak staat één machine stil, en hoeveel werk kost dat?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	90 uur in bedrijf, 4.5 uur stil: de machine werkt 95.2% van de tijd en elke 94.5 uur treedt een storing op. Een gehalveerde reparatietijd tilt dat naar 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} staat {down} van de tijd stil (beschikbaarheid {up}); er wacht niets op.
+	Study room seats	Plaatsen in een studiezaal
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Studenten die alle plaatsen bezet vinden, vertrekken; aankomsten en verblijfsduur komen uit echte tellingen in een universitaire studiezaal op 44 werkdagen (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Hoeveel plaatsen heeft een studiezaal nodig?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Plaatsen weigeren studenten in plaats van ze in een wachtrij te zetten, en alleen de gemiddelde verblijfsduur telt. Volgens de gemiddelde dag weigeren 20 plaatsen minder dan 3%; de echte rustige en drukke dagen maken dat ongeveer 1 op de 10, en 28 plaatsen brengen het onder 1%.
 	Choose a warm-up	Opwarmperiode kiezen
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welch-grafiek: het gemiddelde van de uitvoeringen op elk vastgelegd tijdstip, afgevlakt met een voortschrijdend gemiddelde. Stel de opwarmperiode in waar de curve afvlakt; de snede van MSER-5 is slechts een startpunt.
 	Number inside	Aantal binnen
@@ -1625,3 +1629,10 @@ connection	Flow	Stroom
 	The warm-up now is {value}.	De opwarmperiode is nu {value}.
 	Later times, which fewer runs reached, are left out.	Latere tijdstippen, die minder uitvoeringen bereikten, zijn weggelaten.
 	New warm-up	Nieuwe opwarmperiode
+	By inversion	Door inversie
+	Fast	Snel
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inversie houdt de toevalsgetallen van elk element tussen scenario's gelijk op, zodat vergelijkingen eerlijk zijn. Snel is sneller en geeft de getallen van versies van vóór 29 november 2026.
+	A station's lifts	De liften van een station
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Twee liften in een metrostation die uitvallen en gerepareerd worden zoals de metroliften van New York van 2015 tot 2026 (gegevens van de MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Hoeveel uur per maand heeft een station geen werkende lift?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Eén lift is 26 uur per maand buiten dienst. Met twee liften zijn ze allebei minder dan 1 uur per maand buiten dienst. Lange of korte reparaties geven hetzelfde antwoord: alleen de gemiddelde reparatietijd telt.

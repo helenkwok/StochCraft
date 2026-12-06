@@ -1000,7 +1000,7 @@ impl Engine {
         if let Some(bad) = percentiles.iter().find(|q| !(0.0..=100.0).contains(*q)) {
             return Err(invalid(format!("percentile {bad} is not from 0 to 100")));
         }
-        let compiled = compile_model(&m, seed)?;
+        let compiled = compile_model(&m, seed)?.drawing(x.sampling);
         let options = RunOptions {
             trials,
             stop: m.stop,
@@ -1394,7 +1394,7 @@ impl Engine {
                 "`bootstrap` must be from 0 to {MOST_BOOTSTRAP}"
             )));
         }
-        let compiled = compile_model(m, seed)?;
+        let compiled = compile_model(m, seed)?.drawing(self.model.experiment.sampling);
         let run = compiled
             .sobol_run(rows, seed, &SobolOptions { bootstrap })
             .map_err(|err| sobol_error(&err))?;

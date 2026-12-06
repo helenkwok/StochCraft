@@ -1610,6 +1610,10 @@ connection	Flow	흐름
 	How often is one machine down, and how much work does that cost?	기계 한 대가 얼마나 자주 멈추고, 그로 인해 얼마나 많은 일이 손실되는가?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	90시간 가동, 4.5시간 정지: 기계는 시간의 95.2%를 가동하며 94.5시간마다 고장이 난다. 수리 시간을 절반으로 줄이면 97.6%로 올라간다.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block}은(는) 시간의 {down} 동안 멈춰 있습니다(가용성 {up}). 기다리는 것은 없습니다.
+	Study room seats	자습실 좌석
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	빈 좌석이 없으면 학생은 돌아가고, 도착과 머무는 시간은 한 대학 자습실에서 44 근무일 동안 실제로 센 값에서 나옴 (Schwee 외, Scientific Data, 2019).
+	How many seats does a study room need?	자습실에는 좌석이 몇 개 필요할까?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	좌석은 학생을 대기시키지 않고 돌려보내며, 평균 머무는 시간만 영향을 줌. 평균적인 날로 보면 20석은 3% 미만을 돌려보내지만, 실제 한가한 날과 붐비는 날을 반영하면 약 10명 중 1명이 되고, 28석이면 1% 미만으로 줄어듦.
 	Choose a warm-up	준비 기간 고르기
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	웰치 그림: 기록된 각 시점의 실행 평균을 이동 평균으로 매끄럽게 한 것입니다. 곡선이 평탄해지는 곳에 준비 기간을 설정하세요. MSER-5의 절단점은 출발점일 뿐입니다.
 	Number inside	내부 개수
@@ -1625,3 +1629,10 @@ connection	Flow	흐름
 	The warm-up now is {value}.	현재 준비 기간은 {value}입니다.
 	Later times, which fewer runs reached, are left out.	더 적은 실행만 도달한 이후 시점은 제외했습니다.
 	New warm-up	새 준비 기간
+	By inversion	역변환
+	Fast	빠르게
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	역변환은 각 요소의 난수를 시나리오 사이에서 맞춰 두므로 비교가 공정합니다. 빠르게는 더 빠르며 2026년 11월 29일 이전 버전의 숫자를 냅니다.
+	A station's lifts	역의 엘리베이터
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	지하철역의 엘리베이터 두 대. 2015년부터 2026년까지 뉴욕시 지하철 엘리베이터처럼 고장 나고 수리된다 (MTA 자료, data.ny.gov).
+	How many hours a month is a station without a working lift?	역에 작동하는 엘리베이터가 한 대도 없는 시간은 한 달에 몇 시간인가?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	엘리베이터 한 대는 한 달에 26시간 멈춰 있다. 두 대이면 둘 다 멈춰 있는 시간은 한 달에 1시간도 안 된다. 수리가 길든 짧든 답은 같다. 중요한 것은 평균 수리 시간뿐이다.

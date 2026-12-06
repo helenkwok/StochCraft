@@ -1610,6 +1610,10 @@ connection	Flow	Fluxo
 	How often is one machine down, and how much work does that cost?	Con que frecuencia está parada unha máquina e canto traballo custa?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	En marcha 90 horas, parada 4.5: a máquina traballa o 95.2 % do tempo e unha avaría ocorre cada 94.5 horas. Se o tempo de reparación se reduce á metade, sobe ao 97.6 %.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} está parado o {down} do tempo (dispoñibilidade {up}); nada espera por ela.
+	Study room seats	Postos dunha sala de estudo
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Os estudantes que atopan todos os postos ocupados marchan; as chegadas e as estadías saen de recontos reais nunha sala de estudo universitaria durante 44 días laborables (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Cantos postos precisa unha sala de estudo?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Os postos rexeitan os estudantes en vez de poñelos en cola, e só importa a estadía media. Segundo o día medio, 20 postos rexeitan menos do 3 %; os días tranquilos e concorridos reais levan iso a arredor de 1 de cada 10, e 28 postos báixano do 1 %.
 	Choose a warm-up	Escoller un quecemento
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Gráfico de Welch: a media das execucións en cada instante rexistrado, suavizada cunha media móbil. Defina o quecemento onde a curva se nivela; o corte de MSER-5 é só un punto de partida.
 	Number inside	Número dentro
@@ -1625,3 +1629,10 @@ connection	Flow	Fluxo
 	The warm-up now is {value}.	O quecemento agora é de {value}.
 	Later times, which fewer runs reached, are left out.	Omítense os instantes posteriores, aos que chegaron menos execucións.
 	New warm-up	Novo quecemento
+	By inversion	Por inversión
+	Fast	Rápido
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	A inversión mantén sincronizados os números aleatorios de cada elemento entre escenarios, para que as comparacións sexan xustas. Rápido é máis veloz e dá os números das versións anteriores ao 29 de novembro de 2026.
+	A station's lifts	Os ascensores dunha estación
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dous ascensores nunha estación de metro que se avarían e se reparan como o fixeron os ascensores do metro de Nova York de 2015 a 2026 (datos da MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Cantas horas ao mes está unha estación sen ningún ascensor que funcione?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Un ascensor está avariado 26 horas ao mes. Con dous ascensores, ambos están avariados menos de 1 hora ao mes. Reparacións longas ou curtas dan a mesma resposta: só conta o tempo medio de reparación.

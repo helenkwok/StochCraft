@@ -37,6 +37,7 @@ such file is listed below. GPL, LGPL, AGPL and similar sources are never read or
 | tests/models/able-baker.bpmn, tools/able-baker/chain.py | The model's system and its data (the probabilities and times between arrivals and of service of the two servers) are the Able Baker call center problem, Example 2.2 of J. Banks, J. S. Carson II, B. L. Nelson and D. M. Nicol, *Discrete-Event System Simulation* (Pearson). Only those numbers are used, as published facts of a textbook example; no text or code from the book. The script solves the system's discrete-time Markov chain with numpy (https://numpy.org, BSD-3-Clause), is run by hand to check the model and is not a dependency of any StochCraft build. | Data as published in a textbook example; the model and script MIT OR Apache-2.0 |
 | examples/optimisers/optuna_mm1.py, examples/optimisers/pymoo_mm1.py | Written for StochCraft; they call the public interfaces of Optuna (https://optuna.org, 5.0.0; Copyright (c) 2018 Preferred Networks, Inc.) and pymoo (https://pymoo.org, 0.6.2; by Julian Blank and the pymoo contributors). Both are installed only in a CI job that runs the scripts and are not a dependency of any StochCraft build; no code or text of either is included. | MIT (Optuna), Apache-2.0 (pymoo) |
 | tools/zeta-gaps/generate.py, tests/models/zeta-queue.bpmn | The script computes the zeros of the Riemann zeta function with mpmath's `zetazero` (https://mpmath.org, 1.4.1; Copyright (c) Fredrik Johansson and mpmath contributors) and is run by hand to make the model's data; mpmath is not a dependency of any StochCraft build and none of its code is included. The unfolding N(T) = (T / 2π) log(T / 2πe) + 7/8 and the Wigner surmise it is compared with are textbook formulas. No published table of zeros is used. | BSD-3-Clause (mpmath) |
+| tests/models/study-room.bpmn | The model's inputs (students coming in an hour and the mean stay, on all days and on quiet, typical and busy days) are derived from the room-level occupant counts of J. H. Schwee, A. Johansen, B. N. Jørgensen, M. B. Kjærgaard, C. G. Mattera, F. C. Sangogboye and C. Veje, "Room-level occupant counts and environmental quality from heterogeneous sensing modalities in a smart building", *Scientific Data* 6, 287 (2019), doi 10.1038/s41597-019-0274-4; dataset on figshare, doi 10.6084/m9.figshare.9959417 (study zone "room 2" of the OU44 building, 44 workdays, 09:00–12:00 UTC). Only those derived numbers are used; no data file is included. | CC0 1.0 (the dataset); the model MIT OR Apache-2.0 |
 
 The interface's design (crates/ui-egui) follows the guidance of Impeccable's design skill for
 application screens ("Operate" mode, the craft floor, layout, typography and colour references;
@@ -47,6 +48,12 @@ The sorter pieces in crates/render/src/mesh/kit.rs (belts with side rails and st
 scanner arch, the packing station, parcels) were drawn by code with Kenney's Factory Kit
 (https://kenney.nl, CC0 1.0) as a visual reference for proportions and style. No model, image or
 other file from it is included or read at build or run time.
+
+## Data behind examples
+
+| Where in StochCraft | Source | Terms |
+|---|---|---|
+| tests/models/station-lifts.bpmn, its test in crates/engine/tests/examples.rs, its card in crates/ui-egui/src/lib.rs, docs/user-guide.md, ROADMAP.md | Data from MTA New York City Transit, "Subway Elevator and Escalator Availability: Beginning 2015" (https://data.ny.gov/d/rc78-7x78), published by the Metropolitan Transportation Authority on Open NY. Only figures derived from it are used: over 420 subway elevators from January 2015 to October 2026, the fleet's 24-hour availability (0.9642), the outages per elevator a month (1.563 unscheduled, 1.683 scheduled), and the mean and median downtime per outage in months with only unscheduled outages (12.5 and 3.95 hours), from which the model's mean time between outages (216.8 hours) and mean repair time (8.05 hours) are worked out. No data file is included. | Open NY terms of use (https://data.ny.gov) |
 
 ## Test data (fetched, never committed)
 

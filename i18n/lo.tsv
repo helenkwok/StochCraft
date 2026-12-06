@@ -1610,6 +1610,10 @@ connection	Flow	ເສັ້ນທາງ
 	How often is one machine down, and how much work does that cost?	ເຄື່ອງຈັກໜຶ່ງເຄື່ອງຢຸດເລື້ອຍປານໃດ ແລະ ເສຍງານຫຼາຍປານໃດ?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	ເຮັດວຽກ 90 ຊົ່ວໂມງ, ຢຸດ 4.5: ເຄື່ອງຈັກເຮັດວຽກ 95.2% ຂອງເວລາ ແລະ ເກີດເສຍທຸກ 94.5 ຊົ່ວໂມງ. ຖ້າເວລາສ້ອມຫຼຸດເຫຼືອເຄິ່ງໜຶ່ງ ຈະເພີ່ມເປັນ 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} ຢຸດ {down} ຂອງເວລາ (ຄວາມພ້ອມໃຊ້ງານ {up}); ບໍ່ມີຫຍັງລໍຖ້າມັນ.
+	Study room seats	ບ່ອນນັ່ງໃນຫ້ອງອ່ານໜັງສື
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	ນັກສຶກສາທີ່ພົບວ່າບ່ອນນັ່ງເຕັມໝົດຈະອອກໄປ; ການມາຮອດ ແລະ ໄລຍະເວລາຢູ່ ມາຈາກການນັບຕົວຈິງໃນຫ້ອງອ່ານໜັງສືຂອງມະຫາວິທະຍາໄລ ໃນ 44 ວັນເຮັດວຽກ (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	ຫ້ອງອ່ານໜັງສືຕ້ອງມີຈັກບ່ອນນັ່ງ?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	ບ່ອນນັ່ງປະຕິເສດນັກສຶກສາແທນທີ່ຈະໃຫ້ເຂົ້າແຖວຄອຍ, ແລະ ມີພຽງໄລຍະເວລາຢູ່ສະເລ່ຍທີ່ມີຜົນ. ຕາມມື້ສະເລ່ຍ 20 ບ່ອນນັ່ງປະຕິເສດໜ້ອຍກວ່າ 3%; ມື້ງຽບ ແລະ ມື້ຫຍຸ້ງຕົວຈິງເຮັດໃຫ້ເປັນປະມານ 1 ໃນ 10, ແລະ 28 ບ່ອນນັ່ງເຮັດໃຫ້ຕ່ຳກວ່າ 1%.
 	Choose a warm-up	ເລືອກໄລຍະອຸ່ນເຄື່ອງ
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	ກຣາຟຂອງ Welch: ຄ່າສະເລ່ຍຂອງການຈຳລອງໃນແຕ່ລະເວລາທີ່ບັນທຶກ, ເຮັດໃຫ້ລຽບດ້ວຍຄ່າສະເລ່ຍເຄື່ອນທີ່. ກຳນົດໄລຍະອຸ່ນເຄື່ອງບ່ອນທີ່ເສັ້ນໂຄ້ງຄົງທີ່; ຈຸດຕັດຂອງ MSER-5 ເປັນພຽງຈຸດເລີ່ມຕົ້ນ.
 	Number inside	ຈຳນວນພາຍໃນ
@@ -1625,3 +1629,10 @@ connection	Flow	ເສັ້ນທາງ
 	The warm-up now is {value}.	ຕອນນີ້ໄລຍະອຸ່ນເຄື່ອງແມ່ນ {value}.
 	Later times, which fewer runs reached, are left out.	ເວລາຕໍ່ມາ ທີ່ການຈຳລອງໜ້ອຍກວ່າໄປເຖິງ ຖືກລະໄວ້.
 	New warm-up	ໄລຍະອຸ່ນເຄື່ອງໃໝ່
+	By inversion	ດ້ວຍການປີ້ນກັບ
+	Fast	ໄວ
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	ການປີ້ນກັບຮັກສາຕົວເລກສຸ່ມຂອງແຕ່ລະອົງປະກອບໃຫ້ກົງກັນລະຫວ່າງສະຖານະການ ເພື່ອໃຫ້ການປຽບທຽບຍຸຕິທຳ. ໄວແມ່ນໄວກວ່າ ແລະ ໃຫ້ຕົວເລກຂອງລຸ້ນກ່ອນວັນທີ 29 ພະຈິກ 2026.
+	A station's lifts	ລິບຂອງສະຖານີ
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	ລິບສອງໂຕຢູ່ສະຖານີລົດໄຟໃຕ້ດິນ ທີ່ເພ ແລະ ຖືກສ້ອມແປງຄືກັບລິບຂອງລົດໄຟໃຕ້ດິນນະຄອນນິວຢອກ ແຕ່ປີ 2015 ຫາ 2026 (ຂໍ້ມູນຂອງ MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	ໃນໜຶ່ງເດືອນ ສະຖານີບໍ່ມີລິບທີ່ໃຊ້ງານໄດ້ຈັກຊົ່ວໂມງ?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ລິບໜຶ່ງໂຕເພ 26 ຊົ່ວໂມງຕໍ່ເດືອນ. ເມື່ອມີລິບສອງໂຕ ທັງສອງເພພ້ອມກັນບໍ່ເຖິງ 1 ຊົ່ວໂມງຕໍ່ເດືອນ. ການສ້ອມແປງຍາວ ຫຼື ສັ້ນ ໃຫ້ຄຳຕອບດຽວກັນ: ມີແຕ່ເວລາສ້ອມແປງສະເລ່ຍທີ່ສຳຄັນ.
