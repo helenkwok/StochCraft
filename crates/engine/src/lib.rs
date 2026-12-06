@@ -1826,7 +1826,13 @@ fn model_kind(model: &Model) -> &'static str {
 pub(crate) fn diagnostics(model: &Model) -> Value {
     match &model.monte_carlo {
         Some(m) if model.is_monte_carlo() => mc::problems(&stochcraft_mc::check(m)),
-        _ => wire::diagnostics(model, &model.validate()),
+        _ => {
+            // The headline's metrics are checked by the blocks, which know their names and kinds.
+            let mut ds = model.validate();
+            ds.extend(stochcraft_blocks::headline_problems(model));
+            ds.sort_by_key(|d| std::cmp::Reverse(d.severity));
+            wire::diagnostics(model, &ds)
+        }
     }
 }
 

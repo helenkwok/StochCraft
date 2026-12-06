@@ -1984,6 +1984,46 @@ fn observed_data_are_inherited_and_cleared() {
     assert!(!String::from_utf8_lossy(&removed).contains("stochcraft:observed"));
 }
 
+/// A headline result set in a scenario reaches the scenarios that inherit it, and removing it in
+/// one of those writes `off` there, leaving the inherited scenario as it was. Beside
+/// `a_headline_result_is_written_saved_and_removed` in `round_trip.rs`, which removes one that
+/// the scenario sets itself.
+#[test]
+fn a_headline_is_inherited_and_removed() {
+    let on = Some(stochcraft_model::Headline {
+        label: "Waiting and in service".into(),
+        terms: vec![
+            stochcraft_model::HeadlineTerm {
+                element: id("serve"),
+                metric: "mean_queue_length".into(),
+            },
+            stochcraft_model::HeadlineTerm {
+                element: id("serve"),
+                metric: "mean_in_service".into(),
+            },
+        ],
+    });
+    let (saved, _) = edit_and_save("mm1.bpmn", Some("base"), |m| {
+        m.experiment.headline = on.clone();
+    });
+    let child = read_scenario(&saved, Some("two-clerks")).unwrap_or_else(|e| panic!("{e}"));
+    assert_eq!(child.model.experiment.headline, on);
+    let off = edit_bytes("mm1.bpmn", &saved, Some("two-clerks"), |m| {
+        m.experiment.headline = None;
+    });
+    let text = String::from_utf8_lossy(&off);
+    assert!(text.contains(r#"stochcraft:value="off""#), "{text}");
+    let base = read_scenario(&off, Some("base")).unwrap_or_else(|e| panic!("{e}"));
+    assert_eq!(base.model.experiment.headline, on);
+    let child = read_scenario(&off, Some("two-clerks")).unwrap_or_else(|e| panic!("{e}"));
+    assert_eq!(child.model.experiment.headline, None);
+    // In a scenario that inherits nothing, removing it leaves nothing behind.
+    let removed = edit_bytes("mm1.bpmn", &saved, Some("base"), |m| {
+        m.experiment.headline = None;
+    });
+    assert!(!String::from_utf8_lossy(&removed).contains("stochcraft:headline"));
+}
+
 /// Values for a calendar, a setup time and a transport's times that name their own unit are
 /// rescaled with the rest when the time unit changes, and read back within float noise: the
 /// save must not refuse them for it. 2.7 days cannot be written as a decimal in hours that reads
