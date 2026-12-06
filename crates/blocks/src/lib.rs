@@ -415,6 +415,7 @@ fn compile_assign(p: &Property, slots: &[String], ty: PropertyType) -> Option<As
 /// warnings) so all of them can be fixed at once.
 pub fn compile(model: &Model) -> Result<Compiled, Vec<Diagnostic>> {
     let mut diagnostics = model.validate();
+    diagnostics.extend(headline_problems(model));
     // Transports can be built and saved, but there is no runtime for them yet (M5.2).
     diagnostics.extend(
         model
@@ -985,6 +986,113 @@ impl Metric {
             Metric::Started => "started",
         }
     }
+}
+
+/// How a metric reads: `Time` takes the model's time unit, `Share` is a fraction shown as a
+/// percentage (and judged in percentage points).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Unit {
+    Count,
+    Time,
+    Share,
+    Items,
+    /// Kilowatt-hours.
+    Energy,
+}
+
+/// The unit of metric `name` (its name in the results, such as `mean_wait`), whatever the kind of
+/// element (a conveyor's `blocking_probability` is a share of time, another's a share of units).
+pub fn unit(name: &str) -> Unit {
+    match name {
+        "mean_queue_length"
+        | "mean_contents"
+        | "work_in_progress"
+        | "mean_work_in_progress"
+        | "mean_in_service" => Unit::Items,
+        "mean_wait"
+        | "mean_time_in_system"
+        | "time_in_system_p50"
+        | "time_in_system_p90"
+        | "time_in_system_p95"
+        | "mean_blocked_time"
+        | "mean_time_on"
+        | "abandoned_wait"
+        | "wasted"
+        | "takt"
+        | "cycle_time" => Unit::Time,
+        "utilisation"
+        | "blocking_probability"
+        | "loss_probability"
+        | "abandoned_share"
+        | "balked_share"
+        | "wasted_share"
+        | "availability"
+        | "time_off_shift"
+        | "time_processing"
+        | "time_starved"
+        | "time_blocked"
+        | "time_failed"
+        | "time_restarting"
+        | "time_setup"
+        | "oee_availability"
+        | "oee_effectiveness"
+        | "setup_ratio"
+        | "quality_ratio"
+        | "scrap_ratio"
+        | "rework_ratio"
+        | "oee"
+        | "demand_met"
+        | "within_target_share" => Unit::Share,
+        "energy" | "specific_energy" => Unit::Energy,
+        _ => Unit::Count,
+    }
+}
+
+/// The problems with the model's headline ([`stochcraft_model::Headline`]) that need the
+/// results' names and kinds, which [`Model::validate`] cannot know: a warning for each term whose
+/// metric is no [`Metric`] (the results then say why the headline cannot be worked out), and an
+/// error for each term whose metric is of another [`Unit`] than the first term's (a share and a
+/// count, a time and a count…), since their sum means nothing. A term for a block the model does
+/// not have is [`Model::validate`]'s. [`compile`] reports these with the rest, as does the
+/// engine's check of the model.
+pub fn headline_problems(model: &Model) -> Vec<Diagnostic> {
+    let mut out = Vec::new();
+    let Some(h) = &model.experiment.headline else {
+        return out;
+    };
+    if model.is_monte_carlo() || model.is_agents() {
+        return out;
+    }
+    // A kind is its unit and whether it is per item: energy (kWh) and energy per item (kWh an
+    // item) share a unit but not a dimension.
+    let mut first: Option<(&stochcraft_model::HeadlineTerm, (Unit, bool))> = None;
+    for term in &h.terms {
+        if Metric::from_name(&term.metric).is_none() {
+            out.push(Diagnostic {
+                severity: Severity::Warning,
+                at: Some(term.element.clone()),
+                problem: Problem::HeadlineUnknownMetric {
+                    metric: term.metric.clone(),
+                },
+            });
+            continue;
+        }
+        let kind = (unit(&term.metric), term.metric == "specific_energy");
+        match first {
+            None => first = Some((term, kind)),
+            Some((lead, lead_kind)) if lead_kind != kind => out.push(Diagnostic {
+                severity: Severity::Error,
+                at: Some(term.element.clone()),
+                problem: Problem::HeadlineMixedUnits {
+                    metric: term.metric.clone(),
+                    other: lead.element.clone(),
+                    other_metric: lead.metric.clone(),
+                },
+            }),
+            Some(_) => {}
+        }
+    }
+    out
 }
 
 /// The most bins a [`Histogram`] has.

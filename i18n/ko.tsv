@@ -1420,6 +1420,9 @@ unit	yr	년
 	Can't tell yet: more runs would decide	아직 판단할 수 없음: 실행 횟수를 늘리면 판단할 수 있음
 	No result	결과 없음
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	존재하지 않는 블록에 관측 데이터가 지정되어 있어 대조할 결과가 없습니다. 제거하거나 존재하는 블록을 선택하세요.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	주요 결과가 {block}의 {result}을(를) 합산하지만 이 블록은 존재하지 않습니다. 주요 결과에서 제거하거나 존재하는 블록을 선택하세요.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	주요 결과가 {block}의 {result}을(를) 합산하지만 이는 StochCraft가 제공하는 결과가 아닙니다. 실행에 표시되는 결과 중 하나를 선택하세요.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	주요 결과가 {block}의 {result}와(과) {other}의 {result2}을(를) 합산하지만, 이는 비율과 개수처럼 종류가 다른 수입니다. 한 종류의 결과만 합산하세요.
 	The estimated chance that {output} is more than {value} is {percent}.	{output}이(가) {value}보다 클 확률의 추정값은 {percent}입니다.
 	The estimated chance that {output} is less than {value} is {percent}.	{output}이(가) {value}보다 작을 확률의 추정값은 {percent}입니다.
 	Their interval has no width, which no estimate has, so the plain result stands.	구간의 폭이 없는데, 어떤 추정치에도 그런 일은 없으므로 기존 결과를 그대로 씁니다.
@@ -1533,6 +1536,16 @@ connection	Flow	흐름
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	기계 10대가 돌아가야 하고, 예비 기계 4대가 대기하며, 정비공 3명이 고장 난 기계를 수리함 (Crane과 Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	예비 기계와 정비공이 몇이면 기계 10대를 계속 돌릴 수 있을까?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	대기 중인 예비 기계는 고장 나지 않음: 평균 3.47대가 고장 나 있고 9.29대가 돌아감. 정비공 한 명을 더 두면 예비 기계 4대를 더 두는 것과 거의 같은 효과가 있음.
+	Delayed discharge	퇴원 지연
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	퇴원할 수 있는 환자는 요양원이나 재가 돌봄이 필요함. 퇴원 후 평가 자리를 찾지 못한 환자는 병원에서 기다림 (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	퇴원할 수 있는데도 돌봄을 기다리며 병원에 남아 있는 환자는 몇 명인가?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	퇴원 후 평가 자리는 환자를 대기시키지 않고 돌려보냄. 약 202명이 병원에서 기다리며, 평균 체류 기간만 영향을 줌. 입원형 병상을 10개 늘리면 약 10명 줄어듦.
+	Share turned away	거절 비율
+	Share of arrivals lost or turned away	도착 손실 또는 거절 비율
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: 계산할 수 없습니다. 합산하는 결과 중 하나가 이 실행에 없습니다
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: 계산할 수 없습니다. 합산하는 모든 결과에 값이 있는 실행이 없습니다
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	둘 다 같은 파일의 같은 위치에서 난수를 읽었으므로 각 실행은 짝이 되는 실행과 같은 난수에서 시작하고 실행들은 쌍으로 비교됩니다. 추출할 때마다 파일의 다음 난수를 가져오므로, 변경으로 인해 어떤 사건이 어떤 난수를 읽는지가 달라질 수 있고 우연한 차이가 덜 상쇄될 수 있습니다. 구간은 이를 반영합니다.
 	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	기준선과 이 실행은 난수를 서로 다른 곳(시드, 다른 파일, 또는 한 파일에서 겹치지 않는 부분)에서 가져왔으므로 독립 실행으로 취급되며 구간이 더 넓습니다.
 	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	기준선과 이 실행은 같은 난수 파일에서 서로 겹치는 부분을 읽었지만 실행별로 대응하지는 않으므로, 독립도 대응도 아니어서 성립하는 구간이 없습니다. 평균만 비교합니다. 둘 다 파일의 같은 위치에서 읽거나, 겹치지 않는 부분에서 읽으세요.

@@ -559,6 +559,18 @@ pub const TEMPLATES: &[(&str, &str)] = &[
         "Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.",
     ),
     (
+        "headline_no_block",
+        "The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.",
+    ),
+    (
+        "headline_unknown_metric",
+        "The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.",
+    ),
+    (
+        "headline_mixed_units",
+        "The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.",
+    ),
+    (
         "bad_starting_missing",
         "Entities inside at the start are given for a block that does not exist. Remove them.",
     ),
@@ -1327,6 +1339,26 @@ impl Diagnostic {
                 StopFault::NotATask => part("bad_stop_empty", vec![b()]),
             },
             Problem::BadObservation => part("bad_observation", vec![]),
+            Problem::HeadlineNoBlock { metric } => {
+                part("headline_no_block", vec![b(), ("result", metric.clone())])
+            }
+            Problem::HeadlineUnknownMetric { metric } => part(
+                "headline_unknown_metric",
+                vec![b(), ("result", metric.clone())],
+            ),
+            Problem::HeadlineMixedUnits {
+                metric,
+                other,
+                other_metric,
+            } => part(
+                "headline_mixed_units",
+                vec![
+                    b(),
+                    ("result", metric.clone()),
+                    ("other", names.name(other)),
+                    ("result2", other_metric.clone()),
+                ],
+            ),
             Problem::BadStarting { reason } => match reason {
                 StartingFault::NoSuchBlock => part("bad_starting_missing", vec![]),
                 StartingFault::CannotHold => part("bad_starting_kind", vec![b()]),

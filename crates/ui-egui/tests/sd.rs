@@ -591,10 +591,10 @@ fn results_are_marked_out_of_date_once_the_model_is_changed() {
 }
 
 #[test]
-fn the_start_page_offers_the_example_among_28() {
-    assert_eq!(EXAMPLES.len(), 28);
+fn the_start_page_offers_the_example_among_29() {
+    assert_eq!(EXAMPLES.len(), 29);
     let mut h = harness();
-    h.get_by_label("See all 28 examples, including reference models")
+    h.get_by_label("See all 29 examples, including reference models")
         .click_accesskit();
     settle(&mut h);
     click(&mut h, Role::Button, "How fast does a new product spread?");

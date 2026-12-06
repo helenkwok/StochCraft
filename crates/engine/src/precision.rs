@@ -9,65 +9,9 @@ use stochcraft_stats::precision::{self as rule, Reason, Scale, Verdict};
 
 pub use stochcraft_stats::precision::{SETTLED, SETTLED_POINTS, runs_needed, unseen_rate};
 
-/// How a metric reads: `Time` takes the model's time unit, `Share` is a fraction shown as a
-/// percentage (and judged in percentage points).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Unit {
-    Count,
-    Time,
-    Share,
-    Items,
-    /// Kilowatt-hours.
-    Energy,
-}
-
-/// The unit of metric `name` (its name in the results, such as `mean_wait`), whatever the kind of
-/// element (a conveyor's `blocking_probability` is a share of time, another's a share of units).
-pub fn unit(name: &str) -> Unit {
-    match name {
-        "mean_queue_length"
-        | "mean_contents"
-        | "work_in_progress"
-        | "mean_work_in_progress"
-        | "mean_in_service" => Unit::Items,
-        "mean_wait"
-        | "mean_time_in_system"
-        | "time_in_system_p50"
-        | "time_in_system_p90"
-        | "time_in_system_p95"
-        | "mean_blocked_time"
-        | "mean_time_on"
-        | "abandoned_wait"
-        | "wasted"
-        | "takt"
-        | "cycle_time" => Unit::Time,
-        "utilisation"
-        | "blocking_probability"
-        | "loss_probability"
-        | "abandoned_share"
-        | "balked_share"
-        | "wasted_share"
-        | "availability"
-        | "time_off_shift"
-        | "time_processing"
-        | "time_starved"
-        | "time_blocked"
-        | "time_failed"
-        | "time_restarting"
-        | "time_setup"
-        | "oee_availability"
-        | "oee_effectiveness"
-        | "setup_ratio"
-        | "quality_ratio"
-        | "scrap_ratio"
-        | "rework_ratio"
-        | "oee"
-        | "demand_met"
-        | "within_target_share" => Unit::Share,
-        "energy" | "specific_energy" => Unit::Energy,
-        _ => Unit::Count,
-    }
-}
+/// How a metric reads (a count, a time, a share…): the classification lives with the metrics in
+/// `stochcraft-blocks`, which checks a headline's terms with it too.
+pub use stochcraft_blocks::{Unit, unit};
 
 /// The target a key measure of unit `unit` is judged against by default: points for a share,
 /// a share of the mean otherwise.
