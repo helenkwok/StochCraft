@@ -1419,24 +1419,26 @@ fn able_and_baker_match_their_markov_chain() {
 /// first come first served) four times for 10,000 time units, starting empty, at arrival rates
 /// 0.75, 0.80, 0.85, 0.90 and 0.95, and reports each run's time-average number in the system.
 ///
-/// Exact answers, for service rate μ = 1 and ρ = λ:
-/// - the long-run number in the system is L = ρ / (1 − ρ);
+/// Answers from theory, for service rate μ = 1 and ρ = λ. Only the first is exact; the other two
+/// are long-run approximations for a run of length T, checked within the tolerances below:
+/// - the long-run number in the system is L = ρ / (1 − ρ) (exact);
 /// - starting empty, the shortfall ∫ (L − E[N(t)]) dt over all time is ρ / (1 − ρ)³, so the
-///   expected time-average over a run of length T is L − ρ / ((1 − ρ)³ T): 2.9952 at ρ = 0.75
-///   and 18.24 at 0.95, a little under L;
+///   expected time-average over a run of length T is about L − ρ / ((1 − ρ)³ T) (it takes off
+///   the shortfall over all time, the little after the run ends too): 2.9952 at ρ = 0.75 and
+///   18.24 at 0.95, a little under L;
 /// - the time-average of one long run has variance about 2ρ(1 + ρ) / ((1 − ρ)⁴ T) (the
 ///   asymptotic constant of the time-average), so one run's standard deviation is 0.26 at 0.75
 ///   and 7.70 at 0.95: a single run at 0.95 can say 10 or 30 for a true 19.
 ///
 /// The test runs 200 replications per rate from the scenario "Near full load" (with the rate
 /// set for each) and checks, for each rate, the mean of the replications against the
-/// from-empty expectation, and the standard deviation of one run against the exact one. A run
+/// from-empty expectation, and the standard deviation of one run against the long-run one. A run
 /// of finite length starting empty varies a little less than the asymptotic constant says
 /// (simulated: 0.87 of it at 0.95), so the ratio is only bounded loosely, between 0.7 and 1.25
 /// (200 runs put a sample standard deviation within about ±5% of the true one).
 ///
-/// The twenty published values are checked only as "within 4 exact standard deviations of the
-/// expected mean": all are (the largest, 8.35 at 0.85, lies 3.4 away), since four runs say
+/// The twenty published values are checked only as "within 4 of those standard deviations of
+/// the expected mean": all are (the largest, 8.35 at 0.85, lies 3.4 away), since four runs say
 /// little. They are not an exact reproduction, which no other run could give.
 #[test]
 #[ignore = "heavy: 1,000 runs of 10,000 time units; CI runs it in release with the ignored tests"]
