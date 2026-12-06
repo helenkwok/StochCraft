@@ -1600,6 +1600,10 @@ connection	Flow	顺序流
 	How often is one machine down, and how much work does that cost?	一台机器多久停机一次，这会损失多少工作？
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	运行 90 小时，停机 4.5 小时：机器 95.2% 的时间在工作，每 94.5 小时发生一次故障。修理时间减半，可用率升至 97.6%。
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} 有 {down} 的时间处于停机状态（可用率 {up}），没有任何东西在等待它。
+	Study room seats	自习室座位
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	学生发现座位全满就会离开；到达和停留数据来自一所大学自习室 44 个工作日的真实计数（Schwee 等，Scientific Data，2019）。
+	How many seats does a study room need?	自习室需要多少个座位？
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	座位会拒绝学生而不是让他们排队，只有平均停留时长起作用。按平均日计算，20 个座位拒绝的不到 3%；按真实的清闲日和繁忙日，约每 10 人就有 1 人被拒，28 个座位能把它降到 1% 以下。
 	Choose a warm-up	选择预热期
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	韦尔奇图：每个记录时刻各次运行的平均值，经移动平均平滑。请在曲线趋平处设置预热期；MSER-5 的截断点只是起点。
 	Number inside	内部数量
@@ -1618,3 +1622,7 @@ connection	Flow	顺序流
 	By inversion	逆变换
 	Fast	快速
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	逆变换让每个元素的随机数在各情景之间保持同步，比较因此公平。快速更快，并给出 2026 年 11 月 29 日之前版本的数字。
+	A station's lifts	车站的电梯
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	地铁站的两部电梯，像 2015 年至 2026 年纽约市地铁的电梯那样发生故障并得到修理（MTA 数据，data.ny.gov）。
+	How many hours a month is a station without a working lift?	一个车站每月有多少小时没有一部能用的电梯？
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	一部电梯每月停用 26 小时。有两部电梯时，两部同时停用每月不到 1 小时。修理时间长短不一，答案都一样：只有平均修理时间才算数。

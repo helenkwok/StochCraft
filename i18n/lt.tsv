@@ -1600,6 +1600,10 @@ connection	Flow	Srautas
 	How often is one machine down, and how much work does that cost?	Kaip dažnai stovi vienas įrenginys ir kiek darbo tai kainuoja?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Veikia 90 valandų, stovi 4.5: įrenginys dirba 95.2 % laiko, o gedimas įvyksta kas 94.5 valandos. Perpus sutrumpinus remontą, rodiklis pakyla iki 97.6 %.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} stovi {down} laiko (parengtis {up}); niekas jo nelaukia.
+	Study room seats	Skaityklos vietos
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Studentai, radę visas vietas užimtas, išeina; atvykimai ir buvimo trukmės paimti iš tikrų skaičiavimų universiteto skaitykloje per 44 darbo dienas (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Kiek vietų reikia skaityklai?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Vietos studentus atmeta, o ne stato į eilę, ir svarbi tik vidutinė buvimo trukmė. Pagal vidutinę dieną 20 vietų atmeta mažiau nei 3 %; tikros ramios ir judrios dienos tai padidina iki maždaug 1 iš 10, o 28 vietos sumažina iki mažiau nei 1 %.
 	Choose a warm-up	Pasirinkti įšilimo laikotarpį
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welcho grafikas: vykdymų vidurkis kiekvienu užrašytu laiku, išlygintas slenkančiuoju vidurkiu. Nustatykite įšilimo laikotarpį ten, kur kreivė išsilygina; MSER-5 pjūvis tėra atspirties taškas.
 	Number inside	Skaičius viduje
@@ -1618,3 +1622,7 @@ connection	Flow	Srautas
 	By inversion	Atvirkštiniu būdu
 	Fast	Greitas
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Atvirkštinis būdas išlaiko kiekvieno elemento atsitiktinius skaičius suderintus tarp scenarijų, todėl palyginimai yra sąžiningi. Greitas yra spartesnis ir duoda versijų iki 2026 m. lapkričio 29 d. skaičius.
+	A station's lifts	Stoties liftai
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Du liftai metro stotyje, kurie genda ir yra taisomi taip, kaip Niujorko metro liftai 2015–2026 m. (MTA duomenys, data.ny.gov).
+	How many hours a month is a station without a working lift?	Kiek valandų per mėnesį stotyje nėra veikiančio lifto?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Vienas liftas neveikia 26 valandas per mėnesį. Esant dviem liftams, abu neveikia mažiau nei 1 valandą per mėnesį. Ilgi ar trumpi remontai duoda tą patį atsakymą: svarbu tik vidutinė remonto trukmė.

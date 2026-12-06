@@ -1600,6 +1600,10 @@ connection	Flow	प्रवाह
 	How often is one machine down, and how much work does that cost?	एक मशीन कितनी बार बंद रहती है, और इससे कितना काम घटता है?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	90 घंटे चालू, 4.5 घंटे बंद: मशीन 95.2% समय काम करती है और हर 94.5 घंटे में एक खराबी आती है। मरम्मत का समय आधा करने पर यह 97.6% हो जाता है।
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} {down} समय बंद रहता है (उपलब्धता {up}); उसके लिए कुछ भी प्रतीक्षा नहीं करता।
+	Study room seats	अध्ययन कक्ष की सीटें
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	जो छात्र सभी सीटें भरी पाते हैं, वे लौट जाते हैं; आगमन और ठहराव एक विश्वविद्यालय के अध्ययन कक्ष में 44 कार्यदिवसों की वास्तविक गिनती से लिए गए हैं (Schwee et al., Scientific Data, 2019)।
+	How many seats does a study room need?	एक अध्ययन कक्ष में कितनी सीटें चाहिए?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	सीटें छात्रों को कतार में रखने के बजाय लौटा देती हैं, और केवल औसत ठहराव मायने रखता है। औसत दिन के हिसाब से 20 सीटें 3% से कम लौटाती हैं; वास्तविक शांत और व्यस्त दिनों में यह लगभग 10 में से 1 हो जाता है, और 28 सीटें इसे 1% से नीचे ले आती हैं।
 	Choose a warm-up	वार्म-अप चुनें
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	वेल्च प्लॉट: हर दर्ज समय पर रनों का औसत, चल औसत से समतल किया गया। वार्म-अप वहाँ सेट करें जहाँ वक्र समतल होता है; MSER-5 का कट केवल एक शुरुआती बिंदु है।
 	Number inside	अंदर की संख्या
@@ -1618,3 +1622,7 @@ connection	Flow	प्रवाह
 	By inversion	व्युत्क्रम से
 	Fast	तेज़
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	व्युत्क्रम हर तत्व की यादृच्छिक संख्याओं को परिदृश्यों के बीच एक साथ रखता है, ताकि तुलनाएँ निष्पक्ष हों। तेज़ अधिक तेज़ है और 29 नवंबर 2026 से पहले के संस्करणों की संख्याएँ देता है।
+	A station's lifts	एक स्टेशन की लिफ़्टें
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	एक मेट्रो स्टेशन की दो लिफ़्टें, जो वैसे ही ख़राब होती और ठीक होती हैं जैसे 2015 से 2026 तक न्यूयॉर्क सिटी की सबवे लिफ़्टें (MTA के आँकड़े, data.ny.gov)।
+	How many hours a month is a station without a working lift?	महीने में कितने घंटे एक स्टेशन पर कोई चालू लिफ़्ट नहीं होती?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	एक लिफ़्ट महीने में 26 घंटे ख़राब रहती है। दो लिफ़्टों के साथ दोनों एक साथ महीने में 1 घंटे से भी कम ख़राब रहती हैं। मरम्मत लंबी हो या छोटी, उत्तर वही रहता है: केवल मरम्मत का औसत समय मायने रखता है।

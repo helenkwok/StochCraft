@@ -1600,6 +1600,10 @@ connection	Flow	Tok
 	How often is one machine down, and how much work does that cost?	Ako často stojí jeden stroj a koľko práce to stojí?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	V prevádzke 90 hodín, mimo prevádzky 4.5: stroj pracuje 95.2 % času a porucha nastane každých 94.5 hodiny. Polovičná doba opravy to zvýši na 97.6 %.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} stojí {down} času (dostupnosť {up}); nič naň nečaká.
+	Study room seats	Miesta v študovni
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Študenti, ktorí nájdu všetky miesta obsadené, odídu; príchody a dĺžky pobytu pochádzajú zo skutočných počtov v univerzitnej študovni za 44 pracovných dní (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Koľko miest potrebuje študovňa?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Miesta študentov odmietajú, namiesto aby ich nechali čakať v rade, a záleží len na priemernej dĺžke pobytu. Podľa priemerného dňa odmietne 20 miest menej ako 3 %; skutočné pokojné a rušné dni z toho urobia asi 1 z 10 a 28 miest to zníži pod 1 %.
 	Choose a warm-up	Zvoliť zahrievanie
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welchov graf: priemer behov v každom zaznamenanom čase, vyhladený kĺzavým priemerom. Nastavte zahrievanie tam, kde sa krivka vyrovná; rez MSER-5 je len východiskový bod.
 	Number inside	Počet vnútri
@@ -1618,3 +1622,7 @@ connection	Flow	Tok
 	By inversion	Inverziou
 	Fast	Rýchlo
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inverzia udržiava náhodné čísla každého prvku medzi scenármi v súlade, takže porovnania sú spravodlivé. Rýchlo je rýchlejšie a dáva čísla verzií pred 29. novembrom 2026.
+	A station's lifts	Výťahy jednej stanice
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dva výťahy v stanici metra, ktoré sa pokazia a opravujú tak ako výťahy newyorského metra v rokoch 2015 až 2026 (údaje MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Koľko hodín mesačne je stanica bez funkčného výťahu?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Jeden výťah je mimo prevádzky 26 hodín mesačne. S dvoma výťahmi sú oba mimo prevádzky menej ako 1 hodinu mesačne. Dlhé aj krátke opravy dávajú rovnakú odpoveď: počíta sa len priemerný čas opravy.

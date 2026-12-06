@@ -31,23 +31,25 @@ stochcraft-agents = { path = "crates/agents" }
 stochcraft-qrng = { path = "crates/qrng" }
 stochcraft-qrng-net = { path = "crates/qrng-net" }
 
-# The interface (L5 and the apps): egui on the Craft suite's reviewed fork, pinned to the same
-# revisions as CADCraft (see [patch.crates-io] below), and craft-libs, the Craft suite's shared
-# app foundation, all at one commit (it uses the same egui fork revision). Bump them together.
+# The interface (L5 and the apps): egui on the Craft suite's reviewed fork (see [patch.crates-io]
+# below), and craft-libs, the Craft suite's shared app foundation, all at one commit. craft-libs
+# stays at its last commit before the Craft framework (2026-11-25), whose runtime replaces the
+# widgets, menus and key handling used here; moving to it is a port of its own. The egui and winit
+# forks are at the revisions craft-libs main uses, ahead of the ones this craft-libs commit names.
 egui = { version = "0.37", default-features = false, features = ["default_fonts"] }
 eframe = { version = "0.37", default-features = false }
 egui_kittest = { version = "0.37", default-features = false }
-craft-atomic = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "d836bea31b7d33d83023edc6bab9cd8059232471" }
-craft-dialogs = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "d836bea31b7d33d83023edc6bab9cd8059232471" }
-craft-fonts-build = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "d836bea31b7d33d83023edc6bab9cd8059232471" }
-craft-i18n = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "d836bea31b7d33d83023edc6bab9cd8059232471" }
-craft-keymap = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "d836bea31b7d33d83023edc6bab9cd8059232471", features = ["egui", "ui"] }
-craft-ui = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "d836bea31b7d33d83023edc6bab9cd8059232471" }
-craft-menu = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "d836bea31b7d33d83023edc6bab9cd8059232471" }
-craft-platform = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "d836bea31b7d33d83023edc6bab9cd8059232471" }
-craft-quit = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "d836bea31b7d33d83023edc6bab9cd8059232471", features = ["egui"] }
-craft-settings = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "d836bea31b7d33d83023edc6bab9cd8059232471" }
-craft-window = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "d836bea31b7d33d83023edc6bab9cd8059232471", features = ["egui"] }
+craft-atomic = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "2c81ed850319ef3504ce56d82379b346522af18e" }
+craft-dialogs = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "2c81ed850319ef3504ce56d82379b346522af18e" }
+craft-fonts-build = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "2c81ed850319ef3504ce56d82379b346522af18e" }
+craft-i18n = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "2c81ed850319ef3504ce56d82379b346522af18e" }
+craft-keymap = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "2c81ed850319ef3504ce56d82379b346522af18e", features = ["egui", "ui"] }
+craft-ui = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "2c81ed850319ef3504ce56d82379b346522af18e" }
+craft-menu = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "2c81ed850319ef3504ce56d82379b346522af18e" }
+craft-platform = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "2c81ed850319ef3504ce56d82379b346522af18e" }
+craft-quit = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "2c81ed850319ef3504ce56d82379b346522af18e", features = ["egui"] }
+craft-settings = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "2c81ed850319ef3504ce56d82379b346522af18e" }
+craft-window = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "2c81ed850319ef3504ce56d82379b346522af18e", features = ["egui"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -59,17 +61,17 @@ unwrap_used = "deny"
 expect_used = "deny"
 panic = "deny"
 
-# The complete egui family on the Craft suite's fork, at the commit CADCraft uses, so every Craft
-# app draws and behaves alike. Bump all of them together.
+# The complete egui family on the Craft suite's fork, at the commit craft-libs main uses, so
+# every Craft app draws and behaves alike. Bump all of them together, and winit with them.
 [patch.crates-io]
-ecolor = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-emath = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-epaint = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui-winit = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui_glow = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-eframe = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
-winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
+ecolor = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+emath = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+epaint = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+egui = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+egui-winit = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+egui_glow = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+eframe = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+winit = { git = "https://github.com/storytold/winit.git", rev = "3fd7ae64762f82a73b78bd24f453f82c4291067d" }

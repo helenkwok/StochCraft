@@ -1600,6 +1600,10 @@ connection	Flow	Flujo
 	How often is one machine down, and how much work does that cost?	¿Con qué frecuencia está parada una máquina y cuánto trabajo cuesta?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	En marcha 90 horas, parada 4.5: la máquina trabaja el 95.2 % del tiempo y una avería ocurre cada 94.5 horas. Si el tiempo de reparación se reduce a la mitad, sube al 97.6 %.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} está parado el {down} del tiempo (disponibilidad {up}); nada espera por ella.
+	Study room seats	Puestos de una sala de estudio
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Los estudiantes que encuentran todos los puestos ocupados se van; las llegadas y las estancias salen de recuentos reales en una sala de estudio universitaria durante 44 días laborables (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	¿Cuántos puestos necesita una sala de estudio?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Los puestos rechazan a los estudiantes en lugar de ponerlos en cola, y solo importa la estancia media. Según el día medio, 20 puestos rechazan menos del 3 %; los días tranquilos y concurridos reales lo llevan a cerca de 1 de cada 10, y 28 puestos lo bajan del 1 %.
 	Choose a warm-up	Elegir un calentamiento
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Gráfico de Welch: la media de las ejecuciones en cada instante registrado, suavizada con una media móvil. Defina el calentamiento donde la curva se nivela; el corte de MSER-5 es solo un punto de partida.
 	Number inside	Número dentro
@@ -1618,3 +1622,7 @@ connection	Flow	Flujo
 	By inversion	Por inversión
 	Fast	Rápido
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	La inversión mantiene sincronizados los números aleatorios de cada elemento entre escenarios, para que las comparaciones sean justas. Rápido es más veloz y da los números de las versiones anteriores al 29 de noviembre de 2026.
+	A station's lifts	Los ascensores de una estación
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dos ascensores en una estación de metro que se averían y se reparan como lo hicieron los ascensores del metro de Nueva York de 2015 a 2026 (datos de la MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	¿Cuántas horas al mes está una estación sin ningún ascensor que funcione?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Un ascensor está averiado 26 horas al mes. Con dos ascensores, ambos están averiados menos de 1 hora al mes. Reparaciones largas o cortas dan la misma respuesta: solo cuenta el tiempo medio de reparación.

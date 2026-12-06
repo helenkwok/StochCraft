@@ -1133,6 +1133,14 @@ fields (`“Service time”`) are named in the messages by their own rows.
   availability from the example above, and `{block}`, `{down}` and `{up}` kept. Not checked
   against any other source and not reviewed by native speakers; the least certain are lo, th, ta,
   te, bn, ka, kk, hi and sq.
+- The rows for the study-room example (its title, the line about it, its question and what it
+  teaches) were machine-drafted from the plain meaning of the English, with each catalog's own
+  words for turned away, queue and average stay from the hospital beds card. A study room is the
+  language's plain word for a quiet room to study or read in (a reading room in several
+  languages), and a seat its word for a place to sit there. The authors' name and the journal's
+  name stay in Latin script ("et al." is ほか, 외 and 等 in Japanese, Korean and Chinese),
+  and percentages follow each catalog's spacing. Not checked against any other source and not
+  reviewed by native speakers; the least certain are lo, th, ta, te, bn, ka, kk, hi and sq.
 - The rows for Welch's plot under the results ("Choose a warm-up": its explanation, the block's
   quantities plotted, the window's points each side, MSER-5's suggestion, the warm-up now and the
   new one) were machine-drafted from the plain meaning of the English, with each catalog's own
@@ -1173,6 +1181,14 @@ fields (`“Service time”`) are named in the messages by their own rows.
   inverse-transform method's usual name where the language has one (逆関数法, 逆变换, 역변환).
   Not checked against any other source and not reviewed by native speakers; the least certain
   are lo, th, ta, te, bn, ka and kk.
+
+- The rows for the station-lifts example (its title, the line about it, its question and what it
+  teaches) were machine-drafted from the plain meaning of the English. "Lift" is the language's
+  everyday word for a passenger lift (elevator), "subway" its word for an underground railway,
+  and New York takes the language's usual spelling; MTA and data.ny.gov stay in Latin script, and
+  numbers are written as each catalog writes them in the one-machine-availability rows. Not
+  checked against any other source and not reviewed by native speakers; the least certain are
+  lo, th, ta, te, bn, ka, kk, hi and sq.
 
 **Adding or changing a string:** add the English in the code through `i18n::t` (or `tf`, `tn`),
 then add its row to each catalog here, or leave it out to show English until it is translated.
