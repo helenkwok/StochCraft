@@ -600,6 +600,15 @@ fn a_headline_adds_up_known_results_of_one_kind() {
     assert!(headline_problems(&one_kind).is_empty());
     assert!(compile(&one_kind).is_ok());
 
+    // Energy and energy per item are both kWh, but per item is another dimension.
+    let per_item = with(&[("desk", "energy"), ("out", "specific_energy")]);
+    assert!(
+        headline_problems(&per_item)
+            .iter()
+            .any(|d| d.problem.code() == "headline_mixed_units")
+    );
+    assert!(headline_problems(&with(&[("desk", "energy"), ("out", "energy")])).is_empty());
+
     let unknown = with(&[("desk", "mean_queue_length"), ("desk", "speed")]);
     let found = headline_problems(&unknown);
     assert!(

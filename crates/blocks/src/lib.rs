@@ -1063,7 +1063,9 @@ pub fn headline_problems(model: &Model) -> Vec<Diagnostic> {
     if model.is_monte_carlo() || model.is_agents() {
         return out;
     }
-    let mut first: Option<(&stochcraft_model::HeadlineTerm, Unit)> = None;
+    // A kind is its unit and whether it is per item: energy (kWh) and energy per item (kWh an
+    // item) share a unit but not a dimension.
+    let mut first: Option<(&stochcraft_model::HeadlineTerm, (Unit, bool))> = None;
     for term in &h.terms {
         if Metric::from_name(&term.metric).is_none() {
             out.push(Diagnostic {
@@ -1075,7 +1077,7 @@ pub fn headline_problems(model: &Model) -> Vec<Diagnostic> {
             });
             continue;
         }
-        let kind = unit(&term.metric);
+        let kind = (unit(&term.metric), term.metric == "specific_energy");
         match first {
             None => first = Some((term, kind)),
             Some((lead, lead_kind)) if lead_kind != kind => out.push(Diagnostic {

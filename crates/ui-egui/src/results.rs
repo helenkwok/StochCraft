@@ -1203,7 +1203,17 @@ fn headline(results: &Value, time: &str) -> Option<(String, String)> {
                 &[("label", label)],
             )
         };
-        let block = h["term"]["element"].as_str().unwrap_or("").to_owned();
+        // Point at the block only where it has a card in the results to scroll to: a block
+        // removed from the model has none.
+        let id = h["term"]["element"].as_str().unwrap_or("");
+        let has_card = results["elements"]
+            .as_array()
+            .is_some_and(|es| es.iter().any(|e| e["id"].as_str() == Some(id)));
+        let block = if has_card {
+            id.to_owned()
+        } else {
+            String::new()
+        };
         return Some((text, block));
     }
     let mean = h["mean"].as_f64()?;
