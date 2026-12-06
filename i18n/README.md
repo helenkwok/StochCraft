@@ -1095,6 +1095,30 @@ fields (`“Service time”`) are named in the messages by their own rows.
   for an intermediate or working calculation; the placeholders are kept as they are. Not checked
   against any other source and not reviewed by native speakers; the least certain are lo, th,
   ta, te, bn, ka, kk, hi and sq.
+- The rows for the delayed-discharge example (its title, the line about it, its question and
+  what it teaches) were machine-drafted from the plain meaning of the English, with each
+  catalog's own words for patients, beds, turned away and average stay from the hospital beds
+  card. "Discharge to assess" has no settled term in most languages, so it is rendered as a
+  discharge with an assessment (of the care needed); a nursing home is the language's plain word
+  for a care home, and care at home its word for home care. The authors' names and the workshop's
+  name stay in English and Latin script. Not checked against any other source and not reviewed
+  by native speakers; the least certain are lo, th, ta, te, bn, ka, kk, hi and sq, and
+  "discharge to assess" in all of them.
+- The rows for a model's headline result ("{label}: {value}" and "{label}: {value} ({terms})")
+  keep the English punctuation, with a space before the colon in French and full-width
+  punctuation in Japanese and both Chinese catalogs. Not reviewed by native speakers. The two
+  rows for a headline that cannot be worked out (a result it adds up is missing from the run, or
+  no run has a value for every result) were machine-drafted from the plain meaning of the
+  English, with each catalog's own words for run and result; not checked against any other
+  source and not reviewed by native speakers; the least certain are lo, th, ta, te, bn, ka and kk.
+  The three messages about a headline's terms (a block that does not exist, a result StochCraft
+  does not report, results of different kinds) were machine-drafted the same way; "headline" is
+  rendered as the language's plain words for "main result", and the block and result names are
+  data, left as they are. Not reviewed by native speakers.
+- The row for "Share turned away" (the share of arrivals a task with a way for those turned away
+  sends down it, shown instead of "Share of arrivals lost" there) was machine-drafted from each
+  catalog's own "Turned away" and its wording of the other shares ("Share balked"). Not checked
+  against any other source and not reviewed by native speakers.
 - The rows for where a run's random numbers came from (a file of random bytes, a seed taken from
   a source) and for comparing runs by it were machine-drafted from the plain meaning of the
   English, reusing each catalog's existing words for seed, run, random numbers and baseline; not

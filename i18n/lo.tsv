@@ -1420,6 +1420,9 @@ unit	yr	ປີ
 	Can't tell yet: more runs would decide	ຍັງບອກບໍ່ໄດ້: ຮອບຈຳລອງເພີ່ມຈະຕັດສິນໄດ້
 	No result	ບໍ່ມີຜົນໄດ້ຮັບ
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	ໄດ້ໃຫ້ຂໍ້ມູນທີ່ສັງເກດໄດ້ສຳລັບບລັອກທີ່ບໍ່ມີ ດັ່ງນັ້ນຈຶ່ງບໍ່ມີຜົນໄດ້ຮັບໃຫ້ກວດສອບ. ລຶບມັນ ຫຼື ເລືອກບລັອກທີ່ມີຢູ່.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	ຜົນໄດ້ຮັບຫຼັກລວມ {result} ຂອງ {block} ເຊິ່ງເປັນບລັອກທີ່ບໍ່ມີ. ລຶບມັນອອກຈາກຜົນໄດ້ຮັບຫຼັກ ຫຼື ເລືອກບລັອກທີ່ມີຢູ່.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	ຜົນໄດ້ຮັບຫຼັກລວມ {result} ຂອງ {block} ເຊິ່ງບໍ່ແມ່ນຜົນໄດ້ຮັບທີ່ StochCraft ລາຍງານ. ເລືອກໜຶ່ງໃນຜົນໄດ້ຮັບທີ່ຮອບຈຳລອງສະແດງ.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	ຜົນໄດ້ຮັບຫຼັກລວມ {result} ຂອງ {block} ແລະ {result2} ຂອງ {other} ເຊິ່ງເປັນຕົວເລກຕ່າງປະເພດກັນ ເຊັ່ນ ສັດສ່ວນ ແລະ ຈຳນວນນັບ. ລວມສະເພາະຜົນໄດ້ຮັບປະເພດດຽວກັນ.
 	The estimated chance that {output} is more than {value} is {percent}.	ຄວາມເປັນໄປໄດ້ໂດຍປະມານທີ່ {output} ຈະຫຼາຍກວ່າ {value} ແມ່ນ {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	ຄວາມເປັນໄປໄດ້ໂດຍປະມານທີ່ {output} ຈະນ້ອຍກວ່າ {value} ແມ່ນ {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	ຊ່ວງຂອງມັນບໍ່ມີຄວາມກວ້າງ ຊຶ່ງບໍ່ມີການຄາດຄະເນໃດມີ ສະນັ້ນຜົນລັບທຳມະດາຈຶ່ງຍັງຢູ່.
@@ -1547,6 +1550,16 @@ connection	Flow	ເສັ້ນທາງ
 	Root mean square	ຮາກຂອງຄ່າສະເລ່ຍກຳລັງສອງ
 	A step towards an answer: the results list it folded away under the answers.	ຂັ້ນຕອນໜຶ່ງໄປສູ່ຄຳຕອບ: ຜົນໄດ້ຮັບສະແດງມັນແບບພັບໄວ້ຢູ່ລຸ່ມຄຳຕອບ.
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	ສຳລັບປະລິມານກຳລັງສອງ ເຊັ່ນ ຄວາມຜິດພາດກຳລັງສອງ: ຜົນໄດ້ຮັບໃຫ້ຮາກທີສອງຂອງຄ່າສະເລ່ຍ ໃນຫົວໜ່ວຍຂອງປະລິມານນັ້ນເອງ.
+	Delayed discharge	ການອອກໂຮງໝໍຊັກຊ້າ
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	ຄົນເຈັບທີ່ພ້ອມອອກໂຮງໝໍຕ້ອງການເຮືອນພະຍາບານ ຫຼື ການເບິ່ງແຍງຢູ່ເຮືອນ; ຜູ້ທີ່ບໍ່ພົບບ່ອນອອກໂຮງໝໍພ້ອມການປະເມີນຈະລໍຖ້າຢູ່ໂຮງໝໍ (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	ມີຄົນເຈັບທີ່ພ້ອມອອກໂຮງໝໍຈັກຄົນທີ່ຍັງຢູ່ໂຮງໝໍເພື່ອລໍຖ້າການເບິ່ງແຍງ?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	ບ່ອນອອກໂຮງໝໍພ້ອມການປະເມີນປະຕິເສດຄົນເຈັບແທນທີ່ຈະໃຫ້ເຂົ້າແຖວຄອຍ: ປະມານ 202 ຄົນລໍຖ້າຢູ່ໂຮງໝໍ, ແລະ ມີພຽງໄລຍະພັກສະເລ່ຍທີ່ມີຜົນ. ຕຽງເພີ່ມອີກສິບຕຽງຫຼຸດລົງປະມານ 10.
+	Share turned away	ສັດສ່ວນທີ່ຖືກປະຕິເສດ
+	Share of arrivals lost or turned away	ສັດສ່ວນການມາຮອດທີ່ສູນເສຍ ຫຼື ຖືກປະຕິເສດ
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: ຄຳນວນບໍ່ໄດ້ ເພາະຜົນໄດ້ຮັບໜຶ່ງທີ່ມັນລວມເຂົ້າກັນບໍ່ມີໃນຮອບຈຳລອງນີ້
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: ຄຳນວນບໍ່ໄດ້ ເພາະບໍ່ມີຮອບຈຳລອງໃດມີຄ່າສຳລັບທຸກຜົນໄດ້ຮັບທີ່ມັນລວມເຂົ້າກັນ
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	ທັງສອງອ່ານຕົວເລກສຸ່ມຈາກໄຟລ໌ດຽວກັນໃນຕຳແໜ່ງດຽວກັນ, ແຕ່ລະຮອບຈຶ່ງເລີ່ມຈາກຕົວເລກຊຸດດຽວກັນກັບຄູ່ຂອງມັນ ແລະ ປຽບທຽບຮອບແບບຈັບຄູ່. ການສຸ່ມແຕ່ລະຄັ້ງຈະເອົາຕົວເລກຖັດໄປໃນໄຟລ໌, ການປ່ຽນແປງຈຶ່ງອາດເຮັດໃຫ້ເຫດການໃດອ່ານຕົວເລກໃດເລື່ອນໄປ ແລະ ຄວາມແຕກຕ່າງຈາກການສຸ່ມອາດຖືກຕັດກັນໄດ້ໜ້ອຍລົງ; ຊ່ວງກໍພິຈາລະນາເລື່ອງນີ້ນຳ.
 	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	ເສັ້ນຖານ ແລະ ຮອບນີ້ເອົາຕົວເລກສຸ່ມຈາກບ່ອນທີ່ແຕກຕ່າງກັນ (ເມັດສຸ່ມ, ໄຟລ໌ອື່ນ, ຫຼື ສ່ວນຂອງໄຟລ໌ດຽວກັນທີ່ບໍ່ຊ້ອນກັນ), ຈຶ່ງຖືວ່າເປັນຮອບທີ່ເປັນອິດສະຫຼະຕໍ່ກັນ ແລະ ຊ່ວງກວ້າງຂຶ້ນ.
 	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	ເສັ້ນຖານ ແລະ ຮອບນີ້ອ່ານສ່ວນທີ່ຊ້ອນກັນຂອງໄຟລ໌ຕົວເລກສຸ່ມດຽວກັນ ແຕ່ບໍ່ແມ່ນຮອບຕໍ່ຮອບ, ຈຶ່ງບໍ່ເປັນອິດສະຫຼະ ແລະ ບໍ່ໄດ້ຈັບຄູ່ ແລະ ບໍ່ມີຊ່ວງໃດໃຊ້ໄດ້: ປຽບທຽບສະເພາະຄ່າສະເລ່ຍເທົ່ານັ້ນ. ໃຫ້ອ່ານທັງສອງຈາກຕຳແໜ່ງດຽວກັນໃນໄຟລ໌, ຫຼື ຈາກສ່ວນທີ່ບໍ່ຊ້ອນກັນ.
