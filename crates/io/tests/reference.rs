@@ -987,6 +987,7 @@ fn showcase() -> Model {
         sequential: None,
         observed: Vec::new(),
         headline: None,
+        sampling: stochcraft_model::DrawMethod::default(),
     })
 }
 

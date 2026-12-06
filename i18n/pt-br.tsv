@@ -1603,6 +1603,10 @@ connection	Flow	Fluxo
 	How often is one machine down, and how much work does that cost?	Com que frequência uma máquina fica parada e quanto trabalho isso custa?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Funciona 90 horas, fica parada 4.5: a máquina trabalha 95.2% do tempo e uma quebra acontece a cada 94.5 horas. Reduzir o tempo de conserto pela metade eleva isso a 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} fica parado {down} do tempo (disponibilidade {up}); nada espera por ela.
+	Study room seats	Lugares de uma sala de estudo
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Os estudantes que encontram todos os lugares ocupados vão embora; as chegadas e as permanências vêm de contagens reais em uma sala de estudo universitária em 44 dias úteis (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Quantos lugares uma sala de estudo precisa?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Os lugares recusam estudantes em vez de colocá-los na fila, e só a permanência média importa. Pelo dia médio, 20 lugares recusam menos de 3%; os dias calmos e movimentados reais levam isso a cerca de 1 em 10, e 28 lugares baixam para menos de 1%.
 	Choose a warm-up	Escolher um aquecimento
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Gráfico de Welch: a média das execuções em cada instante registrado, suavizada por uma média móvel. Defina o aquecimento onde a curva se nivela; o corte do MSER-5 é apenas um ponto de partida.
 	Number inside	Número no sistema
@@ -1618,3 +1622,6 @@ connection	Flow	Fluxo
 	The warm-up now is {value}.	O aquecimento agora é de {value}.
 	Later times, which fewer runs reached, are left out.	Os instantes posteriores, alcançados por menos execuções, foram omitidos.
 	New warm-up	Novo aquecimento
+	By inversion	Por inversão
+	Fast	Rápido
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	A inversão mantém os números aleatórios de cada elemento sincronizados entre cenários, para que as comparações sejam justas. Rápido é mais veloz e dá os números das versões anteriores a 29 de novembro de 2026.

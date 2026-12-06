@@ -37,6 +37,9 @@ pub use site::{Junction, JunctionKind, Place, Point, Scenery, Site, Track};
 
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
+/// How draws use a stream ([`stochcraft_random::Sampling`]), named apart from a Monte Carlo
+/// model's [`Sampling`] of its trials.
+pub use stochcraft_random::Sampling as DrawMethod;
 pub use stochcraft_random::{Dist, Family, FitError, ThreePoint, Upper};
 
 /// The id of a model element or connection. Ids follow the XML `NCName` rule that BPMN and XPDL
@@ -1603,6 +1606,12 @@ pub struct Experiment {
     /// The one result the model's question asks for, shown first among the results. A
     /// StochCraft vendor extension on the scenario (`stochcraft:headline`). `None`: none.
     pub headline: Option<Headline>,
+    /// How the gamma, beta, truncated normal, Poisson and binomial are drawn
+    /// ([`stochcraft_random::Sampling`]): by inversion, one uniform each (the default), or by the
+    /// faster rejection methods. A StochCraft vendor extension on the scenario
+    /// (`stochcraft:sampling`), written only when it is not the default, or when a saved
+    /// scenario changes it, so that it overrides an inherited scenario's.
+    pub sampling: DrawMethod,
 }
 
 /// The one result a model's question asks for: the sum of its `terms`, each an element's
@@ -1756,6 +1765,7 @@ impl Default for Experiment {
             sequential: None,
             observed: Vec::new(),
             headline: None,
+            sampling: DrawMethod::default(),
         }
     }
 }

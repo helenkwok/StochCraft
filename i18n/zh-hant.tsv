@@ -1603,6 +1603,10 @@ connection	Flow	順序流
 	How often is one machine down, and how much work does that cost?	一台機器多久停機一次，這會損失多少工作？
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	運轉 90 小時，停機 4.5 小時：機器 95.2% 的時間在工作，每 94.5 小時發生一次故障。修理時間減半，可用率升至 97.6%。
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} 有 {down} 的時間處於停機狀態（可用率 {up}），沒有任何東西在等待它。
+	Study room seats	自習室座位
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	學生發現座位全滿就會離開；到達與停留資料來自一所大學自習室 44 個工作日的真實計數（Schwee 等，Scientific Data，2019）。
+	How many seats does a study room need?	自習室需要多少個座位？
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	座位會拒絕學生而不是讓他們排隊，只有平均停留時間有影響。按平均日計算，20 個座位拒絕的不到 3%；按真實的清閒日與繁忙日，約每 10 人就有 1 人被拒，28 個座位能把它降到 1% 以下。
 	Choose a warm-up	選擇暖機期
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	韋爾奇圖：每個記錄時刻各次執行的平均值，經移動平均平滑。請在曲線趨平處設定暖機期；MSER-5 的截斷點只是起點。
 	Number inside	內部數量
@@ -1618,3 +1622,6 @@ connection	Flow	順序流
 	The warm-up now is {value}.	目前暖機期為 {value}。
 	Later times, which fewer runs reached, are left out.	較少執行到達的後續時刻已略去。
 	New warm-up	新暖機期
+	By inversion	逆變換
+	Fast	快速
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	逆變換讓每個元素的亂數在各情境之間保持同步，比較因此公平。快速更快，並產生 2026 年 11 月 29 日之前版本的數字。

@@ -89,7 +89,9 @@ pub fn fetch() -> Result<(), String> {
         eprintln!("{name}: downloaded, checksum matches");
     }
     let unpacked = dir.join("guide");
-    if examples().is_none() {
+    // A folder restored from another cache (CI's target directory) can be there without its
+    // files, so the files themselves are checked, not the folder.
+    if !unpacked_whole() {
         let _ = std::fs::remove_dir_all(&unpacked);
         let mut unzip = Command::new("unzip");
         unzip
@@ -100,12 +102,41 @@ pub fn fetch() -> Result<(), String> {
         run(unzip, "unzip")?;
     }
     match examples() {
-        Some(e) => {
+        Some(e) if unpacked_whole() => {
             eprintln!("examples: {}", e.display());
             Ok(())
         }
+        Some(_) => Err("the guide's Examples folder lacks a file the tests read".into()),
         None => Err("the guide's zip has no Examples folder".into()),
     }
+}
+
+/// The reference files the tests read (`crates/io/tests/reference.rs`), which an unpacked guide
+/// must hold: every model, as BPMN and as XPDL, and the three results files. A folder missing
+/// any of them (an interrupted unzip) is unpacked again.
+const NEEDED: [&str; 17] = [
+    "Car Repair Process v1.0.1.bpmn",
+    "Car Repair Process v1.0.1.xpdl",
+    "Car Repair Process v2.0.0.bpmn",
+    "Car Repair Process v2.0.0.xpdl",
+    "Car Repair Process v2.0.0_results.bpsim",
+    "Loan Process v1.0.bpmn",
+    "Loan Process v1.0.xpdl",
+    "Loan Process v2.0.0.bpmn",
+    "Loan Process v2.0.0.xpdl",
+    "Loan Process v2.0.0_results.bpsim",
+    "Technical Support Process v1.0.1.bpmn",
+    "Technical Support Process v1.0.1.xpdl",
+    "Technical Support Process v1.0.bpmn",
+    "Technical Support Process v1.0.xpdl",
+    "Technical Support Process v2.0.0.bpmn",
+    "Technical Support Process v2.0.0.xpdl",
+    "Technical Support Process v2.0.0_results.bpsim",
+];
+
+/// Whether the guide is unpacked with every file the tests read.
+fn unpacked_whole() -> bool {
+    examples().is_some_and(|e| NEEDED.iter().all(|f| e.join(f).is_file()))
 }
 
 /// The unpacked `Examples` folder, if present.

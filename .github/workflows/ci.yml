@@ -279,6 +279,7 @@ jobs:
       - run: cargo test --release --manifest-path bench/Cargo.toml --locked
       - run: cargo run --release --manifest-path bench/Cargo.toml --locked -- tandem 20000
       - run: cargo run --release --manifest-path bench/Cargo.toml --locked -- rng 50000000 9
+      - run: cargo run --release --manifest-path bench/Cargo.toml --locked -- samplers 1000000 5
       - run: cargo run --release --manifest-path bench/Cargo.toml --locked -- hold 200000
       - run: cargo run --release --manifest-path bench/Cargo.toml --locked -- devstone 60 20
 

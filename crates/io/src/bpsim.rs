@@ -7,7 +7,8 @@
 use std::collections::BTreeMap;
 
 use stochcraft_model::{
-    Dist, ElementId, LengthUnit, Observation, Observed, Sequential, SequentialMeasure, TimeUnit,
+    Dist, DrawMethod, ElementId, LengthUnit, Observation, Observed, Sequential, SequentialMeasure,
+    TimeUnit,
 };
 
 use crate::Note;
@@ -191,6 +192,12 @@ pub const LAYOUT_SCALE: &str = "stochcraft:layoutScale";
 /// `stochcraft:lengthUnit` on the scenario's `ScenarioParameters`.
 pub const LENGTH_UNIT: &str = "stochcraft:lengthUnit";
 
+/// How the gamma, beta, truncated normal, Poisson and binomial are drawn: `stochcraft:sampling`
+/// on the scenario, `inverse` (by inversion, one uniform each; the default, left out unless it
+/// overrides an inherited scenario's) or
+/// `fast` (by rejection, as StochCraft drew them before 29 November 2026).
+pub const SAMPLING: &str = "stochcraft:sampling";
+
 /// Sequential replications: a `stochcraft:sequential` element on the scenario's
 /// `ScenarioParameters` with the attributes `relative` (the half-width as a share of the mean,
 /// 0.05 without it), `points` (the half-width of a share in percentage points, 1 without it)
@@ -334,6 +341,8 @@ pub struct ScenarioSettings {
     pub length_unit: LengthUnit,
     /// Length units per drawing unit ([`LAYOUT_SCALE`]); 1 unless given.
     pub layout_scale: Option<f64>,
+    /// How distributions are drawn ([`SAMPLING`]); by inversion unless given.
+    pub sampling: DrawMethod,
     /// Sequential replications ([`SEQUENTIAL`]); `None` without them or where turned off.
     pub sequential: Option<Sequential>,
     /// The observed data ([`OBSERVED`]); empty without any or where turned off.
@@ -772,6 +781,16 @@ fn read_extensions(exts: &[&Element], s: &mut ScenarioSettings, notes: &mut Vec<
                     Err(_) => notes.push(Note::warning(
                         None,
                         format!("layout scale `{raw}` is not a number and is ignored"),
+                    )),
+                }
+            }
+            Some(SAMPLING) => {
+                let raw = raw();
+                match DrawMethod::from_name(raw.trim()) {
+                    Some(m) => s.sampling = m,
+                    None => notes.push(Note::warning(
+                        None,
+                        format!("sampling `{raw}` is not inverse or fast and is ignored"),
                     )),
                 }
             }

@@ -83,6 +83,7 @@ The examples are also under **File ▸ Open Example**:
 | **Bank with an ATM and cashiers** | Are five cashiers enough when half the customers use the ATM first? From Borshchev and Grigoryev, *The Big Book of Simulation Modeling*, Example 2.2; checked by flow balance (cashiers 91% busy) and, at the one ATM, the Pollaczek–Khinchine wait. A second scenario adds a sixth cashier. |
 | **Hospital beds** | How many beds so that fewer than 1 in 50 patients are turned away? Checked against Erlang B, with log-normal stays and, in a second scenario, exponential ones of the same mean; a third has 28 beds. |
 | **Delayed discharge** | How many patients who are fit to leave are still in hospital, waiting for care? From Boyle, Currie, Lamas Fernandez, Nguyen and Halpenny, OR Society Simulation Workshop 2023: 114 patients a day are fit to leave, 18.52% needing a nursing home and the rest care at home. They go to discharge-to-assess (D2A) places, 75 inpatient beds or 500 home places, and those who find none free wait in hospital. A nursing home accepts a patient on a given day with chance 1/7, care at home with chance 1/3, and each refusal costs 2 days, so stays average 13 and 5 days. The paper's "1 year with an 8-week warm-up" is read as 365 days in all (309 measured after 56 of warm-up); the exact values are for the steady state, so that reading does not change them. Each D2A service is a loss system, checked against Erlang B, which holds for any stay: 202.14 patients wait in hospital on average. Fifteen scenarios (350 to 650 home places, a nursing home accepting 1 day in 5 to 1 in 10, care at home 1 in 2 to 1 in 5, 85 and 95 inpatient beds) are each checked on the wait they change. The results lead with the answer, the patients still in hospital for either kind of care added up in each run (a headline result), and say "Share turned away" at the D2A tasks, since those patients wait in hospital rather than leave. The paper's tables are 0.3 to 3.5 above these exact values (205 for the baseline). Its text gives each wait 1 day, but only 2 days per refusal gives its tables; its p Σ i(1 − p)^i equals (1 − p)/p, not 1/p; and its Table 2 rows for 550 and 650 places are identical. |
+| **Study room seats** | How many seats does a study room need? From real counts in a university study room (Schwee et al., *Scientific Data*, 2019; room 2 of the OU44 building, 44 workdays, 09:00–12:00 UTC): 24.92 students come in an hour and stay 33.1 minutes on average. Those who find every seat taken leave, so Erlang B gives the share turned away, whatever the shape of the stays. Sized on the average day, 20 seats turn away 2.67%. But days differ: quiet days (9.64 an hour, stays of 40.8 minutes), typical days (23.21, 38.5) and busy days (42.14, 28.0), each about a third of the days, are scenarios with 20 seats, and over all days they turn away 9.81% of students, about 1 in 10. Two more scenarios give the busy day 24 and 28 seats; over all days 24 seats turn away 3.63% and 28 seats 0.94%. Each scenario is checked against Erlang B, and the mix against 9.81%. |
 | **Machine repair crew** | How many fitters keep six machines running? Checked against the finite-source queue M/M/R//6, with one, two or three fitters as scenarios. |
 | **Repairmen with spares** | How many spares and repairmen keep ten machines running? Crane and Iglehart's example (Winter Simulation Conference, 1973): ten machines must run, four spares wait and cannot fail while they wait, three repairmen; a machine fails once an hour on average and a repair takes 15 minutes. Checked against the birth–death chain of the number broken, which gives the paper's 3.47 broken on average, and from it 9.29 running (the paper does not print that one). Scenarios with two or four repairmen, and with no spares or eight, are checked on the machines broken and running; a fourth repairman keeps 9.70 machines running, about as many as four more spares (9.71). |
 | **Inspection with rework** | How much longer do parts take when half of them need rework? Checked against the product form of a Jackson network; a second scenario reworks a quarter. |
@@ -414,6 +415,22 @@ With nothing selected, the **Experiment** section of the inspector sets how the 
 - **Time unit:** the unit for every time in the model. Changing it does not convert the times
   already in the model.
 - **Length unit:** the unit for conveyor lengths (metres unless set).
+- **Sampling:** how times and counts from a gamma, beta, truncated normal, Poisson or binomial
+  distribution (and an Erlang of more than 64 stages) are drawn.
+  - **By inversion** (the default) turns one random number into each draw, so every block's
+    random numbers stay in step from one scenario to the next even when a scenario changes a
+    distribution's parameters. Comparisons between scenarios on the same seed (common random
+    numbers) are then as sharp as they can be.
+  - **Fast** draws them by rejection methods, which use a varying number of random numbers per
+    draw: a little quicker, but a changed parameter moves every later draw of that block.
+  - **Results from 29 November 2026 on differ** from earlier versions for models with these
+    distributions, though they are equally valid: earlier versions drew them the fast way. To get
+    an earlier version's numbers back, set **Sampling** to **Fast**. Every other distribution
+    (exponential, uniform, triangular, normal, log-normal, Weibull, data points) is drawn as
+    before either way. The setting is saved in the file only when it is **Fast**. It also applies
+    to agent-based models and to the random trials of Monte Carlo models (set it with
+    `experiment.set`, `{"sampling": "fast"}`); Latin hypercube, antithetic and Sobol trials always
+    go through the inverse.
 - **Ends early:** stop each run when enough entities have left a block, or when a task
   empties, instead of after its duration.
 - **How many runs:** **Exactly that many**, or **More until precise enough**: the runs set above

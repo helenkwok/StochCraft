@@ -1603,6 +1603,10 @@ connection	Flow	Flux
 	How often is one machine down, and how much work does that cost?	Amb quina freqüència està aturada una màquina i quanta feina costa?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	En marxa 90 hores, aturada 4.5: la màquina treballa el 95.2% del temps i hi ha una avaria cada 94.5 hores. Si es redueix a la meitat el temps de reparació, passa al 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} està aturat el {down} del temps (disponibilitat {up}); res no l'espera.
+	Study room seats	Seients d'una sala d'estudi
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Els estudiants que troben tots els seients ocupats se'n van; les arribades i les estades surten de recomptes reals en una sala d'estudi universitària durant 44 dies feiners (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Quants seients necessita una sala d'estudi?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Els seients rebutgen els estudiants en lloc de posar-los a la cua, i només compta l'estada mitjana. Segons el dia mitjà, 20 seients en rebutgen menys del 3%; els dies tranquils i atrafegats reals ho porten a prop d'1 de cada 10, i 28 seients ho baixen per sota de l'1%.
 	Choose a warm-up	Trieu un escalfament
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Gràfic de Welch: la mitjana de les execucions a cada instant registrat, suavitzada amb una mitjana mòbil. Definiu l'escalfament on la corba s'anivella; el tall de MSER-5 només és un punt de partida.
 	Number inside	Nombre a dins
@@ -1618,3 +1622,6 @@ connection	Flow	Flux
 	The warm-up now is {value}.	L'escalfament ara és de {value}.
 	Later times, which fewer runs reached, are left out.	S'ometen els instants posteriors, als quals van arribar menys execucions.
 	New warm-up	Escalfament nou
+	By inversion	Per inversió
+	Fast	Ràpid
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	La inversió manté els nombres aleatoris de cada element sincronitzats entre escenaris, de manera que les comparacions són justes. Ràpid és més ràpid i dona els nombres de les versions anteriors al 29 de novembre de 2026.

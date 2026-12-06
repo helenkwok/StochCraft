@@ -2670,6 +2670,7 @@ fn experiment(scenario: Option<&Scenario>, notes: &mut Vec<Note>) -> Experiment 
         sequential: s.sequential.clone(),
         observed: s.observed.clone(),
         headline: s.headline.clone(),
+        sampling: s.sampling,
     }
 }
 

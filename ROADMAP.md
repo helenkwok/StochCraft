@@ -1234,6 +1234,14 @@ From DES practice at NASA, NNSA and the Aerospace Corporation (docs/research.md)
 - **Common random numbers and the model's shape:** each element's streams are keyed by its id
   and their purpose (#152, M2.9), so a sweep's points share their streams, and so does a variant
   that adds, removes or reorders an element, for every element it leaves in place (#70).
+- **Common random numbers and a changed parameter.** **Done:** the gamma, beta, truncated
+  normal, Poisson and binomial (and an Erlang above 64 phases) are drawn by inversion, one
+  uniform each, so a scenario that changes their parameters leaves the rest of each element's
+  stream in step (Law, *Simulation Modeling and Analysis*, 5th ed., §8.1, p. 428, and §8.2.1, p. 436, on
+  synchronisation). The rejection samplers stay as the experiment's `sampling: fast`, which gives
+  the results of versions before 29 November 2026. Inverses checked against 60-digit references
+  (about 10^-13 of x, 10^-12 at the worst conditioned); see docs/developers.md, "How draws use a
+  stream".
 - **Sensitivity:** `experiment.sensitivity` moves each parameter down and up by a fraction,
   one at a time, and ranks the results' elasticities. Every sweep and sensitivity analysis is
   recorded, with the model's digest, in the `sensitivity` list of later runs' records
@@ -5177,6 +5185,30 @@ are.
       second, from a failure rate rounded to 0.011, and its "one failure allowed" 0.944 is an
       approximation; neither is used. Its Fig. 10 shows about 0.98 for the Toshiba effect size
       of its network study, where its text computes 0.79.
+- **An example from building occupancy data:** checked the same way.
+  - **Study room seats** (`study-room.bpmn`, "Public services"): J. H. Schwee, A. Johansen,
+    B. N. Jørgensen, M. B. Kjærgaard, C. G. Mattera, F. C. Sangogboye and C. Veje, "Room-level
+    occupant counts and environmental quality from heterogeneous sensing modalities in a smart
+    building", *Scientific Data* 6, 287 (2019), doi 10.1038/s41597-019-0274-4; the data on figshare, doi 10.6084/m9.figshare.9959417 (CC0 1.0).
+    Study zone "room 2" of the OU44 building at the University of Southern Denmark has 32 seats
+    in 125 m²; cameras counted the people coming in each minute on 44 workdays. In the busiest
+    hours, 09:00–12:00 UTC, 24.92 students came in an hour and 13.76 were inside on average, so
+    by Little's law a stay averaged 33.1 minutes. The days split into thirds by arrivals: quiet
+    (14 days, 9.64 an hour, stays of 40.8 minutes), typical (16, 23.21, 38.5) and busy (14,
+    42.14, 28.0). The model gives the room fewer seats than it has, to ask how many it needs:
+    students come as a Poisson stream, a "Seats" task has c seats and no waiting room, and those
+    who find none free leave. Each stay is exponential with the mean of its kind of day; Erlang B
+    depends on the stay only through its mean, so any shape would give the same share turned
+    away. Six scenarios: the average day with 20 seats (the base; offered load 13.75, 2.67%
+    turned away), the quiet, typical and busy days with 20 seats (0.0013%, 4.38%, 15.0%), and the
+    busy day with 24 and 28 seats (6.03%, 1.63%). `crates/engine/tests/examples.rs` checks each
+    against Erlang B (the quiet day, whose losses are too rare to measure, on its utilisation
+    and on losing under 1 in 1,000), and the students turned away over all days, the mean of the
+    three kinds of day weighted by their arrivals, against 9.81%. The lesson: sized on the average
+    day 20 seats lose under 3%, but with the real spread of days they turn away about 1 student
+    in 10; the same mix gives 3.63% with 24 seats and 0.94% with 28. The three kinds of day stand
+    in for parameters drawn once per replication (#353): with those, a day's arrival rate and
+    stay could be drawn from the 44 days themselves.
 - **Planned examples:** each joins only once its answer is checked against its source with the
   page, as above.
   - **A particle detector's readout** (a new "Science" industry): collisions at a collider

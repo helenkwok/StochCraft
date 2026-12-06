@@ -1603,6 +1603,10 @@ connection	Flow	Flöde
 	How often is one machine down, and how much work does that cost?	Hur ofta står en maskin still, och hur mycket arbete kostar det?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Går 90 timmar, står still 4.5: maskinen arbetar 95.2 % av tiden, och ett fel inträffar var 94.5:e timme. Halveras reparationstiden stiger det till 97.6 %.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} står stilla {down} av tiden (tillgänglighet {up}); ingenting väntar på den.
+	Study room seats	Platser i en läsesal
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Studenter som finner alla platser upptagna går därifrån; ankomster och vistelsetider kommer från verkliga räkningar i en läsesal vid ett universitet under 44 arbetsdagar (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Hur många platser behöver en läsesal?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Platserna avvisar studenter i stället för att låta dem köa, och bara den genomsnittliga vistelsetiden spelar roll. Enligt genomsnittsdagen avvisar 20 platser under 3 %; de verkliga lugna och livliga dagarna gör det till ungefär 1 av 10, och 28 platser får det under 1 %.
 	Choose a warm-up	Välj en uppvärmning
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welchs diagram: medelvärdet av körningarna vid varje registrerad tidpunkt, utjämnat med ett glidande medelvärde. Ange uppvärmningen där kurvan planar ut; MSER-5:s snitt är bara en utgångspunkt.
 	Number inside	Antal inuti
@@ -1618,3 +1622,6 @@ connection	Flow	Flöde
 	The warm-up now is {value}.	Uppvärmningen är nu {value}.
 	Later times, which fewer runs reached, are left out.	Senare tidpunkter, som färre körningar nådde, är utelämnade.
 	New warm-up	Ny uppvärmning
+	By inversion	Genom invertering
+	Fast	Snabb
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Invertering håller varje elements slumptal i takt mellan scenarier, så att jämförelser blir rättvisa. Snabb är snabbare och ger talen från versioner före 29 november 2026.

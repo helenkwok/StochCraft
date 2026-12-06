@@ -215,6 +215,7 @@ pub fn showcase() -> Model {
         sequential: None,
         observed: Vec::new(),
         headline: None,
+        sampling: stochcraft_model::DrawMethod::Fast,
     });
     model.name = "Showcase & <friends>".into();
     model
@@ -3072,15 +3073,20 @@ fn scenario_extensions_are_read_from_the_scenario_and_from_its_parameters() {
     assert_eq!(new.model.experiment.length_unit, LengthUnit::Feet);
     assert_eq!(new.model.experiment.layout_scale, 2.5);
     assert_eq!(new.model.experiment.sequential, Some(Sequential::default()));
+    // The showcase draws by the fast samplers, which is written too.
+    assert_eq!(
+        new.model.experiment.sampling,
+        stochcraft_model::DrawMethod::Fast
+    );
 
-    // The same three, moved inside the parameters as older files have them.
+    // The same four, moved inside the parameters as older files have them.
     let Some(last) = text[first..].find("</bpsim:Scenario>") else {
         unreachable!("{text}")
     };
     let block = &text[first..first + last];
     assert_eq!(
         block.matches("<bpsim:VendorExtension").count(),
-        3,
+        4,
         "{block}"
     );
     let mut old = text.replace(block, "");
@@ -3442,6 +3448,45 @@ fn an_inherited_scene_cleared_is_saved_as_an_empty_scene() {
     assert_eq!(back.map(|m| m.site.scene.len()), Ok(0));
     let base = stochcraft_io::read_scenario(&saved, Some(parent.as_str())).map(|l| l.model);
     assert_eq!(base.map(|m| m.site.scene.len()), Ok(1));
+}
+
+/// A scenario that inherits the fast samplers, saved drawing by inversion again, says so: the
+/// default is written there, so reading it back does not inherit the fast samplers again, and the
+/// scenario it inherits from keeps its own.
+#[test]
+fn an_inherited_sampling_set_back_to_inversion_is_saved() {
+    use stochcraft_model::DrawMethod;
+    let model = showcase();
+    assert_eq!(model.experiment.sampling, DrawMethod::Fast);
+    let text = String::from_utf8_lossy(&write_new(&model)).into_owned();
+    let start = text.find("<bpsim:Scenario id=\"").map(|i| i + 20);
+    let parent = start
+        .and_then(|i| text[i..].find('"').map(|j| text[i..i + j].to_owned()))
+        .unwrap_or_default();
+    assert!(!parent.is_empty());
+    let text = text.replace(
+        "</bpsim:BPSimData>",
+        &format!(
+            "<bpsim:Scenario id=\"child\" name=\"Child\" inherits=\"{parent}\"><bpsim:ScenarioParameters/></bpsim:Scenario></bpsim:BPSimData>"
+        ),
+    );
+    let Ok(child) = stochcraft_io::read_scenario(text.as_bytes(), Some("child")) else {
+        unreachable!()
+    };
+    assert_eq!(
+        child.model.experiment.sampling,
+        DrawMethod::Fast,
+        "inherited"
+    );
+    let mut inverse = child.model.clone();
+    inverse.experiment.sampling = DrawMethod::Inverse;
+    let saved = child.opened.save(&inverse);
+    assert!(saved.is_ok(), "{saved:?}");
+    let Ok(saved) = saved else { unreachable!() };
+    let back = stochcraft_io::read_scenario(&saved, Some("child")).map(|l| l.model);
+    assert_eq!(back.map(|m| m.experiment.sampling), Ok(DrawMethod::Inverse));
+    let base = stochcraft_io::read_scenario(&saved, Some(parent.as_str())).map(|l| l.model);
+    assert_eq!(base.map(|m| m.experiment.sampling), Ok(DrawMethod::Fast));
 }
 
 /// A layout in millimetres: the step a typed length may differ by is 0.1 mm there too, and
