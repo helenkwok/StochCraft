@@ -1618,3 +1618,7 @@ connection	Flow	Ροή
 	By inversion	Με αντιστροφή
 	Fast	Γρήγορη
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Η αντιστροφή κρατά συγχρονισμένους τους τυχαίους αριθμούς κάθε στοιχείου μεταξύ σεναρίων, ώστε οι συγκρίσεις να είναι δίκαιες. Η γρήγορη είναι ταχύτερη και δίνει τους αριθμούς των εκδόσεων πριν από τις 29 Νοεμβρίου 2026.
+	A station's lifts	Οι ανελκυστήρες ενός σταθμού
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Δύο ανελκυστήρες σε σταθμό μετρό που χαλάνε και επισκευάζονται όπως οι ανελκυστήρες του μετρό της Νέας Υόρκης από το 2015 έως το 2026 (δεδομένα της MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Πόσες ώρες τον μήνα μένει ένας σταθμός χωρίς ανελκυστήρα σε λειτουργία;
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Ένας ανελκυστήρας είναι εκτός λειτουργίας 26 ώρες τον μήνα. Με δύο ανελκυστήρες, είναι και οι δύο εκτός λειτουργίας λιγότερο από 1 ώρα τον μήνα. Μεγάλες ή μικρές επισκευές δίνουν την ίδια απάντηση: μετράει μόνο ο μέσος χρόνος επισκευής.

@@ -49,6 +49,12 @@ scanner arch, the packing station, parcels) were drawn by code with Kenney's Fac
 (https://kenney.nl, CC0 1.0) as a visual reference for proportions and style. No model, image or
 other file from it is included or read at build or run time.
 
+## Data behind examples
+
+| Where in StochCraft | Source | Terms |
+|---|---|---|
+| tests/models/station-lifts.bpmn, its test in crates/engine/tests/examples.rs, its card in crates/ui-egui/src/lib.rs, docs/user-guide.md, ROADMAP.md | Data from MTA New York City Transit, "Subway Elevator and Escalator Availability: Beginning 2015" (https://data.ny.gov/d/rc78-7x78), published by the Metropolitan Transportation Authority on Open NY. Only figures derived from it are used: over 420 subway elevators from January 2015 to October 2026, the fleet's 24-hour availability (0.9642), the outages per elevator a month (1.563 unscheduled, 1.683 scheduled), and the mean and median downtime per outage in months with only unscheduled outages (12.5 and 3.95 hours), from which the model's mean time between outages (216.8 hours) and mean repair time (8.05 hours) are worked out. No data file is included. | Open NY terms of use (https://data.ny.gov) |
+
 ## Test data (fetched, never committed)
 
 | Where in StochCraft | Source | Licence |

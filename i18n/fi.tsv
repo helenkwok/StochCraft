@@ -1618,3 +1618,7 @@ connection	Flow	Virta
 	By inversion	Käänteismenetelmällä
 	Fast	Nopea
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Käänteismenetelmä pitää kunkin elementin satunnaisluvut tahdissa skenaarioiden välillä, joten vertailut ovat reiluja. Nopea on nopeampi ja antaa ennen 29. marraskuuta 2026 julkaistujen versioiden luvut.
+	A station's lifts	Aseman hissit
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Kaksi hissiä metroasemalla, jotka vikaantuvat ja korjataan kuten New Yorkin metron hissit vuosina 2015–2026 (MTA:n tiedot, data.ny.gov).
+	How many hours a month is a station without a working lift?	Kuinka monta tuntia kuussa asemalla ei ole toimivaa hissiä?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Yksi hissi on epäkunnossa 26 tuntia kuussa. Kahdella hissillä molemmat ovat epäkunnossa alle 1 tunnin kuussa. Pitkät tai lyhyet korjaukset antavat saman vastauksen: vain keskimääräinen korjausaika ratkaisee.

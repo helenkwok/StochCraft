@@ -1618,3 +1618,7 @@ connection	Flow	โฟลว์
 	By inversion	ด้วยการผกผัน
 	Fast	เร็ว
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	การผกผันทำให้ตัวเลขสุ่มของแต่ละองค์ประกอบสอดคล้องกันระหว่างสถานการณ์ การเปรียบเทียบจึงยุติธรรม แบบเร็วทำงานเร็วกว่าและให้ตัวเลขเดียวกับรุ่นก่อนวันที่ 29 พฤศจิกายน 2026
+	A station's lifts	ลิฟต์ของสถานี
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	ลิฟต์สองตัวที่สถานีรถไฟใต้ดิน ซึ่งเสียและได้รับการซ่อมแบบเดียวกับลิฟต์รถไฟใต้ดินของนครนิวยอร์กระหว่างปี 2015 ถึง 2026 (ข้อมูลของ MTA, data.ny.gov)
+	How many hours a month is a station without a working lift?	ในหนึ่งเดือน สถานีไม่มีลิฟต์ที่ใช้งานได้กี่ชั่วโมง
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ลิฟต์หนึ่งตัวเสีย 26 ชั่วโมงต่อเดือน เมื่อมีลิฟต์สองตัว ทั้งสองตัวเสียพร้อมกันไม่ถึง 1 ชั่วโมงต่อเดือน การซ่อมจะนานหรือสั้นก็ได้คำตอบเดียวกัน สิ่งที่สำคัญมีเพียงเวลาซ่อมเฉลี่ย

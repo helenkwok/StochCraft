@@ -1618,3 +1618,7 @@ connection	Flow	প্রবাহ
 	By inversion	বিপরীতকরণ দিয়ে
 	Fast	দ্রুত
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	বিপরীতকরণ প্রতিটি উপাদানের দৈব সংখ্যা পরিস্থিতিগুলোর মধ্যে মিলিয়ে রাখে, তাই তুলনা ন্যায্য হয়। দ্রুত পদ্ধতিটি দ্রুততর এবং ২৯ নভেম্বর ২০২৬-এর আগের সংস্করণের সংখ্যা দেয়।
+	A station's lifts	একটি স্টেশনের লিফট
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	একটি পাতাল রেল স্টেশনের দুটি লিফট, যেগুলো 2015 থেকে 2026 সাল পর্যন্ত নিউ ইয়র্ক সিটির পাতাল রেলের লিফটের মতোই বিকল হয় ও মেরামত হয় (MTA-র তথ্য, data.ny.gov)।
+	How many hours a month is a station without a working lift?	মাসে কত ঘণ্টা একটি স্টেশনে কোনো চালু লিফট থাকে না?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	একটি লিফট মাসে ২৬ ঘণ্টা বিকল থাকে। দুটি লিফট থাকলে দুটিই একসঙ্গে বিকল থাকে মাসে ১ ঘণ্টারও কম। মেরামত দীর্ঘ হোক বা ছোট, উত্তর একই: শুধু গড় মেরামতের সময়টাই গুরুত্বপূর্ণ।

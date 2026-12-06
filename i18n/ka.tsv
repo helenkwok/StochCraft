@@ -1618,3 +1618,7 @@ connection	Flow	ნაკადი
 	By inversion	ინვერსიით
 	Fast	სწრაფი
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	ინვერსია თითოეული ელემენტის შემთხვევით რიცხვებს სცენარებს შორის შეთანხმებულს ინახავს, ამიტომ შედარებები სამართლიანია. სწრაფი უფრო სწრაფია და იძლევა 2026 წლის 29 ნოემბრამდე ვერსიების რიცხვებს.
+	A station's lifts	სადგურის ლიფტები
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	მეტროს სადგურის ორი ლიფტი, რომლებიც ისე ფუჭდება და ისე რემონტდება, როგორც ნიუ-იორკის მეტროს ლიფტები 2015–2026 წლებში (MTA-ს მონაცემები, data.ny.gov).
+	How many hours a month is a station without a working lift?	თვეში რამდენი საათი რჩება სადგური მომუშავე ლიფტის გარეშე?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ერთი ლიფტი თვეში 26 საათი გაუმართავია. ორი ლიფტით ორივე ერთად გაუმართავია თვეში 1 საათზე ნაკლები. ხანგრძლივი თუ მოკლე რემონტი ერთსა და იმავე პასუხს იძლევა: მნიშვნელობა მხოლოდ რემონტის საშუალო დროს აქვს.

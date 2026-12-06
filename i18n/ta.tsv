@@ -1618,3 +1618,7 @@ connection	Flow	ஓட்டம்
 	By inversion	தலைகீழாக்கம் மூலம்
 	Fast	வேகமாக
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	தலைகீழாக்கம் ஒவ்வொரு உறுப்பின் சீரற்ற எண்களையும் சூழ்நிலைகளுக்கு இடையே ஒத்திசைவாக வைக்கிறது, எனவே ஒப்பீடுகள் நியாயமானவை. வேகமான முறை விரைவானது, 29 நவம்பர் 2026க்கு முந்தைய பதிப்புகளின் எண்களைத் தரும்.
+	A station's lifts	ஒரு நிலையத்தின் மின்தூக்கிகள்
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	ஒரு சுரங்க ரயில் நிலையத்தின் இரண்டு மின்தூக்கிகள்; 2015 முதல் 2026 வரை நியூயார்க் நகர சுரங்க ரயில் மின்தூக்கிகள் பழுதானது போலவே இவையும் பழுதாகி சரிசெய்யப்படுகின்றன (MTA தரவு, data.ny.gov).
+	How many hours a month is a station without a working lift?	மாதத்தில் எத்தனை மணி நேரம் ஒரு நிலையத்தில் இயங்கும் மின்தூக்கி இல்லை?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ஒரு மின்தூக்கி மாதத்துக்கு 26 மணி நேரம் பழுதாக இருக்கிறது. இரண்டு மின்தூக்கிகள் இருந்தால், இரண்டும் ஒரே நேரத்தில் பழுதாக இருப்பது மாதத்துக்கு 1 மணி நேரத்துக்கும் குறைவு. பழுதுநீக்கம் நீண்டதோ குறுகியதோ, விடை ஒன்றுதான்: சராசரி பழுதுநீக்க நேரம் மட்டுமே முக்கியம்.

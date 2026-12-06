@@ -1618,3 +1618,7 @@ connection	Flow	Stroom
 	By inversion	Door inversie
 	Fast	Snel
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inversie houdt de toevalsgetallen van elk element tussen scenario's gelijk op, zodat vergelijkingen eerlijk zijn. Snel is sneller en geeft de getallen van versies van vóór 29 november 2026.
+	A station's lifts	De liften van een station
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Twee liften in een metrostation die uitvallen en gerepareerd worden zoals de metroliften van New York van 2015 tot 2026 (gegevens van de MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Hoeveel uur per maand heeft een station geen werkende lift?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Eén lift is 26 uur per maand buiten dienst. Met twee liften zijn ze allebei minder dan 1 uur per maand buiten dienst. Lange of korte reparaties geven hetzelfde antwoord: alleen de gemiddelde reparatietijd telt.

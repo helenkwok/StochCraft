@@ -1618,3 +1618,7 @@ connection	Flow	Folyamat
 	By inversion	Inverzióval
 	Fast	Gyors
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Az inverzió az egyes elemek véletlen számait a forgatókönyvek között összhangban tartja, így az összehasonlítások méltányosak. A gyors gyorsabb, és a 2026. november 29. előtti verziók számait adja.
+	A station's lifts	Egy állomás liftjei
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Két lift egy metróállomáson, amelyek úgy romlanak el és úgy javítják őket, ahogy a New York-i metró liftjeivel történt 2015 és 2026 között (az MTA adatai, data.ny.gov).
+	How many hours a month is a station without a working lift?	Havonta hány órán át nincs egy állomáson működő lift?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Egy lift havonta 26 órán át nem működik. Két lifttel havonta kevesebb mint 1 órán át nem működik egyik sem. Hosszú vagy rövid javítások ugyanazt a választ adják: csak az átlagos javítási idő számít.

@@ -1618,3 +1618,7 @@ connection	Flow	Ток
 	By inversion	Инверзијом
 	Fast	Брзо
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Инверзија држи случајне бројеве сваког елемента усклађеним између сценарија, па су поређења поштена. Брзо је брже и даје бројеве верзија пре 29. новембра 2026.
+	A station's lifts	Лифтови једне станице
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Два лифта на станици метроа који се кваре и поправљају као лифтови њујоршког метроа од 2015. до 2026. (подаци MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Колико сати месечно је станица без исправног лифта?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Један лифт не ради 26 сати месечно. Са два лифта оба не раде мање од 1 сата месечно. Дуге или кратке поправке дају исти одговор: важно је само просечно време поправке.

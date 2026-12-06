@@ -1618,3 +1618,7 @@ connection	Flow	प्रवाह
 	By inversion	व्युत्क्रम से
 	Fast	तेज़
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	व्युत्क्रम हर तत्व की यादृच्छिक संख्याओं को परिदृश्यों के बीच एक साथ रखता है, ताकि तुलनाएँ निष्पक्ष हों। तेज़ अधिक तेज़ है और 29 नवंबर 2026 से पहले के संस्करणों की संख्याएँ देता है।
+	A station's lifts	एक स्टेशन की लिफ़्टें
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	एक मेट्रो स्टेशन की दो लिफ़्टें, जो वैसे ही ख़राब होती और ठीक होती हैं जैसे 2015 से 2026 तक न्यूयॉर्क सिटी की सबवे लिफ़्टें (MTA के आँकड़े, data.ny.gov)।
+	How many hours a month is a station without a working lift?	महीने में कितने घंटे एक स्टेशन पर कोई चालू लिफ़्ट नहीं होती?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	एक लिफ़्ट महीने में 26 घंटे ख़राब रहती है। दो लिफ़्टों के साथ दोनों एक साथ महीने में 1 घंटे से भी कम ख़राब रहती हैं। मरम्मत लंबी हो या छोटी, उत्तर वही रहता है: केवल मरम्मत का औसत समय मायने रखता है।
