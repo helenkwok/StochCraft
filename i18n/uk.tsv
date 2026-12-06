@@ -1609,6 +1609,10 @@ connection	Flow	Потік
 	How often is one machine down, and how much work does that cost?	Як часто простоює один верстат і скільки роботи це коштує?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Працює 90 годин, простоює 4.5: верстат працює 95.2% часу, а поломка трапляється кожні 94.5 години. Якщо ремонт удвічі коротший, показник зростає до 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} простоює {down} часу (готовність {up}); ніщо його не чекає.
+	Study room seats	Місця в читальній залі
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Студенти, які застають усі місця зайнятими, ідуть; приходи й тривалість перебування взято з реальних підрахунків в університетській читальній залі за 44 робочі дні (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Скільки місць потрібно читальній залі?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Місця не ставлять студентів у чергу, а відмовляють їм, і важить лише середня тривалість перебування. За середнім днем 20 місць відмовляють менше ніж 3%; справжні тихі й завантажені дні дають близько 1 з 10, а 28 місць знижують це до менше ніж 1%.
 	Choose a warm-up	Вибрати розігрів
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Графік Велча: середнє за запусками в кожен записаний момент, згладжене ковзним середнім. Задайте розігрів там, де крива вирівнюється; відсікання MSER-5 — лише відправна точка.
 	Number inside	Кількість усередині
@@ -1624,3 +1628,10 @@ connection	Flow	Потік
 	The warm-up now is {value}.	Зараз розігрів — {value}.
 	Later times, which fewer runs reached, are left out.	Пізніші моменти, до яких дійшло менше запусків, пропущено.
 	New warm-up	Новий розігрів
+	By inversion	Оберненням
+	Fast	Швидко
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Обернення зберігає узгодженість випадкових чисел кожного елемента між сценаріями, тож порівняння чесні. Швидкий спосіб швидший і дає числа версій до 29 листопада 2026 р.
+	A station's lifts	Ліфти станції
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Два ліфти на станції метро, які ламаються й ремонтуються так, як ліфти нью-йоркського метро у 2015–2026 роках (дані MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Скільки годин на місяць на станції немає жодного справного ліфта?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Один ліфт не працює 26 годин на місяць. З двома ліфтами обидва не працюють менше ніж 1 годину на місяць. Довгі чи короткі ремонти дають ту саму відповідь: важить лише середній час ремонту.

@@ -1609,6 +1609,10 @@ connection	Flow	Akış
 	How often is one machine down, and how much work does that cost?	Bir makine ne sıklıkta duruyor ve bu ne kadar işe mal oluyor?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	90 saat çalışır, 4.5 saat durur: makine zamanın %95.2'sinde çalışır ve her 94.5 saatte bir arıza olur. Onarım süresini yarıya indirmek bunu %97.6'ya çıkarır.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} zamanın {down} kadarında duruyor (kullanılabilirlik {up}); onu bekleyen bir şey yok.
+	Study room seats	Çalışma salonu yerleri
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Tüm yerleri dolu bulan öğrenciler ayrılır; gelişler ve kalış süreleri bir üniversite çalışma salonunda 44 iş günü boyunca yapılan gerçek sayımlardan gelir (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Bir çalışma salonuna kaç yer gerekir?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Yerler öğrencileri kuyruğa almak yerine geri çevirir ve yalnızca ortalama kalış süresi önemlidir. Ortalama güne göre 20 yer %3'ten azını geri çevirir; gerçek sakin ve yoğun günler bunu yaklaşık 10'da 1'e çıkarır, 28 yer ise %1'in altına indirir.
 	Choose a warm-up	Isınma seçin
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welch grafiği: kaydedilen her anda çalıştırmaların ortalaması, hareketli ortalamayla düzleştirilmiş. Isınmayı eğrinin dengelendiği yere ayarlayın; MSER-5 kesimi yalnızca bir başlangıç noktasıdır.
 	Number inside	İçerideki sayı
@@ -1624,3 +1628,10 @@ connection	Flow	Akış
 	The warm-up now is {value}.	Isınma şimdi {value}.
 	Later times, which fewer runs reached, are left out.	Daha az çalıştırmanın ulaştığı sonraki anlar dışarıda bırakıldı.
 	New warm-up	Yeni ısınma
+	By inversion	Ters dönüşümle
+	Fast	Hızlı
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Ters dönüşüm her öğenin rastgele sayılarını senaryolar arasında uyumlu tutar, böylece karşılaştırmalar adil olur. Hızlı daha çabuktur ve 29 Kasım 2026 öncesi sürümlerin sayılarını verir.
+	A station's lifts	Bir istasyonun asansörleri
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Bir metro istasyonunda, New York metrosunun asansörlerinin 2015'ten 2026'ya kadar yaptığı gibi arızalanan ve onarılan iki asansör (MTA verileri, data.ny.gov).
+	How many hours a month is a station without a working lift?	Bir istasyon ayda kaç saat çalışan asansörsüz kalır?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Bir asansör ayda 26 saat arızalıdır. İki asansörle ikisi birden ayda 1 saatten az arızalıdır. Uzun ya da kısa onarımlar aynı cevabı verir: yalnızca ortalama onarım süresi önemlidir.

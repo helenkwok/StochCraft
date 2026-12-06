@@ -1609,6 +1609,10 @@ connection	Flow	Flusso
 	How often is one machine down, and how much work does that cost?	Quanto spesso una macchina è ferma e quanto lavoro costa?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	In funzione 90 ore, ferma 4.5: la macchina lavora il 95.2% del tempo e un guasto avviene ogni 94.5 ore. Dimezzando il tempo di riparazione si sale al 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} è fermo il {down} del tempo (disponibilità {up}); nulla lo aspetta.
+	Study room seats	Posti in un'aula studio
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Gli studenti che trovano tutti i posti occupati se ne vanno; arrivi e permanenze vengono da conteggi reali in un'aula studio universitaria in 44 giorni lavorativi (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Quanti posti servono a un'aula studio?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	I posti respingono gli studenti invece di metterli in coda, e conta solo la permanenza media. Secondo la giornata media, 20 posti ne respingono meno del 3%; le vere giornate tranquille e affollate lo portano a circa 1 su 10, e 28 posti lo riducono sotto l'1%.
 	Choose a warm-up	Scegli un riscaldamento
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Grafico di Welch: la media delle esecuzioni in ogni istante registrato, smussata con una media mobile. Imposta il riscaldamento dove la curva si stabilizza; il taglio di MSER-5 è solo un punto di partenza.
 	Number inside	Numero all'interno
@@ -1624,3 +1628,10 @@ connection	Flow	Flusso
 	The warm-up now is {value}.	Il riscaldamento ora è di {value}.
 	Later times, which fewer runs reached, are left out.	Gli istanti successivi, raggiunti da meno esecuzioni, sono omessi.
 	New warm-up	Nuovo riscaldamento
+	By inversion	Per inversione
+	Fast	Veloce
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	L'inversione mantiene allineati i numeri casuali di ogni elemento tra gli scenari, così i confronti sono equi. Veloce è più rapido e dà i numeri delle versioni precedenti al 29 novembre 2026.
+	A station's lifts	Gli ascensori di una stazione
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Due ascensori in una stazione della metropolitana che si guastano e vengono riparati come gli ascensori della metropolitana di New York dal 2015 al 2026 (dati MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Quante ore al mese una stazione resta senza un ascensore funzionante?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Un ascensore è guasto 26 ore al mese. Con due ascensori, sono guasti entrambi meno di 1 ora al mese. Riparazioni lunghe o brevi danno la stessa risposta: conta solo il tempo medio di riparazione.

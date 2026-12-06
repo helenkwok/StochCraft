@@ -1609,6 +1609,10 @@ connection	Flow	ნაკადი
 	How often is one machine down, and how much work does that cost?	რა ხშირად ჩერდება ერთი მანქანა და რამდენი სამუშაო ღირს ეს?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	მუშაობს 90 საათი, დგას 4.5: მანქანა დროის 95.2%-ში მუშაობს და გაუმართაობა ყოველ 94.5 საათში ერთხელ ხდება. შეკეთების დროის განახევრება მას 97.6%-მდე ზრდის.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} დროის {down}-ში დგას (ხელმისაწვდომობა {up}); მას არაფერი ელოდება.
+	Study room seats	სამკითხველო დარბაზის ადგილები
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	სტუდენტები, რომლებიც ყველა ადგილს დაკავებულს ხვდებიან, მიდიან; მოსვლები და დარჩენის ხანგრძლივობა აღებულია უნივერსიტეტის სამკითხველო დარბაზში 44 სამუშაო დღის რეალური დათვლებიდან (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	რამდენი ადგილი სჭირდება სამკითხველო დარბაზს?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	ადგილები სტუდენტებს რიგში კი არ აყენებენ, არამედ უარს ეუბნებიან, და მნიშვნელობა მხოლოდ საშუალო დარჩენის ხანგრძლივობას აქვს. საშუალო დღის მიხედვით 20 ადგილი უარს 3%-ზე ნაკლებს ეუბნება; რეალური მშვიდი და დატვირთული დღეები ამას დაახლოებით 10-დან 1-მდე ზრდის, 28 ადგილი კი 1%-ზე ქვემოთ ჩამოიყვანს.
 	Choose a warm-up	აირჩიეთ გახურების პერიოდი
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	უელჩის გრაფიკი: გაშვებების საშუალო თითოეულ ჩაწერილ მომენტში, მოცურავე საშუალოთი გასწორებული. გახურების პერიოდი დააყენეთ იქ, სადაც მრუდი სწორდება; MSER-5-ის ჭრილი მხოლოდ საწყისი წერტილია.
 	Number inside	რაოდენობა შიგნით
@@ -1624,3 +1628,10 @@ connection	Flow	ნაკადი
 	The warm-up now is {value}.	გახურების პერიოდი ახლა არის {value}.
 	Later times, which fewer runs reached, are left out.	გვიანდელი მომენტები, რომლებსაც ნაკლები გაშვება მიაღწია, გამოტოვებულია.
 	New warm-up	ახალი გახურების პერიოდი
+	By inversion	ინვერსიით
+	Fast	სწრაფი
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	ინვერსია თითოეული ელემენტის შემთხვევით რიცხვებს სცენარებს შორის შეთანხმებულს ინახავს, ამიტომ შედარებები სამართლიანია. სწრაფი უფრო სწრაფია და იძლევა 2026 წლის 29 ნოემბრამდე ვერსიების რიცხვებს.
+	A station's lifts	სადგურის ლიფტები
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	მეტროს სადგურის ორი ლიფტი, რომლებიც ისე ფუჭდება და ისე რემონტდება, როგორც ნიუ-იორკის მეტროს ლიფტები 2015–2026 წლებში (MTA-ს მონაცემები, data.ny.gov).
+	How many hours a month is a station without a working lift?	თვეში რამდენი საათი რჩება სადგური მომუშავე ლიფტის გარეშე?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ერთი ლიფტი თვეში 26 საათი გაუმართავია. ორი ლიფტით ორივე ერთად გაუმართავია თვეში 1 საათზე ნაკლები. ხანგრძლივი თუ მოკლე რემონტი ერთსა და იმავე პასუხს იძლევა: მნიშვნელობა მხოლოდ რემონტის საშუალო დროს აქვს.

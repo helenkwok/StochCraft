@@ -1609,6 +1609,10 @@ connection	Flow	Virta
 	How often is one machine down, and how much work does that cost?	Kuinka usein yksi kone seisoo ja kuinka paljon työtä se maksaa?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Käy 90 tuntia, seisoo 4.5: kone toimii 95.2 % ajasta ja vika sattuu 94.5 tunnin välein. Puolta lyhyempi korjausaika nostaa luvun 97.6 %:iin.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} seisoo {down} ajasta (käytettävyys {up}); mikään ei odota sitä.
+	Study room seats	Lukusalin paikat
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Opiskelijat, jotka löytävät kaikki paikat varattuina, lähtevät pois; saapumiset ja oleskeluajat perustuvat todellisiin laskentoihin yliopiston lukusalissa 44 työpäivän ajalta (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Montako paikkaa lukusali tarvitsee?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Paikat käännyttävät opiskelijat pois eivätkä aseta heitä jonoon, ja vain keskimääräinen oleskeluaika ratkaisee. Keskimääräisen päivän mukaan 20 paikkaa käännyttää pois alle 3 %; todelliset hiljaiset ja vilkkaat päivät nostavat sen noin yhteen kymmenestä, ja 28 paikkaa laskee sen alle 1 %:n.
 	Choose a warm-up	Valitse alkulämmittely
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welchin kuvaaja: ajojen keskiarvo jokaisena tallennettuna hetkenä, tasoitettuna liukuvalla keskiarvolla. Aseta alkulämmittely kohtaan, jossa käyrä tasaantuu; MSER-5:n katkaisukohta on vain lähtökohta.
 	Number inside	Määrä sisällä
@@ -1624,3 +1628,10 @@ connection	Flow	Virta
 	The warm-up now is {value}.	Alkulämmittely on nyt {value}.
 	Later times, which fewer runs reached, are left out.	Myöhemmät hetket, joihin harvemmat ajot ehtivät, jätetään pois.
 	New warm-up	Uusi alkulämmittely
+	By inversion	Käänteismenetelmällä
+	Fast	Nopea
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Käänteismenetelmä pitää kunkin elementin satunnaisluvut tahdissa skenaarioiden välillä, joten vertailut ovat reiluja. Nopea on nopeampi ja antaa ennen 29. marraskuuta 2026 julkaistujen versioiden luvut.
+	A station's lifts	Aseman hissit
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Kaksi hissiä metroasemalla, jotka vikaantuvat ja korjataan kuten New Yorkin metron hissit vuosina 2015–2026 (MTA:n tiedot, data.ny.gov).
+	How many hours a month is a station without a working lift?	Kuinka monta tuntia kuussa asemalla ei ole toimivaa hissiä?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Yksi hissi on epäkunnossa 26 tuntia kuussa. Kahdella hissillä molemmat ovat epäkunnossa alle 1 tunnin kuussa. Pitkät tai lyhyet korjaukset antavat saman vastauksen: vain keskimääräinen korjausaika ratkaisee.
