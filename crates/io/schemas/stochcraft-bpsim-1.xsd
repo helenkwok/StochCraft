@@ -342,7 +342,8 @@
   the model's question asks for, shown first among the results. name says what it is, in the
   model's own words; each term names a result, by element (a block id) and metric (its name in
   the results). The terms are added up in each replication and the sum summarised across them.
-  A scenario that inherits another inherits it, or replaces it with its own.
+  A scenario that inherits another inherits it, or replaces it with its own:
+  stochcraft:value="off" removes what the inherited scenario sets.
 
     <bpsim:VendorExtension name="stochcraft:headline" xmlns:stochcraft="…">
       <stochcraft:headline name="Average number of patients fit to leave still in hospital">

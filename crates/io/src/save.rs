@@ -23,11 +23,11 @@ use crate::write::{
     abandoned_element, availability_param, balked_element, balking_element, batching_element,
     bpmn_local, breakdown_element, calendar_element, changeover_element, condition_element,
     conveyor_element, decision_element, demand_element, dist_element, edge_ends, estimate_element,
-    headline_element, health_check_element, interruptible_param, mobility_element, numeric,
-    observed_element, observed_off_element, on_shift_end_element, own_marker, patience_element,
-    planned_element, power_element, probability_element, processing_by_element,
-    processing_by_resource_element, property_element, quantity_element, quantity_param,
-    queue_capacity_element, rework_element, routing_element, scenario_extensions,
+    headline_element, headline_off_element, health_check_element, interruptible_param,
+    mobility_element, numeric, observed_element, observed_off_element, on_shift_end_element,
+    own_marker, patience_element, planned_element, power_element, probability_element,
+    processing_by_element, processing_by_resource_element, property_element, quantity_element,
+    quantity_param, queue_capacity_element, rework_element, routing_element, scenario_extensions,
     scenario_parameters, scrap_element, sequential_element, sequential_off_element, size,
     start_param, starting_element, stop_element, time_in_system_element, timer_param,
     transfer_element, transport_element, turned_away_element, units_param, vendor_value_element,
@@ -3341,6 +3341,18 @@ impl Editor {
                     || s.child(&NSS, "ScenarioParameters")
                         .is_some_and(|p| p.elements().any(is_observed))
             });
+        // The same for the headline: removing it must say so where an inherited scenario has one.
+        let is_headline = |x: &Element| {
+            x.is_any(&NSS, "VendorExtension")
+                && x.attr("name").as_deref() == Some(crate::bpsim::HEADLINE)
+        };
+        let inherited_headline = b.headline != a.headline
+            && a.headline.is_none()
+            && ancestors(root, scenario).iter().any(|s| {
+                s.elements().any(is_headline)
+                    || s.child(&NSS, "ScenarioParameters")
+                        .is_some_and(|p| p.elements().any(is_headline))
+            });
         let s = self.ensure_scenario(root, scenario)?;
         let mut rescaled = Vec::new();
         if relabel {
@@ -3497,11 +3509,16 @@ impl Editor {
             set_scenario_extension(s, crate::bpsim::OBSERVED, written, &prefix, &ns);
         }
         if b.headline != a.headline {
-            let written = a.headline.as_ref().map(|h| {
-                let mut e = headline_element(h);
-                self.text_attrs(&mut e);
-                e
-            });
+            // Removed: said only where an inherited scenario would otherwise bring it back.
+            let written = match &a.headline {
+                Some(h) => {
+                    let mut e = headline_element(h);
+                    self.text_attrs(&mut e);
+                    Some(e)
+                }
+                None if inherited_headline => Some(headline_off_element()),
+                None => None,
+            };
             set_scenario_extension(s, crate::bpsim::HEADLINE, written, &prefix, &ns);
         }
         if relabel {

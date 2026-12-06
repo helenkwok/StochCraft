@@ -222,7 +222,8 @@ pub const OBSERVED: &str = "stochcraft:observed";
 /// scenario holding a `stochcraft:headline` element with a `name` (what it is, in the model's own
 /// words) and one `stochcraft:term` child for each result it adds up: `element` (a block id) and
 /// `metric` (its name in the results). The sum is taken in each replication and summarised
-/// across them. A scenario that inherits another inherits it, or replaces it with its own.
+/// across them. A scenario that inherits another inherits it, or replaces it with its own: the
+/// value `off` (`stochcraft:value="off"`) removes what an inherited scenario sets.
 pub const HEADLINE: &str = "stochcraft:headline";
 
 /// An agent-based model (decision D16): a `stochcraft:agents` vendor extension on the scenario,
@@ -718,9 +719,12 @@ fn read_observed(ext: &Element, notes: &mut Vec<Note>) -> Vec<Observation> {
     out
 }
 
-/// The headline result a [`HEADLINE`] vendor extension sets; `None`, with a note, where it has no
-/// name or no complete term (each needs both `element` and `metric`).
+/// The headline result a [`HEADLINE`] vendor extension sets: `None` for `off`, and, with a note,
+/// where it has no name or no complete term (each needs both `element` and `metric`).
 fn read_headline(ext: &Element, notes: &mut Vec<Note>) -> Option<stochcraft_model::Headline> {
+    if vendor_value(ext).is_some_and(|v| matches!(v.trim(), "off" | "false" | "0")) {
+        return None;
+    }
     let body = ext.elements().find(|e| e.is(STOCHCRAFT_NS, "headline"))?;
     let label = body
         .attr("name")

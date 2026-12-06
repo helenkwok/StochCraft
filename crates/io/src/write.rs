@@ -557,6 +557,11 @@ pub(crate) fn observed_off_element() -> Element {
     vendor_value_element(crate::bpsim::OBSERVED, "off")
 }
 
+/// What removes the headline result an inherited scenario sets.
+pub(crate) fn headline_off_element() -> Element {
+    vendor_value_element(crate::bpsim::HEADLINE, "off")
+}
+
 /// What turns off the sequential replications an inherited scenario sets.
 pub(crate) fn sequential_off_element() -> Element {
     vendor_value_element(crate::bpsim::SEQUENTIAL, "off")
