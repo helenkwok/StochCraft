@@ -1490,12 +1490,12 @@ fn one_run_near_full_load_is_noisy_as_exact_mm1_theory_says() {
         let n = each.len() as f64;
         let spread = (each.iter().map(|v| (v - mean) * (v - mean)).sum::<f64>() / (n - 1.0)).sqrt();
         eprintln!(
-            "rho {rho}: mean {mean} ± {hw}, expected {expected} (L {long_run}); sd of one run {spread}, exact {sd}"
+            "rho {rho}: mean {mean} ± {hw}, expected {expected} (L {long_run}); sd of one run {spread}, asymptotic {sd}"
         );
         covers(&r, "serve", "mean_work_in_progress", expected);
         assert!(
             (0.7..=1.25).contains(&(spread / sd)),
-            "rho {rho}: sd of one run {spread}, exact {sd}"
+            "rho {rho}: sd of one run {spread}, asymptotic {sd}"
         );
         for y in runs {
             assert!(
