@@ -1483,7 +1483,7 @@ fn check_lifts(scenario: Option<&str>, lifts: u32, repair: f64, duration: f64) {
 /// 0.018227 of the time and both 0.00033223 (0.24 hours a month, a quarter as long).
 #[test]
 fn a_station_with_two_lifts_is_without_one_as_independent_availability_says() {
-    let (mtbf, mttr) = (216.8, 8.05);
+    let (mtbf, mttr) = (216.8_f64, 8.05_f64);
     // The data's figures: availability 0.9642, 3.246 outages in 730 hours.
     assert!((mtbf / (mtbf + mttr) - 0.9642).abs() < 5e-5);
     assert!(((1.0 - 0.9642) * 730.0 / 3.246 - mttr).abs() < 5e-3);
