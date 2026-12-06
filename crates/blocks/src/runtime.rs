@@ -4651,6 +4651,7 @@ fn discard(
 
 /// One way to meet a shared task's need: `quantity` units from any of `pools` (indices into the
 /// model's resources), taken in that order.
+#[derive(Clone)]
 struct Alternative {
     pools: Vec<usize>,
     quantity: u32,
@@ -4847,10 +4848,67 @@ fn feasible(limit: usize, current: Option<Share>, rest: &[Vec<Alternative>], fre
     if room(None, rest, free).is_none() {
         return false;
     }
-    any_way(limit, rest, free, |way| {
-        let needs: Vec<Share> = current.into_iter().chain(way.iter().copied()).collect();
-        shared_out(&needs, free)
-    })
+    let (linked, apart) = split(current.map_or(&[][..], |(pools, _)| pools), rest);
+    apart.iter().all(|group| met_apart(limit, group, free))
+        && any_way(limit, &linked, free, |way| {
+            let needs: Vec<Share> = current.into_iter().chain(way.iter().copied()).collect();
+            shared_out(&needs, free)
+        })
+}
+
+/// Requirements, each with its alternatives: the linked ones or one group of [`split`].
+type Group = Vec<Vec<Alternative>>;
+
+/// Whether every one of `group`, a group of [`split`] that shares no pool with anything else,
+/// can be met from `free` ([`any_way`]).
+fn met_apart(limit: usize, group: &[Vec<Alternative>], free: &[i64]) -> bool {
+    any_way(limit, group, free, |way| shared_out(way, free))
+}
+
+/// The requirements of `rest` linked to `pools` (sharing a pool with them, or with one that is,
+/// and so on), and the others in groups, each linked within itself and to nothing else; each in
+/// its order in `rest`. A take is met when the linked ones are met with it and each group is met
+/// on its own, as no two of them draw on one pool. So the ways to choose alternatives are counted
+/// for each group, not multiplied over them all: thirteen requirements that each have two pools of
+/// their own add thirteen small checks, not 2^13 ways, and the check of each stays exact while
+/// each group alone has at most [`MAX_COMBINATIONS`] ways.
+fn split(pools: &[usize], rest: &[Vec<Alternative>]) -> (Group, Vec<Group>) {
+    // Requirement `i` is node `i`; node `rest.len()` stands for `pools`.
+    fn root(parent: &mut [usize], mut i: usize) -> usize {
+        while parent[i] != i {
+            parent[i] = parent[parent[i]];
+            i = parent[i];
+        }
+        i
+    }
+    let n = rest.len();
+    let mut parent: Vec<usize> = (0..=n).collect();
+    let mut owner = std::collections::BTreeMap::new();
+    let uses = pools
+        .iter()
+        .map(|&q| (n, q))
+        .chain(rest.iter().enumerate().flat_map(|(i, r)| {
+            r.iter()
+                .filter(|alt| alt.quantity > 0)
+                .flat_map(move |alt| alt.pools.iter().map(move |&q| (i, q)))
+        }));
+    for (i, q) in uses {
+        let first = *owner.entry(q).or_insert(i);
+        let (a, b) = (root(&mut parent, i), root(&mut parent, first));
+        parent[a] = b;
+    }
+    let linked_root = root(&mut parent, n);
+    let mut linked = Vec::new();
+    let mut groups: std::collections::BTreeMap<usize, Group> = std::collections::BTreeMap::new();
+    for (i, r) in rest.iter().enumerate() {
+        let at = root(&mut parent, i);
+        if at == linked_root {
+            linked.push(r.clone());
+        } else {
+            groups.entry(at).or_default().push(r.clone());
+        }
+    }
+    (linked, groups.into_values().collect())
 }
 
 /// How many units could be taken from pool `p` (none, for `None`) with each of `rest` still able
@@ -4969,6 +5027,8 @@ fn fill(
         return false;
     };
     let mut most = free.get(p).copied().unwrap_or(0).clamp(0, i64::from(left)) as u32;
+    // Set once the last try, the least from `p`, has been made.
+    let mut last = false;
     while let Some(n) = largest(limit, (p, others), left, most, rest, free) {
         let mark = taken.len();
         if n > 0
@@ -4992,13 +5052,31 @@ fn fill(
         // trying the choices, too many here to try. Two later requirements each taking half of
         // pool `p` or else the one unit of another pool, and a third needing that unit, leave
         // every amount up to half of `p` open to the weaker check, though only taking none works.
-        // So after `MAX_RETRIES` such failures, only none from `p` is tried, once: the search
-        // ends in a few flows, and a take it then misses waits for the pools to change.
+        // So after `MAX_RETRIES` such failures, only the least that `p` must give (what the
+        // other pools cannot) is tried, once: the search ends in a few flows. Choosing the
+        // alternatives so that every requirement is met is in general as hard as splitting
+        // numbers into two equal sums, so no search both finds every take and ends in a few
+        // flows; this one can miss a take only when the requirements linked to it ([`split`])
+        // have more than [`MAX_COMBINATIONS`] ways to choose, and a missed take waits for the
+        // pools to change.
         let Some(fewer) = n.checked_sub(1) else {
             return false;
         };
+        if last {
+            return false;
+        }
         *tries = tries.saturating_sub(1);
-        most = if *tries == 0 { 0 } else { fewer };
+        most = if *tries > 0 {
+            fewer
+        } else {
+            last = true;
+            let least =
+                u32::try_from((i64::from(left) - have(others, free)).max(0)).unwrap_or(u32::MAX);
+            if least > fewer {
+                return false;
+            }
+            least
+        };
     }
     false
 }
@@ -5038,6 +5116,16 @@ fn largest(
     // No more than leaves each of `rest` able to be met alone.
     let most = u32::try_from(room(Some(p), rest, free)?).map_or(most, |r| most.min(r));
     let pools: Vec<usize> = std::iter::once(p).chain(others.iter().copied()).collect();
+    // Only the requirements linked to these pools depend on how many are taken from `p`; each
+    // other group of [`split`] is met or not whatever is taken here.
+    let (linked, apart) = split(&pools, rest);
+    if !apart.iter().all(|group| met_apart(limit, group, free)) {
+        return None;
+    }
+    if linked.is_empty() {
+        return (i64::from(left - most) <= have(others, free)).then_some(most);
+    }
+    let rest = linked.as_slice();
     let most = if ways(limit, rest).is_some() {
         most
     } else {
@@ -6402,26 +6490,36 @@ mod tests {
         // pool or else of another: 2^13 = 8,192 ways to choose, more than are tried one by one.
         // Each requirement alone could be met, and the fifteen could be spread over the pools in
         // 155,117,520 ways.
-        let mut free = vec![1_i64; 31 + 26];
-        free[30] = 0;
+        // Each of the thirteen is a group of its own ([`split`]), so the check is exact; with no
+        // way tried one by one (limit 0) it is the weaker one, over all of them at once.
         let mut needs = vec![vec![alt(0..31, 15)], vec![alt(0..31, 16)]];
         needs.extend((0..13).map(|i| {
             let p = 31 + 2 * i;
             vec![alt(p..p + 1, 1), alt(p + 1..p + 2, 1)]
         }));
-        let mut taken = Taken::new();
-        let start = std::time::Instant::now();
-        assert!(!take_all(&needs, &mut free, &mut taken));
-        assert!(start.elapsed() < std::time::Duration::from_millis(250));
-        assert!(taken.is_empty());
-        assert_eq!(free.iter().sum::<i64>(), 56);
-        // With every worker free: the first fifteen pools, the other sixteen, then each of the
-        // thirteen its first pool.
-        free[30] = 1;
-        assert!(take_all(&needs, &mut free, &mut taken));
-        let mut want: Taken = (0..31).map(|p| (p, 1)).collect();
-        want.extend((0..13).map(|i| (31 + 2 * i, 1)));
-        assert_eq!(taken, want);
+        for limit in [MAX_COMBINATIONS, 0] {
+            let mut free = vec![1_i64; 31 + 26];
+            free[30] = 0;
+            let mut taken = Taken::new();
+            let start = std::time::Instant::now();
+            assert!(
+                !take_within(limit, &needs, &mut free, &mut taken),
+                "{limit}"
+            );
+            assert!(
+                start.elapsed() < std::time::Duration::from_millis(250),
+                "{limit}"
+            );
+            assert!(taken.is_empty());
+            assert_eq!(free.iter().sum::<i64>(), 56);
+            // With every worker free: the first fifteen pools, the other sixteen, then each of
+            // the thirteen its first pool.
+            free[30] = 1;
+            assert!(take_within(limit, &needs, &mut free, &mut taken), "{limit}");
+            let mut want: Taken = (0..31).map(|p| (p, 1)).collect();
+            want.extend((0..13).map(|i| (31 + 2 * i, 1)));
+            assert_eq!(taken, want, "{limit}");
+        }
     }
 
     #[test]
@@ -6454,8 +6552,8 @@ mod tests {
         // time. Leaving out the billion from pool 0 once fewer are free there shows that none
         // can work: the first takes all of pool 1, the second all of pool 0.
         const N: u32 = 1_000_000_000;
-        let mut free = vec![i64::from(N), i64::from(N), 1];
-        free.extend([1_i64; 26]);
+        // The thirteen are groups of their own ([`split`]), so with the ways tried one by one the
+        // check is exact; with none tried (limit 0) it is the weaker one throughout.
         let mut needs = vec![
             vec![alt(0..2, N)],
             vec![alt(0..1, N), alt(2..3, 1)],
@@ -6465,15 +6563,22 @@ mod tests {
             let p = 3 + 2 * i;
             vec![alt(p..p + 1, 1), alt(p + 1..p + 2, 1)]
         }));
-        let mut taken = Taken::new();
-        let start = std::time::Instant::now();
-        assert!(take_all(&needs, &mut free, &mut taken));
-        assert!(start.elapsed() < std::time::Duration::from_millis(250));
-        let mut want: Taken = vec![(1, N), (0, N), (2, 1)];
-        want.extend((0..13).map(|i| (3 + 2 * i, 1)));
-        assert_eq!(taken, want);
-        assert!(free[..3].iter().all(|&f| f == 0));
-        assert_eq!(free.iter().sum::<i64>(), 13);
+        for limit in [MAX_COMBINATIONS, 0] {
+            let mut free = vec![i64::from(N), i64::from(N), 1];
+            free.extend([1_i64; 26]);
+            let mut taken = Taken::new();
+            let start = std::time::Instant::now();
+            assert!(take_within(limit, &needs, &mut free, &mut taken), "{limit}");
+            assert!(
+                start.elapsed() < std::time::Duration::from_millis(250),
+                "{limit}"
+            );
+            let mut want: Taken = vec![(1, N), (0, N), (2, 1)];
+            want.extend((0..13).map(|i| (3 + 2 * i, 1)));
+            assert_eq!(taken, want, "{limit}");
+            assert!(free[..3].iter().all(|&f| f == 0));
+            assert_eq!(free.iter().sum::<i64>(), 13);
+        }
     }
 
     #[test]
@@ -6484,8 +6589,9 @@ mod tests {
         // than are tried one by one. Every amount up to half a billion from pool 0 passes the
         // weaker check, though only none works; after the bounded steps down, none is tried.
         const N: u32 = 1_000_000_000;
-        let mut free = vec![i64::from(N), i64::from(N), 1];
-        free.extend([1_i64; 26]);
+        // With the ways tried one by one the thirteen are groups of their own ([`split`]) and the
+        // check is exact, so the take is found at once; with none tried (limit 0) the steps down
+        // are bounded.
         let mut needs = vec![
             vec![alt(0..2, N)],
             vec![alt(0..1, N / 2), alt(2..3, 1)],
@@ -6496,17 +6602,64 @@ mod tests {
             let p = 3 + 2 * i;
             vec![alt(p..p + 1, 1), alt(p + 1..p + 2, 1)]
         }));
-        let mut taken = Taken::new();
-        let start = std::time::Instant::now();
-        assert!(take_all(&needs, &mut free, &mut taken));
-        // Sixty-four steps down of a few flows each, against half a billion one unit at a time.
-        let spent = start.elapsed();
-        assert!(spent < std::time::Duration::from_secs(2), "{spent:?}");
-        let mut want: Taken = vec![(1, N), (0, N / 2), (0, N / 2), (2, 1)];
-        want.extend((0..13).map(|i| (3 + 2 * i, 1)));
-        assert_eq!(taken, want);
-        assert!(free[..3].iter().all(|&f| f == 0));
-        assert_eq!(free.iter().sum::<i64>(), 13);
+        for limit in [MAX_COMBINATIONS, 0] {
+            let mut free = vec![i64::from(N), i64::from(N), 1];
+            free.extend([1_i64; 26]);
+            let mut taken = Taken::new();
+            let start = std::time::Instant::now();
+            assert!(take_within(limit, &needs, &mut free, &mut taken), "{limit}");
+            // Sixty-four steps down of a few flows each, against half a billion one at a time.
+            let spent = start.elapsed();
+            assert!(
+                spent < std::time::Duration::from_secs(2),
+                "{limit}: {spent:?}"
+            );
+            let mut want: Taken = vec![(1, N), (0, N / 2), (0, N / 2), (2, 1)];
+            want.extend((0..13).map(|i| (3 + 2 * i, 1)));
+            assert_eq!(taken, want, "{limit}");
+            assert!(free[..3].iter().all(|&f| f == 0));
+            assert_eq!(free.iter().sum::<i64>(), 13);
+        }
+    }
+
+    #[test]
+    fn the_last_try_takes_the_least_the_other_pools_cannot_give() {
+        // Pool 0 of 1.25 billion units, pool 1 of 0.75 billion, pool 2 of one. A billion from
+        // pool 0 or 1; twice half a billion from pool 0 or else the one unit of pool 2; that unit;
+        // then thirteen each taking a unit of its own pool or else of another. The only take
+        // that works is a quarter of a billion from pool 0 and all of pool 1, which leaves pool 0
+        // the billion the next two need. With the ways tried one by one it is found at once; with
+        // none tried, the weaker check lets every amount through, and after the bounded steps
+        // down the last try is the least pool 0 must give, a quarter of a billion, not none,
+        // which pool 1 alone could not make up.
+        const N: u32 = 1_000_000_000;
+        let mut needs = vec![
+            vec![alt(0..2, N)],
+            vec![alt(0..1, N / 2), alt(2..3, 1)],
+            vec![alt(0..1, N / 2), alt(2..3, 1)],
+            vec![alt(2..3, 1)],
+        ];
+        needs.extend((0..13).map(|i| {
+            let p = 3 + 2 * i;
+            vec![alt(p..p + 1, 1), alt(p + 1..p + 2, 1)]
+        }));
+        for limit in [MAX_COMBINATIONS, 0] {
+            let mut free = vec![i64::from(N) / 4 * 5, i64::from(N) / 4 * 3, 1];
+            free.extend([1_i64; 26]);
+            let mut taken = Taken::new();
+            let start = std::time::Instant::now();
+            assert!(take_within(limit, &needs, &mut free, &mut taken), "{limit}");
+            let spent = start.elapsed();
+            assert!(
+                spent < std::time::Duration::from_secs(2),
+                "{limit}: {spent:?}"
+            );
+            let mut want: Taken = vec![(0, N / 4), (1, N / 4 * 3), (0, N / 2), (0, N / 2), (2, 1)];
+            want.extend((0..13).map(|i| (3 + 2 * i, 1)));
+            assert_eq!(taken, want, "{limit}");
+            assert!(free[..3].iter().all(|&f| f == 0));
+            assert_eq!(free.iter().sum::<i64>(), 13);
+        }
     }
 
     #[test]
