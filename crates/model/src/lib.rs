@@ -1603,12 +1603,34 @@ pub struct Experiment {
     /// Real measurements the results are checked against (black-box validation), at most one
     /// for each result. A StochCraft vendor extension on the scenario (`stochcraft:observed`).
     pub observed: Vec<Observation>,
+    /// The one result the model's question asks for, shown first among the results. A
+    /// StochCraft vendor extension on the scenario (`stochcraft:headline`). `None`: none.
+    pub headline: Option<Headline>,
     /// How the gamma, beta, truncated normal, Poisson and binomial are drawn
     /// ([`stochcraft_random::Sampling`]): by inversion, one uniform each (the default), or by the
     /// faster rejection methods. A StochCraft vendor extension on the scenario
     /// (`stochcraft:sampling`), written only when it is not the default, or when a saved
     /// scenario changes it, so that it overrides an inherited scenario's.
     pub sampling: DrawMethod,
+}
+
+/// The one result a model's question asks for: the sum of its `terms`, each an element's
+/// result (by its name in the results, such as `mean_contents`), added up in each replication
+/// and then summarised across them like any other result, so its interval is that of the sum.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Headline {
+    /// What it is, in the model's own words (such as "Average number of patients fit to leave
+    /// still in hospital").
+    pub label: String,
+    pub terms: Vec<HeadlineTerm>,
+}
+
+/// One result a [`Headline`] adds up.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HeadlineTerm {
+    /// A block of the model.
+    pub element: ElementId,
+    pub metric: String,
 }
 
 /// A measurement of the real system for one result of the model to be checked against: an
@@ -1742,6 +1764,7 @@ impl Default for Experiment {
             result_frequency: None,
             sequential: None,
             observed: Vec::new(),
+            headline: None,
             sampling: DrawMethod::default(),
         }
     }
@@ -2187,6 +2210,25 @@ pub enum Problem {
     /// An observed value ([`Experiment::observed`]) is for a block or pool that the model does
     /// not have, so there is no result to check it against.
     BadObservation,
+    /// A term of the headline ([`Experiment::headline`]) is for a block that the model does not
+    /// have, such as one removed after the headline named it, so the headline cannot be worked
+    /// out. `metric` is the result it names (by its name in the results).
+    HeadlineNoBlock {
+        metric: String,
+    },
+    /// A term of the headline names `metric` of its block, which is no result StochCraft reports
+    /// (found by `stochcraft-blocks`, which knows the results' names).
+    HeadlineUnknownMetric {
+        metric: String,
+    },
+    /// The headline adds up results of different kinds: `metric` of this block and
+    /// `other_metric` of block `other` (a share and a count, a time and a count…), whose sum means
+    /// nothing (found by `stochcraft-blocks`, which knows each result's kind).
+    HeadlineMixedUnits {
+        metric: String,
+        other: ElementId,
+        other_metric: String,
+    },
     /// The starting contents of a block ([`Model::starting`]) cannot be used, and why.
     BadStarting {
         reason: StartingFault,
@@ -2538,6 +2580,9 @@ impl Problem {
             Problem::NothingToUnbatch => "nothing_to_unbatch",
             Problem::BadStop { .. } => "bad_stop",
             Problem::BadObservation => "bad_observation",
+            Problem::HeadlineNoBlock { .. } => "headline_no_block",
+            Problem::HeadlineUnknownMetric { .. } => "headline_unknown_metric",
+            Problem::HeadlineMixedUnits { .. } => "headline_mixed_units",
             Problem::BadStarting { .. } => "bad_starting",
             Problem::StopWithWarmup => "stop_with_warmup",
             Problem::EndedInWarmup { .. } => "ended_in_warmup",
@@ -3266,6 +3311,7 @@ impl Model {
         self.check_experiment(&mut out);
         self.check_stop(&mut out);
         self.check_observations(&mut out);
+        self.check_headline(&mut out);
         self.check_estimates(&mut out);
         self.check_starting(&mut out);
         self.check_properties(&mut out);
@@ -4498,6 +4544,22 @@ impl Model {
                 out.push(Diagnostic::warning(
                     Some(&o.element),
                     Problem::BadObservation,
+                ));
+            }
+        }
+    }
+
+    /// Each term of the headline is for a block the model has. A warning, not an error: the run
+    /// still goes, and the results say why the headline cannot be worked out. Its metrics' names
+    /// and kinds are checked by `stochcraft-blocks`, which knows them.
+    fn check_headline(&self, out: &mut Vec<Diagnostic>) {
+        for term in self.experiment.headline.iter().flat_map(|h| &h.terms) {
+            if self.element(&term.element).is_none() {
+                out.push(Diagnostic::warning(
+                    Some(&term.element),
+                    Problem::HeadlineNoBlock {
+                        metric: term.metric.clone(),
+                    },
                 ));
             }
         }
