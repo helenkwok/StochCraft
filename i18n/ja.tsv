@@ -1549,6 +1549,10 @@ connection	Flow	フロー
 	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	両端を 0 に保った棒が、温度の 2 乗に比例して熱を出す。棒に沿った 19 個のストックで、線の方法（method of lines）を使う（Soheili と Stockie、Applied Numerical Mathematics、2008）。
 	When does a rod heated from within run away?	内部から熱せられる棒は、いつ暴走するか？
 	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	線の方法で熱方程式をストックとフローに変え、モデルが有限時間で爆発することもある。中央は t = 0.0821 で 10,000 を越えるので、棒は約 0.0822 で暴走する。公表値 0.0824 との差は 0.3% 以内。
+	A job shop short of workers	作業者が足りないジョブショップ
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	機械2台と作業者1人：各ジョブは自分の機械と作業者を同時に必要とする (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973)。
+	Is the worker or the machines the constraint?	制約は作業者か、それとも機械か？
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	ジョブは機械と作業者を同時に押さえるので、制約は1人の作業者：ジョブは単一窓口の待ち行列と同じように待ち、稼働率75%でサービス時間の3倍、90%で9倍。
 	Delayed discharge	退院の遅れ
 	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	退院可能な患者は介護施設か在宅ケアを必要とする。退院後評価の枠が空いていない患者は病院で待つ (Boyle et al., OR Society Simulation Workshop, 2023)。
 	How many patients who are fit to leave are still in hospital, waiting for care?	退院可能なのに、ケアを待って病院に残っている患者は何人か？
