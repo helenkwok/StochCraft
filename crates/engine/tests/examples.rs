@@ -9,6 +9,8 @@
 //! - the bank of Borshchev and Grigoryev's Example 2.2 against flow balance and, at its one ATM,
 //!   Pollaczek–Khinchine;
 //! - hospital beds against Erlang B, which holds for any length of stay;
+//! - the seats of a study room (Schwee et al., 2019) against Erlang B on each kind of day, and
+//!   the students turned away over all days against the arrival-weighted mix;
 //! - the machine repair crew against the finite-source chain M/M/R//6;
 //! - inspection with rework against the product form of its Jackson network;
 //! - the project's finish against the maximum of its activities' exponential durations;
@@ -27,14 +29,23 @@
 //!   beside Poisson arrivals at the same rate (M/M/1).
 //! - Able and Baker, two servers that differ in speed behind one queue (a service time by
 //!   resource), against the exact long-run answer of their discrete-time Markov chain.
+//! - delayed discharge (Boyle et al., OR Society Simulation Workshop 2023) against Erlang B for
+//!   its two discharge-to-assess services, whose overflow waits in hospital.
 //! - one machine's availability (Hristova, Denev and Tsankov, 2024) against the alternating
 //!   renewal share MTBF / (MTBF + MTTR) of time up and the failures an hour.
+//! - a station's two lifts, with failures and repairs from New York City subway elevator data,
+//!   against the share of time both independent lifts are down, (1 − A)², read as the share of
+//!   passengers turned away.
+//! - a job shop short of workers (Maggard et al., WSC 1973), where each job needs its machine
+//!   and the one worker at once, against M/M/1 in the worker.
 //!
 //! The first five files were written by `stochcraft-cli new -t <name>`; the others were built with
 //! the same engine commands and saved, with their comparison scenarios (each inheriting the first)
 //! added by hand, as in `mm1.bpmn`. The starting contents of the prison and of Penny Fab were
-//! added by hand too, and the repairmen-with-spares file was written by hand in the same form. The
-//! zeta queue was assembled from the output of `tools/zeta-gaps/generate.py`.
+//! added by hand too, and the repairmen-with-spares, station-lifts and job shop files were written
+//! by hand in the same form. The zeta queue was assembled from the output of `tools/zeta-gaps/generate.py`,
+//! and the delayed discharge file was written by a short script in the same form (its stays have
+//! up to 197 points).
 //!
 //! Each check allows √2 times the 95% half-width, since several checks read the same runs (as in
 //! `crates/blocks/tests/queueing_cases.rs`).
@@ -498,6 +509,95 @@ fn hospital_beds_match_erlang_b_for_any_length_of_stay() {
         covers(&r, "beds", "utilisation", a * (1.0 - b) / f64::from(beds));
     }
     assert!(erlang_b(28, a) < 0.02 && erlang_b(27, a) > 0.02);
+}
+
+/// Seats in a university study room, from room-level counts (Schwee et al., *Scientific Data* 6,
+/// 287, 2019, doi 10.1038/s41597-019-0274-4): room 2 of the OU44 building, 32 seats, with the
+/// students coming in each minute counted by camera on 44 workdays, 09:00–12:00 UTC. On all days
+/// 24.92 come in an hour and 13.76 are inside on average, so by Little's law a stay averages 33.1
+/// minutes. Students who find every seat taken leave: a loss system, so Erlang B gives the share
+/// turned away, which depends on the stay only through its mean (exponential stays are as good
+/// as any). Sized on the average day (offered load 13.75), 20 seats turn away 2.67%. The days
+/// split into thirds by arrivals: quiet (14 days, 9.64 an hour, stays of 40.8 minutes), typical
+/// (16, 23.21, 38.5) and busy (14, 42.14, 28.0). With each about a third of the days, the share of
+/// all students turned away is the mean of the three weighted by arrivals: 9.81% with 20 seats,
+/// 3.63% with 24 and 0.94% with 28. On a quiet day 20 seats turn away about 1 in 80,000, too few
+/// to measure in a run, so that day is checked on its utilisation, a (1 − B) / c, and on losing
+/// fewer than 1 in 1,000. The three kinds of day run with their own seeds, so the half-width of
+/// the mix is the root of the sum of the squared weighted half-widths.
+#[test]
+fn study_room_seats_match_erlang_b_on_each_kind_of_day() {
+    let file = "study-room.bpmn";
+    // Each kind of day at 20 seats: its arrivals an hour, Erlang B and loss result.
+    let mut days = Vec::new();
+    let mut loads = Vec::new();
+    for (seed, (scenario, per_hour, stay, seats)) in [
+        (None, 24.92, 33.1, 20),
+        (Some("quiet-day"), 9.64, 40.8, 20),
+        (Some("typical-day"), 23.21, 38.5, 20),
+        (Some("busy-day"), 42.14, 28.0, 20),
+        (Some("busy-day-24-seats"), 42.14, 28.0, 24),
+        (Some("busy-day-28-seats"), 42.14, 28.0, 28),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let m = model_of(file, scenario);
+        let gap = interarrival(&m, "students");
+        assert!(
+            (60.0 / gap - per_hour).abs() < 1e-6,
+            "{scenario:?}: {}",
+            60.0 / gap
+        );
+        let (mean_stay, c) = server(&m, "seats");
+        assert!(
+            (mean_stay - stay).abs() < 1e-12,
+            "{scenario:?}: {mean_stay}"
+        );
+        assert_eq!(c, seats, "{scenario:?}");
+        let a = mean_stay / gap;
+        let b = erlang_b(c, a);
+        let mut e = open_scenario(
+            file,
+            scenario,
+            json!({ "replications": 20, "warmup": 500.0, "duration": 100_000.0, "seed": seed + 1 }),
+        );
+        let r = ok(&mut e, "run", json!({}));
+        covers(&r, "seats", "utilisation", a * (1.0 - b) / f64::from(c));
+        let lost = result(&r, "seats", "loss_probability");
+        if b > 1e-3 {
+            covers(&r, "seats", "loss_probability", b);
+        } else {
+            assert!(lost.0 < 1e-3, "{scenario:?}: {lost:?}, theory {b}");
+        }
+        if scenario.is_some() && seats == 20 {
+            days.push((per_hour, b, lost));
+            loads.push((per_hour, a));
+        }
+    }
+    // Students turned away over all days, each kind of day weighted by its arrivals.
+    let total: f64 = days.iter().map(|d| d.0).sum();
+    let theory: f64 = days.iter().map(|(w, b, _)| w * b).sum::<f64>() / total;
+    let mean: f64 = days.iter().map(|(w, _, l)| w * l.0).sum::<f64>() / total;
+    let hw = days
+        .iter()
+        .map(|(w, _, l)| (w * l.1 / total) * (w * l.1 / total))
+        .sum::<f64>()
+        .sqrt();
+    eprintln!("all days loss_probability: {mean} ± {hw}, theory {theory}");
+    assert!(
+        (mean - theory).abs() <= SQRT_2 * hw,
+        "{mean} ± {hw}, theory {theory}"
+    );
+    // The lesson: the average day says under 3% with 20 seats, the mix of days about 1 in 10;
+    // 24 seats bring the mix under 4% and 28 under 1%.
+    let mix = |c: u32| loads.iter().map(|(w, a)| w * erlang_b(c, *a)).sum::<f64>() / total;
+    assert!((theory - mix(20)).abs() < 1e-12);
+    let average = erlang_b(20, 33.1 * 24.92 / 60.0);
+    assert!((average - 0.0267).abs() < 5e-5, "{average}");
+    assert!((mix(20) - 0.0981).abs() < 5e-5, "{}", mix(20));
+    assert!((mix(24) - 0.0363).abs() < 5e-5, "{}", mix(24));
+    assert!((mix(28) - 0.0094).abs() < 5e-5, "{}", mix(28));
 }
 
 /// The machine repair crew, M/M/R//6: six machines each run for an exponential time of mean 4
@@ -1314,6 +1414,305 @@ fn able_and_baker_match_their_markov_chain() {
     );
 }
 
+/// A job shop short of workers, from M. Maggard, W. Lesso, G. Hogg and D. Phillips, *Using an
+/// Extended Version of GERT to Simulate Priority and Assignment Rules in a Labor Limited
+/// Jobshop*, Proceedings of the 1973 Winter Simulation Conference, pp. 274–288: two machines
+/// and one worker, and each job needs its machine and the worker at the same time. Jobs arrive
+/// at rate λ = 1 and go to either machine with chance 1/2; a job takes an exponential time of
+/// mean s with its machine and the worker. Served first come first served, the worker is the
+/// only constraint (a job's machine is never busy when the worker is free), so the shop is
+/// M/M/1 in the worker at ρ = λs: the worker is busy ρ, and every job waits Wq = ρs / (1 − ρ),
+/// which is 3 service times at ρ = 0.75 and 9 at ρ = 0.9 (the two loads the authors used).
+/// Each machine is busy only while the worker serves on it, ρ/2 of the time, so the two machines'
+/// utilisations add up to the worker's exactly, run by run.
+#[test]
+fn the_job_shop_short_of_workers_matches_m_m_1() {
+    for (scenario, s) in [(None, 0.75), (Some("busier"), 0.9)] {
+        let m = model_of("job-shop.bpmn", scenario);
+        let lambda = 1.0 / interarrival(&m, "jobs");
+        assert!((lambda - 1.0).abs() < 1e-12, "{scenario:?}: {lambda}");
+        for (task, machine) in [("job1", "machine1"), ("job2", "machine2")] {
+            match m.element(&ElementId::unchecked(task)).map(|e| &e.kind) {
+                Some(ElementKind::SharedTask { service, needs, .. }) => {
+                    let mean = service.mean().unwrap_or(f64::NAN);
+                    assert!((mean - s).abs() < 1e-12, "{scenario:?} {task}: {mean}");
+                    let pools: Vec<String> = needs
+                        .iter()
+                        .flat_map(|r| &r.alternatives)
+                        .map(|n| match n {
+                            stochcraft_model::Need::Resource { id, quantity: 1 } => id.to_string(),
+                            other => panic!("{task}: {other:?}"),
+                        })
+                        .collect();
+                    assert_eq!(pools, [machine, "worker"], "{scenario:?} {task}");
+                    assert!(needs.iter().all(|r| r.alternatives.len() == 1));
+                }
+                other => panic!("{task} is not a shared task: {other:?}"),
+            }
+        }
+        let rho = lambda * s;
+        let wq = rho * s / (1.0 - rho);
+        let normalised = wq / s;
+        let paper = if scenario.is_none() { 3.0 } else { 9.0 };
+        assert!((normalised - paper).abs() < 1e-9, "{normalised}");
+
+        let duration = if scenario.is_none() {
+            20_000.0
+        } else {
+            40_000.0
+        };
+        let mut e = open_scenario(
+            "job-shop.bpmn",
+            scenario,
+            json!({ "replications": 20, "warmup": 1_000.0, "duration": duration }),
+        );
+        let checked = ok(&mut e, "model.validate", json!({}));
+        assert_eq!(checked["diagnostics"], json!([]), "{scenario:?}: {checked}");
+        let r = ok(&mut e, "run", json!({}));
+        let behaviour = behaviour_warnings(&r);
+        assert!(behaviour.is_empty(), "{scenario:?}: {behaviour:?}");
+        covers(&r, "worker", "utilisation", rho);
+        covers(&r, "job1", "mean_wait", wq);
+        covers(&r, "job2", "mean_wait", wq);
+        // The machines are busy exactly while the worker is: their utilisations add up to its.
+        let busy = |id: &str| result(&r, id, "utilisation").0;
+        let (m1, m2, w) = (busy("machine1"), busy("machine2"), busy("worker"));
+        assert!(
+            (m1 + m2 - w).abs() < 1e-9,
+            "{scenario:?}: {m1} + {m2} against {w}"
+        );
+        // The ρ = 0.9 scenario checks only the three above, so that with fewer checks on one run
+        // a miss by chance stays rare.
+        if scenario.is_some() {
+            continue;
+        }
+        covers(&r, "machine1", "utilisation", rho / 2.0);
+        covers(&r, "machine2", "utilisation", rho / 2.0);
+        covers(&r, "job1", "mean_queue_length", lambda / 2.0 * wq);
+        covers(&r, "worker", "mean_contents", rho);
+    }
+}
+
+/// The exact mean numbers waiting in hospital in the delayed-discharge model `m`, for a nursing
+/// home and for care at home, each λ B(c, λT) T, as read from the file: the arrival rate λ is the
+/// patients' rate times the gateway's share, c the discharge-to-assess (D2A) places and T the
+/// mean stay of the distribution as written, which the hospital wait has too. Those finding
+/// every D2A place taken (Erlang B's share, which holds whatever the stay's distribution) wait
+/// in hospital, where there is no limit, for a time T on average (Little's law).
+fn delayed_in_hospital(m: &Model) -> [f64; 2] {
+    let rate = 1.0 / interarrival(m, "patients");
+    let share = |flow: &str| {
+        m.connections
+            .iter()
+            .find(|c| c.id == ElementId::unchecked(flow))
+            .and_then(|c| c.probability)
+            .unwrap_or_else(|| panic!("{flow}: no probability"))
+    };
+    [
+        ("flow-2", "d2a_inpatient", "hospital_nursing_home"),
+        ("flow-3", "d2a_home", "hospital_care_at_home"),
+    ]
+    .map(|(flow, d2a, hospital)| {
+        let lambda = rate * share(flow);
+        let (stay, places) = server(m, d2a);
+        let wait = match m.element(&ElementId::unchecked(hospital)).map(|e| &e.kind) {
+            // A task with no resource: an infinite server, which takes everyone at once.
+            Some(ElementKind::Delay { duration, .. }) => duration
+                .mean()
+                .unwrap_or_else(|| panic!("{hospital}: no mean stay")),
+            _ => panic!("{hospital} is not a task without a resource"),
+        };
+        assert!(
+            (wait - stay).abs() < 1e-12,
+            "{d2a} {stay}, {hospital} {wait}"
+        );
+        lambda * erlang_b(places, lambda * stay) * stay
+    })
+}
+
+/// Delayed discharge, from L. M. Boyle, C. S. M. Currie, C. Lamas Fernandez, L. Nguyen and
+/// C. Halpenny, *A Discrete Event Simulation Model of a Hospital for Prediction of the Impact of
+/// Delayed Discharge*, Proceedings of the Operational Research Society Simulation Workshop 2023
+/// (SW23), pp. 240–249, doi 10.36819/SW23.029 (Table 1 on p. 244, Tables 2–5 on pp. 245–246).
+/// Patients fit to leave hospital arrive at 114 a day (Poisson); 18.52% need a nursing home and
+/// go to a D2A inpatient bed (75), the rest need care at home and go to a D2A home place (500).
+/// Those who find none free wait in hospital, with no limit. A nursing home accepts a patient on
+/// a given day with chance 1/7, care at home with chance 1/3. The model is two independent loss
+/// systems: the stay, in D2A or in hospital, is 1 + 2(N − 1) days with N geometric on 1, 2, …
+/// (each refusal costs 2 days), mean 2/p − 1: 13 days and 5 days. The paper's text gives each
+/// wait 1 day, which would put 74 in hospital rather than its 205; 2 days per refusal is the
+/// reading that gives its tables. The file writes the stays as discrete user distributions on
+/// 1, 3, 5, …, cut where the rest of the tail is below 1e-9 and that rest put on the last point,
+/// and the check uses the mean as written.
+///
+/// Exact, by Erlang B: 202.14 patients wait in hospital on average (199.84 for a nursing home,
+/// 2.31 for care at home); the paper's Table 2 has 205 (203, 207) and the NHS data 208. The run
+/// is the file's: the paper's "1 year of simulated time with a warm-up period of 8 weeks" read as
+/// 365 days in all, 56 of them warm-up, so 309 days measured (BPSim's duration includes the
+/// warm-up). The exact values are for the steady state, so the reading does not change them.
+/// It runs 20 replications rather than the paper's 5.
+#[test]
+fn delayed_discharge_matches_erlang_b() {
+    let m = model_of("delayed-discharge.bpmn", None);
+    assert!(
+        (interarrival(&m, "patients") * 114.0 - 1.0).abs() < 1e-12,
+        "{}",
+        interarrival(&m, "patients")
+    );
+    // The stays' means as written are within 1e-7 of 2/p − 1.
+    for (id, p) in [("d2a_inpatient", 1.0 / 7.0), ("d2a_home", 1.0 / 3.0)] {
+        let (stay, _) = server(&m, id);
+        assert!((stay - (2.0 / p - 1.0)).abs() < 1e-7, "{id}: {stay}");
+    }
+    let [nursing_home, care_at_home] = delayed_in_hospital(&m);
+    assert!(
+        (nursing_home + care_at_home - 202.14).abs() < 0.005,
+        "{nursing_home} + {care_at_home}"
+    );
+
+    let mut e = open("delayed-discharge.bpmn", json!({ "replications": 20 }));
+    let r = ok(&mut e, "run", json!({}));
+    let behaviour = behaviour_warnings(&r);
+    assert!(behaviour.is_empty(), "{behaviour:?}");
+    // Those the D2A tasks cannot take wait in hospital: turned away, not lost.
+    for (id, turns_away) in [
+        ("d2a_inpatient", true),
+        ("d2a_home", true),
+        ("hospital_nursing_home", false),
+    ] {
+        let e = r["elements"]
+            .as_array()
+            .and_then(|es| es.iter().find(|x| x["id"] == id))
+            .unwrap_or_else(|| panic!("no {id}"));
+        assert_eq!(e["turns_away"].as_bool() == Some(true), turns_away, "{id}");
+    }
+    covers(&r, "hospital_nursing_home", "mean_contents", nursing_home);
+    covers(&r, "hospital_care_at_home", "mean_contents", care_at_home);
+    // The headline, the card's question: both hospital waits together, added up in each
+    // replication, so its interval is that of the sum. Its mean is the sum of the two means.
+    let label = m.experiment.headline.as_ref().map(|h| h.label.as_str());
+    assert_eq!(
+        label,
+        Some("Average number of patients fit to leave still in hospital")
+    );
+    let h = &r["headline"];
+    let (mean, hw) = (
+        h["mean"].as_f64().unwrap_or(f64::NAN),
+        h["half_width"].as_f64().unwrap_or(f64::NAN),
+    );
+    let parts = result(&r, "hospital_nursing_home", "mean_contents").0
+        + result(&r, "hospital_care_at_home", "mean_contents").0;
+    assert!((mean - parts).abs() < 1e-9 * parts, "{h}");
+    let total = nursing_home + care_at_home;
+    eprintln!("headline: {mean} ± {hw}, exact {total}");
+    assert!((mean - total).abs() <= SQRT_2 * hw, "{h}, exact {total}");
+    let rate = 114.0;
+    for (id, share, places) in [("d2a_inpatient", 0.1852, 75u32), ("d2a_home", 0.8148, 500)] {
+        let a = rate * share * server(&m, id).0;
+        let b = erlang_b(places, a);
+        covers(&r, id, "loss_probability", b);
+        covers(&r, id, "utilisation", a * (1.0 - b) / f64::from(places));
+    }
+}
+
+/// The paper's published means of the patients waiting in hospital (Tables 2–5), against the
+/// exact values of the file's scenarios. Every exact value sits below the published one, by 0.3
+/// (nursing home 1 in 10) to 3.5 (D2A home 400 places). The published 95% intervals, over 5
+/// runs, hold the exact value in 13 of the 16 cells; the baseline's (203, 207), 450 places'
+/// (227, 233) and a nursing home 1 in 5's (118, 121) do not. Table 2's rows for 550 and 650 D2A
+/// home places are identical, and match Table 4's row for care at home 1 in 2 but for one digit;
+/// the exact values agree, since with that many places, or care at home accepting every other
+/// day, hardly anyone waits in hospital for care at home (199.84 in all three). The paper derives
+/// p from the expected wait by p Σ i(1 − p)^i = 1/p, but that sum is (1 − p)/p.
+#[test]
+fn delayed_discharge_sits_just_below_the_published_tables() {
+    for (scenario, published) in [
+        (None, 205.0),
+        (Some("home-350"), 320.0),
+        (Some("home-400"), 273.0),
+        (Some("home-450"), 230.0),
+        (Some("home-550"), 202.0),
+        (Some("home-650"), 202.0),
+        (Some("nursing-home-1-in-5"), 119.0),
+        (Some("nursing-home-1-in-6"), 162.0),
+        (Some("nursing-home-1-in-8"), 246.0),
+        (Some("nursing-home-1-in-9"), 288.0),
+        (Some("nursing-home-1-in-10"), 329.0),
+        (Some("care-at-home-1-in-2"), 202.0),
+        (Some("care-at-home-1-in-4"), 356.0),
+        (Some("care-at-home-1-in-5"), 539.0),
+        (Some("inpatient-85"), 195.0),
+        (Some("inpatient-95"), 185.0),
+    ] {
+        let [nursing_home, care_at_home] =
+            delayed_in_hospital(&model_of("delayed-discharge.bpmn", scenario));
+        let exact = nursing_home + care_at_home;
+        eprintln!("{scenario:?}: exact {exact:.2}, published {published}");
+        assert!(
+            published - exact > 0.25 && published - exact < 3.6,
+            "{scenario:?}: exact {exact}, published {published}"
+        );
+    }
+    // The sum the paper writes as 1/p.
+    let p: f64 = 1.0 / 7.0;
+    let (mut sum, mut power) = (0.0, 1.0);
+    for i in 1..2_000 {
+        power *= 1.0 - p;
+        sum += p * f64::from(i) * power;
+    }
+    assert!((sum - (1.0 - p) / p).abs() < 1e-9, "{sum}");
+}
+
+/// The delayed-discharge scenarios, each checked on the hospital wait it changes against
+/// [`delayed_in_hospital`]: D2A home places 350, 400, 450, 550 and 650; a nursing home accepting
+/// 1 day in 5, 6, 8, 9 or 10; care at home accepting 1 day in 2, 4 or 5; D2A inpatient beds 85
+/// and 95. Exact totals: 317.1, 269.5, 226.6, 199.8, 199.8; 118.0, 160.0, 244.3, 286.5, 328.7;
+/// 199.8, 353.2, 537.3; 192.2, 182.3. The runs warm up for 200 days and measure 365: with stays
+/// of 19 days on average, the file's 8 weeks would leave the hospital wait about 0.3% low. Where the exact wait is all
+/// but 0 (care at home with 550 or 650 places, or accepted 1 day in 2), the run is bounded
+/// instead, since its interval is then 0 wide.
+#[test]
+#[ignore = "heavy: 15 scenarios of a year each"]
+fn delayed_discharge_scenarios_match_erlang_b() {
+    for (scenario, changes) in [
+        ("home-350", "hospital_care_at_home"),
+        ("home-400", "hospital_care_at_home"),
+        ("home-450", "hospital_care_at_home"),
+        ("home-550", "hospital_care_at_home"),
+        ("home-650", "hospital_care_at_home"),
+        ("nursing-home-1-in-5", "hospital_nursing_home"),
+        ("nursing-home-1-in-6", "hospital_nursing_home"),
+        ("nursing-home-1-in-8", "hospital_nursing_home"),
+        ("nursing-home-1-in-9", "hospital_nursing_home"),
+        ("nursing-home-1-in-10", "hospital_nursing_home"),
+        ("care-at-home-1-in-2", "hospital_care_at_home"),
+        ("care-at-home-1-in-4", "hospital_care_at_home"),
+        ("care-at-home-1-in-5", "hospital_care_at_home"),
+        ("inpatient-85", "hospital_nursing_home"),
+        ("inpatient-95", "hospital_nursing_home"),
+    ] {
+        let [nursing_home, care_at_home] =
+            delayed_in_hospital(&model_of("delayed-discharge.bpmn", Some(scenario)));
+        let exact = if changes == "hospital_nursing_home" {
+            nursing_home
+        } else {
+            care_at_home
+        };
+        let mut e = open_scenario(
+            "delayed-discharge.bpmn",
+            Some(scenario),
+            json!({ "replications": 20, "warmup": 200.0, "duration": 365.0 }),
+        );
+        let r = ok(&mut e, "run", json!({}));
+        if exact < 0.01 {
+            let (mean, _) = result(&r, changes, "mean_contents");
+            assert!(mean < 0.5, "{scenario}: {mean}, exact {exact}");
+        } else {
+            covers(&r, changes, "mean_contents", exact);
+        }
+    }
+}
+
 /// One barista at ρ = 0.8: each customer's time in the shop (FIFO M/M/1) is exponential with
 /// rate μ − λ, so its p-quantile is −ln(1 − p) / (μ − λ) and the share done within X is
 /// 1 − e^{−(μ − λ)X}. The percentiles and the share at the departures match them; the mean time
@@ -1409,4 +1808,111 @@ fn one_machine_matches_its_availability() {
             down / mttr
         );
     }
+}
+
+/// A station's lifts. MTA New York City Transit's "Subway Elevator and Escalator Availability:
+/// Beginning 2015" (data.ny.gov, dataset rc78-7x78) gives, over 420 subway elevators from
+/// January 2015 to October 2026 (46,400 elevator-months), an availability of 0.9642 and 3.246
+/// outages per elevator a month (1.563 unscheduled and 1.683 scheduled) in a mean month of
+/// 730 hours. So an outage lasts (1 − 0.9642) · 730 / 3.246 = 8.05 hours on average, and an
+/// elevator runs 0.9642 · 730 / 3.246 = 216.8 hours between outages: the model's mean time to
+/// failure (exponential) and mean repair (exponential, or log-normal in the scenario "repairs like
+/// the data").
+///
+/// Each lift fails and is repaired on its own, idle or not, so each is an alternating renewal
+/// process, down the share 1 − A = MTTR / (MTBF + MTTR) of the time whatever the repair time's
+/// distribution beyond its mean; and the two lifts are independent, so both are down
+/// (1 − A)² of the time. Passengers come at random (Poisson, one an hour), take no time, and are
+/// turned away when no lift works (no waiting room): Poisson arrivals see time averages, so the
+/// share turned away is the share of time with no lift, 0.035802 with one lift (26.1 hours a
+/// month) and 0.0012818 with two (0.94 hours a month). The lifts' availability is A and their
+/// time failed 1 − A, with one lift or two.
+fn check_lifts(scenario: Option<&str>, lifts: u32, repair: f64, duration: f64) {
+    let mtbf = 216.8;
+    let m = model_of("station-lifts.bpmn", scenario);
+    let (service, units) = server(&m, "lifts");
+    assert!(service == 0.0 && units == lifts, "{scenario:?}");
+    assert!(
+        (interarrival(&m, "passengers") - 1.0).abs() < 1e-12,
+        "{scenario:?}"
+    );
+    let (queue, b) = match m.element(&ElementId::unchecked("lifts")).map(|e| &e.kind) {
+        Some(ElementKind::Server {
+            queue_capacity,
+            breakdown,
+            ..
+        }) => (*queue_capacity, breakdown.clone()),
+        _ => (None, None),
+    };
+    assert_eq!(queue, Some(0), "{scenario:?}: a waiting room");
+    let b = b.unwrap_or_else(|| panic!("{scenario:?}: no breakdown"));
+    let mean = |d: &Dist| d.mean().unwrap_or(f64::NAN);
+    assert!(
+        (mean(&b.time_to_failure) - mtbf).abs() < 1e-12,
+        "{scenario:?}"
+    );
+    assert!((mean(&b.repair) - repair).abs() < 1e-12, "{scenario:?}");
+    let down = repair / (mtbf + repair);
+    assert!(lifts == 1 || lifts == 2, "{lifts} lifts");
+    let none = if lifts == 2 { down * down } else { down };
+    let mut e = open_scenario(
+        "station-lifts.bpmn",
+        scenario,
+        json!({ "replications": 20, "warmup": 1_000.0, "duration": duration }),
+    );
+    let r = ok(&mut e, "run", json!({}));
+    covers(&r, "lifts", "availability", 1.0 - down);
+    covers(&r, "lifts", "time_failed", down);
+    covers(&r, "lifts", "loss_probability", none);
+    let (lost, hw) = result(&r, "lifts", "loss_probability");
+    eprintln!(
+        "{scenario:?}: no lift {:.2} ± {:.2} hours a month, theory {:.2}",
+        lost * 730.0,
+        hw * 730.0,
+        none * 730.0
+    );
+}
+
+/// The station's lifts with exponential repairs: two lifts (no lift 0.94 hours a month), one lift
+/// (26.1 hours a month), and two lifts repaired in half the time, 4.025 hours, so each is down
+/// 0.018227 of the time and both 0.00033223 (0.24 hours a month, a quarter as long).
+#[test]
+fn a_station_with_two_lifts_is_without_one_as_independent_availability_says() {
+    let (mtbf, mttr) = (216.8_f64, 8.05_f64);
+    // The data's figures: availability 0.9642, 3.246 outages in 730 hours.
+    assert!((mtbf / (mtbf + mttr) - 0.9642).abs() < 5e-5);
+    assert!(((1.0 - 0.9642) * 730.0 / 3.246 - mttr).abs() < 5e-3);
+    assert!((0.9642 * 730.0 / 3.246 - mtbf).abs() < 5e-2);
+    let one = mttr / (mtbf + mttr);
+    assert!((one * 730.0 - 26.1).abs() < 0.05 && (one * one * 730.0 - 0.94).abs() < 0.005);
+    check_lifts(None, 2, mttr, 100_000.0);
+    check_lifts(Some("one-lift"), 1, mttr, 20_000.0);
+    check_lifts(Some("quick-repair"), 2, mttr / 2.0, 100_000.0);
+}
+
+/// The station's two lifts with repairs as spread out as the data's: log-normal with the same
+/// mean, 8.05 hours, and σ = 1.52 on the log scale, so the median repair is
+/// e^(−σ²/2) = 0.31 of the mean (in the data, months with only unscheduled outages average 12.5
+/// hours an outage, the median month 3.95). The file gives a log-normal by its own mean and
+/// standard deviation, 8.05 · √(e^(σ²) − 1) = 24.25 hours. The share of time with no lift is
+/// still (1 − A)², since an alternating renewal process's share of time down depends on its
+/// repair time only through the mean; the longer repairs make the runs vary more, so they are
+/// twice as long.
+#[test]
+fn spread_out_lift_repairs_leave_a_station_without_one_as_long() {
+    let (mean, sd) = (8.05_f64, 24.25_f64);
+    let sigma = stochcraft_random::math::ln(1.0 + (sd / mean) * (sd / mean)).sqrt();
+    assert!((sigma - 1.52).abs() < 1e-3, "{sigma}");
+    let m = model_of("station-lifts.bpmn", Some("repairs-like-the-data"));
+    match m.element(&ElementId::unchecked("lifts")).map(|e| &e.kind) {
+        Some(ElementKind::Server {
+            breakdown: Some(b), ..
+        }) => assert!(
+            matches!(b.repair, Dist::LogNormal { mean: mu, std_dev: s } if mu == mean && s == sd),
+            "{:?}",
+            b.repair
+        ),
+        _ => panic!("lifts: no breakdown"),
+    }
+    check_lifts(Some("repairs-like-the-data"), 2, mean, 200_000.0);
 }

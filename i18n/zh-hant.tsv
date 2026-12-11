@@ -1420,6 +1420,9 @@ unit	yr	年
 	Can't tell yet: more runs would decide	暫時無法判斷：更多次執行才能判斷
 	No result	無結果
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	為一個不存在的區塊給出了觀測資料，因此沒有可核對的結果。請移除它，或選擇一個存在的區塊。
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	主要結果相加了 {block} 的 {result}，但該區塊不存在。請將其從主要結果中移除，或選擇一個存在的區塊。
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	主要結果相加了 {block} 的 {result}，這不是 StochCraft 給出的結果。請選擇執行所顯示的結果之一。
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	主要結果相加了 {block} 的 {result} 和 {other} 的 {result2}，它們是不同種類的數，例如比例和計數。請只相加同一種類的結果。
 	The estimated chance that {output} is more than {value} is {percent}.	{output} 大於 {value} 的估計機率為 {percent}。
 	The estimated chance that {output} is less than {value} is {percent}.	{output} 小於 {value} 的估計機率為 {percent}。
 	Their interval has no width, which no estimate has, so the plain result stands.	它們的區間沒有寬度，而任何估計都不會如此，因此保留一般結果。
@@ -1533,6 +1536,20 @@ connection	Flow	順序流
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	十台機器必須運轉，四台備用機待命，三名維修技師修理故障的機器（Crane 和 Iglehart，Winter Simulation Conference，1973）。
 	How many spares and repairmen keep ten machines running?	需要多少台備用機和多少名維修技師，才能讓十台機器保持運轉？
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	待命的備用機不會故障：平均 3.47 台機器在故障中，9.29 台在運轉。增加第四名維修技師的效果與再增加四台備用機相當。
+	A job shop short of workers	缺少工人的作業車間
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	兩台機器和一名工人：每項作業需要同時佔用自己的機器和這名工人 (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973)。
+	Is the worker or the machines the constraint?	約束是工人還是機器？
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	作業同時佔用自己的機器和工人，所以唯一的工人就是約束：作業的等待與單服務台排隊相同，忙碌75%時為服務時間的3倍，90%時為9倍。
+	Delayed discharge	延遲出院
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	可以出院的病患需要護理之家或居家照顧；找不到出院評估名額的病患留在醫院等待 (Boyle et al., OR Society Simulation Workshop, 2023)。
+	How many patients who are fit to leave are still in hospital, waiting for care?	有多少可以出院的病患仍在醫院等待照顧？
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	出院評估名額會拒收病患而不是讓他們排隊：約 202 人在醫院等待，只有平均停留天數有影響。再加十張住院病床約減少 10 人。
+	Share turned away	拒絕比例
+	Share of arrivals lost or turned away	到達流失或拒絕比例
+	{label}: {value}	{label}：{value}
+	{label}: {value} ({terms})	{label}：{value}（{terms}）
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}：無法計算，因為它相加的某個結果在本次執行中缺少
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}：無法計算，因為沒有任何一次執行對它相加的每個結果都有值
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	兩者都從同一個檔案的同一位置讀取隨機數，因此每次執行與其配對的執行從相同的隨機數開始，各次執行以配對方式比較。每次抽取都會取檔案中接下來的隨機數，所以一項變更可能改變哪個事件讀取哪個隨機數，由偶然造成的差異可能抵消得較少；區間已把這一點納入考量。
 	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	基準和此次執行從不同的位置（隨機種子、另一個檔案，或同一檔案中互不重疊的部分）取得隨機數，因此以獨立執行處理，區間較寬。
 	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	基準和此次執行讀取了同一個隨機數檔案中互相重疊的部分，但並非逐次執行對應，因此既不是獨立的也不是配對的，沒有任何區間成立：只比較平均值。請從檔案中的同一位置讀取兩者，或從互不重疊的部分讀取。
@@ -1596,6 +1613,10 @@ connection	Flow	順序流
 	How often is one machine down, and how much work does that cost?	一台機器多久停機一次，這會損失多少工作？
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	運轉 90 小時，停機 4.5 小時：機器 95.2% 的時間在工作，每 94.5 小時發生一次故障。修理時間減半，可用率升至 97.6%。
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} 有 {down} 的時間處於停機狀態（可用率 {up}），沒有任何東西在等待它。
+	Study room seats	自習室座位
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	學生發現座位全滿就會離開；到達與停留資料來自一所大學自習室 44 個工作日的真實計數（Schwee 等，Scientific Data，2019）。
+	How many seats does a study room need?	自習室需要多少個座位？
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	座位會拒絕學生而不是讓他們排隊，只有平均停留時間有影響。按平均日計算，20 個座位拒絕的不到 3%；按真實的清閒日與繁忙日，約每 10 人就有 1 人被拒，28 個座位能把它降到 1% 以下。
 	Choose a warm-up	選擇暖機期
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	韋爾奇圖：每個記錄時刻各次執行的平均值，經移動平均平滑。請在曲線趨平處設定暖機期；MSER-5 的截斷點只是起點。
 	Number inside	內部數量
@@ -1614,3 +1635,7 @@ connection	Flow	順序流
 	By inversion	逆變換
 	Fast	快速
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	逆變換讓每個元素的亂數在各情境之間保持同步，比較因此公平。快速更快，並產生 2026 年 11 月 29 日之前版本的數字。
+	A station's lifts	車站的電梯
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	地鐵站的兩部電梯，像 2015 年至 2026 年紐約市地鐵的電梯那樣發生故障並得到修理（MTA 資料，data.ny.gov）。
+	How many hours a month is a station without a working lift?	一個車站每月有多少小時沒有一部能用的電梯？
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	一部電梯每月停用 26 小時。有兩部電梯時，兩部同時停用每月不到 1 小時。修理時間長短不一，答案都一樣：只有平均修理時間才算數。

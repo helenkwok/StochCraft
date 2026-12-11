@@ -1420,6 +1420,9 @@ unit	yr	ปี
 	Can't tell yet: more runs would decide	ยังบอกไม่ได้: การรันเพิ่มจะช่วยตัดสินได้
 	No result	ไม่มีผลลัพธ์
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	มีการระบุข้อมูลที่สังเกตได้สำหรับบล็อกที่ไม่มีอยู่ จึงไม่มีผลลัพธ์ให้ตรวจสอบ ให้นำออก หรือเลือกบล็อกที่มีอยู่
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	ผลลัพธ์หลักรวม {result} ของ {block} ซึ่งเป็นบล็อกที่ไม่มีอยู่ ให้นำออกจากผลลัพธ์หลัก หรือเลือกบล็อกที่มีอยู่
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	ผลลัพธ์หลักรวม {result} ของ {block} ซึ่งไม่ใช่ผลลัพธ์ที่ StochCraft รายงาน ให้เลือกผลลัพธ์หนึ่งที่การรันแสดง
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	ผลลัพธ์หลักรวม {result} ของ {block} และ {result2} ของ {other} ซึ่งเป็นตัวเลขต่างชนิดกัน เช่น สัดส่วนกับจำนวนนับ ให้รวมเฉพาะผลลัพธ์ชนิดเดียวกัน
 	The estimated chance that {output} is more than {value} is {percent}.	ความน่าจะเป็นโดยประมาณที่ {output} จะมากกว่า {value} คือ {percent}
 	The estimated chance that {output} is less than {value} is {percent}.	ความน่าจะเป็นโดยประมาณที่ {output} จะน้อยกว่า {value} คือ {percent}
 	Their interval has no width, which no estimate has, so the plain result stands.	ช่วงของค่าเหล่านี้ไม่มีความกว้าง ซึ่งไม่มีการประมาณใดเป็นเช่นนั้น จึงใช้ผลลัพธ์ธรรมดาต่อไป
@@ -1533,6 +1536,20 @@ connection	Flow	โฟลว์
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	เครื่องจักรสิบเครื่องต้องทำงาน เครื่องจักรสำรองสี่เครื่องรอพร้อมใช้ และช่างซ่อมสามคนซ่อมเครื่องที่ขัดข้อง (Crane และ Iglehart, Winter Simulation Conference, 1973)
 	How many spares and repairmen keep ten machines running?	ต้องมีเครื่องจักรสำรองและช่างซ่อมเท่าใด จึงจะให้เครื่องจักรสิบเครื่องทำงานต่อไปได้?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	เครื่องจักรสำรองที่รออยู่ขัดข้องไม่ได้: โดยเฉลี่ยเครื่องจักรเสีย 3.47 เครื่องและทำงาน 9.29 เครื่อง ช่างซ่อมคนที่สี่ช่วยได้พอ ๆ กับเครื่องจักรสำรองอีกสี่เครื่อง
+	A job shop short of workers	โรงงานที่ขาดคนงาน
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	เครื่องจักรสองเครื่องและคนงานหนึ่งคน: งานแต่ละงานต้องใช้เครื่องจักรของตนและคนงานพร้อมกัน (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973)
+	Is the worker or the machines the constraint?	ข้อจำกัดคือคนงานหรือเครื่องจักร?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	งานหนึ่งยึดเครื่องจักรของตนและคนงานไว้พร้อมกัน คนงานคนเดียวจึงเป็นข้อจำกัด: งานรอเหมือนในแถวคอยที่มีผู้ให้บริการคนเดียว 3 เท่าของเวลาบริการเมื่อยุ่ง 75% และ 9 เท่าเมื่อ 90%
+	Delayed discharge	การจำหน่ายผู้ป่วยล่าช้า
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	ผู้ป่วยที่พร้อมออกจากโรงพยาบาลต้องการสถานบริบาลหรือการดูแลที่บ้าน ผู้ที่ไม่ได้ที่สำหรับการจำหน่ายพร้อมการประเมินจะรออยู่ในโรงพยาบาล (Boyle et al., OR Society Simulation Workshop, 2023)
+	How many patients who are fit to leave are still in hospital, waiting for care?	มีผู้ป่วยที่พร้อมออกจากโรงพยาบาลกี่คนที่ยังรอการดูแลอยู่ในโรงพยาบาล?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	ที่สำหรับการจำหน่ายพร้อมการประเมินปฏิเสธผู้ป่วยแทนที่จะให้เข้าคิว: ราว 202 คนรออยู่ในโรงพยาบาล และมีเพียงระยะเวลาพักเฉลี่ยที่มีผล เตียงผู้ป่วยในเพิ่มอีกสิบเตียงลดลงราว 10 คน
+	Share turned away	สัดส่วนที่ถูกปฏิเสธ
+	Share of arrivals lost or turned away	สัดส่วนขาเข้าที่สูญเสียหรือถูกปฏิเสธ
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: คำนวณไม่ได้ เพราะผลลัพธ์หนึ่งที่นำมารวมไม่มีในการรันนี้
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: คำนวณไม่ได้ เพราะไม่มีการรันใดที่มีค่าของทุกผลลัพธ์ที่นำมารวม
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	ทั้งสองอ่านตัวเลขสุ่มจากไฟล์เดียวกันที่ตำแหน่งเดียวกัน แต่ละการรันจึงเริ่มจากตัวเลขชุดเดียวกับคู่ของมัน และเปรียบเทียบการรันแบบจับคู่ การสุ่มแต่ละครั้งจะหยิบตัวเลขถัดไปในไฟล์ การเปลี่ยนแปลงจึงอาจทำให้เหตุการณ์ใดอ่านตัวเลขใดเลื่อนไป และความแตกต่างจากความบังเอิญอาจหักล้างกันได้น้อยลง ช่วงจะคำนึงถึงเรื่องนี้ด้วย
 	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	เส้นฐานและการรันนี้นำตัวเลขสุ่มมาจากคนละที่ (เมล็ดสุ่ม ไฟล์อื่น หรือส่วนของไฟล์เดียวกันที่ไม่ทับซ้อนกัน) จึงถือเป็นการรันที่เป็นอิสระต่อกันและช่วงจะกว้างขึ้น
 	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	เส้นฐานและการรันนี้อ่านส่วนที่ทับซ้อนกันของไฟล์ตัวเลขสุ่มไฟล์เดียวกัน แต่ไม่ได้ตรงกันทีละการรัน จึงไม่เป็นอิสระต่อกันและไม่ได้จับคู่กัน และไม่มีช่วงใดใช้ได้: เปรียบเทียบเฉพาะค่าเฉลี่ยเท่านั้น ให้อ่านทั้งสองจากตำแหน่งเดียวกันในไฟล์ หรือจากส่วนที่ไม่ทับซ้อนกัน
@@ -1596,6 +1613,10 @@ connection	Flow	โฟลว์
 	How often is one machine down, and how much work does that cost?	เครื่องจักรหนึ่งเครื่องหยุดบ่อยแค่ไหน และทำให้เสียงานไปเท่าใด
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	ทำงาน 90 ชั่วโมง หยุด 4.5 ชั่วโมง: เครื่องทำงาน 95.2% ของเวลา และเกิดเหตุขัดข้องทุก 94.5 ชั่วโมง ถ้าลดเวลาซ่อมลงครึ่งหนึ่ง จะเพิ่มเป็น 97.6%
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} หยุด {down} ของเวลา (ความพร้อมใช้งาน {up}) และไม่มีอะไรรออยู่
+	Study room seats	ที่นั่งในห้องอ่านหนังสือ
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	นักศึกษาที่พบว่าที่นั่งเต็มทุกที่จะกลับไป เวลามาถึงและระยะเวลาที่อยู่มาจากการนับจริงในห้องอ่านหนังสือของมหาวิทยาลัยตลอด 44 วันทำการ (Schwee et al., Scientific Data, 2019)
+	How many seats does a study room need?	ห้องอ่านหนังสือต้องมีที่นั่งกี่ที่?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	ที่นั่งปฏิเสธนักศึกษาแทนที่จะให้เข้าคิว และมีเพียงระยะเวลาที่อยู่เฉลี่ยที่มีผล ตามวันเฉลี่ย 20 ที่นั่งปฏิเสธน้อยกว่า 3% แต่วันที่เงียบและวันที่คนแน่นจริงทำให้เป็นราว 1 ใน 10 และ 28 ที่นั่งทำให้ต่ำกว่า 1%
 	Choose a warm-up	เลือกระยะอุ่นเครื่อง
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	กราฟของ Welch: ค่าเฉลี่ยของการรันในแต่ละเวลาที่บันทึก ปรับให้เรียบด้วยค่าเฉลี่ยเคลื่อนที่ กำหนดระยะอุ่นเครื่องตรงที่เส้นโค้งคงที่ จุดตัดของ MSER-5 เป็นเพียงจุดเริ่มต้น
 	Number inside	จำนวนภายใน
@@ -1614,3 +1635,7 @@ connection	Flow	โฟลว์
 	By inversion	ด้วยการผกผัน
 	Fast	เร็ว
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	การผกผันทำให้ตัวเลขสุ่มของแต่ละองค์ประกอบสอดคล้องกันระหว่างสถานการณ์ การเปรียบเทียบจึงยุติธรรม แบบเร็วทำงานเร็วกว่าและให้ตัวเลขเดียวกับรุ่นก่อนวันที่ 29 พฤศจิกายน 2026
+	A station's lifts	ลิฟต์ของสถานี
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	ลิฟต์สองตัวที่สถานีรถไฟใต้ดิน ซึ่งเสียและได้รับการซ่อมแบบเดียวกับลิฟต์รถไฟใต้ดินของนครนิวยอร์กระหว่างปี 2015 ถึง 2026 (ข้อมูลของ MTA, data.ny.gov)
+	How many hours a month is a station without a working lift?	ในหนึ่งเดือน สถานีไม่มีลิฟต์ที่ใช้งานได้กี่ชั่วโมง
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ลิฟต์หนึ่งตัวเสีย 26 ชั่วโมงต่อเดือน เมื่อมีลิฟต์สองตัว ทั้งสองตัวเสียพร้อมกันไม่ถึง 1 ชั่วโมงต่อเดือน การซ่อมจะนานหรือสั้นก็ได้คำตอบเดียวกัน สิ่งที่สำคัญมีเพียงเวลาซ่อมเฉลี่ย

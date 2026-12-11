@@ -17,8 +17,8 @@ use stochcraft_model::{
     ElementKind, Estimate, Experiment, Family, HealthCheck, LengthUnit, Mobility, Model, Need,
     Observation, Observed, OnShiftEnd, OnTakeout, Patience, PatienceUntil, PlaceWhileOut, Power,
     ProcessingBy, ProcessingByResource, Property, PropertyType, PropertyValue, QueueLimit,
-    ResourcePool, Routing, Scrap, Sequential, SequentialMeasure, Setup, Severity, Stop, ThreePoint,
-    TimeInSystem, TimeUnit, Timed, Transfer, Upper,
+    Requirement, ResourcePool, Routing, Scrap, Sequential, SequentialMeasure, Setup, Severity,
+    Stop, ThreePoint, TimeInSystem, TimeUnit, Timed, Transfer, Upper,
 };
 use stochcraft_stats::split::{self, Split};
 
@@ -312,11 +312,12 @@ pub enum KindSpec {
         health_check: Option<HealthCheckSpec>,
     },
     /// A task whose units come from the model's shared resource pools (`resources`): each
-    /// entity takes what the first of `needs` that can be met now asks for, holds it for its
-    /// service, then gives it back. At the end of each instant, once everything that happens at
-    /// it has happened, the free units go to the waiting entities across all tasks by their
-    /// task's `priority` (higher first), then by arrival, each taking the first of its `needs`
-    /// that the free units can meet.
+    /// entity takes what the first of `needs` that can be met now asks for, together with what
+    /// each of `also_needs` asks for (all at once, or nothing yet), holds it for its service,
+    /// then gives it all back. At the end of each instant, once everything that happens at it
+    /// has happened, the free units go to the waiting entities across all tasks by their task's
+    /// `priority` (higher first), then by arrival, each taking the first of its alternatives
+    /// that the free units can meet, for every requirement together.
     SharedTask {
         /// Time to serve one entity.
         #[serde(default = "exponential_1")]
@@ -329,8 +330,13 @@ pub enum KindSpec {
         /// `service`; left out when none.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         processing_by_resource: Option<ProcessingByResourceSpec>,
-        /// The alternatives, tried in order (BPSim `orResource`).
+        /// The alternatives, tried in order (BPSim `orResource`). With `also_needs`, the first
+        /// requirement, whose pool sets the time by `processing_by_resource`.
         needs: Vec<NeedSpec>,
+        /// Further requirements, each a list of alternatives in order, all met together with
+        /// `needs` (a machine and a worker at once); left out when there are none.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        also_needs: Vec<Vec<NeedSpec>>,
         /// Who gets freed units first, higher first; left out, 0.
         #[serde(default, skip_serializing_if = "is_zero")]
         priority: f64,
@@ -529,6 +535,29 @@ impl From<&Need> for NeedSpec {
             },
         }
     }
+}
+
+/// A shared task's requirements on the wire: the first one's alternatives as `needs`, the
+/// others as `also_needs` (none, a task with no needs).
+pub fn needs_spec(needs: &[Requirement]) -> (Vec<NeedSpec>, Vec<Vec<NeedSpec>>) {
+    let spec = |r: &Requirement| r.alternatives.iter().map(Into::into).collect::<Vec<_>>();
+    match needs.split_first() {
+        Some((first, rest)) => (spec(first), rest.iter().map(spec).collect()),
+        None => (Vec::new(), Vec::new()),
+    }
+}
+
+/// A shared task's requirements from the wire: `needs` first, then each of `also_needs`. With
+/// neither there are none; with only `also_needs`, the first requirement has no alternatives
+/// (which the model's checks report).
+pub fn requirements(needs: Vec<NeedSpec>, also_needs: Vec<Vec<NeedSpec>>) -> Vec<Requirement> {
+    if needs.is_empty() && also_needs.is_empty() {
+        return Vec::new();
+    }
+    std::iter::once(needs)
+        .chain(also_needs)
+        .map(|r| Requirement::new(r.into_iter().map(Into::into).collect()))
+        .collect()
 }
 
 impl From<NeedSpec> for Need {
@@ -1240,13 +1269,17 @@ impl From<&ElementKind> for KindSpec {
                 processing_by_resource,
                 needs,
                 priority,
-            } => KindSpec::SharedTask {
-                service: service.into(),
-                processing_by: processing_by.as_ref().map(Into::into),
-                processing_by_resource: processing_by_resource.as_ref().map(Into::into),
-                needs: needs.iter().map(Into::into).collect(),
-                priority: *priority,
-            },
+            } => {
+                let (needs, also_needs) = needs_spec(needs);
+                KindSpec::SharedTask {
+                    service: service.into(),
+                    processing_by: processing_by.as_ref().map(Into::into),
+                    processing_by_resource: processing_by_resource.as_ref().map(Into::into),
+                    needs,
+                    also_needs,
+                    priority: *priority,
+                }
+            }
             ElementKind::Delay {
                 duration,
                 processing_by,
@@ -1362,12 +1395,13 @@ impl From<KindSpec> for ElementKind {
                 processing_by: by,
                 processing_by_resource: by_resource,
                 needs,
+                also_needs,
                 priority,
             } => ElementKind::SharedTask {
                 service: service.into(),
                 processing_by: processing_by(by),
                 processing_by_resource: processing_by_resource(by_resource),
-                needs: needs.into_iter().map(Into::into).collect(),
+                needs: requirements(needs, also_needs),
                 priority,
             },
             KindSpec::Delay {
@@ -2338,10 +2372,63 @@ pub struct ExperimentDoc {
     /// `observation.add`, `observation.set` and `observation.remove`.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub observed: Vec<ObservationSpec>,
+    /// The one result the model's question asks for, shown first: the sum of its terms in each
+    /// replication, summarised across them; left out when the model names none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub headline: Option<HeadlineSpec>,
     /// How the gamma, beta, truncated normal, Poisson and binomial are drawn; left out when
     /// `inverse`, the default.
     #[serde(default, skip_serializing_if = "SamplingSpec::is_default")]
     pub sampling: SamplingSpec,
+}
+
+/// The one result a model's question asks for ([`stochcraft_model::Headline`]): what it is, in
+/// the model's own words, and the results it adds up.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct HeadlineSpec {
+    pub label: String,
+    pub terms: Vec<HeadlineTermSpec>,
+}
+
+/// One result a headline adds up: a block's result, by its name in the results.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct HeadlineTermSpec {
+    pub element: String,
+    pub metric: String,
+}
+
+impl From<&stochcraft_model::Headline> for HeadlineSpec {
+    fn from(h: &stochcraft_model::Headline) -> Self {
+        Self {
+            label: h.label.clone(),
+            terms: h
+                .terms
+                .iter()
+                .map(|t| HeadlineTermSpec {
+                    element: t.element.to_string(),
+                    metric: t.metric.clone(),
+                })
+                .collect(),
+        }
+    }
+}
+
+impl From<HeadlineSpec> for stochcraft_model::Headline {
+    fn from(h: HeadlineSpec) -> Self {
+        Self {
+            label: h.label,
+            terms: h
+                .terms
+                .into_iter()
+                .map(|t| stochcraft_model::HeadlineTerm {
+                    element: ElementId::unchecked(&t.element),
+                    metric: t.metric,
+                })
+                .collect(),
+        }
+    }
 }
 
 /// A real measurement for one result of the model to be checked against, in the result's own
@@ -2572,6 +2659,7 @@ impl From<&Experiment> for ExperimentDoc {
             result_frequency: x.result_frequency,
             sequential: x.sequential.as_ref().map(Into::into),
             observed: x.observed.iter().map(Into::into).collect(),
+            headline: x.headline.as_ref().map(Into::into),
             sampling: x.sampling.into(),
         }
     }
@@ -2592,6 +2680,7 @@ impl From<ExperimentDoc> for Experiment {
             result_frequency: x.result_frequency,
             sequential: x.sequential.map(Into::into),
             observed: x.observed.into_iter().map(Into::into).collect(),
+            headline: x.headline.map(Into::into),
             sampling: x.sampling.into(),
         }
     }
@@ -2867,6 +2956,15 @@ pub fn results(
                 .collect();
             let mut v =
                 json!({ "id": e.id.as_str(), "name": e.name, "kind": e.kind, "metrics": metrics });
+            // A task with a way for those turned away: what it loses goes on in the model, so it
+            // is turned away rather than lost. Left out otherwise, so other results are as before.
+            if model
+                .connections
+                .iter()
+                .any(|c| c.turned_away && c.from == e.id)
+            {
+                v["turns_away"] = json!(true);
+            }
             // A conveyor's histogram of its items' times on it, merged over the replications:
             // `start`, `width` (0 when all are equal) and `counts`; left out for any other
             // element and where no item left.
@@ -2951,6 +3049,10 @@ pub fn results(
     if let Some(observed) = observed {
         v["observed"] = observed;
     }
+    // Left out without a headline, so other results are as before.
+    if let Some(h) = headline(model, summary) {
+        v["headline"] = h;
+    }
     if let Some(stop) = &x.stop {
         let met = summary.stop_times.iter().flatten().count();
         let mut s = serde_json::to_value(StopSpec::from(stop)).unwrap_or(Value::Null);
@@ -2986,6 +3088,107 @@ pub fn results(
             .collect();
     }
     v
+}
+
+/// The model's headline result ([`stochcraft_model::Headline`]) as JSON: its `label`; the sum of
+/// its terms in each replication where every term and their sum are finite, summarised across
+/// those replications (`mean`, `half_width`, `std_dev`, `n`), so its interval is that of the sum;
+/// and each term (`element`, `name`, `metric`, `mean`, `half_width`) over the same replications.
+/// `None` without a headline. Where it cannot be worked out it has no numbers (never a zero or a
+/// partial sum) but says why, in `missing`: `no_result` where a term names a block or result the
+/// run does not have (that term in `term`, as `element` and `metric`), and
+/// `no_complete_replication` where no replication has a finite value for every term.
+pub fn headline(model: &Model, summary: &ExperimentSummary) -> Option<Value> {
+    let h = model.experiment.headline.as_ref()?;
+    Some(match headline_sum(h, summary) {
+        Ok(v) => v,
+        Err(HeadlineMissing::NoResult(term)) => json!({
+            "label": h.label,
+            "missing": "no_result",
+            "term": { "element": term.element.as_str(), "metric": term.metric },
+        }),
+        Err(HeadlineMissing::NoCompleteReplication) => json!({
+            "label": h.label,
+            "missing": "no_complete_replication",
+        }),
+    })
+}
+
+/// Why a headline cannot be worked out: see [`headline`]'s `missing`.
+enum HeadlineMissing<'a> {
+    NoResult(&'a stochcraft_model::HeadlineTerm),
+    NoCompleteReplication,
+}
+
+/// The headline `h` worked out from `summary`, as [`headline`] gives it, or why it cannot be.
+fn headline_sum<'a>(
+    h: &'a stochcraft_model::Headline,
+    summary: &ExperimentSummary,
+) -> Result<Value, HeadlineMissing<'a>> {
+    let mut columns: Vec<(&stochcraft_blocks::ElementSummary, &[Option<f64>])> = Vec::new();
+    for term in &h.terms {
+        let found = summary
+            .elements
+            .iter()
+            .find(|e| e.id == term.element)
+            .and_then(|e| Some((e, e.samples(Metric::from_name(&term.metric)?)?)));
+        let Some((e, samples)) = found else {
+            return Err(HeadlineMissing::NoResult(term));
+        };
+        if columns
+            .first()
+            .is_some_and(|(_, c)| c.len() != samples.len())
+        {
+            // The terms' replications cannot be matched up, so none has every term.
+            return Err(HeadlineMissing::NoCompleteReplication);
+        }
+        columns.push((e, samples));
+    }
+    // The replications where every term and their sum are finite: the sum and each term are
+    // summarised over these alone (a summary leaves out values that are not finite), so they all
+    // use the same replications and the terms' means add up to the headline's.
+    let n = columns.first().map_or(0, |(_, c)| c.len());
+    let complete: Vec<usize> = (0..n)
+        .filter(|&i| {
+            columns
+                .iter()
+                .all(|(_, c)| c[i].is_some_and(f64::is_finite))
+                && columns
+                    .iter()
+                    .filter_map(|(_, c)| c[i])
+                    .sum::<f64>()
+                    .is_finite()
+        })
+        .collect();
+    let of = |c: &[Option<f64>]| -> Vec<f64> { complete.iter().filter_map(|&i| c[i]).collect() };
+    let sums: Vec<f64> = complete
+        .iter()
+        .map(|&i| columns.iter().filter_map(|(_, c)| c[i]).sum())
+        .collect();
+    let Some(s) = stochcraft_stats::Summary::of(&sums) else {
+        return Err(HeadlineMissing::NoCompleteReplication);
+    };
+    let mut terms = Vec::new();
+    for (term, (e, c)) in h.terms.iter().zip(&columns) {
+        let Some(t) = stochcraft_stats::Summary::of(&of(c)) else {
+            return Err(HeadlineMissing::NoCompleteReplication);
+        };
+        terms.push(json!({
+            "element": term.element.as_str(),
+            "name": e.name,
+            "metric": term.metric,
+            "mean": t.mean,
+            "half_width": t.half_width,
+        }));
+    }
+    Ok(json!({
+        "label": h.label,
+        "mean": s.mean,
+        "half_width": s.half_width,
+        "std_dev": s.std_dev,
+        "n": s.n,
+        "terms": terms,
+    }))
 }
 
 /// Results over time as JSON: the `interval` and the `times` recorded at (time 0, then every
@@ -3177,13 +3380,32 @@ pub fn label_prior_run(csv: &str, results: &Value) -> String {
 /// `property:<name>`), as the app's Export table (CSV) and `stochcraft-cli run --format csv` write
 /// them. Where a result's replications split into two outcomes, the last six columns give the
 /// cut, each group's count and mean, and which group of results that split the same runs it is in
-/// (empty otherwise).
+/// (empty otherwise). A model's headline result comes first, as a row of kind and metric
+/// `headline` with its label as the name and no element; one that could not be worked out has
+/// no numbers, and metric `headline:<why>` with the reason its `missing` gives.
 pub fn results_csv(results: &Value) -> String {
     let text = |v: &Value| csv_field(&text_cell(v.as_str().unwrap_or("")));
     let mut out = String::from(
         "element,name,kind,metric,mean,half_width,std_dev,n,\
          split_cut,split_low_n,split_low_mean,split_high_n,split_high_mean,split_group\n",
     );
+    let h = &results["headline"];
+    if let Some(missing) = h["missing"].as_str() {
+        out.push_str(&format!(
+            ",{},headline,{},,,,,,,,,,\n",
+            text(&h["label"]),
+            csv_field(&format!("headline:{missing}")),
+        ));
+    } else if h.is_object() {
+        out.push_str(&format!(
+            ",{},headline,headline,{},{},{},{},,,,,,\n",
+            text(&h["label"]),
+            h["mean"],
+            h["half_width"],
+            h["std_dev"],
+            h["n"],
+        ));
+    }
     for e in results["elements"].as_array().into_iter().flatten() {
         let mut rows: Vec<(String, &Value)> = results["metrics"]
             .as_array()
@@ -3598,6 +3820,121 @@ mod tests {
                 shifts: Vec::new(),
                 on_shift_end: OnShiftEndSpec::Finish,
             })
+        );
+    }
+
+    #[test]
+    fn the_headline_and_its_terms_use_the_same_replications() {
+        // A has a value in every replication, B only in the first and third, and in the third
+        // B's is not finite; in the fourth both are, but their sum is not. The headline is the
+        // sum in the first alone (1 + 2), and each term is summarised over it too, so they add
+        // up.
+        let term = |id: &str, values: Vec<Option<f64>>| {
+            let known: Vec<f64> = values.iter().flatten().copied().collect();
+            stochcraft_blocks::ElementSummary {
+                id: ElementId::unchecked(id),
+                name: id.to_uppercase(),
+                kind: "server",
+                metrics: stochcraft_stats::Summary::of(&known)
+                    .map(|s| (Metric::MeanContents, s))
+                    .into_iter()
+                    .collect(),
+                properties: vec![],
+                samples: vec![(Metric::MeanContents, values)],
+                time_on_histogram: None,
+            }
+        };
+        let s = ExperimentSummary {
+            replications: 4,
+            elements: vec![
+                term("a", vec![Some(1.0), Some(99.0), Some(5.0), Some(f64::MAX)]),
+                term("b", vec![Some(2.0), None, Some(f64::NAN), Some(f64::MAX)]),
+            ],
+            stopped: None,
+            stop_times: vec![],
+            measured: vec![],
+            series: None,
+        };
+        let mut model = Model::default();
+        model.experiment.headline = Some(stochcraft_model::Headline {
+            label: "Both".into(),
+            terms: ["a", "b"]
+                .map(|e| stochcraft_model::HeadlineTerm {
+                    element: ElementId::unchecked(e),
+                    metric: "mean_contents".into(),
+                })
+                .to_vec(),
+        });
+        let h = headline(&model, &s).unwrap_or(Value::Null);
+        assert_eq!((&h["mean"], &h["n"]), (&json!(3.0), &json!(1)));
+        assert_eq!(h["terms"][0]["mean"], json!(1.0));
+        assert_eq!(h["terms"][1]["mean"], json!(2.0));
+        assert!(h.get("missing").is_none(), "{h}");
+
+        // With no replication complete, it says so and has no numbers, never a partial sum.
+        let mut none = s.clone();
+        none.elements[1] = term("b", vec![None, None, Some(f64::INFINITY), None]);
+        let h = headline(&model, &none).unwrap_or(Value::Null);
+        assert_eq!(h["missing"], json!("no_complete_replication"), "{h}");
+        assert_eq!(h["label"], json!("Both"));
+        assert!(h.get("mean").is_none() && h.get("terms").is_none(), "{h}");
+
+        // A term whose block is not in the run: which one, and no numbers.
+        let mut gone = s.clone();
+        gone.elements.truncate(1);
+        let h = headline(&model, &gone).unwrap_or(Value::Null);
+        assert_eq!(h["missing"], json!("no_result"), "{h}");
+        assert_eq!(
+            h["term"],
+            json!({ "element": "b", "metric": "mean_contents" })
+        );
+        assert!(h.get("mean").is_none(), "{h}");
+
+        // Without a headline, none.
+        assert!(headline(&Model::default(), &s).is_none());
+    }
+
+    #[test]
+    fn results_csv_gives_the_headline_first() {
+        let r = json!({
+            "metrics": ["mean_contents"],
+            "headline": { "label": "Still in hospital, waiting", "mean": 198.5,
+                          "half_width": 4.5, "std_dev": 9.0, "n": 20, "terms": [] },
+            "elements": [{
+                "id": "a", "name": "A", "kind": "delay",
+                "metrics": { "mean_contents": { "mean": 196.0, "half_width": 4.4,
+                                                 "std_dev": 9.0, "n": 20 } },
+            }],
+        });
+        let csv = results_csv(&r);
+        let lines: Vec<&str> = csv.lines().collect();
+        assert_eq!(
+            lines.get(1).copied(),
+            Some(",\"Still in hospital, waiting\",headline,headline,198.5,4.5,9.0,20,,,,,,"),
+            "{csv}"
+        );
+        assert!(
+            lines
+                .get(2)
+                .is_some_and(|l| l.starts_with("a,A,delay,mean_contents,196.0")),
+            "{csv}"
+        );
+        // One that could not be worked out: its reason, and no numbers.
+        let mut missing = r.clone();
+        missing["headline"] = json!({ "label": "Waiting", "missing": "no_complete_replication" });
+        let csv = results_csv(&missing);
+        assert_eq!(
+            csv.lines().nth(1),
+            Some(",Waiting,headline,headline:no_complete_replication,,,,,,,,,,"),
+            "{csv}"
+        );
+        // Without a headline, no such row.
+        let mut none = r.clone();
+        none["headline"] = Value::Null;
+        assert!(
+            !results_csv(&none).contains("headline"),
+            "{}",
+            results_csv(&none)
         );
     }
 

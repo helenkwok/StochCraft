@@ -767,6 +767,16 @@ them.
   - `block.add` with `"kind": "shared_task"`;
   - `block.set` with `needs` and `priority`;
   - model JSON has `resources` only when there are some.
+- **Several pools at once** (done later, with the job shop example): a shared task's needs are
+  requirements, each with its alternatives, all met together (`Requirement`): an entity takes
+  every unit at once, only when all can be met, and gives them back together, so tasks cannot
+  deadlock, and an entity that cannot be served does not hold back one that can. In BPMN each
+  requirement is a resource role of the task (a `performer` with an id) with its own BPSim
+  `selection`, as BPSim applies `selection` to resource roles; a task's own selection is one
+  requirement as before, and a task with several performers and no selection needs each of them
+  (only the first was read before). The pool of the first requirement sets the time by
+  resource. The capacity table shows each pool's load and no formula for such a task. Commands:
+  `also_needs` beside `needs`. Editing them in the inspector is next.
 - **Not here:** resources held across several tasks (BPMN sub-processes); calendars
   (`availability`, quantity by shift) came in M2.6. Erlang loss (M/M/c/c) needs a waiting-room
   limit on a shared task, which this design does not have; a server with `queue_capacity` 0
@@ -5121,6 +5131,69 @@ are.
     It differs from the machine repair crew above because spares on cold standby do not fail.
     Once regenerative intervals (M2.9) are built, this example is their first check: the
     paper's own intervals come from cycles back to X = 0.
+  - **A job shop short of workers** (`job-shop.bpmn`, "Manufacturing"): M. Maggard, W. Lesso,
+    G. Hogg and D. Phillips, *Using an Extended Version of GERT to Simulate Priority and
+    Assignment Rules in a Labor Limited Jobshop*, Proceedings of the 1973 Winter Simulation
+    Conference, pp. 274–288. Each job needs a machine and a worker at the same time, which
+    needed a shared task that holds units of several pools at once (the pools of M2.5 alone
+    could not say it: a task had alternatives, not requirements met together). Two machines
+    and one worker; jobs arrive at rate λ = 1 (an hour) and go to either machine with chance
+    1/2, and a job takes an exponential time of mean 0.75 with its machine and the worker. Each
+    machine's task needs its machine and the worker, all at once. Served first come first
+    served, the worker is the only constraint, so the shop is a single-server queue (M/M/1) in
+    the worker. The authors validated their own model this way, at ρ 0.75 and 0.90, where the
+    exact normalised waits Wq/s are 3 and 9 (pp. 280–283). `crates/engine/tests/examples.rs`
+    checks the worker busy ρ = 0.75, each machine 0.375, every job's wait 2.25 hours and the
+    queue at each machine 1.125, and that the machines' utilisations add up to the worker's
+    exactly (a machine is busy only while the worker serves on it). A scenario at ρ = 0.9
+    (mean 0.9) is checked on the worker's utilisation and the waits, 8.1 hours. The authors
+    also solved the shortest-operation-first case of two machines and one worker analytically,
+    following a result in Saaty's *Elements of Queueing Theory*; that is to read before it
+    becomes a second check.
+- **Examples from the 2023 OR Society Simulation Workshop:** checked the same way.
+  - **Delayed discharge** (`delayed-discharge.bpmn`, "Healthcare"): L. M. Boyle, C. S. M. Currie,
+    C. Lamas Fernandez, L. Nguyen and C. Halpenny, *A Discrete Event Simulation Model of a
+    Hospital for Prediction of the Impact of Delayed Discharge*, Proceedings of the Operational
+    Research Society Simulation Workshop 2023 (SW23), pp. 240–249, doi 10.36819/SW23.029
+    (Table 1 on p. 244, Tables 2–5 on pp. 245–246). Patients fit to leave hospital arrive at 114
+    a day (Poisson); 18.52% need a nursing home and go to a discharge-to-assess (D2A) inpatient
+    bed (75), the rest need care at home and go to a D2A home place (500 in the baseline). Those
+    who find no place free wait in hospital, with no limit. On each day a nursing home accepts a
+    patient with chance 1/7 and care at home with chance 1/3. The paper runs "1 year of simulated
+    time with a warm-up period of 8 weeks", 5 times; the file reads that as 365 days in all, 56
+    of them warm-up (BPSim's duration includes the warm-up, so 309 days are measured). The exact
+    values below are for the steady state, so that reading does not change them. The model is two independent loss systems: a gateway splits the
+    patients, each D2A task has its places and no waiting room, and those turned away take a
+    `stochcraft:turnedAway` way to an unlimited "Waiting in hospital" task. The stay, in D2A or
+    in hospital, is 1 + 2(N − 1) days with N geometric on 1, 2, …, mean 2/p − 1 (13 days for a
+    nursing home, 5 for care at home): each refusal costs 2 days. The paper's text gives each
+    wait 1 day, which would put 74 patients in hospital rather than its 205; 2 days per refusal
+    is the reading that gives its tables. BPSim has no geometric distribution, so each stay is a
+    discrete user distribution on 1, 3, 5, …, cut where the rest of the tail is below 1e-9 and
+    that rest put on the last point; the check uses the mean as written (within 1e-7 of
+    2/p − 1). The mean number waiting in hospital is exact by Erlang B, which holds whatever the
+    stay's distribution: λ B(c, λT) T for each kind of care, 202.14 in the baseline (199.84 for
+    a nursing home, 2.31 for care at home). `crates/engine/tests/examples.rs` checks the run
+    against it, and the D2A tasks' shares turned away and utilisations. Fifteen scenarios, each
+    a `bpsim:Scenario` inheriting the baseline and checked on the hospital wait it changes (a
+    heavy test, after a 200-day warm-up), with their exact totals: D2A home places 350, 400, 450,
+    550 and 650 (317.1, 269.5, 226.6, 199.8, 199.8); a nursing home accepting 1 day in 5, 6, 8, 9
+    or 10 (118.0, 160.0, 244.3, 286.5, 328.7); care at home 1 in 2, 4 or 5 (199.8, 353.2,
+    537.3); 85 and 95 inpatient beds (192.2, 182.3). The paper's figures (Tables 2–5: 205; 320,
+    273, 230, 202, 202; 119, 162, 246, 288, 329; 202, 356, 539; 195, 185; the NHS data 208) are
+    all above the exact values, by 0.3 to 3.5; their 95% intervals over 5 runs hold the exact
+    value in 13 of the 16 cells. Two slips in the paper: it derives p from p Σ i(1 − p)^i = 1/p,
+    but that sum is (1 − p)/p; and Table 2's rows for 550 and 650 places are identical (and
+    match Table 4's care-at-home 1 in 2 but for one digit), which the exact values bear out, as
+    hardly anyone then waits for care at home. Not checked: the paper's delayed bed days for
+    patients waiting 7, 14 and 21 days or more, which need each patient's wait. The example
+    brought two general features: a headline result (`stochcraft:headline` on the scenario, a
+    label and the block results it adds up, summed in each replication and summarised across
+    them; shown as the first finding, the first CSV row and the results' `headline`), here the
+    patients in hospital for either kind of care, checked against the Erlang B total; and
+    "Share turned away" in place of "Share of arrivals lost" at a task whose losses take a
+    `stochcraft:turnedAway` way. A headline is set in the file only for now: no command or form
+    edits it yet.
 - **An example on reliability:** checked the same way.
   - **One machine's availability** (`machine-availability.bpmn`, "Manufacturing"): Hristova,
     Denev and Tsankov, *Environment. Technology. Resources*, 2024, vol. II, pp. 120–126 (the
@@ -5143,6 +5216,49 @@ are.
       second, from a failure rate rounded to 0.011, and its "one failure allowed" 0.944 is an
       approximation; neither is used. Its Fig. 10 shows about 0.98 for the Toshiba effect size
       of its network study, where its text computes 0.79.
+  - **A station's lifts** (`station-lifts.bpmn`, "Public services"): MTA New York City Transit,
+    "Subway Elevator and Escalator Availability: Beginning 2015" (data.ny.gov, dataset
+    rc78-7x78). Over 420 subway elevators from January 2015 to October 2026 (46,400
+    elevator-months), availability 0.9642 and 3.246 outages per elevator a month (1.563
+    unscheduled, 1.683 scheduled) in a mean month of 730 hours: a mean time between outages of
+    0.9642 · 730 / 3.246 = 216.8 hours and a mean outage of (1 − 0.9642) · 730 / 3.246 = 8.05
+    hours. Only these derived figures are used; no data file is in the repository. A station has
+    two lifts (a server with two units, `stochcraft:breakdown`), each failing in elapsed time and
+    repaired on its own, so they are independent alternating renewal processes. Passengers
+    arrive at random (one an hour), take no time and are turned away when no lift works (no
+    waiting room), so by PASTA the share turned away is the share of time with no lift:
+    (1 − A)² = 0.0012818 (0.94 hours a month) with two lifts, 1 − A = 0.035802 (26.1 hours a
+    month) with one. `crates/engine/tests/examples.rs` checks that share and each lift's
+    availability and time failed. Scenarios: one lift; repairs log-normal with the same mean and
+    σ = 1.52 on the log scale (standard deviation 24.25 hours; in the data the median month's
+    downtime per outage is about a third of the mean), whose answer is the same, because the
+    share of time down depends on the repair time only through its mean; and repairs of 4.025
+    hours (half), with no lift 0.00033223 of the time (0.24 hours a month). The engine reports no
+    "share of time every unit is down" directly (#354), hence the passengers.
+- **An example from building occupancy data:** checked the same way.
+  - **Study room seats** (`study-room.bpmn`, "Public services"): J. H. Schwee, A. Johansen,
+    B. N. Jørgensen, M. B. Kjærgaard, C. G. Mattera, F. C. Sangogboye and C. Veje, "Room-level
+    occupant counts and environmental quality from heterogeneous sensing modalities in a smart
+    building", *Scientific Data* 6, 287 (2019), doi 10.1038/s41597-019-0274-4; the data on figshare, doi 10.6084/m9.figshare.9959417 (CC0 1.0).
+    Study zone "room 2" of the OU44 building at the University of Southern Denmark has 32 seats
+    in 125 m²; cameras counted the people coming in each minute on 44 workdays. In the busiest
+    hours, 09:00–12:00 UTC, 24.92 students came in an hour and 13.76 were inside on average, so
+    by Little's law a stay averaged 33.1 minutes. The days split into thirds by arrivals: quiet
+    (14 days, 9.64 an hour, stays of 40.8 minutes), typical (16, 23.21, 38.5) and busy (14,
+    42.14, 28.0). The model gives the room fewer seats than it has, to ask how many it needs:
+    students come as a Poisson stream, a "Seats" task has c seats and no waiting room, and those
+    who find none free leave. Each stay is exponential with the mean of its kind of day; Erlang B
+    depends on the stay only through its mean, so any shape would give the same share turned
+    away. Six scenarios: the average day with 20 seats (the base; offered load 13.75, 2.67%
+    turned away), the quiet, typical and busy days with 20 seats (0.0013%, 4.38%, 15.0%), and the
+    busy day with 24 and 28 seats (6.03%, 1.63%). `crates/engine/tests/examples.rs` checks each
+    against Erlang B (the quiet day, whose losses are too rare to measure, on its utilisation
+    and on losing under 1 in 1,000), and the students turned away over all days, the mean of the
+    three kinds of day weighted by their arrivals, against 9.81%. The lesson: sized on the average
+    day 20 seats lose under 3%, but with the real spread of days they turn away about 1 student
+    in 10; the same mix gives 3.63% with 24 seats and 0.94% with 28. The three kinds of day stand
+    in for parameters drawn once per replication (#353): with those, a day's arrival rate and
+    stay could be drawn from the 44 days themselves.
 - **Planned examples:** each joins only once its answer is checked against its source with the
   page, as above.
   - **A particle detector's readout** (a new "Science" industry): collisions at a collider
@@ -5210,15 +5326,6 @@ are.
 
     Those limits are the exact checks. Between them the curves are published simulation
     results, to be read off the page images and said so on the card.
-  - **A job shop short of workers**: Maggard, Lesso, Hogg and Phillips, *Using an Extended
-    Version of GERT to Simulate Priority and Assignment Rules in a Labor Limited Jobshop*,
-    Proceedings of the 1973 Winter Simulation Conference, pp. 274–288. Each job needs a machine
-    and a worker at the same time (M2.5's shared pools). Exact check: with two machines and one
-    worker, served first come first served, the worker is the only constraint, so the shop is a
-    single-server queue (M/M/1). The authors validated their own model this way. They also
-    solved the shortest-operation-first case of two machines and one worker analytically,
-    following a result in Saaty's *Elements of Queueing Theory*; that is to read before it
-    becomes a second check.
   - **Low-poly scenes** for the 3D view, each with an exact answer: a supermarket checkout,
     staffed desks against self-service (Erlang C); an ambulance fleet (Erlang B); a delivery
     depot; a signalised junction or a roundabout; container berths at a port; and a

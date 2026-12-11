@@ -1420,6 +1420,9 @@ unit	yr	l.
 	Can't tell yet: more runs would decide	Še ni mogoče reči: več zagonov bi odločilo
 	No result	Ni rezultata
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Opazovani podatki so podani za blok, ki ne obstaja, zato ni rezultata, s katerim bi jih preverili. Odstranite jih ali izberite blok, ki obstaja.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Glavni rezultat sešteva {result} bloka {block}, ki ne obstaja. Odstranite ga iz glavnega rezultata ali izberite blok, ki obstaja.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Glavni rezultat sešteva {result} bloka {block}, kar ni rezultat, ki ga StochCraft poroča. Izberite enega od rezultatov, ki jih prikazuje zagon.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Glavni rezultat sešteva {result} bloka {block} in {result2} bloka {other}, ki sta različni vrsti števil, na primer delež in število. Seštevajte le rezultate ene vrste.
 	The estimated chance that {output} is more than {value} is {percent}.	Ocenjena verjetnost, da je {output} večji od {value}, je {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Ocenjena verjetnost, da je {output} manjši od {value}, je {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Njihov interval nima širine, česar nobena ocena nima, zato ostane navadni rezultat.
@@ -1533,6 +1536,20 @@ connection	Flow	Tok
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	Deset strojev mora obratovati, štirje rezervni čakajo v pripravljenosti, trije mehaniki pa popravljajo tiste, ki se pokvarijo (Crane in Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	Koliko rezervnih strojev in mehanikov je potrebnih, da deset strojev obratuje?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	Rezervni stroji v pripravljenosti se ne morejo pokvariti: v povprečju je pokvarjenih 3.47 strojev, obratuje pa 9.29. Četrti mehanik doseže približno toliko kot štirje rezervni stroji več.
+	A job shop short of workers	Delavnica, kjer primanjkuje delavcev
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Dva stroja in en delavec: vsako opravilo hkrati potrebuje svoj stroj in delavca (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	Je omejitev delavec ali stroji?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Opravilo hkrati zaseda svoj stroj in delavca, zato je edini delavec omejitev: opravila čakajo kot v vrsti z enim strežnikom, 3 čase strežbe pri 75-odstotni zasedenosti in 9 pri 90-odstotni.
+	Delayed discharge	Odloženi odpust
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Pacienti, pripravljeni na odpust iz bolnišnice, potrebujejo dom za starejše ali oskrbo na domu; tisti, ki ne najdejo mesta za odpust z oceno, čakajo v bolnišnici (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	Koliko pacientov, pripravljenih na odpust, je še v bolnišnici in čaka na oskrbo?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Mesta za odpust z oceno paciente zavrnejo, namesto da bi jih postavila v vrsto: približno 202 čaka v bolnišnici, in pomemben je le povprečni čas bivanja. Deset bolniških postelj več jih odvzame približno 10.
+	Share turned away	Delež zavrnjenih
+	Share of arrivals lost or turned away	Delež izgubljenih ali zavrnjenih prihodov
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: ni mogoče izračunati, ker v tem zagonu manjka rezultat, ki ga sešteva
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: ni mogoče izračunati, ker noben zagon nima vrednosti za vsak rezultat, ki ga sešteva
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Oba sta svoja naključna števila prebrala iz iste datoteke na istem mestu, zato vsak zagon začne z enakimi števili kot njegov par in se zagoni primerjajo v parih. Vsako izbiranje vzame naslednja števila v datoteki, zato lahko sprememba premakne, kateri dogodek prebere katero število, in se manj naključne razlike izniči; interval to upošteva.
 	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	Referenca in ta zagon sta svoja naključna števila vzela z različnih mest (seme, druga datoteka ali deli ene datoteke, ki se ne prekrivajo), zato se obravnavata kot neodvisna zagona in so intervali širši.
 	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	Referenca in ta zagon sta prebrala prekrivajoča se dela iste datoteke z naključnimi števili, vendar ne zagon za zagonom, zato nista ne neodvisna ne v parih in noben interval ne velja: primerjajo se le povprečja. Preberite oboje z istega mesta v datoteki ali iz delov, ki se ne prekrivajo.
@@ -1596,6 +1613,10 @@ connection	Flow	Tok
 	How often is one machine down, and how much work does that cost?	Kako pogosto stoji en stroj in koliko dela to stane?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Dela 90 ur, stoji 4.5: stroj dela 95.2 % časa, okvara pa nastopi vsakih 94.5 ure. Pol krajše popravilo to dvigne na 97.6 %.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} stoji {down} časa (razpoložljivost {up}); nič ne čaka nanj.
+	Study room seats	Mesta v čitalnici
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Študenti, ki najdejo vsa mesta zasedena, odidejo; prihodi in časi bivanja izvirajo iz dejanskih štetij v univerzitetni čitalnici v 44 delovnih dneh (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Koliko mest potrebuje čitalnica?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Mesta študente zavrnejo, namesto da bi jih postavila v vrsto, in pomemben je le povprečni čas bivanja. Po povprečnem dnevu 20 mest zavrne manj kot 3 %; dejanski mirni in polni dnevi to dvignejo na približno 1 od 10, 28 mest pa to zniža pod 1 %.
 	Choose a warm-up	Izberite ogrevanje
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welchov graf: povprečje zagonov ob vsakem zabeleženem času, zglajeno z drsečim povprečjem. Ogrevanje nastavite tam, kjer se krivulja izravna; rez MSER-5 je le izhodišče.
 	Number inside	Število znotraj
@@ -1614,3 +1635,7 @@ connection	Flow	Tok
 	By inversion	Z inverzijo
 	Fast	Hitro
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inverzija ohranja naključna števila vsakega elementa med scenariji usklajena, zato so primerjave poštene. Hitro je hitrejše in da števila različic pred 29. novembrom 2026.
+	A station's lifts	Dvigala na postaji
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dve dvigali na postaji podzemne železnice, ki se kvarita in ju popravljajo tako kot dvigala newyorške podzemne železnice od leta 2015 do 2026 (podatki MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Koliko ur na mesec je postaja brez delujočega dvigala?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Eno dvigalo ne deluje 26 ur na mesec. Z dvema dvigaloma ne delujeta obe manj kot 1 uro na mesec. Dolga ali kratka popravila dajo enak odgovor: šteje le povprečni čas popravila.

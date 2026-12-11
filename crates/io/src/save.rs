@@ -23,14 +23,14 @@ use crate::write::{
     abandoned_element, availability_param, balked_element, balking_element, batching_element,
     bpmn_local, breakdown_element, calendar_element, changeover_element, condition_element,
     conveyor_element, decision_element, demand_element, dist_element, edge_ends, estimate_element,
-    health_check_element, interruptible_param, mobility_element, numeric, observed_element,
-    observed_off_element, on_shift_end_element, own_marker, patience_element, planned_element,
-    power_element, probability_element, processing_by_element, processing_by_resource_element,
-    property_element, quantity_element, quantity_param, queue_capacity_element, rework_element,
-    routing_element, scenario_extensions, scenario_parameters, scrap_element, sequential_element,
-    sequential_off_element, size, start_param, starting_element, stop_element,
-    time_in_system_element, timer_param, transfer_element, transport_element, turned_away_element,
-    units_param, vendor_value_element,
+    headline_element, headline_off_element, health_check_element, interruptible_param,
+    mobility_element, numeric, observed_element, observed_off_element, on_shift_end_element,
+    own_marker, patience_element, planned_element, power_element, probability_element,
+    processing_by_element, processing_by_resource_element, property_element, quantity_element,
+    quantity_param, queue_capacity_element, rework_element, routing_element, scenario_extensions,
+    scenario_parameters, scrap_element, sequential_element, sequential_off_element, size,
+    start_param, starting_element, stop_element, time_in_system_element, timer_param,
+    transfer_element, transport_element, turned_away_element, units_param, vendor_value_element,
 };
 use crate::xml::{self, Element, Node};
 use crate::{Format, SaveError};
@@ -2545,8 +2545,45 @@ impl Editor {
                         ));
                     }
                     if on != needs {
-                        let v = crate::write::condition_element(&crate::selection::format(needs));
-                        writes.push((id.clone(), "ResourceParameters", "Selection", Some(v)));
+                        let selection = |alternatives: &[stochcraft_model::Need]| {
+                            crate::write::condition_element(&crate::selection::format(alternatives))
+                        };
+                        if needs.len() <= 1 {
+                            // One requirement: the task's own selection, as BPSim has it, and
+                            // no selection of a resource role, which would be read instead.
+                            let alternatives =
+                                needs.first().map_or(&[][..], |r| &r.alternatives[..]);
+                            let v = selection(alternatives);
+                            writes.push((id.clone(), "ResourceParameters", "Selection", Some(v)));
+                            for r in resources.selected_roles.get(&id).into_iter().flatten() {
+                                writes.push((r.clone(), "ResourceParameters", "Selection", None));
+                            }
+                        } else {
+                            // Several: each the selection of one of the task's resource roles,
+                            // which need ids to refer to, one role for each requirement.
+                            let roles: Option<Vec<String>> = resources
+                                .role_ids
+                                .get(&id)
+                                .and_then(|r| r.iter().cloned().collect());
+                            let Some(roles) = roles.filter(|r| r.len() == needs.len()) else {
+                                return Err(fail(format!(
+                                    "`{id}` needs units of several pools at once, one requirement for each of its performers, which this file does not have with ids; save to a new file (Save As) to keep it"
+                                )));
+                            };
+                            for (r, need) in roles.into_iter().zip(needs) {
+                                let v = selection(&need.alternatives);
+                                writes.push((r, "ResourceParameters", "Selection", Some(v)));
+                            }
+                            // The task's own selection goes, as the roles' are read instead.
+                            // One an inherited scenario sets is read past all the same and
+                            // could not be removed here, so it stays.
+                            let inherited = ancestors(root, scenario)
+                                .iter()
+                                .any(|a| sets_param(a, &id, "ResourceParameters", "Selection"));
+                            if !inherited {
+                                writes.push((id.clone(), "ResourceParameters", "Selection", None));
+                            }
+                        }
                     }
                     if op != priority {
                         let v = (*priority != 0.0)
@@ -3341,6 +3378,18 @@ impl Editor {
                     || s.child(&NSS, "ScenarioParameters")
                         .is_some_and(|p| p.elements().any(is_observed))
             });
+        // The same for the headline: removing it must say so where an inherited scenario has one.
+        let is_headline = |x: &Element| {
+            x.is_any(&NSS, "VendorExtension")
+                && x.attr("name").as_deref() == Some(crate::bpsim::HEADLINE)
+        };
+        let inherited_headline = b.headline != a.headline
+            && a.headline.is_none()
+            && ancestors(root, scenario).iter().any(|s| {
+                s.elements().any(is_headline)
+                    || s.child(&NSS, "ScenarioParameters")
+                        .is_some_and(|p| p.elements().any(is_headline))
+            });
         let s = self.ensure_scenario(root, scenario)?;
         let mut rescaled = Vec::new();
         if relabel {
@@ -3495,6 +3544,19 @@ impl Editor {
                 None
             };
             set_scenario_extension(s, crate::bpsim::OBSERVED, written, &prefix, &ns);
+        }
+        if b.headline != a.headline {
+            // Removed: said only where an inherited scenario would otherwise bring it back.
+            let written = match &a.headline {
+                Some(h) => {
+                    let mut e = headline_element(h);
+                    self.text_attrs(&mut e);
+                    Some(e)
+                }
+                None if inherited_headline => Some(headline_off_element()),
+                None => None,
+            };
+            set_scenario_extension(s, crate::bpsim::HEADLINE, written, &prefix, &ns);
         }
         if relabel {
             self.keep_inheriting(root, scenario, b.time_unit, &rescaled, default_duration);

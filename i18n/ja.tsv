@@ -1420,6 +1420,9 @@ unit	yr	年
 	Can't tell yet: more runs would decide	まだ判定できません。実行回数を増やせば判定できます
 	No result	結果なし
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	存在しないブロックに観測データが指定されているため、照合する結果がありません。削除するか、存在するブロックを選んでください。
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	主要結果は {block} の {result} を合計しますが、そのブロックは存在しません。主要結果から削除するか、存在するブロックを選んでください。
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	主要結果は {block} の {result} を合計しますが、これは StochCraft が出力する結果ではありません。実行で表示される結果のいずれかを選んでください。
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	主要結果は {block} の {result} と {other} の {result2} を合計しますが、これらは割合と件数のように種類の異なる数です。同じ種類の結果だけを合計してください。
 	The estimated chance that {output} is more than {value} is {percent}.	{output} が {value} を超える確率の推定値は {percent} です。
 	The estimated chance that {output} is less than {value} is {percent}.	{output} が {value} を下回る確率の推定値は {percent} です。
 	Their interval has no width, which no estimate has, so the plain result stands.	区間の幅がなく、これはどんな推定にもあり得ないため、通常の結果をそのまま使います。
@@ -1533,6 +1536,20 @@ connection	Flow	フロー
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	10 台の機械が稼働していなければならず、予備機 4 台が待機し、整備士 3 人が故障した機械を修理する（Crane と Iglehart、Winter Simulation Conference、1973）。
 	How many spares and repairmen keep ten machines running?	10 台の機械を動かし続けるには、予備機と整備士がいくつ必要か？
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	待機中の予備機は故障しない。平均 3.47 台が故障中で、9.29 台が稼働する。整備士を 1 人増やすと、予備機を 4 台増やすのとほぼ同じ効果がある。
+	A job shop short of workers	作業者が足りないジョブショップ
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	機械2台と作業者1人：各ジョブは自分の機械と作業者を同時に必要とする (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973)。
+	Is the worker or the machines the constraint?	制約は作業者か、それとも機械か？
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	ジョブは機械と作業者を同時に押さえるので、制約は1人の作業者：ジョブは単一窓口の待ち行列と同じように待ち、稼働率75%でサービス時間の3倍、90%で9倍。
+	Delayed discharge	退院の遅れ
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	退院可能な患者は介護施設か在宅ケアを必要とする。退院後評価の枠が空いていない患者は病院で待つ (Boyle et al., OR Society Simulation Workshop, 2023)。
+	How many patients who are fit to leave are still in hospital, waiting for care?	退院可能なのに、ケアを待って病院に残っている患者は何人か？
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	退院後評価の枠は患者を待たせずに断る。病院で待つのは約202人で、効くのは平均滞在日数だけ。入院型の枠を10床増やすと約10人減る。
+	Share turned away	受入拒否率
+	Share of arrivals lost or turned away	到着数の損失・受入拒否割合
+	{label}: {value}	{label}：{value}
+	{label}: {value} ({terms})	{label}：{value}（{terms}）
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}：計算できません。合計する結果の一つがこの実行にありません
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}：計算できません。合計するすべての結果に値がある実行が一つもありません
 	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	どちらも同じファイルの同じ位置から乱数を読み込んだため、各実行は対になる実行と同じ乱数から始まり、実行は対応のある比較になります。抽出のたびにファイルの次の乱数を取るため、変更によってどの事象がどの乱数を読むかがずれることがあり、偶然による差が打ち消されにくくなる場合があります。信頼区間はそれを織り込んでいます。
 	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	ベースラインとこの実行は、乱数を別々の場所（乱数シード、別のファイル、または同じファイルの重ならない部分）から取ったため、独立した実行として扱われ、信頼区間は広くなります。
 	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	ベースラインとこの実行は、乱数ファイルの重なり合う部分を読み込んでいますが、実行ごとには対応していません。そのため独立でも対応ありでもなく、成り立つ信頼区間がないので、平均値だけを比較します。両方をファイルの同じ位置から、または重ならない部分から読み込んでください。
@@ -1596,6 +1613,10 @@ connection	Flow	フロー
 	How often is one machine down, and how much work does that cost?	機械 1 台はどのくらいの頻度で止まり、どれだけの仕事が失われるか？
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	稼働 90 時間、停止 4.5 時間：機械は時間の 95.2% で稼働し、94.5 時間ごとに故障が起きる。修理時間を半分にすると 97.6% に上がる。
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} は時間の {down} で停止している（稼働率 {up}）。待っているものはない。
+	Study room seats	自習室の席
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	席がすべて埋まっていると、学生は帰ってしまいます。到着と滞在時間は、大学の自習室で 44 日間の平日に実際に数えた値です（Schwee ほか、Scientific Data、2019）。
+	How many seats does a study room need?	自習室には席がいくつ必要か？
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	席は学生を待たせずに断る。効くのは平均滞在時間だけ。平均的な日で見ると 20 席で断られるのは 3% 未満だが、実際の空いた日と混んだ日を入れると約 10 人に 1 人になり、28 席で 1% 未満になる。
 	Choose a warm-up	ウォームアップを選ぶ
 	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	ウェルチのプロット: 記録した各時点での実行の平均を移動平均で平滑化したもの。曲線が平らになる所にウォームアップを設定してください。MSER-5 の切れ目は出発点にすぎません。
 	Number inside	内部の数
@@ -1614,3 +1635,7 @@ connection	Flow	フロー
 	By inversion	逆関数法
 	Fast	高速
 	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	逆関数法では各要素の乱数がシナリオ間で揃うため、比較が公平になります。高速はより速く、2026年11月29日より前のバージョンと同じ数値になります。
+	A station's lifts	駅のエレベーター
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	地下鉄駅のエレベーター 2 基。2015 年から 2026 年のニューヨーク市地下鉄のエレベーターと同じように故障し、修理される（MTA のデータ、data.ny.gov）。
+	How many hours a month is a station without a working lift?	駅で動くエレベーターが 1 基もない時間は、月に何時間か？
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	エレベーター 1 基は月に 26 時間止まっている。2 基あれば、両方が止まるのは月に 1 時間未満。修理が長くても短くても答えは同じで、効くのは平均修理時間だけだ。
