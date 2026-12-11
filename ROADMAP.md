@@ -2302,10 +2302,12 @@ look as the other Craft apps.
 
 ### Foundation
 
-- `eframe` and `egui` 0.37 on the storytold forks, pinned to the same revisions as CADCraft;
+- `eframe` and `egui` 0.37 on the storytold forks, at the revisions craft-libs main uses;
   `craft-ui` (controls, icons, theme), `craft-window` (frame decisions), `craft-settings`,
   `craft-dialogs` (non-blocking open and save), `craft-menu` and `craft-keymap`, `craft-i18n`,
-  `craft-atomic`, `craft-update` later. Git dependencies pinned by commit, all bumped together.
+  `craft-atomic`, `craft-update` later. Git dependencies pinned by commit. craft-libs stays at its
+  last commit before the Craft framework (2026-11-25), whose runtime replaces these widgets, menus
+  and key handling; moving to it is a port of its own (#349).
 - `crates/ui-egui` (L5) holds the interface; `apps/stochcraft` is the native shell;
   `apps/stochcraft-web` the wasm32 shell. The interface never touches files or dialogs itself: it
   asks its shell (pick a file, write these bytes, offer a download), so it is the same code and
