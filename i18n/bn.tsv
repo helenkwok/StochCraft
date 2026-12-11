@@ -1550,6 +1550,10 @@ connection	Flow	প্রবাহ
 	Root mean square	বর্গমূল গড় বর্গ
 	A step towards an answer: the results list it folded away under the answers.	উত্তরের দিকে একটি ধাপ: ফলাফলে এটি উত্তরগুলির নিচে ভাঁজ করে রাখা থাকে।
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	বর্গ রাশির জন্য, যেমন ত্রুটির বর্গ: ফলাফল তার গড়ের বর্গমূল দেয়, রাশিটির নিজস্ব এককে।
+	A job shop short of workers	কর্মীর ঘাটতিতে একটি জব শপ
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	দুটি মেশিন ও একজন কর্মী: প্রতিটি কাজের একই সময়ে নিজের মেশিন ও কর্মীকে দরকার (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973)।
+	Is the worker or the machines the constraint?	সীমাবদ্ধতা কি কর্মী, না মেশিনগুলো?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	একটি কাজ তার মেশিন ও কর্মীকে একসঙ্গে ধরে রাখে, তাই একমাত্র কর্মীই সীমাবদ্ধতা: কাজগুলো এক-সেবাদাতার সারির মতো অপেক্ষা করে, 75% ব্যস্ততায় 3টি সেবা-সময় আর 90%-এ 9টি।
 	Delayed discharge	বিলম্বিত ছাড়পত্র
 	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	হাসপাতাল ছাড়ার উপযুক্ত রোগীদের নার্সিং হোম বা বাড়িতে সেবা প্রয়োজন; যারা ছাড়পত্র-পরবর্তী মূল্যায়নের কোনো জায়গা পায় না, তারা হাসপাতালে অপেক্ষা করে (Boyle et al., OR Society Simulation Workshop, 2023)।
 	How many patients who are fit to leave are still in hospital, waiting for care?	হাসপাতাল ছাড়ার উপযুক্ত কতজন রোগী এখনও সেবার অপেক্ষায় হাসপাতালে আছে?

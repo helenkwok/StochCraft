@@ -1550,6 +1550,10 @@ connection	Flow	Fluxo
 	Root mean square	Media cadrática
 	A step towards an answer: the results list it folded away under the answers.	Un paso cara a unha resposta: os resultados móstrano pregado baixo as respostas.
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Para unha magnitude ao cadrado, como un erro ao cadrado: os resultados dan a raíz cadrada da súa media, na unidade da propia magnitude.
+	A job shop short of workers	Un obradoiro con falta de traballadores
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Dúas máquinas e un traballador: cada traballo precisa á vez a súa máquina e o traballador (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	A restrición é o traballador ou as máquinas?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Un traballo retén a súa máquina e o traballador á vez, así que o único traballador é a restrición: os traballos esperan como nunha cola dun só servidor, 3 tempos de servizo cun 75% de ocupación e 9 cun 90%.
 	Delayed discharge	Alta demorada
 	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Os pacientes listos para a alta precisan unha residencia ou atención no fogar; os que non atopan praza de alta con valoración agardan no hospital (Boyle et al., OR Society Simulation Workshop, 2023).
 	How many patients who are fit to leave are still in hospital, waiting for care?	Cantos pacientes listos para a alta seguen no hospital, agardando atención?

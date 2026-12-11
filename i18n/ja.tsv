@@ -1550,6 +1550,10 @@ connection	Flow	フロー
 	Root mean square	二乗平均平方根
 	A step towards an answer: the results list it folded away under the answers.	答えに至る途中の計算です。結果では答えの下に折りたたんで表示します。
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	誤差の二乗のような二乗量に使います。結果ではその平均の平方根を、元の量の単位で示します。
+	A job shop short of workers	作業者が足りないジョブショップ
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	機械2台と作業者1人：各ジョブは自分の機械と作業者を同時に必要とする (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973)。
+	Is the worker or the machines the constraint?	制約は作業者か、それとも機械か？
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	ジョブは機械と作業者を同時に押さえるので、制約は1人の作業者：ジョブは単一窓口の待ち行列と同じように待ち、稼働率75%でサービス時間の3倍、90%で9倍。
 	Delayed discharge	退院の遅れ
 	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	退院可能な患者は介護施設か在宅ケアを必要とする。退院後評価の枠が空いていない患者は病院で待つ (Boyle et al., OR Society Simulation Workshop, 2023)。
 	How many patients who are fit to leave are still in hospital, waiting for care?	退院可能なのに、ケアを待って病院に残っている患者は何人か？

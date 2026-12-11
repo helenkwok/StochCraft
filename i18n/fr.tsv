@@ -1550,6 +1550,10 @@ connection	Flow	Flux
 	Root mean square	Moyenne quadratique
 	A step towards an answer: the results list it folded away under the answers.	Une étape vers une réponse : les résultats l'affichent repliée sous les réponses.
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Pour une grandeur au carré, comme une erreur au carré : les résultats donnent la racine carrée de sa moyenne, dans l'unité de la grandeur elle-même.
+	A job shop short of workers	Un atelier à court d'ouvriers
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Deux machines et un ouvrier : chaque tâche a besoin à la fois de sa machine et de l'ouvrier (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	La contrainte est-elle l'ouvrier ou les machines ?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Une tâche retient sa machine et l'ouvrier ensemble, donc le seul ouvrier est la contrainte : les tâches attendent comme dans une file à un seul serveur, 3 temps de service à 75 % d'occupation et 9 à 90 %.
 	Delayed discharge	Sortie retardée
 	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Les patients prêts à sortir de l'hôpital ont besoin d'un établissement médicalisé ou de soins à domicile ; ceux qui ne trouvent pas de place de sortie avec évaluation attendent à l'hôpital (Boyle et al., OR Society Simulation Workshop, 2023).
 	How many patients who are fit to leave are still in hospital, waiting for care?	Combien de patients prêts à sortir sont encore à l'hôpital, en attente de soins ?

@@ -1550,6 +1550,10 @@ connection	Flow	Tok
 	Root mean square	Koren povprečnega kvadrata
 	A step towards an answer: the results list it folded away under the answers.	Korak proti odgovoru: rezultati ga prikažejo zloženega pod odgovori.
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Za kvadrirano količino, na primer kvadrat napake: rezultati podajo kvadratni koren njenega povprečja, v enoti same količine.
+	A job shop short of workers	Delavnica, kjer primanjkuje delavcev
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Dva stroja in en delavec: vsako opravilo hkrati potrebuje svoj stroj in delavca (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	Je omejitev delavec ali stroji?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Opravilo hkrati zaseda svoj stroj in delavca, zato je edini delavec omejitev: opravila čakajo kot v vrsti z enim strežnikom, 3 čase strežbe pri 75-odstotni zasedenosti in 9 pri 90-odstotni.
 	Delayed discharge	Odloženi odpust
 	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Pacienti, pripravljeni na odpust iz bolnišnice, potrebujejo dom za starejše ali oskrbo na domu; tisti, ki ne najdejo mesta za odpust z oceno, čakajo v bolnišnici (Boyle et al., OR Society Simulation Workshop, 2023).
 	How many patients who are fit to leave are still in hospital, waiting for care?	Koliko pacientov, pripravljenih na odpust, je še v bolnišnici in čaka na oskrbo?

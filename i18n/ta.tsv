@@ -1550,6 +1550,10 @@ connection	Flow	ஓட்டம்
 	Root mean square	இருமடிச் சராசரி மூலம்
 	A step towards an answer: the results list it folded away under the answers.	ஒரு விடையை நோக்கிய படி: முடிவுகள் அதை விடைகளுக்குக் கீழே மடித்துக் காட்டுகின்றன.
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	பிழையின் வர்க்கம் போன்ற வர்க்க அளவுக்கு: முடிவுகள் அதன் சராசரியின் வர்க்கமூலத்தை அந்த அளவின் சொந்த அலகில் தருகின்றன.
+	A job shop short of workers	தொழிலாளர் பற்றாக்குறையுள்ள ஒரு பணிமனை
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	இரண்டு இயந்திரங்கள், ஒரு தொழிலாளர்: ஒவ்வொரு வேலைக்கும் அதன் இயந்திரமும் தொழிலாளரும் ஒரே நேரத்தில் தேவை (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	கட்டுப்பாடு தொழிலாளரா, இயந்திரங்களா?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	ஒரு வேலை தன் இயந்திரத்தையும் தொழிலாளரையும் ஒன்றாகப் பிடித்து வைக்கிறது, எனவே ஒரே தொழிலாளரே கட்டுப்பாடு: வேலைகள் ஒற்றைச் சேவையாளர் வரிசையில் போல் காத்திருக்கின்றன, 75% பணிச்சுமையில் 3 சேவை நேரங்கள், 90%-இல் 9.
 	Delayed discharge	தாமதமான வெளியேற்றம்
 	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	மருத்துவமனையிலிருந்து வெளியேறத் தயாரான நோயாளிகளுக்கு முதியோர் பராமரிப்பு இல்லம் அல்லது வீட்டில் பராமரிப்பு தேவை; வெளியேற்றத்திற்குப் பிந்தைய மதிப்பீட்டுக்கான இடம் கிடைக்காதவர்கள் மருத்துவமனையில் காத்திருக்கிறார்கள் (Boyle et al., OR Society Simulation Workshop, 2023).
 	How many patients who are fit to leave are still in hospital, waiting for care?	வெளியேறத் தயாரான எத்தனை நோயாளிகள் இன்னும் பராமரிப்புக்காக மருத்துவமனையில் காத்திருக்கிறார்கள்?

@@ -1550,6 +1550,10 @@ connection	Flow	Flux
 	Root mean square	Medie pătratică
 	A step towards an answer: the results list it folded away under the answers.	Un pas spre un răspuns: rezultatele îl arată restrâns sub răspunsuri.
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Pentru o mărime la pătrat, cum ar fi o eroare la pătrat: rezultatele dau rădăcina pătrată a mediei ei, în unitatea mărimii însăși.
+	A job shop short of workers	Un atelier cu prea puțini muncitori
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Două mașini și un muncitor: fiecare lucrare are nevoie în același timp de mașina ei și de muncitor (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	Constrângerea este muncitorul sau mașinile?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	O lucrare ține împreună mașina ei și muncitorul, așa că singurul muncitor este constrângerea: lucrările așteaptă ca într-o coadă cu un singur server, 3 timpi de servire la 75% ocupare și 9 la 90%.
 	Delayed discharge	Externare întârziată
 	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Pacienții gata de externare au nevoie de un cămin de îngrijire sau de îngrijire la domiciliu; cei care nu găsesc un loc de externare cu evaluare așteaptă în spital (Boyle et al., OR Society Simulation Workshop, 2023).
 	How many patients who are fit to leave are still in hospital, waiting for care?	Câți pacienți gata de externare sunt încă în spital, așteptând îngrijire?

@@ -1550,6 +1550,10 @@ connection	Flow	โฟลว์
 	Root mean square	รากที่สองของค่าเฉลี่ยกำลังสอง
 	A step towards an answer: the results list it folded away under the answers.	ขั้นตอนหนึ่งไปสู่คำตอบ: ผลลัพธ์แสดงขั้นตอนนี้แบบพับไว้ใต้คำตอบ
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	สำหรับปริมาณกำลังสอง เช่น ความคลาดเคลื่อนกำลังสอง: ผลลัพธ์ให้รากที่สองของค่าเฉลี่ย ในหน่วยของปริมาณนั้นเอง
+	A job shop short of workers	โรงงานที่ขาดคนงาน
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	เครื่องจักรสองเครื่องและคนงานหนึ่งคน: งานแต่ละงานต้องใช้เครื่องจักรของตนและคนงานพร้อมกัน (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973)
+	Is the worker or the machines the constraint?	ข้อจำกัดคือคนงานหรือเครื่องจักร?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	งานหนึ่งยึดเครื่องจักรของตนและคนงานไว้พร้อมกัน คนงานคนเดียวจึงเป็นข้อจำกัด: งานรอเหมือนในแถวคอยที่มีผู้ให้บริการคนเดียว 3 เท่าของเวลาบริการเมื่อยุ่ง 75% และ 9 เท่าเมื่อ 90%
 	Delayed discharge	การจำหน่ายผู้ป่วยล่าช้า
 	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	ผู้ป่วยที่พร้อมออกจากโรงพยาบาลต้องการสถานบริบาลหรือการดูแลที่บ้าน ผู้ที่ไม่ได้ที่สำหรับการจำหน่ายพร้อมการประเมินจะรออยู่ในโรงพยาบาล (Boyle et al., OR Society Simulation Workshop, 2023)
 	How many patients who are fit to leave are still in hospital, waiting for care?	มีผู้ป่วยที่พร้อมออกจากโรงพยาบาลกี่คนที่ยังรอการดูแลอยู่ในโรงพยาบาล?

@@ -1550,6 +1550,10 @@ connection	Flow	Verbindung
 	Root mean square	Quadratischer Mittelwert
 	A step towards an answer: the results list it folded away under the answers.	Ein Schritt zu einer Antwort: Die Ergebnisse zeigen ihn eingeklappt unter den Antworten.
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Für eine quadrierte Größe, etwa einen quadrierten Fehler: Die Ergebnisse geben die Wurzel ihres Mittelwerts an, in der Einheit der Größe selbst.
+	A job shop short of workers	Eine Werkstatt mit zu wenig Personal
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Zwei Maschinen und ein Werker: Jeder Auftrag braucht gleichzeitig seine Maschine und den Werker (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	Begrenzt der Werker oder die Maschinen?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Ein Auftrag belegt seine Maschine und den Werker zugleich, also ist der eine Werker der Engpass: Aufträge warten wie in einer Warteschlange mit einer Bedienstelle, 3 Bedienzeiten bei 75 % Auslastung und 9 bei 90 %.
 	Delayed discharge	Verzögerte Entlassung
 	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Entlassfähige Patienten brauchen ein Pflegeheim oder Pflege zu Hause; wer keinen Platz für die Entlassung mit Bedarfsprüfung findet, wartet im Krankenhaus (Boyle et al., OR Society Simulation Workshop, 2023).
 	How many patients who are fit to leave are still in hospital, waiting for care?	Wie viele entlassfähige Patienten sind noch im Krankenhaus und warten auf Pflege?

@@ -1550,6 +1550,10 @@ connection	Flow	Поток
 	Root mean square	Средноквадратична стойност
 	A step towards an answer: the results list it folded away under the answers.	Стъпка към отговор: резултатите я показват сгъната под отговорите.
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	За величина на квадрат, например квадрат на грешка: резултатите дават квадратния корен от средното ѝ, в единицата на самата величина.
+	A job shop short of workers	Цех с недостиг на работници
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Две машини и един работник: всяка задача се нуждае едновременно от своята машина и от работника (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	Работникът ли е ограничението, или машините?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Задачата държи машината си и работника заедно, така че единственият работник е ограничението: задачите чакат като в опашка с един обслужващ, 3 времена на обслужване при 75% заетост и 9 при 90%.
 	Delayed discharge	Забавено изписване
 	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Пациентите, готови за изписване, се нуждаят от старчески дом или грижи у дома; онези, които не намерят място за изписване с оценка, чакат в болницата (Boyle et al., OR Society Simulation Workshop, 2023).
 	How many patients who are fit to leave are still in hospital, waiting for care?	Колко пациенти, готови за изписване, все още са в болницата и чакат грижи?

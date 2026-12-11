@@ -1550,6 +1550,10 @@ connection	Flow	Folyamat
 	Root mean square	Négyzetes közép
 	A step towards an answer: the results list it folded away under the answers.	Egy lépés a válasz felé: az eredmények a válaszok alatt összecsukva mutatják.
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Négyzetes mennyiséghez, például egy hiba négyzetéhez: az eredmények az átlaga négyzetgyökét adják meg, a mennyiség saját mértékegységében.
+	A job shop short of workers	Egy műhely, ahol kevés a munkás
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Két gép és egy munkás: minden munkához egyszerre kell a saját gépe és a munkás (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	A munkás vagy a gépek jelentik a korlátot?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Egy munka egyszerre foglalja a gépét és a munkást, így az egyetlen munkás a korlát: a munkák úgy várnak, mint egy egykiszolgálós sorban, 75%-os foglaltságnál 3, 90%-osnál 9 kiszolgálási időt.
 	Delayed discharge	Késleltetett elbocsátás
 	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	A kórházból elbocsátható betegeknek ápolási otthonra vagy otthoni ápolásra van szükségük; akik nem találnak helyet az elbocsátás utáni felmérésre, a kórházban várnak (Boyle et al., OR Society Simulation Workshop, 2023).
 	How many patients who are fit to leave are still in hospital, waiting for care?	Hány elbocsátható beteg van még a kórházban, ellátásra várva?

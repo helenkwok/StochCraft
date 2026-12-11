@@ -1550,6 +1550,10 @@ connection	Flow	Flöde
 	Root mean square	Kvadratiskt medelvärde
 	A step towards an answer: the results list it folded away under the answers.	Ett steg mot ett svar: resultaten visar det hopfällt under svaren.
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	För en kvadrerad storhet, till exempel ett kvadrerat fel: resultaten ger kvadratroten ur dess medelvärde, i storhetens egen enhet.
+	A job shop short of workers	En verkstad med för få arbetare
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Två maskiner och en arbetare: varje jobb behöver sin maskin och arbetaren samtidigt (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	Är det arbetaren eller maskinerna som begränsar?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Ett jobb håller sin maskin och arbetaren samtidigt, så den enda arbetaren är begränsningen: jobben väntar som i en kö med en betjäning, 3 betjäningstider vid 75 % beläggning och 9 vid 90 %.
 	Delayed discharge	Fördröjd utskrivning
 	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Patienter som är redo att skrivas ut behöver ett vårdboende eller hemtjänst; de som inte hittar en plats för utskrivning med bedömning väntar på sjukhuset (Boyle et al., OR Society Simulation Workshop, 2023).
 	How many patients who are fit to leave are still in hospital, waiting for care?	Hur många patienter som är redo att skrivas ut ligger fortfarande på sjukhuset och väntar på vård?
