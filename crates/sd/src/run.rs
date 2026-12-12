@@ -936,32 +936,41 @@ fn simulate(
             if !w.holds(v) {
                 return None;
             }
-            // Where the straight line between the step before and this one meets the value.
-            let crossing = match before
+            // Where the straight line between the step before and this one meets the value;
+            // none when the condition held at the start, with no step before.
+            let crossing = before
                 .as_ref()
                 .and_then(|(bt, row, _)| row.get(*i).map(|bv| (*bt, *bv)))
-            {
-                Some((bt, bv)) if v != bv => {
-                    // Each divided by the largest size first, so the differences cannot
-                    // overflow (-1e308 to 1e308 is not an infinite step).
-                    let s = v.abs().max(bv.abs()).max(w.value.abs());
-                    let fraction = (w.value / s - bv / s) / (v / s - bv / s);
+                .map(|(bt, bv)| {
+                    if v == bv {
+                        return t;
+                    }
+                    let (rise, step) = (w.value - bv, v - bv);
+                    let fraction = if rise.is_finite() && step.is_finite() {
+                        rise / step
+                    } else {
+                        // Each divided by the largest size first, so the differences cannot
+                        // overflow (-1e308 to 1e308 is not an infinite step).
+                        let s = v.abs().max(bv.abs()).max(w.value.abs());
+                        (w.value / s - bv / s) / (v / s - bv / s)
+                    };
                     let at = bt + (t - bt) * fraction;
                     if at.is_finite() { at.clamp(bt, t) } else { t }
-                }
-                _ => t,
-            };
+                });
             Some(crossing)
         });
         let save = n.is_multiple_of(save_every) || n == steps || hit.is_some();
         if save {
             keep(&mut times, t, &m.values);
         }
-        if let Some(crossing) = hit {
+        // A condition that first holds at the stop time ends nothing early: the run is whole.
+        if let Some(crossing) = hit
+            && n < steps
+        {
             stopped = Some(Stopped {
                 reason: StopReason::Condition,
                 time: t,
-                crossing: Some(crossing),
+                crossing,
                 runs: 1,
             });
             break;
@@ -1012,14 +1021,14 @@ fn replication_base(seed: u64, r: u64) -> u64 {
 
 /// The saved times that every run has, and where each of them is in each run. Runs that went to
 /// the stop time share every saved time; one that ended early has fewer, and its last may be off
-/// the saving interval (the step it ended at), so the times are matched by value.
-fn shared_rows(runs: &[Run]) -> (Vec<f64>, Vec<Vec<usize>>) {
+/// the saving interval (the step it ended at), so the times are matched by value. No rows when
+/// every run saved the same times: the `k`th is then row `k` of each.
+fn shared_rows(runs: &[Run]) -> (Vec<f64>, Option<Vec<Vec<usize>>>) {
     let Some(first) = runs.first() else {
-        return (Vec::new(), Vec::new());
+        return (Vec::new(), None);
     };
     if runs.iter().all(|r| r.times == first.times) {
-        let all: Vec<usize> = (0..first.times.len()).collect();
-        return (first.times.clone(), vec![all; runs.len()]);
+        return (first.times.clone(), None);
     }
     let mut times = first.times.clone();
     for r in runs.iter().skip(1) {
@@ -1046,12 +1055,12 @@ fn shared_rows(runs: &[Run]) -> (Vec<f64>, Vec<Vec<usize>>) {
                 .collect()
         })
         .collect();
-    (times, rows)
+    (times, Some(rows))
 }
 
 /// The mean, median and 5th and 95th percentiles at each saved time across `runs`, the `k`th
-/// saved time being row `rows[r][k]` of run `r`.
-fn aggregate(p: &Program, runs: &[Run], rows: &[Vec<usize>], saved: usize) -> Vec<Series> {
+/// saved time being row `rows[r][k]` of run `r`, or row `k` of each when there are no rows.
+fn aggregate(p: &Program, runs: &[Run], rows: Option<&[Vec<usize>]>, saved: usize) -> Vec<Series> {
     let many = runs.len() > 1;
     p.vars
         .iter()
@@ -1073,9 +1082,12 @@ fn aggregate(p: &Program, runs: &[Run], rows: &[Vec<usize>], saved: usize) -> Ve
             for k in 0..saved {
                 let mut at: Vec<f64> = runs
                     .iter()
-                    .zip(rows)
-                    .filter_map(|(r, row)| {
-                        let i = row.get(k).copied()?;
+                    .enumerate()
+                    .filter_map(|(ri, r)| {
+                        let i = match rows {
+                            Some(rows) => rows.get(ri)?.get(k).copied()?,
+                            None => k,
+                        };
                         r.values.get(vi).and_then(|c| c.get(i)).copied()
                     })
                     .collect();
@@ -1504,7 +1516,7 @@ fn collect(
     mut warnings: BTreeSet<String>,
 ) -> (Vec<f64>, Vec<Series>, BTreeSet<String>) {
     let (times, rows) = shared_rows(runs);
-    let series = aggregate(p, runs, &rows, times.len());
+    let series = aggregate(p, runs, rows.as_deref(), times.len());
     for r in runs {
         warnings.extend(r.warnings.iter().cloned());
     }

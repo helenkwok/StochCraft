@@ -114,17 +114,15 @@ fn stop_text(w: &Value) -> String {
 }
 
 /// `sd.specs.set`'s `stop_when` for what is typed: `null` for nothing, or the variable, `>` or
-/// `<`, and a number. `None` if it is not of that form.
+/// `<`, and a number. `None` if it is not of that form. The operator is the last `>` or `<`, since
+/// a variable's name may hold one and the number cannot.
 fn stop_param(text: &str) -> Option<Value> {
     let text = text.trim();
     if text.is_empty() {
         return Some(Value::Null);
     }
-    let (at, above) = match (text.find('>'), text.find('<')) {
-        (Some(i), None) => (i, true),
-        (None, Some(i)) => (i, false),
-        _ => return None,
-    };
+    let at = text.rfind(['>', '<'])?;
+    let above = text.get(at..)?.starts_with('>');
     let variable = text.get(..at)?.trim();
     let value: f64 = text.get(at + 1..)?.trim().parse().ok()?;
     if variable.is_empty() || !value.is_finite() {
@@ -156,8 +154,10 @@ fn stopped_text(results: &Value) -> Vec<String> {
         Some("condition") => {
             let w = &results["stop_when"];
             let value = w["above"].as_f64().or_else(|| w["below"].as_f64());
+            // No crossing when the condition already held at the start, with no step before.
+            let crossed = s["crossing"].is_number();
             match (w["variable"].as_str(), value) {
-                (Some(name), Some(v)) => out.push(tf(
+                (Some(name), Some(v)) if crossed => out.push(tf(
                     "Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).",
                     &[
                         ("time", &at("time")),
@@ -1532,5 +1532,49 @@ mod tests {
         let runs = segments(&at, &[&times, &values]);
         assert_eq!(runs.len(), 2, "{runs:?}");
         assert!(runs.iter().flatten().all(|&i| i != 500));
+    }
+
+    #[test]
+    fn the_stop_condition_is_read_from_the_last_comparison() {
+        use super::stop_param;
+        use serde_json::json;
+        assert_eq!(
+            stop_param("u10 > 1000"),
+            Some(json!({ "variable": "u10", "above": 1000.0 }))
+        );
+        assert_eq!(
+            stop_param(" level<2.5 "),
+            Some(json!({ "variable": "level", "below": 2.5 }))
+        );
+        // A name may hold a comparison; the number cannot.
+        assert_eq!(
+            stop_param("A<B > 3"),
+            Some(json!({ "variable": "A<B", "above": 3.0 }))
+        );
+        assert_eq!(stop_param(""), Some(serde_json::Value::Null));
+        for refused in ["u10 >= 5", "u10 > ", "> 5", "u10 5", "u10 > inf", "u10 > x"] {
+            assert_eq!(stop_param(refused), None, "{refused}");
+        }
+    }
+
+    #[test]
+    fn a_condition_that_held_at_the_start_has_no_crossing_to_tell() {
+        use super::stopped_text;
+        use serde_json::json;
+        let at_start = json!({
+            "stopped": { "reason": "condition", "time": 0.0, "crossing": null, "runs": 1 },
+            "stop_when": { "variable": "u", "below": 30.0 },
+            "time_unit": "",
+        });
+        let text = stopped_text(&at_start).join(" ");
+        assert!(text.contains("when the stop condition held"), "{text}");
+        assert!(!text.contains("crossed"), "{text}");
+        let crossed = json!({
+            "stopped": { "reason": "condition", "time": 2.0, "crossing": 1.5, "runs": 1 },
+            "stop_when": { "variable": "u", "above": 30.0 },
+            "time_unit": "",
+        });
+        let text = stopped_text(&crossed).join(" ");
+        assert!(text.contains("crossed at t = 1.5"), "{text}");
     }
 }

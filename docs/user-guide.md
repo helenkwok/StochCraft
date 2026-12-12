@@ -1300,7 +1300,9 @@ and from where, and the same seed gives the same runs.
 - **Where it stopped,** when the run ended before its stop time, comes first. For the stop
   condition: "Stopped at t = 0.082125 when u10 passed 10,000 (it crossed at t = 0.0821218,
   between the last two steps)." The run ends at the first step past the value, and the crossing
-  is the straight line between that step and the one before meeting the value. For a value that
+  is the straight line between that step and the one before meeting the value. A condition that
+  already holds at the start has no step before, so it says only "Stopped at t = 0, when the stop
+  condition held." One first met at the stop time ends nothing early. For a value that
   is no longer a finite number (it grew too large to hold, or came from a division by 0): the run
   ends at the last step where every stock and flow was a finite number, and names the ones that
   were not at the next step ("Stopped at t = 0.051, the last step where every stock and flow was

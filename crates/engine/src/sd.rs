@@ -397,16 +397,22 @@ fn stopped_json(s: &stochcraft_sd::Stopped, w: Option<&stochcraft_sd::StopWhen>)
                     )
                 },
             );
+            let message = match s.crossing {
+                Some(crossing) => format!(
+                    "stopped at {} when {what}; it crossed at {crossing}, interpolated between the last two steps{runs}",
+                    s.time
+                ),
+                None => format!(
+                    "stopped at the start, {}, because the stop condition already held there{runs}",
+                    s.time
+                ),
+            };
             json!({
                 "reason": "condition",
                 "time": s.time,
                 "crossing": s.crossing.map_or(Value::Null, finite),
                 "runs": s.runs,
-                "message": format!(
-                    "stopped at {} when {what}; it crossed at {}, interpolated between the last two steps{runs}",
-                    s.time,
-                    s.crossing.unwrap_or(s.time)
-                ),
+                "message": message,
             })
         }
         stochcraft_sd::StopReason::NotFinite {

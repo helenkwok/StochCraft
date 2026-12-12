@@ -1133,7 +1133,8 @@ fn a_run_stops_when_its_condition_holds_and_says_when_it_crossed() {
         // So crossing + 1/U is the blow-up time 1/u0, near 0.05.
         assert!((crossing + 1.0 / threshold - 0.05).abs() < 1e-7);
     }
-    // The variable named by any case or spacing; below a value; held at the start.
+    // The variable named by any case or spacing; below a value; held at the start, so with no
+    // step before there is no crossing.
     let w = StopWhen {
         variable: "u".to_owned(),
         above: false,
@@ -1141,7 +1142,7 @@ fn a_run_stops_when_its_condition_holds_and_says_when_it_crossed() {
     };
     let r = once(&blow_up(dt, Some(w)));
     let s = r.stopped.unwrap();
-    assert_eq!((s.time, s.crossing), (0.0, Some(0.0)));
+    assert_eq!((s.time, s.crossing), (0.0, None));
     assert_eq!(r.times, vec![0.0]);
 }
 
@@ -1261,9 +1262,10 @@ fn a_stop_condition_is_read_by_its_namespace_not_its_prefix() {
 #[test]
 fn a_crossing_between_values_near_the_largest_number_does_not_overflow() {
     // `a` goes from -1e308 to 1e308 in one step: both finite, but their difference is not. The
-    // straight line between them meets 0 half way.
+    // straight line between them meets 0 half way. (The stop time is past it, so the run ends
+    // early.)
     let mut m = model(
-        1.0,
+        2.0,
         1.0,
         Method::Euler,
         vec![
@@ -1279,6 +1281,51 @@ fn a_crossing_between_values_near_the_largest_number_does_not_overflow() {
     let s = once(&m).stopped.unwrap();
     assert_eq!(s.reason, StopReason::Condition);
     assert_eq!((s.time, s.crossing), (1.0, Some(0.5)));
+}
+
+#[test]
+fn a_crossing_between_close_values_is_not_rounded_by_scaling() {
+    // `a` goes from 1.5 to two steps of the last digit above it; the value is one step above,
+    // exactly half way. Dividing each by 1.5 first would round them and say 2/3.
+    let ulp = 1.5_f64.next_up() - 1.5;
+    let mut m = model(
+        2.0,
+        1.0,
+        Method::Euler,
+        vec![
+            Variable::stock("s", "0", &[], &[]),
+            Variable::aux("a", &format!("1.5 + {:e} * TIME", 2.0 * ulp)),
+        ],
+    );
+    m.specs.stop_when = Some(StopWhen {
+        variable: "a".to_owned(),
+        above: true,
+        value: 1.5 + ulp,
+    });
+    let s = once(&m).stopped.unwrap();
+    assert_eq!((s.time, s.crossing), (1.0, Some(0.5)));
+}
+
+#[test]
+fn a_condition_first_met_at_the_stop_time_ends_nothing_early() {
+    // `a` passes 0.5 only at the last step, 1: the run is whole, so it did not stop early.
+    let mut m = model(
+        1.0,
+        1.0,
+        Method::Euler,
+        vec![
+            Variable::stock("s", "0", &[], &[]),
+            Variable::aux("a", "TIME"),
+        ],
+    );
+    m.specs.stop_when = Some(StopWhen {
+        variable: "a".to_owned(),
+        above: true,
+        value: 0.5,
+    });
+    let r = once(&m);
+    assert!(r.stopped.is_none(), "{:?}", r.stopped);
+    assert_eq!(r.times, vec![0.0, 1.0]);
 }
 
 #[test]

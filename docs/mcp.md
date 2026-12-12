@@ -350,11 +350,13 @@ function, `dt`, `dt_check` to run again at half the step (it reports `inconclusi
 run gives every variable over time: the mean, and for a replicated model the median and the 5th
 and 95th percentiles. A model's stop condition (`sd.specs.set` with
 `stop_when: {"variable": "u10", "above": 1000}`, or `below`; `null` takes it away) ends a run at
-the first step where it holds; a stock or flow that stops being a finite number ends it at the
-last step where all were. Either way the results' `stopped` gives the reason (`condition` or
-`not_finite`), the time the results end at, the crossing interpolated between the last two
-steps (for a condition), the variables that were not finite and when (for `not_finite`), and a
-`message`. With replications, `stopped` is the run that ended first (its `time` and `crossing`)
+the first step before the stop time where it holds; a stock or flow that stops being a finite
+number ends it at the last step where all were. Either way the results' `stopped` gives the
+reason (`condition` or `not_finite`), the time the results end at, the crossing interpolated
+between the last two steps (for a condition; `null` when it already held at the start), the
+variables that were not finite and when (for `not_finite`), and a `message`. A condition first
+met at the stop time ends nothing early, so there is no `stopped`. A stock or flow that is not a
+finite number at the start leaves no step to keep: `sd.run` then returns an error, not results. With replications, `stopped` is the run that ended first (its `time` and `crossing`)
 and `runs` how many ended early, while the shared results end at the last saved time every run
 reached: the last entry of `times` can be earlier than `stopped.time` when that run stopped
 between saving intervals. `run` refuses such a model and names `sd.run`. `sd.new` starts an empty model
