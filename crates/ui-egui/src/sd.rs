@@ -33,6 +33,7 @@ use std::rc::Rc;
 
 use egui::{Align2, Color32, FontId, Rect, Stroke, pos2, vec2};
 use serde_json::{Value, json};
+use stochcraft_engine::round::{magnitude, round_to};
 use stochcraft_engine::sd::SdJob;
 
 use crate::chart_palette::series_color;
@@ -40,7 +41,7 @@ use crate::charts::nice_step;
 use crate::editor::section;
 use crate::i18n::{t, tf, tn};
 use crate::montecarlo::FRAME_BUDGET;
-use crate::results::{grouped, round_sig};
+use crate::results::{fixed, grouped, round_sig};
 use crate::{App, Running, commands, theme};
 
 /// The most replications the Runs field takes (the engine's own limit).
@@ -134,21 +135,49 @@ fn stop_param(text: &str) -> Option<Value> {
     Some(o)
 }
 
-/// A time in a sentence about where a run ended: six significant figures, so the step it ended
-/// at and the crossing between steps can be told apart.
-fn time_text(v: f64) -> String {
-    if v.is_finite() {
-        grouped(round_sig(v, 6))
+/// The decimal places for the times in a sentence about where a run ended: six significant
+/// figures of the largest, and more where two different times would otherwise read the same (a
+/// crossing just before the step the run stopped at, late in a long run).
+fn time_places(times: &[f64]) -> i32 {
+    let times: Vec<f64> = times.iter().copied().filter(|v| v.is_finite()).collect();
+    let largest = times.iter().fold(0.0_f64, |m, v| m.max(v.abs()));
+    let mut places = if largest > 0.0 {
+        (5 - magnitude(largest)).clamp(0, 12)
     } else {
-        "–".to_owned()
+        0
+    };
+    let alike = |places: i32| {
+        times.iter().any(|&a| {
+            times
+                .iter()
+                .any(|&b| a != b && round_to(a, places) == round_to(b, places))
+        })
+    };
+    while places < 12 && alike(places) {
+        places += 1;
     }
+    places
+}
+
+/// A time in that sentence, at up to `places` decimals, without the trailing zeros.
+fn time_text(v: f64, places: i32) -> String {
+    if !v.is_finite() {
+        return "–".to_owned();
+    }
+    let mut p = places;
+    while p > 0 && round_to(v, p - 1) == round_to(v, places) {
+        p -= 1;
+    }
+    fixed(v, p)
 }
 
 /// Why the run ended before its stop time, in a sentence (or two), from `sd.run`'s `stopped`.
 fn stopped_text(results: &Value) -> Vec<String> {
     let s = &results["stopped"];
     let unit = results["time_unit"].as_str().unwrap_or("");
-    let at = |key: &str| with_unit(time_text(s[key].as_f64().unwrap_or(f64::NAN)), unit);
+    let time = |key: &str| s[key].as_f64().unwrap_or(f64::NAN);
+    let places = time_places(&[time("time"), time("crossing"), time("failed_at")]);
+    let at = |key: &str| with_unit(time_text(time(key), places), unit);
     let mut out = Vec::new();
     match s["reason"].as_str() {
         Some("condition") => {
@@ -1229,6 +1258,27 @@ impl App {
         }
     }
 
+    /// Commits the stop condition being typed, as leaving its field does, for a tab clicked
+    /// while the field has the focus: the Model tab is then not drawn again to see the focus go.
+    /// Whether the view may change: not when the condition typed is refused, so the refusal
+    /// shows under the field. A draft refused before, whose refusal is already on show, is kept
+    /// for when the tab comes back and does not hold the view.
+    pub(crate) fn sd_flush_stop(&mut self) -> bool {
+        let Some((revision, text)) = self.sd.stop_draft.clone() else {
+            return true;
+        };
+        if revision != self.engine.revision() || self.sd.stop_refused.is_some() {
+            return true;
+        }
+        let current = stop_text(&self.sd_info()["stop_when"]);
+        if text.trim() == current {
+            self.sd.stop_draft = None;
+            return true;
+        }
+        self.sd_set_stop(text.trim());
+        self.sd.stop_refused.is_none()
+    }
+
     /// The Results tab of a system dynamics model: Run, where each stock ends up in words, then
     /// the charts or the table of the variables picked.
     pub(crate) fn sd_results_view(&mut self, ui: &mut egui::Ui) {
@@ -1576,5 +1626,21 @@ mod tests {
         });
         let text = stopped_text(&crossed).join(" ");
         assert!(text.contains("crossed at t = 1.5"), "{text}");
+        assert!(text.contains("Stopped at t = 2 when"), "{text}");
+    }
+
+    #[test]
+    fn a_crossing_just_before_the_stop_reads_as_a_different_time() {
+        use super::stopped_text;
+        use serde_json::json;
+        // Six significant figures would write both as 1000.00.
+        let late = json!({
+            "stopped": { "reason": "condition", "time": 1000.001, "crossing": 1000.0005, "runs": 1 },
+            "stop_when": { "variable": "a", "above": 1000.0005 },
+            "time_unit": "",
+        });
+        let text = stopped_text(&late).join(" ");
+        assert!(text.contains("Stopped at t = 1000.001 when"), "{text}");
+        assert!(text.contains("crossed at t = 1000.0005,"), "{text}");
     }
 }

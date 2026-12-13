@@ -1033,7 +1033,7 @@ fn up_to(v: f64) -> f64 {
 
 /// `v` with `places` decimals (none where `places` is negative) in the user's region, grouped
 /// as [`grouped`] groups.
-fn fixed(v: f64, places: i32) -> String {
+pub(crate) fn fixed(v: f64, places: i32) -> String {
     let places = places.clamp(0, 12) as usize;
     // No "-0" where a small negative mean rounds to zero.
     let v = if v == 0.0 { 0.0 } else { v };

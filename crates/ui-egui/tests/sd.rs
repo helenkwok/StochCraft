@@ -922,6 +922,38 @@ fn the_stop_condition_is_edited_on_the_model_tab_and_explained_in_the_results() 
         field.accesskit_node().value().as_deref(),
         Some("u10 > 10000")
     );
+
+    // A condition typed and not yet entered is taken when another tab is clicked, as leaving
+    // the field takes it; one refused keeps the Model tab, to say why.
+    let draft = |h: &mut Harness<'static, App>, text: &str| {
+        h.get_by_role_and_label(Role::TextInput, "Stop when")
+            .click();
+        settle(h);
+        h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A);
+        h.get_by_role_and_label(Role::TextInput, "Stop when")
+            .type_text(text);
+        settle(h);
+    };
+    draft(&mut h, "u10 > 500");
+    click(&mut h, Role::Tab, "Results");
+    assert_eq!(
+        stop_when(&mut h),
+        json!({ "variable": "u10", "above": 500.0 })
+    );
+    assert_eq!(
+        h.query_all_by_role_and_label(Role::TextInput, "Stop when")
+            .count(),
+        0
+    );
+    click(&mut h, Role::Tab, "Model");
+    draft(&mut h, "u10 >= 5");
+    click(&mut h, Role::Tab, "Results");
+    h.get_by_label_contains("Write the condition as a variable, > or <, and a number");
+    h.get_by_role_and_label(Role::TextInput, "Stop when");
+    assert_eq!(
+        stop_when(&mut h),
+        json!({ "variable": "u10", "above": 500.0 })
+    );
 }
 
 /// u' = u^2 from 20, past its blow-up at 0.05: at a step of 0.001 it overflows after 0.051.

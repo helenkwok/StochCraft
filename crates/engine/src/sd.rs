@@ -377,8 +377,13 @@ pub(crate) fn stop_when_json(w: &stochcraft_sd::StopWhen) -> Value {
     o
 }
 
-/// Why a run ended early, as JSON, with the reason in a sentence (`message`).
-fn stopped_json(s: &stochcraft_sd::Stopped, w: Option<&stochcraft_sd::StopWhen>) -> Value {
+/// Why a run ended early, as JSON, with the reason in a sentence (`message`). `start` is the
+/// run's start time, in the same unit as `s.time`.
+fn stopped_json(
+    s: &stochcraft_sd::Stopped,
+    w: Option<&stochcraft_sd::StopWhen>,
+    start: f64,
+) -> Value {
     let runs = if s.runs > 1 {
         format!(" ({} runs ended early; this is the first)", s.runs)
     } else {
@@ -402,8 +407,13 @@ fn stopped_json(s: &stochcraft_sd::Stopped, w: Option<&stochcraft_sd::StopWhen>)
                     "stopped at {} when {what}; it crossed at {crossing}, interpolated between the last two steps{runs}",
                     s.time
                 ),
-                None => format!(
+                None if s.time == start => format!(
                     "stopped at the start, {}, because the stop condition already held there{runs}",
+                    s.time
+                ),
+                // The variable had no finite value at the step before, so no line to cross.
+                None => format!(
+                    "stopped at {} when {what}; when it crossed is not known, because the step before has no finite value of it{runs}",
                     s.time
                 ),
             };
@@ -484,7 +494,7 @@ pub fn results_json(r: &SdResults, digest: &str, notes: &[String]) -> Value {
     let stopped = r
         .stopped
         .as_ref()
-        .map(|s| stopped_json(s, r.stop_when.as_ref()));
+        .map(|s| stopped_json(s, r.stop_when.as_ref(), r.start));
     json!({
         "model": r.name,
         "method": r.method,

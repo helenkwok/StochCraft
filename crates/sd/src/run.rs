@@ -169,7 +169,8 @@ pub struct Stopped {
     /// at which every stock and flow was a finite number.
     pub time: f64,
     /// For the stop condition: when the variable crossed the value, linearly interpolated
-    /// between the step before and the step it held at (the start, if it held at once).
+    /// between the step before and the step it held at. None when it held at the start, with no
+    /// step before, or when the variable was not a finite number at the step before.
     pub crossing: Option<f64>,
     /// How many runs ended early: 1 for a model run once, up to the replications otherwise.
     pub runs: u64,
@@ -932,15 +933,19 @@ fn simulate(
             break;
         }
         let hit = p.stop_when.as_ref().and_then(|(i, w)| {
-            let v = m.values.get(*i).copied()?;
+            // An auxiliary may be infinite or not a number at a step (a gap in its results); that
+            // is no value to hold the condition.
+            let v = m.values.get(*i).copied().filter(|v| v.is_finite())?;
             if !w.holds(v) {
                 return None;
             }
             // Where the straight line between the step before and this one meets the value;
-            // none when the condition held at the start, with no step before.
+            // none when the condition held at the start, with no step before, or when the step
+            // before has no finite value to draw the line from.
             let crossing = before
                 .as_ref()
                 .and_then(|(bt, row, _)| row.get(*i).map(|bv| (*bt, *bv)))
+                .filter(|(_, bv)| bv.is_finite())
                 .map(|(bt, bv)| {
                     if v == bv {
                         return t;
@@ -1134,6 +1139,9 @@ pub struct SdJob {
     warnings: BTreeSet<String>,
     runs: Vec<Run>,
     half_runs: Vec<Run>,
+    /// Why the run at half the step could not be made, which leaves the check inconclusive and
+    /// the results of the run at the step as they are.
+    half_failed: Option<String>,
 }
 
 impl SdJob {
@@ -1221,15 +1229,21 @@ impl SdJob {
             warnings,
             runs: Vec::new(),
             half_runs: Vec::new(),
+            half_failed: None,
         })
     }
 
     /// Replications made, and replications to make (those of the halved-step check included).
     pub fn progress(&self) -> (u64, u64) {
-        let each = if self.half.is_some() { 2 } else { 1 };
+        let half = match (&self.half, &self.half_failed) {
+            (None, _) => 0,
+            // No more runs at half the step once one could not be made.
+            (Some(_), Some(_)) => self.half_runs.len() as u64,
+            (Some(_), None) => self.reps,
+        };
         (
             (self.runs.len() + self.half_runs.len()) as u64,
-            self.reps * each,
+            self.reps + half,
         )
     }
 
@@ -1257,14 +1271,17 @@ impl SdJob {
                 self.runs.push(run);
             } else if let Some(half) = self.half {
                 let r = self.half_runs.len() as u64;
-                let run = simulate(
+                match simulate(
                     &self.program,
                     half.dt,
                     half.steps,
                     half.save_every,
                     replication_base(seed, r),
-                )?;
-                self.half_runs.push(run);
+                ) {
+                    Ok(run) => self.half_runs.push(run),
+                    // Only the check is lost: the run at the step stands.
+                    Err(e) => self.half_failed = Some(e.message),
+                }
             }
             left -= 1;
         }
@@ -1294,7 +1311,20 @@ impl SdJob {
 
         // The halved-step check, on the mean paths of the stocks.
         let mut dt_check = None;
-        if let Some(half) = self.half {
+        if let (Some(half), Some(why)) = (self.half, &self.half_failed) {
+            dt_check = Some(DtCheck {
+                dt,
+                half_dt: half.dt,
+                stocks: Vec::new(),
+                max_relative_difference: 0.0,
+                within_threshold: false,
+                inconclusive: true,
+                draws_matched: p.randoms.is_empty(),
+                notes: vec![format!(
+                    "the run at half the step could not be made, so the check cannot say: {why}"
+                )],
+            });
+        } else if let Some(half) = self.half {
             let (half_times, half_series, w) = collect(p, &self.half_runs, BTreeSet::new());
             warnings.extend(w);
             // A random function drawn under a condition can be first called at a time one run

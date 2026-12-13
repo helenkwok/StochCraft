@@ -346,16 +346,18 @@ each output's variance, alone and with its interactions (it needs independent in
 
 A system dynamics model (stocks and flows, an XMILE file) is opened with `file.open` or `sd.open`
 (the text of the file), run with `sd.run` (`replications` and `seed` for a model with a random
-function, `dt`, `dt_check` to run again at half the step (it reports `inconclusive` rather than 0% when a stock cannot be compared, and `draws_matched`), `time_unit`) and read with `sd.get`. A
+function, `dt`, `dt_check` to run again at half the step (it reports `inconclusive` rather than 0% when a stock cannot be compared or the run at half the step cannot be made, and `draws_matched`), `time_unit`) and read with `sd.get`. A
 run gives every variable over time: the mean, and for a replicated model the median and the 5th
 and 95th percentiles. A model's stop condition (`sd.specs.set` with
 `stop_when: {"variable": "u10", "above": 1000}`, or `below`; `null` takes it away) ends a run at
 the first step before the stop time where it holds; a stock or flow that stops being a finite
 number ends it at the last step where all were. Either way the results' `stopped` gives the
 reason (`condition` or `not_finite`), the time the results end at, the crossing interpolated
-between the last two steps (for a condition; `null` when it already held at the start), the
+between the last two steps (for a condition; `null` when it already held at the start, or when
+the variable was not a finite number at the step before), the
 variables that were not finite and when (for `not_finite`), and a `message`. A condition first
-met at the stop time ends nothing early, so there is no `stopped`. A stock or flow that is not a
+met at the stop time ends nothing early, so there is no `stopped`. A value that is not a finite
+number (an auxiliary's gap) never meets the condition. A stock or flow that is not a
 finite number at the start leaves no step to keep: `sd.run` then returns an error, not results. With replications, `stopped` is the run that ended first (its `time` and `crossing`)
 and `runs` how many ended early, while the shared results end at the last saved time every run
 reached: the last entry of `times` can be earlier than `stopped.time` when that run stopped

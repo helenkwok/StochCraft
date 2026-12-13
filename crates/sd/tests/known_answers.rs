@@ -1329,6 +1329,72 @@ fn a_condition_first_met_at_the_stop_time_ends_nothing_early() {
 }
 
 #[test]
+fn a_value_that_is_not_a_finite_number_neither_meets_a_stop_condition_nor_draws_a_crossing() {
+    // `a` is TIME except at t = 1, where it is infinite or not a number (a gap in its results).
+    // Infinity is no value above 1.5, so the run stops at t = 2, the first finite value past it;
+    // with no finite value at the step before, there is no line to say when it crossed.
+    for gap in ["1 / 0", "SQRT(-1)"] {
+        let mut m = model(
+            3.0,
+            1.0,
+            Method::Euler,
+            vec![
+                Variable::stock("s", "0", &[], &[]),
+                Variable::aux(
+                    "a",
+                    &format!("IF TIME > 0.5 AND TIME < 1.5 THEN {gap} ELSE TIME"),
+                ),
+            ],
+        );
+        m.specs.stop_when = Some(StopWhen {
+            variable: "a".to_owned(),
+            above: true,
+            value: 1.5,
+        });
+        let s = once(&m).stopped.unwrap();
+        assert_eq!(s.reason, StopReason::Condition, "{gap}");
+        assert_eq!((s.time, s.crossing), (2.0, None), "{gap}");
+    }
+}
+
+#[test]
+fn a_halved_step_run_that_cannot_start_leaves_the_run_and_an_inconclusive_check() {
+    // The flow is not a number only at half the step, so the run at the step is whole and only
+    // the check cannot say.
+    let m = model(
+        2.0,
+        1.0,
+        Method::Euler,
+        vec![
+            Variable::stock("s", "0", &["f"], &[]),
+            Variable::flow("f", "IF DT < 1 THEN SQRT(-1) ELSE 0"),
+        ],
+    );
+    let opts = RunOptions {
+        dt_check: true,
+        ..RunOptions::default()
+    };
+    let r = go(&m, &opts);
+    assert_eq!(r.times, vec![0.0, 1.0, 2.0]);
+    let check = r.dt_check.unwrap();
+    assert!(check.inconclusive && !check.within_threshold);
+    assert!(
+        check
+            .notes
+            .iter()
+            .any(|n| n.contains("half the step could not be made")),
+        "{:?}",
+        check.notes
+    );
+    // The job's progress ends where the check stopped.
+    let p = compile(&m).unwrap();
+    let mut job = SdJob::new(&p, &opts).unwrap();
+    job.step(usize::MAX).unwrap();
+    assert!(job.is_done());
+    assert_eq!(job.progress(), (1, 1));
+}
+
+#[test]
 fn a_stop_condition_follows_a_rename_and_holds_back_a_removal() {
     let w = StopWhen {
         variable: "growth".to_owned(),
