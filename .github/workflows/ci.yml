@@ -200,11 +200,9 @@ jobs:
           C:\msys64\usr\bin\pacman.exe -Sy --noconfirm --needed mingw-w64-x86_64-libxml2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "C:\msys64\mingw64\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-      # Git for Windows' usr/bin has the unzip that fetch-bpsim needs; it goes last on PATH.
+      # fetch-bpsim unpacks with Windows' own tar, which reads zip files.
       - name: cargo xtask fetch-bpsim
-        run: |
-          $env:PATH = "$env:PATH;C:\Program Files\Git\usr\bin"
-          cargo xtask fetch-bpsim
+        run: cargo xtask fetch-bpsim
       - name: cargo test (reference models and schema)
         env:
           STOCHCRAFT_REQUIRE_BPSIM: "1"
