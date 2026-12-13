@@ -54,7 +54,8 @@ teaches, and, where its answer has been checked, a tag: **Checked against queuei
 the bottleneck?**, **How many people or machines?**, …) and the **Industry** list narrow the
 cards; **See all examples** shows every example, the reference models too, under a heading per
 field (Services, Manufacturing, Logistics and warehousing, Healthcare, … and Reference last).
-**Search examples** above the cards looks through every example, featured or not: type words from
+Choosing a field shows all of its examples, featured or not. **Search examples** above the cards
+looks through every example too: type words from
 a title, a question or what an example teaches, such as *parcel*, *beds* or *breakdown*, in
 English or in the window's language; every word must match. Esc in the box, or the **×** beside
 it, clears the search. Every example with a tag has a test that
@@ -104,6 +105,7 @@ The examples are also under **File ▸ Open Example**:
 | **Every distribution** | One task per BPSim distribution, to compare their spread (a reference model). |
 | **Parcel sorter** | How many parcels go round the loop because their lane is full? Postal parcel sorting, under Logistics and warehousing: a loop feeds four lanes by product, and diverts send a parcel round again when its lane is full. |
 | **Product adoption** | How fast does a new product spread? A system dynamics model (stocks and flows, from an XMILE file): 10,000 potential customers, some buying on their own and the rest after meeting a customer. Checked against the exact solution of its equations (9,087 customers after 12 years). |
+| **Locating a sensor** | How precisely can a sensor be located from three noisy distance readings? A Monte Carlo model after Simeonov and Marinov (Environment. Technology. Resources., 2024): three anchors of a wireless sensor network measure their distance to a node, each off by a normal error of 5 m (1 m and 10 m are scenarios). Each trial solves for the position in closed form and refines it with one step of least squares, at five levels, where a level's anchors were themselves located at the level before. Checked against the geometry: least squares locates the node to 1.2335 times the distance error (the GDOP; 6.2 m), the closed form alone to 2.14 times (10.7 m), and the error grows to 10.9 m at the fifth level. Under Science and engineering. The answers are the squared errors, reported by their root mean square in metres; the 47 steps that work them out are folded away under **Working steps**. 47 of the 50 values in the paper's table agree with these within the paper's own sampling error. |
 | **Heat in a rod** | When does a rod heated from within run away? A system dynamics model under Science and engineering: the heat equation u_t = u_xx + u² on a rod of length 1, held at 0 at both ends and starting at 20 sin(πx), turned into 19 stocks u1…u19 (one every 0.05 along the rod, x = 0.05 to 0.95) by the method of lines: each flow is (u_{i−1} − 2u_i + u_{i+1}) / h² plus `source` × u_i², run by RK4 at a step of 0.000025. Its diagram is the rod: the 19 stocks in a row from left to right, each fed from a cloud above it, with links from its neighbours and from `h` and `source`, which sit side by side above the middle of the rod and link straight down to every flow. The heat the rod makes grows faster than its ends can draw it away, so the temperature blows up in finite time; the run stops when the midpoint u10 passes 10,000 (the model's stop condition) at t = 0.08212. Near blow-up the midpoint follows u′ ≈ u², which reaches infinity 1/U after it passes U, so the crossing plus 1/10,000 estimates the blow-up time: 0.08222, 0.26% under the 0.08243786 that Soheili and Stockie, *Applied Numerical Mathematics* 58(3), 2008, p. 12, give for the equation itself. The difference is the 19-point grid's error, which shrinks with the square of the spacing (about 0.25% here, a quarter of that with 39 points). Set `source` to 0 on the Diagram tab and the rod only conducts: it cools, and each stock is exactly 20 sin(πx_i) e^(−λ₁t) with λ₁ = (4/h²) sin²(πh/2) = 9.849, which the run matches to 1e-14; the equation itself decays at π² = 9.870, so the 19 points run 0.2% warm at t = 0.1. |
 
 To try the whole cycle, open **M/M/1 queue** and press **Run**. The results show a mean wait close
@@ -1132,6 +1134,16 @@ On the **Model** tab:
   `$name`: `$duration * $day_rate + $materials`. An expression that cannot be read stays in its
   field with the reason under it. Give an output a **Target**, **At most** or **At least** a
   value, to see the chance of missing it.
+- **In the results:** tick **Working step** for an output that is only a step towards an answer
+  (a distance, an intermediate estimate). The results list the other outputs, the answers,
+  first, and fold the working steps away under **Working steps (n)** and, for their charts,
+  **Working steps in detail (n)**. Tick **Root mean square** for an output that is a squared
+  quantity, such as a squared error: the results then lead with the square root of its mean,
+  in the quantity's own unit (m for an output in m²), with its 95% interval from the mean's by
+  the delta method (the half-width over twice the root mean square), and give the mean of the
+  squares beneath it. The table (CSV) has both, in its `role`, `summary`, `summary_value`,
+  `summary_half_width` and `summary_unit` columns. In a file they are the output's
+  `role="working"` and `summary="rms"`.
 - **Controls:** a way to get a narrower interval from the same trials. A control is an input whose
   mean is known (every input says its own, so a labour time with a triangular distribution
   qualifies), or an earlier output whose mean you know and give. Pick one in an output's

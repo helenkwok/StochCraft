@@ -219,11 +219,12 @@ fn matches(item: &Item, terms: &[String]) -> bool {
     terms.iter().all(|w| text.contains(w.as_str()))
 }
 
-/// Whether `item` passes the filters of `start`, `terms` being its search's words. A search looks
-/// through every example, not only the featured ones.
+/// Whether `item` passes the filters of `start`, `terms` being its search's words. A search, and
+/// a field chosen, look through every example, not only the featured ones, so a field whose
+/// examples are not featured still shows them.
 fn shown(item: &Item, start: &Start, terms: &[String]) -> bool {
     let c = item.card;
-    (start.all || !terms.is_empty() || c.featured)
+    (start.all || !terms.is_empty() || start.industry.is_some() || c.featured)
         && start.topic.is_none_or(|q| c.topics.contains(&q))
         && start.industry.is_none_or(|i| c.industry == i)
         && matches(item, terms)
@@ -387,9 +388,9 @@ fn examples(
     } else {
         grid(ui, p, &list, action);
     }
-    // A search already looks through every example.
+    // A search, or a field chosen, already shows every example it finds, featured or not.
     let hidden = cards.iter().filter(|c| !c.card.featured).count();
-    if hidden > 0 && terms.is_empty() {
+    if hidden > 0 && terms.is_empty() && start.industry.is_none() {
         let label = if start.all {
             t("Show the featured examples only").to_owned()
         } else {
@@ -721,6 +722,9 @@ mod tests {
         start.topic = None;
         start.industry = Some(Industry::Services);
         assert!(shown(&a, &start, none) && !shown(&b, &start, none));
+        // A field chosen shows its examples, featured or not.
+        start.industry = Some(Industry::Reference);
+        assert!(shown(&c, &start, none) && !shown(&a, &start, none));
         start.industry = None;
         start.all = true;
         assert!(shown(&c, &start, none));
