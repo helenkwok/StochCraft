@@ -7,7 +7,8 @@
 //! The example models and the XML Schema carry no licence of their own, so they are never
 //! committed: they are downloaded, checked against pinned SHA-256 checksums (a changed file is
 //! refused, so tests never silently run on different data) and unpacked. Downloads use `curl`
-//! and unpacking uses `unzip`, both present on CI runners, Linux and macOS.
+//! and unpacking uses `unzip` on Linux and macOS and Windows' own `tar`, all present on CI
+//! runners.
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -93,13 +94,23 @@ pub fn fetch() -> Result<(), String> {
     // files, so the files themselves are checked, not the folder.
     if !unpacked_whole() {
         let _ = std::fs::remove_dir_all(&unpacked);
-        let mut unzip = Command::new("unzip");
-        unzip
-            .args(["-q", "-o"])
-            .arg(dir.join(FILES[0].1))
-            .arg("-d")
-            .arg(&unpacked);
-        run(unzip, "unzip")?;
+        let zip = dir.join(FILES[0].1);
+        if cfg!(windows) {
+            // Windows' own tar (bsdtar, in System32 since Windows 10) reads zip files; the
+            // runner's Git for Windows no longer brings an unzip.
+            std::fs::create_dir_all(&unpacked)
+                .map_err(|e| format!("create {}: {e}", unpacked.display()))?;
+            // By its path: a GNU tar earlier on PATH (Git's, MSYS2's) cannot read zip files.
+            let system = std::env::var_os("SystemRoot")
+                .map_or_else(|| PathBuf::from(r"C:\Windows"), PathBuf::from);
+            let mut tar = Command::new(system.join("System32").join("tar.exe"));
+            tar.arg("-xf").arg(&zip).arg("-C").arg(&unpacked);
+            run(tar, "tar")?;
+        } else {
+            let mut unzip = Command::new("unzip");
+            unzip.args(["-q", "-o"]).arg(&zip).arg("-d").arg(&unpacked);
+            run(unzip, "unzip")?;
+        }
     }
     match examples() {
         Some(e) if unpacked_whole() => {
