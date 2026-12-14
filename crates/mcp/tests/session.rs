@@ -102,6 +102,7 @@ fn an_agent_opens_builds_checks_runs_and_saves() {
         "inspect_model",
         "check_model",
         "open",
+        "scenarios",
         "save",
         "run",
         "undo",
@@ -184,6 +185,17 @@ fn an_agent_opens_builds_checks_runs_and_saves() {
     let wait = &compared["comparisons"][0];
     assert!(wait["difference"].as_f64().unwrap() < 0.0, "{wait}");
     assert_eq!(wait["significant"], true, "{wait}");
+    // Results made by another tool, analysed without a model: declared pairs by replication.
+    let csv = "scenario,replication,wait\na,1,4\na,2,6\na,3,5\nb,1,3\nb,2,4\nb,3,4\n";
+    let analysed = s.ok(
+        "execute",
+        json!({"command": "data.analyse", "params": {"csv": csv, "paired": true}}),
+    );
+    assert_eq!(
+        analysed["comparisons"][0]["interval"], "paired_t",
+        "{analysed}"
+    );
+    assert_eq!(analysed["comparisons"][0]["pairs"], 3, "{analysed}");
     s.ok("undo", json!({}));
     s.ok("undo", json!({}));
     assert_eq!(
@@ -326,6 +338,25 @@ fn the_agent_is_kept_to_its_folders() {
     s.ok(
         "open",
         json!({"path": read.join("mm1.bpmn").to_string_lossy()}),
+    );
+    // A run's file of random bytes is read only from the read root.
+    let outside = dir.0.join("bytes.bin");
+    std::fs::write(&outside, vec![7u8; 1 << 16]).unwrap();
+    std::fs::copy(&outside, read.join("bytes.bin")).unwrap();
+    let run_on = |file: &std::path::Path| {
+        json!({"command": "run", "params": {"replications": 2, "random": {
+            "mode": "byte_file", "file": file.to_string_lossy(), "segment_bytes": 16384
+        }}})
+    };
+    let (e, error) = s.call("execute", run_on(&outside));
+    assert!(
+        error && e.as_str().unwrap().contains("outside the read root"),
+        "{e}"
+    );
+    let (e, error) = s.call("execute", run_on(&read.join("bytes.bin")));
+    assert!(
+        !error || e["code"] == "random_data_exhausted",
+        "a file inside the read root is read: {e}"
     );
     // Saving into the file it came from writes outside the write root.
     let (e, error) = s.call("save", json!({}));

@@ -723,14 +723,18 @@ unit	yr	წელი
 	Could be chance	შესაძლოა შემთხვევითობაა
 	No change	ცვლილება არ არის
 	Too few runs to tell	ძალიან ცოტა გაშვებაა დასკვნისთვის
+	Not judged	არ შეფასებულა
 	{value} points	{value} პროცენტული პუნქტი
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	საბაზისო ვარიანტმა გამოიყენა საწყისი მნიშვნელობა {seed_a} და {n_a} გაშვება, ამ გაშვებამ კი — საწყისი მნიშვნელობა {seed_b} და {n_b} გაშვება, ამიტომ ისინი დამოუკიდებელ გაშვებებად შედარდება და ინტერვალები უფრო ფართოა. ერთი და იგივე საწყისი მნიშვნელობა და გაშვებების რაოდენობა წყვილურ შედარებას იძლევა.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	საბაზისო ვარიანტმა გამოიყენა საწყისი მნიშვნელობა {seed_a}, ამ გაშვებამ კი — {seed_b}, ამიტომ ისინი დამოუკიდებელ გაშვებებად შედარდება და ინტერვალები უფრო ფართოა. ერთი და იგივე საწყისი მნიშვნელობა წყვილურ შედარებას იძლევა.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	საბაზისო ვარიანტმა დრო გაზომა {a}-ში, ამ გაშვებამ კი — {b}-ში, ამიტომ დროები არ შედარდება.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) შემცირდა {before}-დან {after}-მდე, {change}-ით: იმაზე მეტად, ვიდრე შემთხვევითობა ახსნიდა.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) გაიზარდა {before}-დან {after}-მდე, {change}-ით: იმაზე მეტად, ვიდრე შემთხვევითობა ახსნიდა.
 	None of the key measures moved by more than chance: the change may do little, or more runs may show it.	არცერთი ძირითადი მაჩვენებელი არ შეცვლილა იმაზე მეტად, ვიდრე შემთხვევითობა ახსნიდა: ცვლილებამ შეიძლება ცოტა რამ მოახდინოს, ან მეტმა გაშვებამ აჩვენოს ეს.
 	What the change did	რა მოახდინა ცვლილებამ
 	Baseline and now, key measures	საბაზისო ვარიანტი და ახლა, ძირითადი მაჩვენებლები
+	Difference (paired, 95%)	სხვაობა (წყვილური, 95%)
+	Difference (95%)	სხვაობა (95%)
+	Difference of means	საშუალოთა სხვაობა
 	Difference (paired, {level}%)	სხვაობა (წყვილური, {level}%)
 	Difference ({level}%)	სხვაობა ({level}%)
 	Measure	მაჩვენებელი
@@ -962,7 +966,7 @@ unit	yr	წელი
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} პრობლემა: {blocks}|{n} პრობლემა: {blocks}
 @plural	Use {n} run|Use {n} runs	{n} გაშვების გამოყენება|{n} გაშვების გამოყენება
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	{n} გაშვების გამოყენება (დაახლ. ± 5%)|{n} გაშვების გამოყენება (დაახლ. ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	ორივემ გამოიყენა საწყისი მნიშვნელობა {seed} და იგივე {n} გაშვება, ამიტომ ყოველი გაშვება იღებს იმავე შემთხვევით რიცხვებს, რასაც მისი წყვილი: განსხვავებები ცვლილებიდან მოდის და არა შემთხვევითი ამორჩევიდან.|ორივემ გამოიყენა საწყისი მნიშვნელობა {seed} და იგივე {n} გაშვება, ამიტომ ყოველი გაშვება იღებს იმავე შემთხვევით რიცხვებს, რასაც მისი წყვილი: განსხვავებები ცვლილებიდან მოდის და არა შემთხვევითი ამორჩევიდან.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	ორივემ გამოიყენა საწყისი მნიშვნელობა {seed}, ამიტომ ყოველი გაშვება იღებს იმავე შემთხვევით რიცხვებს, რასაც მისი წყვილი, და გაშვებები წყვილურად შედარდება: მათ შორის შემთხვევითი სხვაობის დიდი ნაწილი ბათილდება, ხოლო ინტერვალი დარჩენილს ითვალისწინებს.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	კიდევ {n} ძირითადი მაჩვენებელი არ შეცვლილა იმაზე მეტად, ვიდრე შემთხვევითობას შეეძლო.|კიდევ {n} ძირითადი მაჩვენებელი არ შეცვლილა იმაზე მეტად, ვიდრე შემთხვევითობას შეეძლო.
 @plural	and {n} more change|and {n} more changes	და კიდევ {n} ცვლილება|და კიდევ {n} ცვლილება
 	Conveyor	კონვეიერი
@@ -1049,6 +1053,7 @@ unit	yr	წელი
 	In “{field}” of {block}, set “{param}” to 1 or more.	{block}-ის ველში „{field}“ დააყენეთ „{param}“ 1-ზე ან მეტზე.
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	{block}-ის ველში „{field}“ დააყენეთ „{param}“ 0-დან 1-მდე რიცხვზე.
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	{block}-ის ველში „{field}“ დააყენეთ „მინიმუმი“ „მაქსიმუმზე“ ნაკლებად, ხოლო „ყველაზე სავარაუდო“ მნიშვნელობა (თუ არის) მათ შორის.
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	{block}-ის ველში „{field}“ დააყენეთ „მინიმუმი“ „მაქსიმუმზე“ ნაკლებად.
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	{block}-ის ველში „{field}“ დაამატეთ მონაცემთა წერტილები, რომელთა ალბათობების ჯამი 0-ზე მეტია.
 	{block} would never have a unit to work with. Give it at least 1 unit.	{block}-ს არასოდეს ექნება მუშა ერთეული. მიეცით სულ მცირე 1 ერთეული.
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	{block} ერთეულებს დაუსრულებლად შექმნიდა, რადგან მისი „შემოსვლებს შორის დრო“ ყოველთვის 0-ია. მიუთითეთ 0-ზე მეტი დრო ან დააყენეთ „შემოსვლის ლიმიტი“.
@@ -1417,6 +1422,9 @@ unit	yr	წელი
 	Can't tell yet: more runs would decide	ჯერ ვერ ვიტყვით: მეტი გაშვება გადაწყვეტდა
 	No result	შედეგი არ არის
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	დაკვირვებული მონაცემები მითითებულია ბლოკისთვის, რომელიც არ არსებობს, ამიტომ არ არის შედეგი, რომელთანაც მათ შეამოწმებდით. წაშალეთ ისინი ან აირჩიეთ არსებული ბლოკი.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	მთავარი შედეგი აჯამებს {block}-ის {result}-ს, ბლოკისა, რომელიც არ არსებობს. წაშალეთ ის მთავარი შედეგიდან ან აირჩიეთ არსებული ბლოკი.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	მთავარი შედეგი აჯამებს {block}-ის {result}-ს, რაც არ არის StochCraft-ის მიერ მოცემული შედეგი. აირჩიეთ ერთ-ერთი შედეგი, რომელსაც გაშვება აჩვენებს.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	მთავარი შედეგი აჯამებს {block}-ის {result}-ს და {other}-ის {result2}-ს, რომლებიც სხვადასხვა სახის რიცხვებია, მაგალითად წილი და რაოდენობა. აჯამეთ მხოლოდ ერთი სახის შედეგები.
 	The estimated chance that {output} is more than {value} is {percent}.	{output}-ის {value}-ზე მეტი იქნება სავარაუდო ალბათობა არის {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	{output}-ის {value}-ზე ნაკლები იქნება სავარაუდო ალბათობა არის {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	მათ ინტერვალს სიგანე არ აქვს, რაც არც ერთ შეფასებას არ აქვს, ამიტომ ჩვეულებრივი შედეგი რჩება.
@@ -1530,11 +1538,135 @@ connection	Flow	ნაკადი
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	ათი მანქანა უნდა მუშაობდეს, ოთხი სათადარიგო მზადყოფნაში ელოდება, ხოლო სამი ზეინკალი აკეთებს გაფუჭებულებს (Crane და Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	რამდენი სათადარიგო მანქანა და ზეინკალი ინარჩუნებს ათ მანქანას მუშა მდგომარეობაში?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	მზადყოფნაში მყოფი სათადარიგო მანქანები ვერ გაფუჭდება: საშუალოდ 3.47 მანქანაა გაფუჭებული და 9.29 მუშაობს. მეოთხე ზეინკალი დაახლოებით იმდენს აკეთებს, რამდენსაც კიდევ ოთხი სათადარიგო მანქანა.
+	Locating a sensor	სენსორის მდებარეობის განსაზღვრა
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	ცნობილ ადგილებში მდგარი სამი საყრდენი წერტილი ზომავს მანძილს სენსორამდე, თითოეული შემთხვევითი ცდომილებით, ხოლო უკვე განსაზღვრული სენსორები თავის მხრივ საყრდენ წერტილებად გამოიყენება (Simeonov და Marinov, Environment. Technology. Resources., 2024).
+	How precisely can a sensor be located from three noisy distance readings?	რამდენად ზუსტად შეიძლება სენსორის მდებარეობის განსაზღვრა მანძილის სამი ხმაურიანი გაზომვით?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	ცდომილებები გეომეტრიის გავლით გადადის: 5 m ცდომილების მქონე მანძილები უმცირეს კვადრატთა მეთოდით სენსორს 6.2 m სიზუსტით განსაზღვრავს (მოკლე ფორმულით 10.7 m), ხოლო მეხუთე დონეზე, სადაც საყრდენი წერტილებიც განსაზღვრული იყო, 10.9 m სიზუსტით.
+	Science and engineering	მეცნიერება და ინჟინერია
+	Working steps ({n})	სამუშაო ნაბიჯები ({n})
+	Working steps in detail ({n})	სამუშაო ნაბიჯები დეტალურად ({n})
+	The root mean square of {output} is {value} ± {half_width}.	{output}-ის საშუალო კვადრატული არის {value} ± {half_width}.
+	The root mean square of {output} is {value}.	{output}-ის საშუალო კვადრატული არის {value}.
+	In the results	შედეგებში
+	Working step	სამუშაო ნაბიჯი
+	Root mean square	საშუალო კვადრატული
+	A step towards an answer: the results list it folded away under the answers.	ნაბიჯი პასუხისკენ: შედეგები მას პასუხების ქვეშ ჩაკეცილს აჩვენებს.
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	კვადრატში აყვანილი სიდიდისთვის, მაგალითად ცდომილების კვადრატისთვის: შედეგები იძლევა მისი საშუალოს კვადრატულ ფესვს თავად სიდიდის ერთეულში.
+	Stop when	შეჩერება, როცა
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	გაშვება მთავრდება პირველ ბიჯზე, სადაც პირობა სრულდება, მაგალითად u10 > 1000 (ცვლადი, > ან < და რიცხვი), და შედეგები ამბობს, როდის გადაიკვეთა ზღვარი. დატოვეთ ცარიელი, რომ გაშვება დასრულების დრომდე გაგრძელდეს.
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	დაწერეთ პირობა როგორც ცვლადი, > ან < და რიცხვი, მაგალითად u10 > 1000.
+	Changed the stop condition	შეჩერების პირობა შეიცვალა
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	შეჩერდა t = {time}-ზე, როცა {variable}-მა გადაკვეთა {value} (გადაკვეთა t = {crossing}-ზე, ბოლო ორ ბიჯს შორის).
+	Stopped at t = {time}, when the stop condition held.	შეჩერდა t = {time}-ზე, როცა შეჩერების პირობა შესრულდა.
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	შეჩერდა t = {time}-ზე, ბოლო ბიჯზე, სადაც ყველა მარაგი და ყველა ნაკადი სასრული რიცხვი იყო: {variables} გახდა უსასრულო ან არარიცხვი t = {at}-ზე.
+	Runs that ended early: {n} of {total}. This is the first of them.	ადრე დასრულებული გაშვებები: {n} {total}-დან. ეს მათგან პირველია.
+	Heat in a rod	სითბო ღეროში
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	ორივე ბოლოში 0-ზე შენარჩუნებული ღერო გამოყოფს სითბოს თავისი ტემპერატურის კვადრატის პროპორციულად: 19 მარაგი ღეროს გასწვრივ, ხაზების მეთოდით (Soheili და Stockie, Applied Numerical Mathematics, 2008).
+	When does a rod heated from within run away?	როდის გამოდის კონტროლიდან შიგნიდან გაცხელებული ღერო?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	ხაზების მეთოდი სითბოს განტოლებას მარაგებად და ნაკადებად აქცევს, და მოდელი შეიძლება სასრულ დროში აფეთქდეს: შუა წერტილი t = 0.0821-ზე გადაკვეთს 10 000-ს, ამიტომ ღერო კონტროლიდან გამოდის დაახლოებით 0.0822-ზე, გამოქვეყნებული 0.0824-ის 0.3%-ის ფარგლებში.
+	A job shop short of workers	სახელოსნო, სადაც მუშები აკლია
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	ორი დანადგარი და ერთი მუშა: ყოველ სამუშაოს ერთდროულად სჭირდება თავისი დანადგარი და მუშა (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	შემზღუდველი მუშაა თუ დანადგარები?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	სამუშაო ერთად იკავებს თავის დანადგარს და მუშას, ამიტომ ერთადერთი მუშაა შემზღუდველი: სამუშაოები ელოდება, როგორც ერთმომსახურიან რიგში, 3 მომსახურების დრო 75%-იანი დატვირთვისას და 9 — 90%-იანისას.
+	Delayed discharge	დაგვიანებული გაწერა
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	გასაწერად მზად მყოფ პაციენტებს სჭირდებათ მოვლის სახლი ან შინ მოვლა; ვინც შეფასებით გაწერის ადგილს ვერ პოულობს, საავადმყოფოში ელოდება (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	გასაწერად მზად მყოფი რამდენი პაციენტია ჯერ კიდევ საავადმყოფოში, მოვლის მოლოდინში?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	შეფასებით გაწერის ადგილები პაციენტებს რიგში კი არ აყენებენ, არამედ უარს ეუბნებიან: დაახლოებით 202 საავადმყოფოში ელოდება, და მნიშვნელობა მხოლოდ საშუალო დაყოვნებას აქვს. ათი დამატებითი საწოლი ამას დაახლოებით 10-ით ამცირებს.
+	Share turned away	უარყოფილთა წილი
+	Share of arrivals lost or turned away	დაკარგული ან უარყოფილი შემოსვლების წილი
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: ვერ გამოითვლება, რადგან ერთ-ერთი შედეგი, რომელსაც ის აჯამებს, ამ გაშვებაში არ არის
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: ვერ გამოითვლება, რადგან არცერთ გაშვებას არ აქვს მნიშვნელობა ყველა შედეგისთვის, რომელსაც ის აჯამებს
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	ორივემ წაიკითხა თავისი შემთხვევითი რიცხვები ერთი და იმავე ფაილიდან, ერთსა და იმავე ადგილას, ამიტომ ყოველი გაშვება იწყება იმავე რიცხვებით, რაც მისი წყვილი, და გაშვებები წყვილურად შედარდება. ყოველი ამოღება ფაილის შემდეგ რიცხვებს იღებს, ამიტომ ცვლილებამ შეიძლება გადაწიოს, რომელი მოვლენა რომელ რიცხვს კითხულობს, და შემთხვევითი სხვაობის ნაკლები ნაწილი ბათილდებოდეს; ინტერვალი ამასაც ითვალისწინებს.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	საბაზისო ვარიანტმა და ამ გაშვებამ თავიანთი შემთხვევითი რიცხვები სხვადასხვა ადგილიდან აიღო (საწყისი მნიშვნელობიდან, სხვა ფაილიდან ან ერთი ფაილის ისეთი ნაწილებიდან, რომლებიც არ გადაფარავს ერთმანეთს), ამიტომ ისინი დამოუკიდებელ გაშვებებად განიხილება და ინტერვალები უფრო ფართოა.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	საბაზისო ვარიანტმა და ამ გაშვებამ წაიკითხა შემთხვევითი რიცხვების ერთი და იმავე ფაილის ერთმანეთს გადაფარებული ნაწილები, მაგრამ არა გაშვება-გაშვებაზე, ამიტომ ისინი არც დამოუკიდებელია და არც წყვილური და არც ერთი ინტერვალი არ მოქმედებს: შედარდება მხოლოდ საშუალოები. წაიკითხეთ ორივე ფაილის ერთი და იმავე ადგილიდან ან ისეთი ნაწილებიდან, რომლებიც არ გადაფარავს ერთმანეთს.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	საბაზისო ვარიანტს აქვს {n_a} გაშვება, ამ გაშვებას — {n_b}, ამიტომ თითოეულის პირველი {n} წყვილურად შედარდება; საბაზისო ვარიანტი და ახლა ამ გაშვებებზე მათი საშუალოებია.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	შემთხვევითი რიცხვები ფაილიდან {file} (SHA-256 {sha}…), {bytes} ბაიტი თითოეული გაშვებისთვის {offset}-ე ბაიტიდან
+	Seed {seed} taken from {source}	საწყისი მნიშვნელობა {seed}, აღებული {source}-დან
+	quantum	კვანტური
+	public beacon, for seeds only	საჯარო ბიკონი, მხოლოდ საწყისი მნიშვნელობებისთვის
+	not quantum (atmospheric noise)	არაკვანტური (ატმოსფერული ხმაური)
+	added by you	თქვენ მიერ დამატებული
+	Draw a seed first.	ჯერ აიღეთ საწყისი მნიშვნელობა.
+	Give the file of random bytes.	მიუთითეთ შემთხვევითი ბაიტების ფაილი.
+	Random numbers	შემთხვევითი რიცხვები
+	Generator	გენერატორი
+	Seed from a source	საწყისი მნიშვნელობა წყაროდან
+	File of random bytes	შემთხვევითი ბაიტების ფაილი
+	Live from a source	პირდაპირ წყაროდან
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, ექსპერიმენტის საწყისი მნიშვნელობიდან გაშვებული: განმეორებადი და ის, რასაც სიმულაცია ჩვეულებრივ იყენებს.
+	Draw a seed	საწყისი მნიშვნელობის აღება
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	ANU-ს უფასო დონე (თვეში 100 მოთხოვნა) მოიცავს საწყის მნიშვნელობებს, არა პირდაპირ გაშვებებს: პირდაპირ გაშვებას ფასიანი დონე სჭირდება. თითოეული გაშვება თავის ბაიტებს ელოდება და ყოველი ბაიტი ფაილში იწერება, ასე რომ გაშვება მისგან განმეორდება.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	ფიზიკური წყაროდან მიღებული რიცხვები არაპროგნოზირებადია და გვეუბნება, საიდან მოვიდა. კარგ გენერატორთან შედარებით, აქამდე ჩატარებული კვლევები სიზუსტეში განსხვავებას ვერ პოულობს; სახელმძღვანელო მტკიცებულებებს აჯამებს.
+	Hide the sources	წყაროების დამალვა
+	Sources and keys…	წყაროები და გასაღებები…
+	No key	გასაღები არ არის
+	From byte	ბაიტიდან
+	Bytes per run	ბაიტები თითო გაშვებაზე
+	from a pilot	საპილოტე გაშვებიდან
+	Estimate	შეფასება
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} ბაიტი {runs} გაშვებისთვის: {requests} მოთხოვნა, მინიმუმ {time}
+	More than a month of the free tier allows.	უფრო მეტი, ვიდრე უფასო დონე თვეში იძლევა.
+	Key kept	გასაღები შენახულია
+	Forget key	გასაღების დავიწყება
+	Key	გასაღები
+	Save key	გასაღების შენახვა
+	Add a source	წყაროს დამატება
+	Address, with {n} for the count	მისამართი, სადაც {n} რაოდენობაა
+	Key header	გასაღების სათაური
+	JSON path	JSON-ის გზა
+	Encoding	კოდირება
+	Add	დამატება
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	ბრაუზერში გასაღებები ამ საიტის ლოკალურ საცავში დაუშიფრავად ინახება: მათ წაკითხვა შეუძლია ყველაფერს, რაც ამ გვერდზე მუშაობს, და ყველას, ვინც ამ ბრაუზერის პროფილს იყენებს. გამოიყენეთ გასაღები, რომლის გაუქმებაც შეგიძლიათ, ან დესკტოპ აპი, რომელიც გასაღებებს სისტემის გასაღებების საცავში ინახავს.
+	Scenario	სცენარი
+	Scenario: {name}	სცენარი: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	{scenario}-ის გახსნა {name}-ში შეუნახავ ცვლილებებს გააუქმებს. ჯერ შევინახო?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} სცენარი შესადარებლად|{n} სცენარი შესადარებლად
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	შენახულია ახალ ფაილად, რომელშიც მხოლოდ გახსნილი სცენარია, ამიტომ {scenario}-ზე გადასვლა არ მოხდა.
+	Median time in system	სისტემაში გატარებული დროის მედიანა
+	Time in system, 90th percentile	სისტემაში გატარებული დრო, 90-ე პროცენტილი
+	Time in system, 95th percentile	სისტემაში გატარებული დრო, 95-ე პროცენტილი
+	Share done within the target time	სამიზნე დროში დასრულებულთა წილი
+	Percentiles of time in system	სისტემაში გატარებული დროის პროცენტილები
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	აჩვენებს იმ დროის მედიანას, 90-ე და 95-ე პროცენტილებს, რაც თითოეულ ობიექტს დასჭირდა შექმნიდან ამ გასვლებამდე, ხოლო სამიზნე დროით — მასში დასრულებულთა წილს.
+	Target time ({unit})	სამიზნე დრო ({unit})
+	The target time is a time above 0	სამიზნე დრო უნდა იყოს 0-ზე მეტი
+	Count only working time on	დაითვალე მხოლოდ სამუშაო დრო კალენდრით
+	Entities still inside when the run ends are left out, so stop the run once all are done.	ობიექტები, რომლებიც გაშვების დასრულებისას ჯერ კიდევ შიგნით არიან, არ ითვლება, ამიტომ გააჩერეთ გაშვება, როცა ყველა დასრულდება.
+	Set the target time in system of {block} to a time above 0.	დააყენეთ {block}-ის სისტემაში სამიზნე დრო 0-ზე მეტ დროზე.
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	{block}-ის სისტემაში გატარებული დრო სამუშაო დროს ითვლის კალენდრით, რომელიც არ არსებობს. აირჩიეთ არსებული კალენდარი.
 	One machine's availability	ერთი მანქანის ხელმისაწვდომობა
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	მანქანა, რომელიც საშუალოდ ყოველ 90 საათში გაუმართავდება და შესაკეთებლად 4.5 საათი სჭირდება (Hristova, Denev და Tsankov, Environment. Technology. Resources, 2024).
 	How often is one machine down, and how much work does that cost?	რა ხშირად ჩერდება ერთი მანქანა და რამდენი სამუშაო ღირს ეს?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	მუშაობს 90 საათი, დგას 4.5: მანქანა დროის 95.2%-ში მუშაობს და გაუმართაობა ყოველ 94.5 საათში ერთხელ ხდება. შეკეთების დროის განახევრება მას 97.6%-მდე ზრდის.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} დროის {down}-ში დგას (ხელმისაწვდომობა {up}); მას არაფერი ელოდება.
+	Study room seats	სამკითხველო დარბაზის ადგილები
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	სტუდენტები, რომლებიც ყველა ადგილს დაკავებულს ხვდებიან, მიდიან; მოსვლები და დარჩენის ხანგრძლივობა აღებულია უნივერსიტეტის სამკითხველო დარბაზში 44 სამუშაო დღის რეალური დათვლებიდან (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	რამდენი ადგილი სჭირდება სამკითხველო დარბაზს?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	ადგილები სტუდენტებს რიგში კი არ აყენებენ, არამედ უარს ეუბნებიან, და მნიშვნელობა მხოლოდ საშუალო დარჩენის ხანგრძლივობას აქვს. საშუალო დღის მიხედვით 20 ადგილი უარს 3%-ზე ნაკლებს ეუბნება; რეალური მშვიდი და დატვირთული დღეები ამას დაახლოებით 10-დან 1-მდე ზრდის, 28 ადგილი კი 1%-ზე ქვემოთ ჩამოიყვანს.
+	Choose a warm-up	აირჩიეთ გახურების პერიოდი
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	უელჩის გრაფიკი: გაშვებების საშუალო თითოეულ ჩაწერილ მომენტში, მოცურავე საშუალოთი გასწორებული. გახურების პერიოდი დააყენეთ იქ, სადაც მრუდი სწორდება; MSER-5-ის ჭრილი მხოლოდ საწყისი წერტილია.
+	Number inside	რაოდენობა შიგნით
+	Busy units	დაკავებული ერთეულები
+	Leaving per interval	გასვლები ინტერვალში
+	Entering per interval	შესვლები ინტერვალში
+	The run recorded too few times to plot.	გაშვებამ გრაფიკისთვის ძალიან ცოტა მომენტი ჩაწერა.
+	Points each side	წერტილები თითო მხარეს
+	1 to {max}	1-დან {max}-მდე
+	Welch's plot of {measure} at {block}	უელჩის გრაფიკი: {measure}, {block}
+	MSER-5 suggests {value}.	MSER-5 გვთავაზობს {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 აქ არაფერს გვთავაზობს: მწკრივი გაშვების შუაშიც შეიძლება ჯერ კიდევ სტაბილიზდებოდეს.
+	The warm-up now is {value}.	გახურების პერიოდი ახლა არის {value}.
+	Later times, which fewer runs reached, are left out.	გვიანდელი მომენტები, რომლებსაც ნაკლები გაშვება მიაღწია, გამოტოვებულია.
+	New warm-up	ახალი გახურების პერიოდი
+	By inversion	ინვერსიით
+	Fast	სწრაფი
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	ინვერსია თითოეული ელემენტის შემთხვევით რიცხვებს სცენარებს შორის შეთანხმებულს ინახავს, ამიტომ შედარებები სამართლიანია. სწრაფი უფრო სწრაფია და იძლევა 2026 წლის 29 ნოემბრამდე ვერსიების რიცხვებს.
+	A station's lifts	სადგურის ლიფტები
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	მეტროს სადგურის ორი ლიფტი, რომლებიც ისე ფუჭდება და ისე რემონტდება, როგორც ნიუ-იორკის მეტროს ლიფტები 2015–2026 წლებში (MTA-ს მონაცემები, data.ny.gov).
+	How many hours a month is a station without a working lift?	თვეში რამდენი საათი რჩება სადგური მომუშავე ლიფტის გარეშე?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ერთი ლიფტი თვეში 26 საათი გაუმართავია. ორი ლიფტით ორივე ერთად გაუმართავია თვეში 1 საათზე ნაკლები. ხანგრძლივი თუ მოკლე რემონტი ერთსა და იმავე პასუხს იძლევა: მნიშვნელობა მხოლოდ რემონტის საშუალო დროს აქვს.
 	Confidence level	სანდოობის დონე
 	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	შედეგებში ყოველი ± ამ დონის ინტერვალია. უფრო მაღალი დონე უფრო ფართო ინტერვალებს იძლევა და იმავე სიზუსტისთვის მეტ გაშვებას საჭიროებს.
 	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	ვერდიქტი რეალურია, როცა სხვაობის ინტერვალი ნულს არ მოიცავს. {k} მწკრივი ერთად ფასდება: მათი ყველა ინტერვალი ერთდროულად სრულდება არანაკლებ {level}% სანდოობით (ბონფერონი).

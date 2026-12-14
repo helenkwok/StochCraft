@@ -13,7 +13,7 @@ answer the question, has steps 1–5 done, and M5's sorter is built alongside it
 are done, and so is M2.10 (abandonment and balking) apart from the gaps listed in it. M2.11
 (changeovers and lean measures) has its changeovers, product-type times, takt and cycle times,
 state times and most of OEE done; M2.9 (output analysis) has its recorder of results over time,
-MSER-5's warm-up suggestion, its warnings, streams by element id, starting contents and
+MSER-5's warm-up suggestion and Welch's plot in the window, its warnings, streams by element id, starting contents and
 validation against observed data (values and bounds, #226) done. M4
 is being planned, and M4.1 (Monte Carlo) has its engine, files and command line (part 1), its
 window (part 2) and which inputs matter (part 3: tornado, rank correlations and Sobol shares) done.
@@ -36,7 +36,9 @@ The window's UX parity and its gaps: [docs/target-app-parity.md](docs/target-app
 
 | Crate | Layer | State |
 |---|---|---|
-| `random` | L0 | xoshiro256** streams; BPSim's distributions; `Dist`; fits to three-point estimates (`estimate`) |
+| `random` | L0 | xoshiro256** streams, or streams over a file of random bytes; BPSim's distributions; `Dist`; fits to three-point estimates (`estimate`) |
+| `qrng` | L1 | Random number sources: presets, user sources, parsers, quota estimates, the SP 800-22 health check, the recorded-file manifest; a non-blocking `Fetch` trait and a `KeyStore` (no I/O) |
+| `qrng-net` | L2 | The desktop apps' HTTPS client (ureq) and OS keychain for the sources |
 | `stats` | L0 | `Tally`, `TimeWeighted`, Student-t 95% intervals, `Summary`; percentiles, empirical distributions with DKW bands, Wilson intervals (`spread`); paired and Welch differences between two runs (`difference`) |
 | `des` | L1 | Event queue; async processes with `hold`, `spawn`, interrupts; priority and preemptive `Resource`; bounded and priority `Store`; waits with deadlines; `Signal`, `Gate`; runs that can be cancelled within a replication and stop when time stops moving (`run_watched`) |
 | `model` | L1 | The model in memory: elements, connections with probabilities, conditions and quantities, finite buffers, shared resource pools, calendars, breakdowns, batches, stop conditions, three-point estimates, layout, entity properties, conveyors, the Transport block and mobile pools, `Path` (geometry with exact lengths), `Site` (conveyor tracks, places, junctions and scenery), Monte Carlo models and agent-based models as described in their files, experiment, validation; BPSim's XPath expressions (`expr`); the capacity table (`capacity`); line balancing (`balance`: M7.1's core, the three heuristics, measures and theoretical minimum) |
@@ -46,7 +48,7 @@ The window's UX parity and its gaps: [docs/target-app-parity.md](docs/target-app
 | `agents` | L2 | State charts with SCXML 1.0's semantics; populations, messages, statistics over time and the stepped mode; networks and grids |
 | `experiment` | L3 | Parallel replications with reproducible streams, progress and cancellation; selection and feasibility (KN, Batur and Kim, comparison with a standard), racing and the clean-up, COMPASS, Nelder–Mead |
 | `io` | L3 | BPSim on BPMN and XPDL: read (gateways, routing, embedded sub-processes in line, calendars, diagram layout, `stochcraft:` vendor extensions, the physical layout), write new, save edits into opened files; SCXML state charts |
-| `engine` | L4 | Commands with JSON schemas, undo and redo, a journal with its format, version and starting state; runs on threads, on the page's workers or in slices; editing commands for blocks, flows, pools, calendars, properties, estimates and layout, and `batch` for several as one step; sweeps, sensitivity, designed experiments and sizing; `experiment.evaluate` and `experiment.optimise`; `results.distribution` and `results.compare`; `model.capacity`, `estimate.fit` and `line.balance`; Monte Carlo (`mc.*`), system dynamics (`sd.*`) and agent-based (`agents.*`) models; live runs |
+| `engine` | L4 | Commands with JSON schemas, undo and redo, a journal with its format, version and starting state; runs on threads, on the page's workers or in slices; editing commands for blocks, flows, pools, calendars, properties, estimates and layout, and `batch` for several as one step; sweeps, sensitivity, designed experiments and sizing; `experiment.evaluate` and `experiment.optimise`; `results.distribution` and `results.compare`; `data.analyse` and `data.warmup` on results made elsewhere; `model.capacity`, `estimate.fit` and `line.balance`; Monte Carlo (`mc.*`), system dynamics (`sd.*`) and agent-based (`agents.*`) models; live runs |
 | `stochcraft-cli` | app | `new`, `validate`, `explain`, `balance`, `run` with a run record, `design`, `evaluate`, `optimize`, `inputs`, `fit`, `exec` (with `--journal`, `--all`, `--force`), `schema`, `mcp` |
 | `render` | L5 | Parametric low-poly meshes (machines, straight, curved and spiral conveyors, racks, totes, operators, forklifts, AGVs, and the sorter's pieces: belts swept along a path, a scanner arch, packing stations, pallets, roll cages, a control cabinet, parcels) as plain vertex and index buffers |
 | `ui-egui` | L5 | The app's window: menus and shortcuts; the flowchart canvas and inspector; runs with results, charts and the spread across replications; the Analysis and Capacity views; the 3D view and a Layout view, both drawn from the model's layout, where a conveyor's path is drawn and dragged; the properties of the selection with bold and reset; Monte Carlo and system dynamics models; the dashboard; watching a run from the run bar; autosave; 44 languages besides English |
@@ -421,6 +423,45 @@ Done.
   `clippy.toml` forbids `f64::ln` and the like, so results do not depend on the platform's maths
   library (docs/architecture.md).
 - wasm64 joins when its toolchain is checked (README of the wasm64 plan).
+- **Random numbers from a file, part A: the engine.** **Done:** `run` and `run.start` take
+  `random`. `byte_file` reads a file of random bytes (a path, or bytes given to the engine in the
+  browser) in place of xoshiro256**: replication i reads its own segment of L bytes from an
+  offset, eight bytes per draw (little-endian, mapped to (2·(x >> 12) + 1)·2^-53, strictly inside
+  (0, 1)), through one cursor that every stream of the replication shares, so threads, slices
+  and web workers give the same results. L is given, or taken from a pilot (`random.pilot`: the
+  most bytes a pilot replication reads × 1.5, rounded up to 4 KiB). A file too short for every
+  replication (a sequential run's maximum included) is refused before the run; a segment that
+  runs out stops the run with `random_data_exhausted`, and no byte is read twice. The record
+  gives the file's SHA-256 (a replay on another file is refused), offset, L and bytes read;
+  `results.compare` says how it compared two runs (`class`): paired over their first
+  min(n_a, n_b) replications when they use the same seed or read the same file from the same
+  offset with the same L; independent (Welch) for other seeds or files, or parts of one file that
+  do not overlap; and, for overlapping parts of one file that are not replication for
+  replication, the means with no interval and the reason. A file over 1 GiB (256 MiB in the
+  browser) is refused before it is read, and a run on web workers whose replications need more
+  than 8 MiB of it, since every worker gets them all.
+  `seed_source` records where a seed came from. Pseudo-random runs are bit for bit as before
+  (the golden digests now cover breakdowns, setups, health checks, patience, balking, transfers,
+  times by property, conveyors and diverts). System dynamics, agents, Monte Carlo, sweeps,
+  sensitivity, designs, sizing, evaluation and optimisation refuse a file. User guide: "Random
+  numbers from a file".
+- **Random numbers from a source, part B: the sources.** **Done:** `stochcraft-qrng` (no I/O)
+  holds the presets (ANU Quantum Numbers with the user's own key, the NIST Randomness Beacon for
+  seeds, random.org off by default and labelled not quantum, LfD held back until its operators
+  allow bulk use), sources the user adds (address with `{n}`, method, key header, JSON path with
+  hexadecimal, Base64 or numbers, or hexadecimal, Base64, numbers or raw), their parsers (checked
+  against a recorded beacon pulse and ANU's documented answer), the quota estimate, the SP 800-22
+  frequency and runs tests with a repeated-block check (warns, never blocks) and the recorded-file
+  manifest. `stochcraft-qrng-net` fetches on the desktop (ureq, rustls and the platform verifier)
+  and keeps keys in the OS keychain; the browser fetches with `fetch` and keeps keys in local
+  storage, with a warning. Commands `random.sources`, `random.source.set`, `random.estimate`,
+  `random.seed.draw`, `random.fetch`, `random.status`; `run.start` with `random` `live` fetches
+  each replication's segment up to four ahead and records it, and its record is a run on that
+  file. Keys never pass through a command, the journal, the record or an error. Experiment
+  settings gain a Random numbers section and a source manager.
+  - Next: live runs on threads and web workers (they run in slices now: a worker would have to
+    wait for its segment); choosing a random-data file in the browser (it reads one fetched in the
+    page); part C, a guide page and examples.
 
 **M1 size:** about six PRs (M1.1 … M1.6). M1.1–M1.3 can land without the engine; M1.4–M1.5
 depend on them. **M1 is complete.**
@@ -726,6 +767,16 @@ them.
   - `block.add` with `"kind": "shared_task"`;
   - `block.set` with `needs` and `priority`;
   - model JSON has `resources` only when there are some.
+- **Several pools at once** (done later, with the job shop example): a shared task's needs are
+  requirements, each with its alternatives, all met together (`Requirement`): an entity takes
+  every unit at once, only when all can be met, and gives them back together, so tasks cannot
+  deadlock, and an entity that cannot be served does not hold back one that can. In BPMN each
+  requirement is a resource role of the task (a `performer` with an id) with its own BPSim
+  `selection`, as BPSim applies `selection` to resource roles; a task's own selection is one
+  requirement as before, and a task with several performers and no selection needs each of them
+  (only the first was read before). The pool of the first requirement sets the time by
+  resource. The capacity table shows each pool's load and no formula for such a task. Commands:
+  `also_needs` beside `needs`. Editing them in the inspector is next.
 - **Not here:** resources held across several tasks (BPMN sub-processes); calendars
   (`availability`, quantity by shift) came in M2.6. Erlang loss (M/M/c/c) needs a waiting-room
   limit on a shared task, which this design does not have; a server with `queue_capacity` 0
@@ -1140,6 +1191,16 @@ From DES practice at NASA, NNSA and the Aerospace Corporation (docs/research.md)
   delay) and keeps the triad and its source as the parameter's pedigree,
   `stochcraft:estimate` in files (declared in the vendor schema). A distribution changed
   afterwards no longer matches its estimate, which is a warning. `estimate.remove` forgets it.
+- **A beta on a range (built):** `Dist::Beta` has a `min` and a `max` besides its two shapes, 0
+  and 1 by default, so a stage time such as Beta(3, 5) on [1, 4] days is one distribution with
+  mean min + (max − min) α / (α + β). On [0, 1] it draws, and is written, exactly as BPSim's
+  beta always was. BPSim 2.0's `BetaDistribution` takes no other attributes, so a beta on
+  another range is written as `stochcraft:BetaDistribution` (`shape`, `scale`, `min`, `max`,
+  `timeUnit`), declared in the vendor schema in BPSim's `ParameterValue` substitution group: it
+  is valid wherever a BPSim value is, vendor extensions' values included, and a tool that does
+  not know it finds no value rather than a wrong one. Its range is a time and follows changes of
+  time unit; BPSim's beta on [0, 1] still refuses a `timeUnit` other than the base unit, as
+  before. The distribution editor shows the range as two more fields.
 - The CLI's results table states the stop and when it was met.
 - **Results that are easy to misread (#69):**
   - A metric only some replications have a value for shows "n = k of N" in the window (its
@@ -1178,11 +1239,19 @@ From DES practice at NASA, NNSA and the Aerospace Corporation (docs/research.md)
   value, and how much each moved across the range, with whether that is more than the noise
   (a paired-t interval on the replications' differences, issue #66).
 - **Comparing two runs:** `results.compare` gives, per element and metric, both runs' means
-  and the difference with its 95% interval: paired-t when the runs share their seed and
-  replications, Welch's two-sample t otherwise (issue #66).
+  and the difference with its 95% interval: paired-t when the runs share their seed (over the
+  first min(n_a, n_b) replications), Welch's two-sample t otherwise (issue #66).
 - **Common random numbers and the model's shape:** each element's streams are keyed by its id
   and their purpose (#152, M2.9), so a sweep's points share their streams, and so does a variant
   that adds, removes or reorders an element, for every element it leaves in place (#70).
+- **Common random numbers and a changed parameter.** **Done:** the gamma, beta, truncated
+  normal, Poisson and binomial (and an Erlang above 64 phases) are drawn by inversion, one
+  uniform each, so a scenario that changes their parameters leaves the rest of each element's
+  stream in step (Law, *Simulation Modeling and Analysis*, 5th ed., §8.1, p. 428, and §8.2.1, p. 436, on
+  synchronisation). The rejection samplers stay as the experiment's `sampling: fast`, which gives
+  the results of versions before 29 November 2026. Inverses checked against 60-digit references
+  (about 10^-13 of x, 10^-12 at the worst conditioned); see docs/developers.md, "How draws use a
+  stream".
 - **Sensitivity:** `experiment.sensitivity` moves each parameter down and up by a fraction,
   one at a time, and ranks the results' elasticities. Every sweep and sensitivity analysis is
   recorded, with the model's digest, in the `sensitivity` list of later runs' records
@@ -1641,8 +1710,7 @@ treats these as standard practice (Robinson, ch. 2; Morecroft and Robinson, ch. 
 ch. 10 §10.4, in Brailsford, Churilov and Dangerfield, eds., 2014). Related and already done:
 `overloaded` and `no_steady_state` (M2.8, #68, #75) and `ended_in_warmup` (#67).
 
-- **Choosing a warm-up.** The default warm-up is 0. Done in the engine and the CLI; the window's
-  Welch plot is not yet (M3.7 step 3 draws its charts over the run from the same series).
+- **Choosing a warm-up.** The default warm-up is 0. Done in the engine, the CLI and the window.
   - **Done:** a recorder of values at fixed times in every replication (`blocks/src/series.rs`,
     `Compiled::record_every`): each element's queue length, number inside, busy units, and
     counts entered and left since time 0, and each pool's busy units, at time 0 and every
@@ -1665,6 +1733,18 @@ ch. 10 §10.4, in Brailsford, Churilov and Dangerfield, eds., 2014). Related and
     replications. A start-up too small to tell from the noise of few replications is not warned
     about; the suggestion is there whenever the series has at least 20 points (a 50-unit run
     recorded every 5 units has 11, and gets none).
+  - **Done:** Welch's plot (Law, *Simulation Modeling and Analysis*, 5th ed., section 9.5.1,
+    pp. 513–515) under the results, **Choose a warm-up**: a block's number inside, waiting or
+    busy, or leaving or entering per interval, as the mean across runs at each recorded time,
+    smoothed by Welch's moving average (`stats::warmup::welch_moving_average`: centred on
+    2w + 1 points, shrunk to 2i − 1 near the start, w from 1 to a quarter of the points; Law's
+    Example 9.24 is its test). MSER-5's cut on the same series is marked, the current warm-up
+    shaded, and a warm-up clicked on the plot or typed becomes the experiment's. The guide calls
+    the plot the main tool and MSER-5 a starting point: a test re-simulates Law's Example 9.28
+    (M/M/1 at ρ = 0.9 from empty, 5 runs of 65,000 delays), where MSER-5 cuts a few batches
+    while the exact mean delay there is under a third of its steady state 8.1. Example 9.29 (a
+    network model) has no data to reproduce. Times later than some runs reached (a stop
+    condition) are left out of the plot.
   - Tests: `blocks/tests/series.rs` (a D/D/1 trace; the values a live run shows at each time;
     no result changes, in slices too; M/M/1's mean queue ρ²/(1 − ρ) at late times; the
     start-up at ρ = 0.9 and none at 0.3; the warnings), `engine/tests/series.rs` (the JSON, the
@@ -2259,7 +2339,14 @@ A line that makes several products, and results in the terms lean practice uses.
     at (it travels as properties do), or one the scrap sink names; each pass counts as produced,
     and good = produced − scrap − rework (deduced from ISO 22400-2's definitions in 5.5). And
     `oee`, availability × effectiveness × quality ratio, with quality counted as 1 (and said so)
-    when the model marks no scrap or rework. Not yet: ISO's NEE index and per-product plans.
+    when the model marks no scrap or rework. Not yet: ISO's NEE index and per-product plans;
+  - lead time by percentile and service level: done. A departures block can report
+    `time_in_system_p50`, `_p90` and `_p95` (from each entity's exact time, Hyndman and Fan's
+    type 7 quantile) and, with a target time, `within_target_share`, the share done within it
+    (the vendor extension `stochcraft:timeInSystem`). With a calendar, these count only its
+    active time (working time, from prefix sums over its periods). Entities still inside at the
+    end are left out, so a run should stop once all are done; `mean_time_in_system` is
+    unchanged. Checked against M/M/1's exponential sojourn time and a part held over a weekend.
 - **Current and future state:** a current-state and a future-state value stream map as two
   scenarios of one model, compared with `results.compare` (paired when they share their seed
   and replications, #73).
@@ -2284,10 +2371,12 @@ look as the other Craft apps.
 
 ### Foundation
 
-- `eframe` and `egui` 0.37 on the storytold forks, pinned to the same revisions as CADCraft;
+- `eframe` and `egui` 0.37 on the storytold forks, at the revisions craft-libs main uses;
   `craft-ui` (controls, icons, theme), `craft-window` (frame decisions), `craft-settings`,
   `craft-dialogs` (non-blocking open and save), `craft-menu` and `craft-keymap`, `craft-i18n`,
-  `craft-atomic`, `craft-update` later. Git dependencies pinned by commit, all bumped together.
+  `craft-atomic`, `craft-update` later. Git dependencies pinned by commit. craft-libs stays at its
+  last commit before the Craft framework (2026-11-25), whose runtime replaces these widgets, menus
+  and key handling; moving to it is a port of its own (#349).
 - `crates/ui-egui` (L5) holds the interface; `apps/stochcraft` is the native shell;
   `apps/stochcraft-web` the wasm32 shell. The interface never touches files or dialogs itself: it
   asks its shell (pick a file, write these bytes, offer a download), so it is the same code and
@@ -2749,7 +2838,7 @@ The estimate stays unbiased and the interval method is unchanged.
 Both are checked against exact answers (the intervals hold the mean about 95% of the time over
 200 seeds, are much narrower on a monotone and on a smooth integrand, and the first Sobol points
 are the published ones).
-Control variates are built (Law, *Simulation Modeling and Analysis*, 5th ed., §11.3; Glasserman
+Control variates are built (Law, *Simulation Modeling and Analysis*, 5th ed., §11.4; Glasserman
 2003, §4.1; Nelson 1990): an output can name controls, each an input (whose known mean is its
 distribution's exact mean, `Dist::mean`) or an earlier output with a mean the modeller types
 (`expected`). Each trial's value Y becomes Y − bᵀ(C − μ), with b the least-squares coefficients
@@ -2824,7 +2913,12 @@ the uncertainty around a process model.
 **In the window:** a third kind of document beside process models. A table of inputs (name,
 distribution, unit, correlation) and outputs (name, expression, unit, target), using the
 existing distribution editor and expression language; then Run and the results above. A model
-can be built from a spreadsheet's columns by pasting them.
+can be built from a spreadsheet's columns by pasting them. An output can be a working step
+(`role="working"`), which the results fold away under the answers, and a squared quantity can
+ask for its root mean square (`summary="rms"`): √mean in the quantity's own unit, with the
+half-width of the mean over 2√mean (the delta method), in the results, their CSV and the
+finding that leads them. Built with the sensor-location example, whose 47 working steps would
+otherwise come before its six answers.
 
 **Engine:** a new L2 crate, `mc`, on `stochcraft-random` and `stochcraft-stats`; each trial is a
 replication with its own random stream, so results are reproducible and independent of the
@@ -2855,12 +2949,21 @@ answers check it: exponential growth (and Euler's error halving with the step), 
 by RK4, `DELAY3`'s pulse response against the Erlang density, `SMTH1`'s step response, a
 non-negative stock and the order of updates of the fisheries example, and an SIR epidemic against
 an RK4 reference at a small step. Numerical contracts (review fixes): a flow that is not a number
-is never limited into a real transfer (it stays not a number, with a warning, and so do the stocks
-it touches); a flow that comes out negative is limited by the non-negative stock it then takes
+is never limited into a real transfer (it stays not a number, which ends the run at the step
+before, as below); a flow that comes out negative is limited by the non-negative stock it then takes
 from, so no stock goes below 0 and mass is kept; a flow listed twice at a stock is refused. The
 halved-step check runs to the same end time, compares by time, and says it is inconclusive (never
 0%) when a stock has no shared time or a value that is missing or not a number, and notes when
-the random draws are not at the same times at the two steps. XMILE namespaces are resolved by
+the random draws are not at the same times at the two steps. Ending early (built with the
+heat-in-a-rod example): a model's stop condition (a variable above or below a value, StochCraft's
+`stochcraft:stop_when` in `sim_specs`, set by `sd.specs.set` and on the Model tab) ends the run
+at the first step where it holds, and the results give that step and the crossing interpolated
+linearly between it and the step before; a stock or flow that stops being a finite number
+(an overflow, a division by 0) ends the run at the last step where all were, naming them and
+the time, so results never hold such a value (at the start, the run is refused). Runs in
+replications each end on their own, and the results end at the last saved time all reached.
+Only the values at each step are checked, not Runge-Kutta's stages between. The automatic
+layout orders names naturally (u2 before u10), not as text. XMILE namespaces are resolved by
 URI (a prefix bound to the XMILE namespace is read; another namespace is refused), a change of
 time unit converts `dt` and the halved `dt` as well, and under RK4 a `STEP` on a step boundary
 is integrated as under Euler (a jump inside a step is first order, documented). Part 2 so far: a model can be edited, undone and saved. The
@@ -3986,10 +4089,15 @@ straight to its divert point needs L5's points along a section). U1, the run bar
 with a reset per field, one undo step each; a model opened in a scenario that inherits from
 another is measured against that scenario instead; a selected flow has its own page; and
 several selected blocks show the parameters they share, values that differ marked as mixed,
-an edit to all of them one undo step. Left from U2: collapsible groups for the parameters,
-flows and shared properties (the folds below them already collapse), units typed with the
-value, a scenario picker in the window, and the experiment fields and connections table
-leaving the model page (with U5).
+an edit to all of them one undo step. U2's scenario picker is done too: a file with more than
+one scenario shows a **Scenario** choice in the model page's Experiment section and in the
+sidebar's summary, which reopens the file in the one chosen (engine `file.reopen`, from the file
+as opened or last saved; `file.scenarios` lists them, and so does the MCP server's `scenarios`
+tool), asking beside the choice before unsaved changes are dropped; the status bar names the
+open scenario and the start page's cards count them. Left from U2: collapsible groups for the
+parameters, flows and shared properties (the folds below them already collapse), units typed
+with the value, and the experiment fields and connections table leaving the model page (with
+U5, whose scenario grid compares scenarios side by side).
 L10 is done: `stochcraft-model::dmn` holds decision tables with the hit policies
 UNIQUE, FIRST, PRIORITY and COLLECT (with SUM, COUNT, MIN or MAX) and S-FEEL's simple unary tests
 in their cells (comparisons, a value alone, ranges, lists, `not(...)` and `-`), evaluated as
@@ -4107,6 +4215,34 @@ modules run in `wasmi`, acting through the app's commands). StochCraft takes bot
 the Python package first, since it only wraps the engine (M1.4); command plugins after M3.7;
 logic plugins with or after M4.3, which needs the same calls into a running model.
 
+### M6.0 Runs from another tool (decided 2026-11-27)
+
+Models built in any simulation tool, spreadsheet or script get StochCraft's output analysis
+without being rebuilt, in steps:
+
+1. **Results as CSV (built):** a table of per-replication results, wide (a row per replication,
+   a column per measure) or long (measure and value columns), with optional scenario and
+   replication columns, read by the engine command `data.analyse` and `stochcraft-cli analyse`.
+   Each scenario's measures with their 95% intervals rounded to what they support, how sure they
+   are against a target with the runs needed, and two outcomes where the runs split; each
+   scenario against a baseline with the difference's 95% interval (Welch's, or paired-t by
+   replication id when the user declares common random numbers, which cannot be checked from
+   the numbers) and a verdict judged as the check against observed data judges a difference,
+   with an optional tolerance per measure. `data.warmup` and `stochcraft-cli warmup` take a time
+   series per replication and suggest a warm-up by MSER-5 on the average across replications.
+   One CSV reader (RFC 4180, a comma, semicolon or tab, a decimal comma with semicolons, at most
+   5 million cells) serves these and `fit`. Next: the app opens such a file (File menu), with a
+   step that maps the columns and a results view built from the Results tab's parts.
+2. **The Python package (planned):** M6.1 gains the same analysis as an API, and StochCraft's
+   keyed random streams, with the random-number sources, for use inside a model written in
+   Python, so that its scenarios can share their random numbers as StochCraft's own do.
+3. **The command line as a bridge (planned):** any tool that can start a program sends JSON to
+   `stochcraft-cli` and reads JSON back, as `evaluate` already does; mostly documentation of the
+   commands that exist.
+
+A native library (a C interface, or bindings for other languages) is recorded as a
+consideration only: it is not planned to be built at present.
+
 ### M6.1 The Python package (settled 2026-11-16)
 
 - `pip install stochcraft`: the Rust engine compiled into a Python module with PyO3 and maturin,
@@ -4118,6 +4254,9 @@ logic plugins with or after M4.3, which needs the same calls into a running mode
   experiment and get the results as a table (a pandas DataFrame when pandas is installed, plain
   lists otherwise) with the means, half-widths and the run record; sweeps, sensitivity, sizing
   and paired comparisons; the per-replication values for the user's own statistics and plots.
+- **Runs from another tool (M6.0, step 2):** the same analysis of per-replication results as
+  `data.analyse` and `data.warmup`, and StochCraft's keyed random streams for a model written in
+  Python.
 - **Shape:** a thin, typed Python layer over the engine (`stochcraft.Model`, `model.run(...)`,
   `results.table()`), with type stubs and docstrings generated from the command schemas, so
   editors and AI assistants complete it; examples as notebooks.
@@ -4920,6 +5059,21 @@ are.
     Currie, Onggo, Robinson, Kunc and Taylor, *Strengthening the reporting of empirical
     simulation studies: Introducing the STRESS guidelines*, Journal of Simulation 13(1):55–67,
     2019, doi 10.1080/17477778.2018.1442155.
+- **Designed as teaching material:** the examples, the guided first model and the Help panel
+  follow the ADDIE steps (analysis, design, development, implementation, evaluation) as
+  Ritzhaupt and Covello's open textbook *ADDIE Explained* (CC BY 4.0) sets them out:
+  - **Analysis:** who learns from them (newcomers to simulation, people moving from another
+    simulation tool, programmers who know a simulation library) and what each must be able to
+    do afterwards.
+  - **Design:** each example's "Teaches:" line becomes a learning goal stating what the learner
+    can do, under which conditions and how well, with its verb chosen by level in Bloom's
+    taxonomy (to explain why a clerk busy three quarters of the time already means a queue is
+    understanding; to size the servers for a target wait is applying).
+  - **Development:** a short check at the end of each example, a question whose answer the
+    run shows, aligned with its goal.
+  - **Evaluation:** formative, by trying each example and the first model with a few learners
+    from each group before release; summative, by whether learners answer the checks, which
+    the app could count locally if a learner chooses to share it.
 - **Candidates from the common textbooks** (Banks et al., Law, Robinson) join only once their
   parameters are taken from the books themselves.
 - **Examples:** six more on the start page, each a file in `tests/models/` whose answer
@@ -5060,6 +5214,155 @@ are.
     It differs from the machine repair crew above because spares on cold standby do not fail.
     Once regenerative intervals (M2.9) are built, this example is their first check: the
     paper's own intervals come from cycles back to X = 0.
+  - **A job shop short of workers** (`job-shop.bpmn`, "Manufacturing"): M. Maggard, W. Lesso,
+    G. Hogg and D. Phillips, *Using an Extended Version of GERT to Simulate Priority and
+    Assignment Rules in a Labor Limited Jobshop*, Proceedings of the 1973 Winter Simulation
+    Conference, pp. 274–288. Each job needs a machine and a worker at the same time, which
+    needed a shared task that holds units of several pools at once (the pools of M2.5 alone
+    could not say it: a task had alternatives, not requirements met together). Two machines
+    and one worker; jobs arrive at rate λ = 1 (an hour) and go to either machine with chance
+    1/2, and a job takes an exponential time of mean 0.75 with its machine and the worker. Each
+    machine's task needs its machine and the worker, all at once. Served first come first
+    served, the worker is the only constraint, so the shop is a single-server queue (M/M/1) in
+    the worker. The authors validated their own model this way, at ρ 0.75 and 0.90, where the
+    exact normalised waits Wq/s are 3 and 9 (pp. 280–283). `crates/engine/tests/examples.rs`
+    checks the worker busy ρ = 0.75, each machine 0.375, every job's wait 2.25 hours and the
+    queue at each machine 1.125, and that the machines' utilisations add up to the worker's
+    exactly (a machine is busy only while the worker serves on it). A scenario at ρ = 0.9
+    (mean 0.9) is checked on the worker's utilisation and the waits, 8.1 hours. The authors
+    also solved the shortest-operation-first case of two machines and one worker analytically,
+    following a result in Saaty's *Elements of Queueing Theory*; that is to read before it
+    becomes a second check.
+- **Scenarios added to the M/M/1 example** (from the Operational Research Society Simulation
+  Workshop 2023 proceedings; no new cards):
+  - **M/M/1 near full load** (`mm1.bpmn`, scenario "Near full load"): R. R. Barton, a tutorial on
+    metamodelling, pp. 48–62, Table 1 on p. 51. M/M/1 with service rate 1 and arrival rates
+    0.75, 0.80, 0.85, 0.90 and 0.95, four runs of 10,000 time units from empty with no warm-up,
+    each run's time-average number in the system published (20 values). Exact: L = ρ/(1 − ρ);
+    from empty the shortfall ∫ (L − E[N(t)]) dt is ρ/(1 − ρ)³, so a run of length T averages
+    L − ρ/((1 − ρ)³ T) (2.9952 at 0.75, 18.24 at 0.95); the time-average's variance is about
+    2ρ(1 + ρ)/((1 − ρ)⁴ T), a standard deviation of 0.26 at 0.75 and 7.70 at 0.95. The test
+    (heavy, in the ignored set) runs 200 replications at each rate and checks the mean against
+    the from-empty expectation and the standard deviation of one run against the exact one,
+    loosely (0.7 to 1.25 of it: a run of finite length varies a little less than the asymptotic
+    constant, 0.87 of it at 0.95 in a Python check). The published 20 values are checked only as
+    within four exact standard deviations of the expected mean (the largest, 8.35 at 0.85, is
+    3.4 away); they are one draw of each, so they cannot be reproduced exactly.
+  - **Workstation M/G/1** (`mm1.bpmn`, scenario "Workstation (M/G/1)"): G. Wagner, a tutorial on
+    business process simulation, pp. 22–36, Fig. 6 on p. 31. The figure's labels swap the two
+    distributions (as printed, ρ = 1.2, unstable); the author's MIT-licensed code
+    (github.com/gwagner57/oes, `JavaScript/Core1/Workstation-1`) has exponential arrivals at rate
+    1/6 a minute and triangular (3, 4, 8) minute processing over 168 hours, which the scenario
+    follows. The scenario inherits the base case and overrides the arrival gap and the clerk's
+    service time, so the blocks keep their names and the "Same mean, different spread" card is
+    unchanged. Pollaczek–Khinchine: ρ = 5/6, E[S²] = 25 + 21/18, Wq = λE[S²] /
+    (2(1 − ρ)) = 13.083 minutes and Lq = 2.1806; the test checks utilisation, wait and queue
+    length within the intervals of 200 runs of 168 hours after a 2,000-minute warm-up.
+- **An example from the Environment. Technology. Resources. conference (Rezekne, 2024):** checked
+  the same way.
+  - **Locating a sensor** (`sensor-location.bpmn`, a Monte Carlo model, "Science and
+    engineering", a field added for it): Simeonov and Marinov, *Determine the Location of Nodes in
+    Wireless Sensor Network by Using Genetic Algorithm*, Environment. Technology. Resources.,
+    Proceedings of the 15th International Scientific and Practical Conference, 2024, vol. II,
+    pp. 247–252 (inputs on p. 249, equations (7) to (10) on p. 250, Table 1 on p. 251). Anchors
+    at (−1000, −1000), (−400, 800) and (1000, −1000) m, a node at (1400, 300) m, and each
+    measured distance the true one plus a normal error of standard deviation σ_d (5 m; 1 m and
+    10 m are scenarios). The paper finds the position with a genetic algorithm; each trial here
+    solves the circles' equations in closed form (subtracting the first from the other two leaves
+    a 2 × 2 linear system, solved by Cramer's rule), then takes one Gauss–Newton step of least
+    squares from there, every step an output: 53 outputs, of which the six squared position
+    errors are the answers, reported by their root mean square in metres (`summary="rms"`), and
+    the other 47 working steps (`role="working"`), folded away in the results.
+    One step is enough: a second changes the root mean square error by under 0.01% at 10 m.
+    Least squares is 1.2335 σ_d root mean square, the GDOP √trace((HᵀH)⁻¹) of the anchors seen
+    from the node, which is the paper's level 1 (1.23 for 1 m); the closed form alone is
+    2.1402 σ_d, worse because subtracting squared distances multiplies each error by twice its
+    distance, weighting the far anchors too heavily. At level k
+    the node's anchors were themselves located, each coordinate off by N(0, 0.5 σ_{k−1}²) as in
+    the paper. The paper takes σ_{k−1} from its own runs at the level before; the model takes
+    the first-order value σ_k = G √(σ_d² + 0.5 σ_{k−1}²), G = 1.2335, which is exact to first
+    order (an anchor's error moves its distance by the same variance along its unit vector):
+    6.17, 8.18, 9.43, 10.28 and 10.88 m for σ_d = 5 m. Every level reuses the same standard
+    normal draws, scaled, so the levels are compared on common random numbers, and the three
+    scenarios are the same draws rescaled, not independent checks. `crates/engine/tests/examples.rs`
+    computes G and the closed form's factor from the anchors and checks each level's root mean
+    square error against σ_k and the closed form's against 2.1402 σ_d, in all three
+    scenarios. Against the paper's Table 1: its 1,000 runs give each value to within about 3.3%
+    (95%; the squared error of a two-dimensional normal error has a coefficient of variation of
+    1.06 here), and 47 of the 50 values are within that of the first-order levels. The other
+    three are 9–10% low: σ_d = 6 m at levels 4 and 5 (11.19 and 11.91 against 12.34 and 13.06)
+    and 10 m at level 1 (11.13 against 12.34). The paper's text says the level-5 error is under
+    1.82 times the level-1 error; to first order it is 1.765 times at every σ_d, but its own
+    10 m row gives 1.93.
+- **An example from numerical analysis:** checked the same way.
+  - **Heat in a rod** (`heat-rod.xmile`, a system dynamics model, "Science and engineering"):
+    u_t = u_xx + u² on (0, 1), u = 0 at both ends, u(x, 0) = 20 sin(πx), by the method of lines:
+    19 stocks u1…u19 at x_i = i h, h = 0.05, each with one flow
+    (u_{i−1} − 2u_i + u_{i+1}) / h² + source · u_i² (the ends are 0), RK4 at a step of 2.5e-5 to
+    0.1, saved every 0.0005, and the stop condition u10 > 10,000. Its diagram is written in the
+    file: the stocks in a row in order, each flow from a cloud above its stock. The auxiliary `source` is 1
+    (the file) or 0 (SD has no scenarios, so the guide says to set it on the Diagram tab).
+    Without the source the sine is an eigenvector of the second difference, so each stock is
+    exactly 20 sin(πx_i) e^(−λ₁t), λ₁ = (4/h²) sin²(πh/2) = 9.8493; `crates/sd/tests/known_answers.rs`
+    checks every stock at t = 0.02 and 0.1 within 1e-9 (the run is within about 1e-14), and the
+    midpoint's difference from the PDE's 20 e^(−π²t), the grid's O(h²) error, exactly as
+    e^((π² − λ₁)t) − 1 (0.04% and 0.20%). With the source the solution blows up: Soheili and
+    Stockie, *A moving mesh method with variable mesh relaxation time*, Applied Numerical
+    Mathematics 58(3):249–263, 2008 (arXiv:math/0602376), give t* ≈ 0.08243786 (p. 12). The run
+    passes 10,000 at t = 0.0821218 (stopping at the step 0.082125), and near blow-up u′ ≈ u²,
+    which reaches infinity 1/U after passing U, so the estimate 0.0821218 + 1/10,000 = 0.0822218 is
+    0.26% under t*; the test asserts within 0.3%. That is the 19 points' grid error (a separate
+    method-of-lines script at a step of 1e-6 gives 8.6e-4 with 9 points, 2.1e-4 with 19 and
+    5.4e-5 with 39). At U = 1,000 the estimate is 0.347% under, because the diffusion term still
+    matters there, which is why the condition is 10,000 (at 100,000 the time step's error grows).
+    The anchor: one stock u′ = u² from 20 crosses U at 0.05 − 1/U, checked within 1e-7. The
+    idea came from Kangro and Kalis (Environment. Technology. Resources., 2024, vol. II, pp.
+    143–149), whose blow-up problem is a different (porous-medium) equation, so it is not used as
+    a check.
+- **Examples from the 2023 OR Society Simulation Workshop:** checked the same way.
+  - **Delayed discharge** (`delayed-discharge.bpmn`, "Healthcare"): L. M. Boyle, C. S. M. Currie,
+    C. Lamas Fernandez, L. Nguyen and C. Halpenny, *A Discrete Event Simulation Model of a
+    Hospital for Prediction of the Impact of Delayed Discharge*, Proceedings of the Operational
+    Research Society Simulation Workshop 2023 (SW23), pp. 240–249, doi 10.36819/SW23.029
+    (Table 1 on p. 244, Tables 2–5 on pp. 245–246). Patients fit to leave hospital arrive at 114
+    a day (Poisson); 18.52% need a nursing home and go to a discharge-to-assess (D2A) inpatient
+    bed (75), the rest need care at home and go to a D2A home place (500 in the baseline). Those
+    who find no place free wait in hospital, with no limit. On each day a nursing home accepts a
+    patient with chance 1/7 and care at home with chance 1/3. The paper runs "1 year of simulated
+    time with a warm-up period of 8 weeks", 5 times; the file reads that as 365 days in all, 56
+    of them warm-up (BPSim's duration includes the warm-up, so 309 days are measured). The exact
+    values below are for the steady state, so that reading does not change them. The model is two independent loss systems: a gateway splits the
+    patients, each D2A task has its places and no waiting room, and those turned away take a
+    `stochcraft:turnedAway` way to an unlimited "Waiting in hospital" task. The stay, in D2A or
+    in hospital, is 1 + 2(N − 1) days with N geometric on 1, 2, …, mean 2/p − 1 (13 days for a
+    nursing home, 5 for care at home): each refusal costs 2 days. The paper's text gives each
+    wait 1 day, which would put 74 patients in hospital rather than its 205; 2 days per refusal
+    is the reading that gives its tables. BPSim has no geometric distribution, so each stay is a
+    discrete user distribution on 1, 3, 5, …, cut where the rest of the tail is below 1e-9 and
+    that rest put on the last point; the check uses the mean as written (within 1e-7 of
+    2/p − 1). The mean number waiting in hospital is exact by Erlang B, which holds whatever the
+    stay's distribution: λ B(c, λT) T for each kind of care, 202.14 in the baseline (199.84 for
+    a nursing home, 2.31 for care at home). `crates/engine/tests/examples.rs` checks the run
+    against it, and the D2A tasks' shares turned away and utilisations. Fifteen scenarios, each
+    a `bpsim:Scenario` inheriting the baseline and checked on the hospital wait it changes (a
+    heavy test, after a 200-day warm-up), with their exact totals: D2A home places 350, 400, 450,
+    550 and 650 (317.1, 269.5, 226.6, 199.8, 199.8); a nursing home accepting 1 day in 5, 6, 8, 9
+    or 10 (118.0, 160.0, 244.3, 286.5, 328.7); care at home 1 in 2, 4 or 5 (199.8, 353.2,
+    537.3); 85 and 95 inpatient beds (192.2, 182.3). The paper's figures (Tables 2–5: 205; 320,
+    273, 230, 202, 202; 119, 162, 246, 288, 329; 202, 356, 539; 195, 185; the NHS data 208) are
+    all above the exact values, by 0.3 to 3.5; their 95% intervals over 5 runs hold the exact
+    value in 13 of the 16 cells. Two slips in the paper: it derives p from p Σ i(1 − p)^i = 1/p,
+    but that sum is (1 − p)/p; and Table 2's rows for 550 and 650 places are identical (and
+    match Table 4's care-at-home 1 in 2 but for one digit), which the exact values bear out, as
+    hardly anyone then waits for care at home. Not checked: the paper's delayed bed days for
+    patients waiting 7, 14 and 21 days or more, which need each patient's wait. The example
+    brought two general features: a headline result (`stochcraft:headline` on the scenario, a
+    label and the block results it adds up, summed in each replication and summarised across
+    them; shown as the first finding, the first CSV row and the results' `headline`), here the
+    patients in hospital for either kind of care, checked against the Erlang B total; and
+    "Share turned away" in place of "Share of arrivals lost" at a task whose losses take a
+    `stochcraft:turnedAway` way. A headline is set in the file only for now: no command or form
+    edits it yet.
 - **An example on reliability:** checked the same way.
   - **One machine's availability** (`machine-availability.bpmn`, "Manufacturing"): Hristova,
     Denev and Tsankov, *Environment. Technology. Resources*, 2024, vol. II, pp. 120–126 (the
@@ -5082,6 +5385,49 @@ are.
       second, from a failure rate rounded to 0.011, and its "one failure allowed" 0.944 is an
       approximation; neither is used. Its Fig. 10 shows about 0.98 for the Toshiba effect size
       of its network study, where its text computes 0.79.
+  - **A station's lifts** (`station-lifts.bpmn`, "Public services"): MTA New York City Transit,
+    "Subway Elevator and Escalator Availability: Beginning 2015" (data.ny.gov, dataset
+    rc78-7x78). Over 420 subway elevators from January 2015 to October 2026 (46,400
+    elevator-months), availability 0.9642 and 3.246 outages per elevator a month (1.563
+    unscheduled, 1.683 scheduled) in a mean month of 730 hours: a mean time between outages of
+    0.9642 · 730 / 3.246 = 216.8 hours and a mean outage of (1 − 0.9642) · 730 / 3.246 = 8.05
+    hours. Only these derived figures are used; no data file is in the repository. A station has
+    two lifts (a server with two units, `stochcraft:breakdown`), each failing in elapsed time and
+    repaired on its own, so they are independent alternating renewal processes. Passengers
+    arrive at random (one an hour), take no time and are turned away when no lift works (no
+    waiting room), so by PASTA the share turned away is the share of time with no lift:
+    (1 − A)² = 0.0012818 (0.94 hours a month) with two lifts, 1 − A = 0.035802 (26.1 hours a
+    month) with one. `crates/engine/tests/examples.rs` checks that share and each lift's
+    availability and time failed. Scenarios: one lift; repairs log-normal with the same mean and
+    σ = 1.52 on the log scale (standard deviation 24.25 hours; in the data the median month's
+    downtime per outage is about a third of the mean), whose answer is the same, because the
+    share of time down depends on the repair time only through its mean; and repairs of 4.025
+    hours (half), with no lift 0.00033223 of the time (0.24 hours a month). The engine reports no
+    "share of time every unit is down" directly (#354), hence the passengers.
+- **An example from building occupancy data:** checked the same way.
+  - **Study room seats** (`study-room.bpmn`, "Public services"): J. H. Schwee, A. Johansen,
+    B. N. Jørgensen, M. B. Kjærgaard, C. G. Mattera, F. C. Sangogboye and C. Veje, "Room-level
+    occupant counts and environmental quality from heterogeneous sensing modalities in a smart
+    building", *Scientific Data* 6, 287 (2019), doi 10.1038/s41597-019-0274-4; the data on figshare, doi 10.6084/m9.figshare.9959417 (CC0 1.0).
+    Study zone "room 2" of the OU44 building at the University of Southern Denmark has 32 seats
+    in 125 m²; cameras counted the people coming in each minute on 44 workdays. In the busiest
+    hours, 09:00–12:00 UTC, 24.92 students came in an hour and 13.76 were inside on average, so
+    by Little's law a stay averaged 33.1 minutes. The days split into thirds by arrivals: quiet
+    (14 days, 9.64 an hour, stays of 40.8 minutes), typical (16, 23.21, 38.5) and busy (14,
+    42.14, 28.0). The model gives the room fewer seats than it has, to ask how many it needs:
+    students come as a Poisson stream, a "Seats" task has c seats and no waiting room, and those
+    who find none free leave. Each stay is exponential with the mean of its kind of day; Erlang B
+    depends on the stay only through its mean, so any shape would give the same share turned
+    away. Six scenarios: the average day with 20 seats (the base; offered load 13.75, 2.67%
+    turned away), the quiet, typical and busy days with 20 seats (0.0013%, 4.38%, 15.0%), and the
+    busy day with 24 and 28 seats (6.03%, 1.63%). `crates/engine/tests/examples.rs` checks each
+    against Erlang B (the quiet day, whose losses are too rare to measure, on its utilisation
+    and on losing under 1 in 1,000), and the students turned away over all days, the mean of the
+    three kinds of day weighted by their arrivals, against 9.81%. The lesson: sized on the average
+    day 20 seats lose under 3%, but with the real spread of days they turn away about 1 student
+    in 10; the same mix gives 3.63% with 24 seats and 0.94% with 28. The three kinds of day stand
+    in for parameters drawn once per replication (#353): with those, a day's arrival rate and
+    stay could be drawn from the 44 days themselves.
 - **Planned examples:** each joins only once its answer is checked against its source with the
   page, as above.
   - **A particle detector's readout** (a new "Science" industry): collisions at a collider
@@ -5149,15 +5495,6 @@ are.
 
     Those limits are the exact checks. Between them the curves are published simulation
     results, to be read off the page images and said so on the card.
-  - **A job shop short of workers**: Maggard, Lesso, Hogg and Phillips, *Using an Extended
-    Version of GERT to Simulate Priority and Assignment Rules in a Labor Limited Jobshop*,
-    Proceedings of the 1973 Winter Simulation Conference, pp. 274–288. Each job needs a machine
-    and a worker at the same time (M2.5's shared pools). Exact check: with two machines and one
-    worker, served first come first served, the worker is the only constraint, so the shop is a
-    single-server queue (M/M/1). The authors validated their own model this way. They also
-    solved the shortest-operation-first case of two machines and one worker analytically,
-    following a result in Saaty's *Elements of Queueing Theory*; that is to read before it
-    becomes a second check.
   - **Low-poly scenes** for the 3D view, each with an exact answer: a supermarket checkout,
     staffed desks against self-service (Erlang C); an ambulance fleet (Erlang B); a delivery
     depot; a signalised junction or a roundabout; container berths at a port; and a
@@ -5223,8 +5560,22 @@ Not scheduled yet; recorded so earlier work does not close these doors (docs/res
   part and per element (BPSim cost parameters plus a vendor extension); disruption scenarios.
 - **Bulk flow:** rates, splits by fraction, tanks and batch treatment for process industries,
   built on M4's exact level-crossing events (D12) rather than on `sd`'s fixed steps.
+  - **Example, a liquid-bulk terminal:** tanks grouped by product family (fuels, alcohols,
+    lubricants, chemicals), filled and emptied by road tankers at loading bays, by rail and by
+    ships at berths, with a dashboard of each family's volume over time and the tankers and
+    ships served. It is StochCraft's own design, since the terminals shown publicly give no
+    inputs. Exact checks: each tank's mass balance (what came in less what went out is the
+    change in its level, to the litre); the times a tank reaches full or empty at constant rates,
+    from the level-crossing events; and, with Poisson arrivals and exponential service, the
+    bays' and berths' waits from Erlang C.
 - **Explanations:** agents over MCP describe results in plain language (the bottleneck, what
   limits throughput, which inputs matter most).
+- **An assistant in the window:** a panel where the user describes a change in words ("add a
+  quality check with a rework loop after the press"). An agent proposes a plan of engine
+  commands, shows it, and applies it once the user agrees, step by step on the open model; each
+  step is one undo step and is in the journal, the same as an edit by hand. It uses the same
+  commands as the MCP server, so it is not tied to one model provider and can run against a
+  local model; nothing about the model leaves the machine unless the user chooses a remote one.
 - **A model from a sketch and a prompt:** an agent over MCP reads a layout drawn by hand and a
   description in words, and builds the model with the engine's commands (blocks, connections,
   distributions, places on the layout), so every step is in the journal and can be undone. Hsu,
@@ -5261,6 +5612,19 @@ Not scheduled yet; recorded so earlier work does not close these doors (docs/res
     parameters, the capacities, the routing), and its sketch is its layout, drawn from the file
     where it has none. Parameters are scored only on what the prompt states, so a model is
     never marked down for a value it was not given.
+  - **Editing tasks:** besides building a model from nothing, an agent is asked to change one,
+    scored the same way against a reference model built by hand for each task:
+    1. add a quality check and a rework loop to a line;
+    2. build a line with buffers and operators from a description;
+    3. write the logic of a decision (a DMN table, or an M6.3 logic plugin);
+    4. make a dashboard for a plant manager from a model's results;
+    5. turn a spreadsheet of stations, times and capacities into a running model;
+    6. set up order picking with forklifts.
+
+    Tasks 1 and 2 can be done with today's commands; 3 needs the DMN commands (`dmn.set`,
+    `dmn.use`) or M6.3; 4 and 5 need commands that do not exist yet (laying out a dashboard,
+    importing a table as blocks); 6 needs the transports' runtime (M5.2). Each task that cannot
+    be done is reported as such, which makes the set a list of what the MCP server lacks.
 - Not planned: parallelising a single run (optimistic Time Warp). Replications in parallel
   already use every core for the models StochCraft targets.
 

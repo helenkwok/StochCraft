@@ -723,14 +723,18 @@ unit	yr	j
 	Could be chance	Kan toeval zijn
 	No change	Geen verandering
 	Too few runs to tell	Te weinig uitvoeringen om te beoordelen
+	Not judged	Niet beoordeeld
 	{value} points	{value} procentpunten
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	De referentie gebruikte startwaarde {seed_a} en {n_a} uitvoeringen, deze uitvoering startwaarde {seed_b} en {n_b} uitvoeringen, dus ze worden vergeleken als onafhankelijke uitvoeringen en de intervallen zijn breder. Dezelfde startwaarde en hetzelfde aantal uitvoeringen geven een gepaarde vergelijking.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	De referentie gebruikte startwaarde {seed_a} en deze uitvoering startwaarde {seed_b}, dus ze worden vergeleken als onafhankelijke uitvoeringen en de intervallen zijn breder. Dezelfde startwaarde geeft een gepaarde vergelijking.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	De referentie mat tijd in {a} en deze uitvoering in {b}, dus tijden worden niet vergeleken.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) daalde van {before} naar {after}, met {change}: meer dan toeval zou verklaren.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) steeg van {before} naar {after}, met {change}: meer dan toeval zou verklaren.
 	None of the key measures moved by more than chance: the change may do little, or more runs may show it.	Geen van de belangrijkste metrieken bewoog meer dan toeval zou verklaren: de wijziging doet misschien weinig, of meer uitvoeringen kunnen het laten zien.
 	What the change did	Wat de wijziging deed
 	Baseline and now, key measures	Referentie en nu, belangrijkste metrieken
+	Difference (paired, 95%)	Verschil (gepaard, 95%)
+	Difference (95%)	Verschil (95%)
+	Difference of means	Verschil van gemiddelden
 	Difference (paired, {level}%)	Verschil (gepaard, {level}%)
 	Difference ({level}%)	Verschil ({level}%)
 	Measure	Metriek
@@ -962,7 +966,7 @@ unit	yr	j
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} probleem: {blocks}|{n} problemen: {blocks}
 @plural	Use {n} run|Use {n} runs	{n} uitvoering gebruiken|{n} uitvoeringen gebruiken
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	{n} uitvoering gebruiken (ongeveer ± 5%)|{n} uitvoeringen gebruiken (ongeveer ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Beide gebruikten startwaarde {seed} en dezelfde {n} uitvoering, dus elke uitvoering krijgt dezelfde willekeurige getallen als haar tegenhanger: de verschillen komen van de wijziging, niet van toevallige trekkingen.|Beide gebruikten startwaarde {seed} en dezelfde {n} uitvoeringen, dus elke uitvoering krijgt dezelfde willekeurige getallen als haar tegenhanger: de verschillen komen van de wijziging, niet van toevallige trekkingen.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Beide gebruikten startwaarde {seed}, dus elke uitvoering krijgt dezelfde willekeurige getallen als haar tegenhanger en de uitvoeringen worden in paren vergeleken: een groot deel van het toevallige verschil tussen beide valt weg, en het interval houdt rekening met wat overblijft.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	{n} andere belangrijke metriek bewoog niet meer dan toeval zou kunnen.|{n} andere belangrijke metrieken bewogen niet meer dan toeval zou kunnen.
 @plural	and {n} more change|and {n} more changes	en nog {n} wijziging|en nog {n} wijzigingen
 	Conveyor	Transportband
@@ -1049,6 +1053,7 @@ unit	yr	j
 	In “{field}” of {block}, set “{param}” to 1 or more.	Stel in ‘{field}’ van {block} ‘{param}’ in op 1 of meer.
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	Stel in ‘{field}’ van {block} ‘{param}’ in op een getal van 0 tot 1.
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	Stel in ‘{field}’ van {block} ‘Minimum’ lager in dan ‘Maximum’, en een eventuele waarde bij ‘Meest waarschijnlijk’ ertussen.
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	Stel in ‘{field}’ van {block} ‘Minimum’ lager in dan ‘Maximum’.
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	Voeg in ‘{field}’ van {block} datapunten toe waarvan de kansen samen meer dan 0 zijn.
 	{block} would never have a unit to work with. Give it at least 1 unit.	{block} zou nooit een eenheid hebben om mee te werken. Geef het blok minstens 1 eenheid.
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	{block} zou eindeloos entiteiten maken, omdat de ‘Tijd tussen aankomsten’ altijd 0 is. Geef een tijd boven 0 of stel een ‘Aankomstlimiet’ in.
@@ -1417,6 +1422,9 @@ unit	yr	j
 	Can't tell yet: more runs would decide	Nog niet te beslissen: meer uitvoeringen zouden beslissen
 	No result	Geen resultaat
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Er zijn waargenomen gegevens opgegeven voor een blok dat niet bestaat, dus er is geen resultaat om ze aan te toetsen. Verwijder ze, of kies een blok dat bestaat.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Het hoofdresultaat telt {result} van {block} op, een blok dat niet bestaat. Verwijder het uit het hoofdresultaat, of kies een blok dat bestaat.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Het hoofdresultaat telt {result} van {block} op, wat geen resultaat is dat StochCraft geeft. Kies een van de resultaten die de uitvoering toont.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Het hoofdresultaat telt {result} van {block} en {result2} van {other} op, die verschillende soorten getallen zijn, zoals een aandeel en een aantal. Tel alleen resultaten van één soort op.
 	The estimated chance that {output} is more than {value} is {percent}.	De geschatte kans dat {output} groter is dan {value} is {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	De geschatte kans dat {output} kleiner is dan {value} is {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Hun interval heeft geen breedte, wat geen schatting heeft, dus het gewone resultaat blijft staan.
@@ -1530,11 +1538,135 @@ connection	Flow	Stroom
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	Tien machines moeten draaien, vier reservemachines staan klaar en drie monteurs repareren de machines die uitvallen (Crane en Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	Hoeveel reservemachines en monteurs houden tien machines draaiende?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	Reservemachines die klaarstaan, kunnen niet uitvallen: gemiddeld zijn 3.47 machines kapot en draaien er 9.29. Een vierde monteur levert ongeveer evenveel op als vier reservemachines extra.
+	Locating a sensor	Een sensor lokaliseren
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	Drie ankers op bekende plaatsen meten hun afstand tot een sensor, elk met een toevallige fout, en gelokaliseerde sensoren dienen op hun beurt als anker (Simeonov en Marinov, Environment. Technology. Resources., 2024).
+	How precisely can a sensor be located from three noisy distance readings?	Hoe nauwkeurig kan een sensor worden gelokaliseerd uit drie ruisende afstandsmetingen?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	Fouten werken door via de geometrie: afstanden die 5 m afwijken lokaliseren de sensor tot op 6.2 m met de kleinste-kwadratenmethode (10.7 m met de snelle formule), en tot op 10.9 m op het vijfde niveau, waar de ankers zelf gelokaliseerd waren.
+	Science and engineering	Wetenschap en techniek
+	Working steps ({n})	Tussenstappen ({n})
+	Working steps in detail ({n})	Tussenstappen in detail ({n})
+	The root mean square of {output} is {value} ± {half_width}.	Het kwadratisch gemiddelde van {output} is {value} ± {half_width}.
+	The root mean square of {output} is {value}.	Het kwadratisch gemiddelde van {output} is {value}.
+	In the results	In de resultaten
+	Working step	Tussenstap
+	Root mean square	Kwadratisch gemiddelde
+	A step towards an answer: the results list it folded away under the answers.	Een stap op weg naar een antwoord: de resultaten tonen hem ingeklapt onder de antwoorden.
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Voor een gekwadrateerde grootheid, zoals een gekwadrateerde fout: de resultaten geven de wortel van het gemiddelde, in de eenheid van de grootheid zelf.
+	Stop when	Stoppen wanneer
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	De run eindigt bij de eerste stap waarin de voorwaarde geldt, zoals u10 > 1000 (een variabele, > of <, en een getal), en de resultaten zeggen wanneer die werd overschreden. Laat leeg om tot de eindtijd te lopen.
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	Schrijf de voorwaarde als een variabele, > of <, en een getal, zoals u10 > 1000.
+	Changed the stop condition	Stopvoorwaarde gewijzigd
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	Gestopt bij t = {time} toen {variable} {value} passeerde (gepasseerd bij t = {crossing}, tussen de laatste twee stappen).
+	Stopped at t = {time}, when the stop condition held.	Gestopt bij t = {time}, toen de stopvoorwaarde gold.
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	Gestopt bij t = {time}, de laatste stap waarin elke voorraad en elke stroom een eindig getal was: {variables} werd oneindig of geen getal bij t = {at}.
+	Runs that ended early: {n} of {total}. This is the first of them.	Runs die eerder eindigden: {n} van {total}. Dit is de eerste daarvan.
+	Heat in a rod	Warmte in een staaf
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	Een staaf die aan beide uiteinden op 0 wordt gehouden, maakt warmte evenredig met het kwadraat van zijn temperatuur: 19 voorraden langs de staaf, met de lijnenmethode (Soheili en Stockie, Applied Numerical Mathematics, 2008).
+	When does a rod heated from within run away?	Wanneer slaat een van binnenuit verwarmde staaf op hol?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	De lijnenmethode maakt van een warmtevergelijking voorraden en stromen, en een model kan in eindige tijd ontploffen: het midden passeert 10.000 bij t = 0.0821, dus de staaf slaat op hol rond 0.0822, binnen 0.3% van de gepubliceerde 0.0824.
+	A job shop short of workers	Een werkplaats met te weinig werknemers
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Twee machines en één werknemer: elke opdracht heeft tegelijk zijn machine en de werknemer nodig (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	Is de werknemer of zijn de machines de beperking?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Een opdracht houdt zijn machine en de werknemer samen vast, dus de ene werknemer is de beperking: opdrachten wachten als in een wachtrij met één bediende, 3 bedieningstijden bij 75% bezetting en 9 bij 90%.
+	Delayed discharge	Uitgesteld ontslag
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Patiënten die klaar zijn voor ontslag hebben een verpleeghuis of thuiszorg nodig; wie geen plaats voor ontslag met beoordeling vindt, wacht in het ziekenhuis (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	Hoeveel patiënten die klaar zijn voor ontslag liggen nog in het ziekenhuis te wachten op zorg?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Plaatsen voor ontslag met beoordeling weigeren patiënten in plaats van ze in een wachtrij te zetten: ongeveer 202 wachten in het ziekenhuis, en alleen de gemiddelde verblijfsduur telt. Tien opnamebedden meer halen er ongeveer 10 af.
+	Share turned away	Aandeel afgewezen
+	Share of arrivals lost or turned away	Aandeel verloren of afgewezen aankomsten
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: kan niet worden berekend, omdat een resultaat dat het optelt in deze uitvoering ontbreekt
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: kan niet worden berekend, omdat geen uitvoering een waarde heeft voor elk resultaat dat het optelt
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Beide lazen hun willekeurige getallen uit hetzelfde bestand op dezelfde plek, dus elke uitvoering begint met dezelfde getallen als haar tegenhanger en de uitvoeringen worden in paren vergeleken. Elke trekking neemt de volgende getallen in het bestand, dus een wijziging kan verschuiven welke gebeurtenis welk getal leest en er valt mogelijk minder van het toevallige verschil weg; het interval houdt daarmee rekening.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	De referentie en deze uitvoering namen hun willekeurige getallen van verschillende plekken (een startwaarde, een ander bestand of delen van één bestand die niet overlappen), dus ze worden als onafhankelijke uitvoeringen behandeld en de intervallen zijn breder.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	De referentie en deze uitvoering lazen overlappende delen van hetzelfde bestand met willekeurige getallen, maar niet uitvoering voor uitvoering, dus ze zijn niet onafhankelijk en ook niet gepaard en geen enkel interval geldt: alleen de gemiddelden worden vergeleken. Lees beide op dezelfde plek in het bestand, of uit delen die niet overlappen.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	De referentie heeft {n_a} uitvoeringen en deze uitvoering {n_b}, dus de eerste {n} van elk worden in paren vergeleken; de referentie en nu zijn hun gemiddelden over die uitvoeringen.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Willekeurige getallen uit het bestand {file} (SHA-256 {sha}…), {bytes} bytes voor elke uitvoering vanaf byte {offset}
+	Seed {seed} taken from {source}	Startwaarde {seed}, overgenomen uit {source}
+	quantum	kwantum
+	public beacon, for seeds only	openbare beacon, alleen voor startwaarden
+	not quantum (atmospheric noise)	niet kwantum (atmosferische ruis)
+	added by you	zelf toegevoegd
+	Draw a seed first.	Trek eerst een startwaarde.
+	Give the file of random bytes.	Geef het bestand met willekeurige bytes op.
+	Random numbers	Willekeurige getallen
+	Generator	Generator
+	Seed from a source	Startwaarde uit een bron
+	File of random bytes	Bestand met willekeurige bytes
+	Live from a source	Live uit een bron
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, gestart vanaf de startwaarde van het experiment: herhaalbaar, en wat simulatie normaal gebruikt.
+	Draw a seed	Startwaarde trekken
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	De gratis variant van ANU (100 verzoeken per maand) dekt startwaarden, geen live uitvoeringen: een live uitvoering heeft de betaalde variant nodig. Elke uitvoering wacht op zijn bytes en elke byte wordt in het bestand vastgelegd, zodat de uitvoering daaruit opnieuw kan worden gedaan.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Getallen uit een fysieke bron zijn onvoorspelbaar en vermelden waar ze vandaan komen. Vergeleken met een goede generator vinden studies tot nu toe geen verschil in nauwkeurigheid; de gebruikershandleiding vat het bewijs samen.
+	Hide the sources	Bronnen verbergen
+	Sources and keys…	Bronnen en sleutels…
+	No key	Geen sleutel
+	From byte	Vanaf byte
+	Bytes per run	Bytes per uitvoering
+	from a pilot	uit een proefuitvoering
+	Estimate	Schatting
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} bytes voor {runs} uitvoeringen: {requests} verzoeken, minstens {time}
+	More than a month of the free tier allows.	Meer dan de gratis variant per maand toestaat.
+	Key kept	Sleutel bewaard
+	Forget key	Sleutel vergeten
+	Key	Sleutel
+	Save key	Sleutel opslaan
+	Add a source	Een bron toevoegen
+	Address, with {n} for the count	Adres, met {n} voor het aantal
+	Key header	Sleutelheader
+	JSON path	JSON-pad
+	Encoding	Codering
+	Add	Toevoegen
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	In de browser worden sleutels onversleuteld bewaard in de lokale opslag van deze site: alles wat op deze pagina draait, en iedereen die dit browserprofiel gebruikt, kan ze lezen. Gebruik een sleutel die je kunt intrekken, of de desktop-app, die sleutels in de sleutelhanger van het systeem bewaart.
+	Scenario	Scenario
+	Scenario: {name}	Scenario: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Als u {scenario} opent, gaan de niet-opgeslagen wijzigingen in {name} verloren. Eerst opslaan?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} scenario om te vergelijken|{n} scenario's om te vergelijken
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	Het is opgeslagen als een nieuw bestand met alleen het geopende scenario, dus er is niet overgeschakeld naar {scenario}.
+	Median time in system	Mediaan van de tijd in het systeem
+	Time in system, 90th percentile	Tijd in het systeem, 90e percentiel
+	Time in system, 95th percentile	Tijd in het systeem, 95e percentiel
+	Share done within the target time	Aandeel klaar binnen de doeltijd
+	Percentiles of time in system	Percentielen van de tijd in het systeem
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	Toont de mediaan, het 90e en het 95e percentiel van de tijd die elke entiteit nodig had van haar ontstaan tot deze uitgangen, en met een doeltijd het aandeel dat daarbinnen klaar was.
+	Target time ({unit})	Doeltijd ({unit})
+	The target time is a time above 0	De doeltijd is een tijd boven 0
+	Count only working time on	Alleen werktijd tellen volgens
+	Entities still inside when the run ends are left out, so stop the run once all are done.	Entiteiten die nog binnen zijn als de uitvoering eindigt, tellen niet mee, dus stop de uitvoering pas als alle klaar zijn.
+	Set the target time in system of {block} to a time above 0.	Stel de doeltijd in het systeem van {block} in op een tijd boven 0.
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	De tijd in het systeem van {block} telt werktijd volgens een kalender die niet bestaat. Kies een bestaande kalender.
 	One machine's availability	Beschikbaarheid van één machine
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	Eén machine die gemiddeld elke 90 uur uitvalt en 4.5 uur nodig heeft om gerepareerd te worden (Hristova, Denev en Tsankov, Environment. Technology. Resources, 2024).
 	How often is one machine down, and how much work does that cost?	Hoe vaak staat één machine stil, en hoeveel werk kost dat?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	90 uur in bedrijf, 4.5 uur stil: de machine werkt 95.2% van de tijd en elke 94.5 uur treedt een storing op. Een gehalveerde reparatietijd tilt dat naar 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} staat {down} van de tijd stil (beschikbaarheid {up}); er wacht niets op.
+	Study room seats	Plaatsen in een studiezaal
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Studenten die alle plaatsen bezet vinden, vertrekken; aankomsten en verblijfsduur komen uit echte tellingen in een universitaire studiezaal op 44 werkdagen (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Hoeveel plaatsen heeft een studiezaal nodig?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Plaatsen weigeren studenten in plaats van ze in een wachtrij te zetten, en alleen de gemiddelde verblijfsduur telt. Volgens de gemiddelde dag weigeren 20 plaatsen minder dan 3%; de echte rustige en drukke dagen maken dat ongeveer 1 op de 10, en 28 plaatsen brengen het onder 1%.
+	Choose a warm-up	Opwarmperiode kiezen
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welch-grafiek: het gemiddelde van de uitvoeringen op elk vastgelegd tijdstip, afgevlakt met een voortschrijdend gemiddelde. Stel de opwarmperiode in waar de curve afvlakt; de snede van MSER-5 is slechts een startpunt.
+	Number inside	Aantal binnen
+	Busy units	Bezette eenheden
+	Leaving per interval	Vertrekken per interval
+	Entering per interval	Aankomsten per interval
+	The run recorded too few times to plot.	De uitvoering legde te weinig tijdstippen vast voor een grafiek.
+	Points each side	Punten aan elke kant
+	1 to {max}	1 tot {max}
+	Welch's plot of {measure} at {block}	Welch-grafiek van {measure} bij {block}
+	MSER-5 suggests {value}.	MSER-5 stelt {value} voor.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 stelt hier niets voor: de reeks stabiliseert halverwege de uitvoering misschien nog.
+	The warm-up now is {value}.	De opwarmperiode is nu {value}.
+	Later times, which fewer runs reached, are left out.	Latere tijdstippen, die minder uitvoeringen bereikten, zijn weggelaten.
+	New warm-up	Nieuwe opwarmperiode
+	By inversion	Door inversie
+	Fast	Snel
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inversie houdt de toevalsgetallen van elk element tussen scenario's gelijk op, zodat vergelijkingen eerlijk zijn. Snel is sneller en geeft de getallen van versies van vóór 29 november 2026.
+	A station's lifts	De liften van een station
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Twee liften in een metrostation die uitvallen en gerepareerd worden zoals de metroliften van New York van 2015 tot 2026 (gegevens van de MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Hoeveel uur per maand heeft een station geen werkende lift?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Eén lift is 26 uur per maand buiten dienst. Met twee liften zijn ze allebei minder dan 1 uur per maand buiten dienst. Lange of korte reparaties geven hetzelfde antwoord: alleen de gemiddelde reparatietijd telt.
 	Confidence level	Betrouwbaarheidsniveau
 	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Elke ± in de resultaten is een interval op dit niveau. Een hoger niveau geeft bredere intervallen en vraagt meer runs voor dezelfde precisie.
 	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Een oordeel is echt wanneer het interval van het verschil nul uitsluit. De {k} rijen worden samen beoordeeld: al hun intervallen gelden tegelijk met minstens {level}% betrouwbaarheid (Bonferroni).

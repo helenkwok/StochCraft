@@ -7,7 +7,8 @@
 use std::collections::BTreeMap;
 
 use stochcraft_model::{
-    Dist, ElementId, LengthUnit, Observation, Observed, Sequential, SequentialMeasure, TimeUnit,
+    Dist, DrawMethod, ElementId, LengthUnit, Observation, Observed, Sequential, SequentialMeasure,
+    TimeUnit,
 };
 
 use crate::Note;
@@ -195,6 +196,12 @@ pub const CONFIDENCE: &str = "stochcraft:confidence";
 /// `stochcraft:lengthUnit` on the scenario's `ScenarioParameters`.
 pub const LENGTH_UNIT: &str = "stochcraft:lengthUnit";
 
+/// How the gamma, beta, truncated normal, Poisson and binomial are drawn: `stochcraft:sampling`
+/// on the scenario, `inverse` (by inversion, one uniform each; the default, left out unless it
+/// overrides an inherited scenario's) or
+/// `fast` (by rejection, as StochCraft drew them before 29 November 2026).
+pub const SAMPLING: &str = "stochcraft:sampling";
+
 /// Sequential replications: a `stochcraft:sequential` element on the scenario's
 /// `ScenarioParameters` with the attributes `relative` (the half-width as a share of the mean,
 /// 0.05 without it), `points` (the half-width of a share in percentage points, 1 without it)
@@ -215,6 +222,14 @@ pub const SEQUENTIAL: &str = "stochcraft:sequential";
 /// (`stochcraft:value="off"`) clears what an inherited scenario sets.
 pub const OBSERVED: &str = "stochcraft:observed";
 
+/// The one result the model's question asks for: a `stochcraft:headline` vendor extension on the
+/// scenario holding a `stochcraft:headline` element with a `name` (what it is, in the model's own
+/// words) and one `stochcraft:term` child for each result it adds up: `element` (a block id) and
+/// `metric` (its name in the results). The sum is taken in each replication and summarised
+/// across them. A scenario that inherits another inherits it, or replaces it with its own: the
+/// value `off` (`stochcraft:value="off"`) removes what an inherited scenario sets.
+pub const HEADLINE: &str = "stochcraft:headline";
+
 /// An agent-based model (decision D16): a `stochcraft:agents` vendor extension on the scenario,
 /// holding a `stochcraft:agents` element with its agent types (each naming its SCXML state
 /// chart), populations (with a network and a grid), the environment, statistics and the stepped
@@ -227,7 +242,8 @@ pub const AGENTS: &str = "stochcraft:agents";
 /// the default, `latinHypercube`, `antithetic` or `sobol`; a reader that does not know the last
 /// two warns and uses random) and the children `input` (`name`, `unit`: an input's unit;
 /// the inputs themselves are the scenario's `ScenarioParameters/PropertyParameters`), `output`
-/// (`name`, `expression`, optional `unit` and one of `atMost` and `atLeast`), `correlation`
+/// (`name`, `expression`, optional `unit`, one of `atMost` and `atLeast`, `role` (`key` or
+/// `working`) and `summary` (`rms`)), `correlation`
 /// (`a`, `b` and `rank`, a rank correlation strictly between -1 and 1) and `stop` (`relative`
 /// and `max`: more trials until every output's mean is within that share of itself). The file
 /// has no process; the scenario's `replication` is the number of trials. See `crate::mc`.
@@ -266,6 +282,12 @@ pub const SCRAP: &str = "stochcraft:scrap";
 /// attributes `quantity` (parts, above 0), `per` (`run`, `day`, `week` or `shift`) and an
 /// optional `calendar` whose active time is the time available (needed for `shift`), for takt.
 pub const DEMAND: &str = "stochcraft:demand";
+
+/// Time in system by percentile: a `stochcraft:timeInSystem` element on an end event's
+/// `ElementParameters`, with an optional `stochcraft:within` holding a BPSim value (the target
+/// time, for the share done within it) and an optional attribute `calendar` whose active time
+/// alone counts (working time).
+pub const TIME_IN_SYSTEM: &str = "stochcraft:timeInSystem";
 
 /// A terminating experiment's stop on a target count: `stochcraft:stopCount` on an element's
 /// `ElementParameters`, the run ending once that many entities have left the element.
@@ -327,10 +349,14 @@ pub struct ScenarioSettings {
     pub layout_scale: Option<f64>,
     /// The confidence level of the results ([`CONFIDENCE`]); 0.95 unless given.
     pub confidence: Option<f64>,
+    /// How distributions are drawn ([`SAMPLING`]); by inversion unless given.
+    pub sampling: DrawMethod,
     /// Sequential replications ([`SEQUENTIAL`]); `None` without them or where turned off.
     pub sequential: Option<Sequential>,
     /// The observed data ([`OBSERVED`]); empty without any or where turned off.
     pub observed: Vec<Observation>,
+    /// The headline result ([`HEADLINE`]); `None` without one.
+    pub headline: Option<stochcraft_model::Headline>,
     /// Look-only scenery ([`SCENE`]), in id order; empty without any.
     pub scene: Vec<stochcraft_model::Scenery>,
 }
@@ -409,6 +435,31 @@ pub fn scenario_list(data: &Element) -> Vec<(String, Option<String>)> {
     data.children_named(&NSS, "Scenario")
         .filter(|s| s.attr("result").is_none())
         .filter_map(|s| Some((s.attr("id")?, s.attr("name"))))
+        .collect()
+}
+
+/// An input scenario as a file lists it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ScenarioInfo {
+    pub id: String,
+    pub name: Option<String>,
+    pub description: Option<String>,
+    /// The scenario it inherits its values from (BPSim `inherits`), if any.
+    pub inherits: Option<String>,
+}
+
+/// The input scenarios of [`scenario_list`] with their descriptions and what each inherits from.
+pub fn scenario_details(data: &Element) -> Vec<ScenarioInfo> {
+    data.children_named(&NSS, "Scenario")
+        .filter(|s| s.attr("result").is_none())
+        .filter_map(|s| {
+            Some(ScenarioInfo {
+                id: s.attr("id")?,
+                name: s.attr("name"),
+                description: s.attr("description"),
+                inherits: s.attr("inherits"),
+            })
+        })
         .collect()
 }
 
@@ -690,6 +741,46 @@ fn read_observed(ext: &Element, notes: &mut Vec<Note>) -> Vec<Observation> {
     out
 }
 
+/// The headline result a [`HEADLINE`] vendor extension sets: `None` for `off`, and, with a note,
+/// where it has no name or no complete term (each needs both `element` and `metric`).
+fn read_headline(ext: &Element, notes: &mut Vec<Note>) -> Option<stochcraft_model::Headline> {
+    if vendor_value(ext).is_some_and(|v| matches!(v.trim(), "off" | "false" | "0")) {
+        return None;
+    }
+    let body = ext.elements().find(|e| e.is(STOCHCRAFT_NS, "headline"))?;
+    let label = body
+        .attr("name")
+        .map(|v| v.trim().to_owned())
+        .unwrap_or_default();
+    let mut terms = Vec::new();
+    for t in body.elements().filter(|e| e.is(STOCHCRAFT_NS, "term")) {
+        let named = |name: &str| t.attr(name).map(|v| v.trim().to_owned());
+        match (named("element"), named("metric")) {
+            (Some(element), Some(metric)) if !element.is_empty() && !metric.is_empty() => {
+                terms.push(stochcraft_model::HeadlineTerm {
+                    element: ElementId::unchecked(&element),
+                    metric,
+                });
+            }
+            _ => {
+                notes.push(Note::warning(
+                    None,
+                    "a headline term needs both `element` and `metric`; the headline is ignored",
+                ));
+                return None;
+            }
+        }
+    }
+    if label.is_empty() || terms.is_empty() {
+        notes.push(Note::warning(
+            None,
+            "a headline needs a `name` and at least one term; it is ignored",
+        ));
+        return None;
+    }
+    Some(stochcraft_model::Headline { label, terms })
+}
+
 /// StochCraft's scenario-level vendor extensions in `exts` (the length unit, layout scale and
 /// sequential replications): the scenario's own children, where BPSim has them, and those in its
 /// parameters, where older files of ours have them.
@@ -729,8 +820,19 @@ fn read_extensions(exts: &[&Element], s: &mut ScenarioSettings, notes: &mut Vec<
                     )),
                 }
             }
+            Some(SAMPLING) => {
+                let raw = raw();
+                match DrawMethod::from_name(raw.trim()) {
+                    Some(m) => s.sampling = m,
+                    None => notes.push(Note::warning(
+                        None,
+                        format!("sampling `{raw}` is not inverse or fast and is ignored"),
+                    )),
+                }
+            }
             Some(SEQUENTIAL) => s.sequential = read_sequential(ext, notes),
             Some(OBSERVED) => s.observed = read_observed(ext, notes),
+            Some(HEADLINE) => s.headline = read_headline(ext, notes),
             Some(SCENE) => s.scene = crate::layout::read_scene(ext, notes),
             _ => {}
         }
@@ -814,10 +916,21 @@ fn input_values(param: &Element) -> Vec<&Element> {
     param
         .elements()
         .filter(|v| {
-            v.ns.as_deref().is_some_and(|n| NSS.contains(&n)) && v.local() != "ResultRequest"
+            (v.ns.as_deref().is_some_and(|n| NSS.contains(&n)) && v.local() != "ResultRequest")
+                || is_scaled_beta(v)
         })
         .filter(|v| v.attr("result").is_none())
         .collect()
+}
+
+/// A beta on a range of StochCraft's: `<stochcraft:BetaDistribution shape="3" scale="5" min="1"
+/// max="4"/>`, a value in BPSim's `ParameterValue` substitution group (its own `BetaDistribution`
+/// lies on [0, 1] and takes no other attributes). `min` and `max` are times in its `timeUnit`.
+pub const SCALED_BETA: &str = "stochcraft:BetaDistribution";
+
+/// Whether `v` is StochCraft's beta on a range ([`SCALED_BETA`]).
+pub fn is_scaled_beta(v: &Element) -> bool {
+    v.ns.as_deref() == Some(STOCHCRAFT_NS) && v.local() == "BetaDistribution"
 }
 
 /// The default value of a parameter element (the first value without `validFor`), in `unit`.
@@ -950,9 +1063,31 @@ fn parse_value(
         "GammaDistribution" => n("shape")
             .zip(n("scale"))
             .map(|(shape, scale)| Dist::Gamma { shape, scale }),
-        "BetaDistribution" => n("shape")
-            .zip(n("scale"))
-            .map(|(shape, scale)| Dist::Beta { shape, scale }),
+        "BetaDistribution" => {
+            // BPSim's beta lies on [0, 1], which no time unit changes; StochCraft's has a range,
+            // in its own time unit.
+            let ours = is_scaled_beta(v);
+            if !ours && c != 1.0 {
+                return bad(
+                    notes,
+                    "this distribution cannot be converted to another time unit",
+                );
+            }
+            // A bound left out takes its default; one given must be a number.
+            let bound = |name: &str, default: f64| match v.attr(name) {
+                Some(_) if ours => n(name),
+                _ => Some(default),
+            };
+            match (n("shape"), n("scale"), bound("min", 0.0), bound("max", 1.0)) {
+                (Some(shape), Some(scale), Some(min), Some(max)) => Some(Dist::Beta {
+                    shape,
+                    scale,
+                    min,
+                    max,
+                }),
+                _ => None,
+            }
+        }
         "WeibullDistribution" => n("shape")
             .zip(n("scale"))
             .map(|(shape, scale)| Dist::Weibull { shape, scale }),
@@ -1033,7 +1168,7 @@ fn parse_value(
 }
 
 /// `d` with every value multiplied by `c` (`c` > 0), for a change of time unit. `None` for
-/// count distributions and the beta, whose shape does not survive scaling.
+/// count distributions. A beta keeps its shape, and its range is scaled.
 pub fn scale(d: &Dist, c: f64) -> Option<Dist> {
     if c == 1.0 {
         return Some(d.clone());
@@ -1082,7 +1217,18 @@ pub fn scale(d: &Dist, c: f64) -> Option<Dist> {
             points: points.into_iter().map(|(p, v)| (p, v * c)).collect(),
             discrete,
         },
-        Dist::Beta { .. } | Dist::Poisson { .. } | Dist::Binomial { .. } => return None,
+        Dist::Beta {
+            shape,
+            scale,
+            min,
+            max,
+        } => Dist::Beta {
+            shape,
+            scale,
+            min: min * c,
+            max: max * c,
+        },
+        Dist::Poisson { .. } | Dist::Binomial { .. } => return None,
     })
 }
 
@@ -1250,10 +1396,35 @@ mod tests {
             ),
             (
                 r#"<b:BetaDistribution shape="2" scale="3"/>"#,
+                Some(Dist::beta(2.0, 3.0)),
+            ),
+            // BPSim's beta lies on [0, 1] whatever its time unit says, so it cannot be converted.
+            (
+                r#"<b:BetaDistribution shape="2" scale="3" timeUnit="hour"/>"#,
+                None,
+            ),
+            // StochCraft's has a range in its time unit, converted as any other time.
+            (
+                r#"<s:BetaDistribution xmlns:s="https://helenkwok.github.io/StochCraft/bpsim/1" shape="3" scale="5" min="1" max="4" timeUnit="hour"/>"#,
                 Some(Dist::Beta {
-                    shape: 2.0,
-                    scale: 3.0,
+                    shape: 3.0,
+                    scale: 5.0,
+                    min: 60.0,
+                    max: 240.0,
                 }),
+            ),
+            (
+                r#"<s:BetaDistribution xmlns:s="https://helenkwok.github.io/StochCraft/bpsim/1" shape="3" scale="5" max="4"/>"#,
+                Some(Dist::Beta {
+                    shape: 3.0,
+                    scale: 5.0,
+                    min: 0.0,
+                    max: 4.0,
+                }),
+            ),
+            (
+                r#"<s:BetaDistribution xmlns:s="https://helenkwok.github.io/StochCraft/bpsim/1" shape="3" scale="5" min="one" max="4"/>"#,
+                None,
             ),
             (
                 r#"<b:WeibullDistribution shape="1.5" scale="4"/>"#,

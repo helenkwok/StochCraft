@@ -723,14 +723,18 @@ unit	yr	god.
 	Could be chance	Može biti slučaj
 	No change	Bez promjene
 	Too few runs to tell	Premalo pokretanja za procjenu
+	Not judged	Nije ocijenjeno
 	{value} points	{value} p. p.
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	Referenca je koristila sjeme {seed_a} i broj pokretanja {n_a}, ovo pokretanje sjeme {seed_b} i broj pokretanja {n_b}, pa se upoređuju kao nezavisna pokretanja i intervali su širi. Isto sjeme i isti broj pokretanja daju upoređivanje u parovima.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	Referenca je koristila sjeme {seed_a}, a ovo pokretanje sjeme {seed_b}, pa se upoređuju kao nezavisna pokretanja i intervali su širi. Isto sjeme daje upoređivanje u parovima.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	Referenca je mjerila vrijeme u {a}, a ovo pokretanje u {b}, pa se vremena ne upoređuju.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) je pao sa {before} na {after}, za {change}: više nego što bi objasnio slučaj.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) je porastao sa {before} na {after}, za {change}: više nego što bi objasnio slučaj.
 	None of the key measures moved by more than chance: the change may do little, or more runs may show it.	Nijedna ključna metrika se nije pomjerila više nego što bi objasnio slučaj: promjena možda čini malo, ili bi to pokazalo više pokretanja.
 	What the change did	Šta je promjena uradila
 	Baseline and now, key measures	Referenca i sada, ključne metrike
+	Difference (paired, 95%)	Razlika (u parovima, 95%)
+	Difference (95%)	Razlika (95%)
+	Difference of means	Razlika srednjih vrijednosti
 	Difference (paired, {level}%)	Razlika (u parovima, {level}%)
 	Difference ({level}%)	Razlika ({level}%)
 	Measure	Metrika
@@ -962,7 +966,7 @@ unit	yr	god.
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} problem: {blocks}|{n} problema: {blocks}|{n} problema: {blocks}
 @plural	Use {n} run|Use {n} runs	Koristi {n} pokretanje|Koristi {n} pokretanja|Koristi {n} pokretanja
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	Koristi {n} pokretanje (oko ± 5%)|Koristi {n} pokretanja (oko ± 5%)|Koristi {n} pokretanja (oko ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Oba su koristila sjeme {seed} i isto {n} pokretanje, pa svako pokretanje dobija iste slučajne brojeve kao njegov par: razlike dolaze od promjene, a ne od slučajnih izvlačenja.|Oba su koristila sjeme {seed} i ista {n} pokretanja, pa svako pokretanje dobija iste slučajne brojeve kao njegov par: razlike dolaze od promjene, a ne od slučajnih izvlačenja.|Oba su koristila sjeme {seed} i istih {n} pokretanja, pa svako pokretanje dobija iste slučajne brojeve kao njegov par: razlike dolaze od promjene, a ne od slučajnih izvlačenja.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Oba su koristila sjeme {seed}, pa svako pokretanje dobija iste slučajne brojeve kao njegov par i pokretanja se upoređuju u parovima: velik dio slučajne razlike među njima se poništava, a interval uzima u obzir ono što ostane.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	Još {n} ključna metrika se nije pomjerila više nego što bi mogao slučaj.|Još {n} ključne metrike se nisu pomjerile više nego što bi mogao slučaj.|Još {n} ključnih metrika se nije pomjerilo više nego što bi mogao slučaj.
 @plural	and {n} more change|and {n} more changes	i još {n} promjena|i još {n} promjene|i još {n} promjena
 	Conveyor	Transporter
@@ -1049,6 +1053,7 @@ unit	yr	god.
 	In “{field}” of {block}, set “{param}” to 1 or more.	U polju „{field}“ bloka {block} postavite „{param}“ na 1 ili više.
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	U polju „{field}“ bloka {block} postavite „{param}“ na broj od 0 do 1.
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	U polju „{field}“ bloka {block} postavite „Minimum“ ispod „Maksimum“, a svaku vrijednost „Najvjerojatnije“ između njih.
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	U polju „{field}“ bloka {block} postavite „Minimum“ ispod „Maksimum“.
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	U polju „{field}“ bloka {block} dodajte podatkovne tačke čije vjerovatnoće zajedno daju više od 0.
 	{block} would never have a unit to work with. Give it at least 1 unit.	{block} nikad ne bi imao jedinicu za rad. Dodijelite mu barem 1 jedinicu.
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	{block} bi stvarao entitete bez kraja jer je njegovo „Vrijeme između dolazaka“ uvijek 0. Zadajte vrijeme veće od 0 ili postavite „Ograničenje dolazaka“.
@@ -1417,6 +1422,9 @@ unit	yr	god.
 	Can't tell yet: more runs would decide	Još se ne može reći: više pokretanja bi odlučilo
 	No result	Nema rezultata
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Opservirani podaci su zadani za blok koji ne postoji, pa nema rezultata s kojim bi se provjerili. Uklonite ih ili odaberite blok koji postoji.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Glavni rezultat sabira {result} bloka {block}, koji ne postoji. Uklonite ga iz glavnog rezultata ili odaberite blok koji postoji.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Glavni rezultat sabira {result} bloka {block}, što nije rezultat koji StochCraft prijavljuje. Odaberite jedan od rezultata koje pokretanje prikazuje.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Glavni rezultat sabira {result} bloka {block} i {result2} bloka {other}, a to su različite vrste brojeva, npr. udio i broj. Sabirajte samo rezultate jedne vrste.
 	The estimated chance that {output} is more than {value} is {percent}.	Procijenjena vjerovatnoća da je {output} veći od {value} iznosi {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Procijenjena vjerovatnoća da je {output} manji od {value} iznosi {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Njihov interval nema širinu, što nijedna procjena nema, pa ostaje običan rezultat.
@@ -1530,11 +1538,135 @@ connection	Flow	Tok
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	Deset mašina mora raditi, četiri rezervne čekaju u pripravnosti, a tri mehaničara popravljaju one koje se pokvare (Crane i Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	Koliko rezervnih mašina i mehaničara drži deset mašina u radu?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	Rezervne mašine u pripravnosti ne mogu se pokvariti: u prosjeku je 3.47 mašina pokvareno, a 9.29 radi. Četvrti mehaničar postiže otprilike koliko i četiri rezervne mašine više.
+	Locating a sensor	Određivanje položaja senzora
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	Tri sidra na poznatim mjestima mjere udaljenost do senzora, svako sa slučajnom greškom, a senzori čiji je položaj određen zauzvrat služe kao sidra (Simeonov i Marinov, Environment. Technology. Resources., 2024).
+	How precisely can a sensor be located from three noisy distance readings?	Koliko se precizno može odrediti položaj senzora iz tri neprecizna mjerenja udaljenosti?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	Greške se prenose kroz geometriju: udaljenosti s greškom od 5 m određuju senzor na 6.2 m metodom najmanjih kvadrata (10.7 m skraćenom formulom), a na 10.9 m na petom nivou, gdje su i sidra sama bila locirana.
+	Science and engineering	Nauka i inženjerstvo
+	Working steps ({n})	Radni koraci ({n})
+	Working steps in detail ({n})	Radni koraci detaljno ({n})
+	The root mean square of {output} is {value} ± {half_width}.	Korijen srednjeg kvadrata za {output} je {value} ± {half_width}.
+	The root mean square of {output} is {value}.	Korijen srednjeg kvadrata za {output} je {value}.
+	In the results	U rezultatima
+	Working step	Radni korak
+	Root mean square	Korijen srednjeg kvadrata
+	A step towards an answer: the results list it folded away under the answers.	Korak prema odgovoru: rezultati ga prikazuju sklopljenog ispod odgovora.
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Za kvadriranu veličinu, poput kvadrata greške: rezultati daju kvadratni korijen njene srednje vrijednosti, u jedinici same veličine.
+	Stop when	Zaustavi kada
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	Izvođenje završava u prvom koraku u kojem uslov vrijedi, na primjer u10 > 1000 (varijabla, > ili < i broj), a rezultati kažu kada je granica pređena. Ostavite prazno za izvođenje do završnog vremena.
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	Napišite uslov kao varijablu, > ili < i broj, na primjer u10 > 1000.
+	Changed the stop condition	Uslov zaustavljanja promijenjen
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	Zaustavljeno pri t = {time} kada je {variable} prešla {value} (prelaz pri t = {crossing}, između posljednja dva koraka).
+	Stopped at t = {time}, when the stop condition held.	Zaustavljeno pri t = {time}, kada je vrijedio uslov zaustavljanja.
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	Zaustavljeno pri t = {time}, posljednjem koraku u kojem je svaka zaliha i svaki tok bio konačan broj: {variables} postala je beskonačna ili nije broj pri t = {at}.
+	Runs that ended early: {n} of {total}. This is the first of them.	Izvođenja koja su završila ranije: {n} od {total}. Ovo je prvo od njih.
+	Heat in a rod	Toplota u šipki
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	Šipka držana na 0 na oba kraja stvara toplotu srazmjerno kvadratu svoje temperature: 19 zaliha duž šipke, metodom pravaca (Soheili i Stockie, Applied Numerical Mathematics, 2008).
+	When does a rod heated from within run away?	Kada šipka zagrijavana iznutra izmiče kontroli?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	Metoda pravaca pretvara jednačinu toplote u zalihe i tokove, a model može eksplodirati u konačnom vremenu: sredina prelazi 10.000 pri t = 0.0821, pa šipka izmiče kontroli oko 0.0822, unutar 0.3% od objavljenih 0.0824.
+	A job shop short of workers	Radionica kojoj nedostaju radnici
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Dvije mašine i jedan radnik: svaki posao istovremeno treba svoju mašinu i radnika (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	Je li ograničenje radnik ili mašine?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Posao drži svoju mašinu i radnika zajedno, pa je jedini radnik ograničenje: poslovi čekaju kao u redu s jednim uslužnim mjestom, 3 vremena usluge pri zauzetosti od 75% i 9 pri 90%.
+	Delayed discharge	Odgođeni otpust
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Pacijentima spremnim za otpust iz bolnice potreban je starački dom ili njega kod kuće; oni koji ne nađu mjesto za otpust s procjenom čekaju u bolnici (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	Koliko pacijenata spremnih za otpust je još u bolnici i čeka njegu?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Mjesta za otpust s procjenom odbijaju pacijente umjesto da ih stave u red: oko 202 čekaju u bolnici, i važan je samo prosječni boravak. Deset bolničkih kreveta više smanjuje broj za oko 10.
+	Share turned away	Udio odbijenih
+	Share of arrivals lost or turned away	Udio izgubljenih ili odbijenih dolazaka
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: ne može se izračunati jer rezultat koji sabira nedostaje u ovom pokretanju
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: ne može se izračunati jer nijedno pokretanje nema vrijednost za svaki rezultat koji sabira
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Oba su svoje slučajne brojeve čitala iz iste datoteke sa istog mjesta, pa svako pokretanje počinje od istih brojeva kao njegov par i pokretanja se upoređuju u parovima. Svako izvlačenje uzima sljedeće brojeve u datoteci, pa promjena može pomjeriti koji događaj čita koji broj i manje slučajne razlike se može poništiti; interval to uzima u obzir.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	Referenca i ovo pokretanje uzeli su svoje slučajne brojeve sa različitih mjesta (sjeme, druga datoteka ili dijelovi jedne datoteke koji se ne preklapaju), pa se uzimaju kao nezavisna pokretanja i intervali su širi.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	Referenca i ovo pokretanje čitali su preklapajuće dijelove iste datoteke sa slučajnim brojevima, ali ne pokretanje za pokretanje, pa nisu ni nezavisni ni u parovima i nijedan interval ne vrijedi: upoređuju se samo srednje vrijednosti. Čitajte oboje sa istog mjesta u datoteci ili iz dijelova koji se ne preklapaju.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	Referenca ima {n_a} pokretanja, a ovo pokretanje {n_b}, pa se prvih {n} svakog upoređuje u parovima; referenca i sada su njihove srednje vrijednosti preko tih pokretanja.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Slučajni brojevi iz datoteke {file} (SHA-256 {sha}…), {bytes} bajtova za svako pokretanje od bajta {offset}
+	Seed {seed} taken from {source}	Sjeme {seed} preuzeto iz {source}
+	quantum	kvantno
+	public beacon, for seeds only	javni far, samo za sjemena
+	not quantum (atmospheric noise)	nekvantno (atmosferski šum)
+	added by you	dodali ste
+	Draw a seed first.	Prvo izvucite sjeme.
+	Give the file of random bytes.	Navedite datoteku nasumičnih bajtova.
+	Random numbers	Nasumični brojevi
+	Generator	Generator
+	Seed from a source	Sjeme iz izvora
+	File of random bytes	Datoteka nasumičnih bajtova
+	Live from a source	Uživo iz izvora
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, pokrenut iz sjemena eksperimenta: ponovljiv, i ono što simulacija obično koristi.
+	Draw a seed	Izvuci sjeme
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	ANU-ov besplatni nivo (100 zahtjeva mjesečno) pokriva sjemena, ne pokretanja uživo: pokretanje uživo treba plaćeni nivo. Svako pokretanje čeka svoje bajtove, a svaki bajt se bilježi u datoteku, pa se pokretanje može ponoviti iz nje.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Brojevi iz fizičkog izvora su nepredvidivi i govore odakle dolaze. U poređenju s dobrim generatorom, dosadašnje studije ne nalaze razliku u tačnosti; priručnik sažima dokaze.
+	Hide the sources	Sakrij izvore
+	Sources and keys…	Izvori i ključevi…
+	No key	Nema ključa
+	From byte	Od bajta
+	Bytes per run	Bajtova po pokretanju
+	from a pilot	iz probnog pokretanja
+	Estimate	Procjena
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} bajtova za {runs} pokretanja: {requests} zahtjeva, najmanje {time}
+	More than a month of the free tier allows.	Više nego što besplatni nivo dopušta u mjesec dana.
+	Key kept	Ključ sačuvan
+	Forget key	Zaboravi ključ
+	Key	Ključ
+	Save key	Sačuvaj ključ
+	Add a source	Dodaj izvor
+	Address, with {n} for the count	Adresa, gdje je {n} broj
+	Key header	Zaglavlje ključa
+	JSON path	JSON putanja
+	Encoding	Kodiranje
+	Add	Dodaj
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	U pregledniku se ključevi čuvaju nešifrirani u lokalnoj pohrani ove stranice: može ih pročitati sve što radi na ovoj stranici i svako ko koristi ovaj profil preglednika. Koristite ključ koji možete opozvati ili desktop aplikaciju, koja ključeve čuva u sistemskom privjesku ključeva.
+	Scenario	Scenarij
+	Scenario: {name}	Scenarij: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Otvaranjem scenarija {scenario} gube se nesačuvane promjene u {name}. Prvo ih sačuvati?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} scenarij za poređenje|{n} scenarija za poređenje|{n} scenarija za poređenje
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	Sačuvan je kao nova datoteka koja sadrži samo otvoreni scenarij, pa prelazak na {scenario} nije napravljen.
+	Median time in system	Medijan vremena u sistemu
+	Time in system, 90th percentile	Vrijeme u sistemu, 90. percentil
+	Time in system, 95th percentile	Vrijeme u sistemu, 95. percentil
+	Share done within the target time	Udio završenih u ciljnom vremenu
+	Percentiles of time in system	Percentili vremena u sistemu
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	Prikazuje medijan, 90. i 95. percentil vremena koje je svaki entitet proveo od nastanka do ovih izlaza, a uz ciljno vrijeme i udio završenih u njemu.
+	Target time ({unit})	Ciljno vrijeme ({unit})
+	The target time is a time above 0	Ciljno vrijeme je vrijeme veće od 0
+	Count only working time on	Brojati samo radno vrijeme po
+	Entities still inside when the run ends are left out, so stop the run once all are done.	Entiteti koji su još unutra kad se pokretanje završi nisu uključeni, pa zaustavite pokretanje kad su svi gotovi.
+	Set the target time in system of {block} to a time above 0.	Postavite ciljno vrijeme u sistemu bloka {block} na vrijeme veće od 0.
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	Vrijeme u sistemu bloka {block} broji radno vrijeme po kalendaru koji ne postoji. Odaberite kalendar koji postoji.
 	One machine's availability	Raspoloživost jedne mašine
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	Jedna mašina koja u prosjeku otkazuje svakih 90 sati i popravlja se 4.5 sata (Hristova, Denev i Tsankov, Environment. Technology. Resources, 2024).
 	How often is one machine down, and how much work does that cost?	Koliko često jedna mašina ne radi i koliko posla to košta?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Radi 90 sati, stoji 4.5: mašina radi 95.2% vremena, a kvar se javlja svakih 94.5 sati. Upola kraći popravak podiže to na 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} ne radi {down} vremena (raspoloživost {up}); ništa ne čeka na nju.
+	Study room seats	Mjesta u čitaonici
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Studenti koji zateknu sva mjesta zauzeta odlaze; dolasci i boravci potiču iz stvarnih brojanja u univerzitetskoj čitaonici tokom 44 radna dana (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Koliko mjesta treba čitaonici?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Mjesta odbijaju studente umjesto da ih stave u red, i važan je samo prosječni boravak. Prema prosječnom danu 20 mjesta odbija manje od 3%; stvarni mirni i prometni dani to dižu na oko 1 od 10, a 28 mjesta to spušta ispod 1%.
+	Choose a warm-up	Izaberite zagrijavanje
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welchov graf: prosjek pokretanja u svakom zabilježenom trenutku, izglađen pomičnim prosjekom. Postavite zagrijavanje gdje se kriva izravnava; rez MSER-5 je samo polazna tačka.
+	Number inside	Broj unutra
+	Busy units	Zauzete jedinice
+	Leaving per interval	Izlazi po intervalu
+	Entering per interval	Ulazi po intervalu
+	The run recorded too few times to plot.	Pokretanje je zabilježilo premalo trenutaka za graf.
+	Points each side	Tačaka sa svake strane
+	1 to {max}	1 do {max}
+	Welch's plot of {measure} at {block}	Welchov graf: {measure} na {block}
+	MSER-5 suggests {value}.	MSER-5 predlaže {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 ovdje ništa ne predlaže: niz se možda još ustaljuje na polovini pokretanja.
+	The warm-up now is {value}.	Zagrijavanje je sada {value}.
+	Later times, which fewer runs reached, are left out.	Kasniji trenuci, do kojih je stiglo manje pokretanja, izostavljeni su.
+	New warm-up	Novo zagrijavanje
+	By inversion	Inverzijom
+	Fast	Brzo
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inverzija drži slučajne brojeve svakog elementa usklađenim između scenarija, pa su poređenja poštena. Brzo je brže i daje brojeve verzija prije 29. novembra 2026.
+	A station's lifts	Liftovi jedne stanice
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dva lifta na stanici podzemne željeznice koji se kvare i popravljaju kao liftovi njujorške podzemne željeznice od 2015. do 2026. (podaci MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Koliko sati mjesečno je stanica bez ispravnog lifta?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Jedan lift ne radi 26 sati mjesečno. Sa dva lifta oba ne rade manje od 1 sata mjesečno. Dugi ili kratki popravci daju isti odgovor: važno je samo prosječno vrijeme popravke.
 	Confidence level	Nivo pouzdanosti
 	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Svako ± u rezultatima je interval na ovom nivou. Viši nivo daje šire intervale i traži više pokretanja za istu preciznost.
 	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Presuda je stvarna kada interval razlike ne obuhvata nulu. {k} redova se procjenjuje zajedno: svi njihovi intervali vrijede istovremeno uz pouzdanost od najmanje {level}% (Bonferroni).

@@ -723,14 +723,18 @@ unit	yr	ປີ
 	Could be chance	ອາດເປັນຄວາມບັງເອີນ
 	No change	ບໍ່ມີການປ່ຽນແປງ
 	Too few runs to tell	ຈຳນວນຮອບໜ້ອຍເກີນໄປທີ່ຈະບອກໄດ້
+	Not judged	ບໍ່ໄດ້ຕັດສິນ
 	{value} points	{value} ຈຸດ
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	ເສັ້ນຖານໃຊ້ເມັດສຸ່ມ {seed_a} ແລະ {n_a} ຮອບ, ການປະມວນຜົນນີ້ໃຊ້ເມັດສຸ່ມ {seed_b} ແລະ {n_b} ຮອບ, ຈຶ່ງປຽບທຽບເປັນຮອບທີ່ເປັນອິດສະຫຼະຕໍ່ກັນ ແລະ ຊ່ວງກວ້າງຂຶ້ນ. ເມັດສຸ່ມ ແລະ ຈຳນວນຮອບດຽວກັນຈະໃຫ້ການປຽບທຽບແບບຈັບຄູ່.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	ເສັ້ນຖານໃຊ້ເມັດສຸ່ມ {seed_a} ແລະ ຮອບນີ້ໃຊ້ເມັດສຸ່ມ {seed_b}, ຈຶ່ງປຽບທຽບເປັນຮອບທີ່ເປັນອິດສະຫຼະຕໍ່ກັນ ແລະ ຊ່ວງກວ້າງຂຶ້ນ. ເມັດສຸ່ມດຽວກັນຈະໃຫ້ການປຽບທຽບແບບຈັບຄູ່.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	ເສັ້ນຖານວັດເວລາເປັນ {a} ສ່ວນການປະມວນຜົນນີ້ວັດເປັນ {b}, ຈຶ່ງບໍ່ປຽບທຽບເວລາ.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) ຫຼຸດລົງຈາກ {before} ເປັນ {after}, ຕ່າງກັນ {change}: ຫຼາຍກວ່າທີ່ຄວາມບັງເອີນຈະອະທິບາຍໄດ້.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) ເພີ່ມຂຶ້ນຈາກ {before} ເປັນ {after}, ຕ່າງກັນ {change}: ຫຼາຍກວ່າທີ່ຄວາມບັງເອີນຈະອະທິບາຍໄດ້.
 	None of the key measures moved by more than chance: the change may do little, or more runs may show it.	ບໍ່ມີຕົວຊີ້ວັດຫຼັກໃດປ່ຽນໄປຫຼາຍກວ່າທີ່ຄວາມບັງເອີນຈະອະທິບາຍໄດ້: ການປ່ຽນແປງອາດມີຜົນໜ້ອຍ, ຫຼື ຮອບເພີ່ມອາດສະແດງໃຫ້ເຫັນ.
 	What the change did	ຜົນຂອງການປ່ຽນແປງ
 	Baseline and now, key measures	ເສັ້ນຖານ ແລະ ປັດຈຸບັນ, ຕົວຊີ້ວັດຫຼັກ
+	Difference (paired, 95%)	ຜົນຕ່າງ (ຈັບຄູ່, 95%)
+	Difference (95%)	ຜົນຕ່າງ (95%)
+	Difference of means	ຜົນຕ່າງຂອງຄ່າສະເລ່ຍ
 	Difference (paired, {level}%)	ຜົນຕ່າງ (ຈັບຄູ່, {level}%)
 	Difference ({level}%)	ຜົນຕ່າງ ({level}%)
 	Measure	ຕົວຊີ້ວັດ
@@ -962,7 +966,7 @@ unit	yr	ປີ
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} ບັນຫາ: {blocks}
 @plural	Use {n} run|Use {n} runs	ໃຊ້ການຈຳລອງຊ້ຳ {n} ຮອບ
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	ໃຊ້ການຈຳລອງຊ້ຳ {n} ຮອບ (ປະມານ ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	ທັງສອງໃຊ້ເມັດສຸ່ມ {seed} ແລະ {n} ຮອບດຽວກັນ, ແຕ່ລະຮອບຈຶ່ງໄດ້ຕົວເລກສຸ່ມຊຸດດຽວກັນກັບຄູ່ຂອງມັນ: ຄວາມແຕກຕ່າງມາຈາກການປ່ຽນແປງ ບໍ່ແມ່ນຈາກການສຸ່ມໂດຍບັງເອີນ.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	ທັງສອງໃຊ້ເມັດສຸ່ມ {seed}, ແຕ່ລະຮອບຈຶ່ງໄດ້ຕົວເລກສຸ່ມຊຸດດຽວກັນກັບຄູ່ຂອງມັນ ແລະ ປຽບທຽບຮອບແບບຈັບຄູ່: ຄວາມແຕກຕ່າງຈາກການສຸ່ມລະຫວ່າງກັນສ່ວນໃຫຍ່ຖືກຕັດກັນໄປ ແລະ ຊ່ວງກໍພິຈາລະນາສ່ວນທີ່ເຫຼືອ.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	ຕົວຊີ້ວັດຫຼັກອື່ນອີກ {n} ອັນປ່ຽນໄປບໍ່ເກີນທີ່ຄວາມບັງເອີນຈະເຮັດໄດ້.
 @plural	and {n} more change|and {n} more changes	ແລະ ການປ່ຽນແປງອື່ນອີກ {n} ລາຍການ
 	Conveyor	ສາຍພານລຳລຽງ
@@ -1049,6 +1053,7 @@ unit	yr	ປີ
 	In “{field}” of {block}, set “{param}” to 1 or more.	ໃນ “{field}” ຂອງ {block} ຕັ້ງ “{param}” ເປັນ 1 ຫຼືຫຼາຍກວ່ານັ້ນ
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	ໃນ “{field}” ຂອງ {block} ຕັ້ງ “{param}” ເປັນຕົວເລກຕັ້ງແຕ່ 0 ເຖິງ 1
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	ໃນ “{field}” ຂອງ {block} ຕັ້ງ “ຄ່າຕ່ຳສຸດ” ໃຫ້ຕ່ຳກວ່າ “ຄ່າສູງສຸດ” ແລະ ຖ້າມີ “ຄ່າທີ່ເປັນໄປໄດ້ຫຼາຍທີ່ສຸດ” ໃຫ້ຢູ່ລະຫວ່າງສອງຄ່ານັ້ນ
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	ໃນ “{field}” ຂອງ {block} ຕັ້ງ “ຄ່າຕ່ຳສຸດ” ໃຫ້ຕ່ຳກວ່າ “ຄ່າສູງສຸດ”
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	ໃນ “{field}” ຂອງ {block} ເພີ່ມຈຸດຂໍ້ມູນທີ່ຜົນບວກຄວາມເປັນໄປໄດ້ຫຼາຍກວ່າ 0
 	{block} would never have a unit to work with. Give it at least 1 unit.	{block} ຈະບໍ່ມີໜ່ວຍໃຫ້ເຮັດວຽກເລີຍ ໃຫ້ຢ່າງໜ້ອຍ 1 ໜ່ວຍ
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	{block} ຈະສ້າງເອນທິຕີບໍ່ຢຸດ ເພາະ “ເວລາລະຫວ່າງການມາຮອດ” ເປັນ 0 ສະເໝີ ໃຫ້ເວລາທີ່ຫຼາຍກວ່າ 0 ຫຼື ຕັ້ງ “ຂີດຈຳກັດການມາຮອດ”
@@ -1417,6 +1422,9 @@ unit	yr	ປີ
 	Can't tell yet: more runs would decide	ຍັງບອກບໍ່ໄດ້: ຮອບຈຳລອງເພີ່ມຈະຕັດສິນໄດ້
 	No result	ບໍ່ມີຜົນໄດ້ຮັບ
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	ໄດ້ໃຫ້ຂໍ້ມູນທີ່ສັງເກດໄດ້ສຳລັບບລັອກທີ່ບໍ່ມີ ດັ່ງນັ້ນຈຶ່ງບໍ່ມີຜົນໄດ້ຮັບໃຫ້ກວດສອບ. ລຶບມັນ ຫຼື ເລືອກບລັອກທີ່ມີຢູ່.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	ຜົນໄດ້ຮັບຫຼັກລວມ {result} ຂອງ {block} ເຊິ່ງເປັນບລັອກທີ່ບໍ່ມີ. ລຶບມັນອອກຈາກຜົນໄດ້ຮັບຫຼັກ ຫຼື ເລືອກບລັອກທີ່ມີຢູ່.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	ຜົນໄດ້ຮັບຫຼັກລວມ {result} ຂອງ {block} ເຊິ່ງບໍ່ແມ່ນຜົນໄດ້ຮັບທີ່ StochCraft ລາຍງານ. ເລືອກໜຶ່ງໃນຜົນໄດ້ຮັບທີ່ຮອບຈຳລອງສະແດງ.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	ຜົນໄດ້ຮັບຫຼັກລວມ {result} ຂອງ {block} ແລະ {result2} ຂອງ {other} ເຊິ່ງເປັນຕົວເລກຕ່າງປະເພດກັນ ເຊັ່ນ ສັດສ່ວນ ແລະ ຈຳນວນນັບ. ລວມສະເພາະຜົນໄດ້ຮັບປະເພດດຽວກັນ.
 	The estimated chance that {output} is more than {value} is {percent}.	ຄວາມເປັນໄປໄດ້ໂດຍປະມານທີ່ {output} ຈະຫຼາຍກວ່າ {value} ແມ່ນ {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	ຄວາມເປັນໄປໄດ້ໂດຍປະມານທີ່ {output} ຈະນ້ອຍກວ່າ {value} ແມ່ນ {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	ຊ່ວງຂອງມັນບໍ່ມີຄວາມກວ້າງ ຊຶ່ງບໍ່ມີການຄາດຄະເນໃດມີ ສະນັ້ນຜົນລັບທຳມະດາຈຶ່ງຍັງຢູ່.
@@ -1530,11 +1538,135 @@ connection	Flow	ເສັ້ນທາງ
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	ເຄື່ອງຈັກສິບເຄື່ອງຕ້ອງເຮັດວຽກ, ເຄື່ອງຈັກສຳຮອງສີ່ເຄື່ອງລໍຖ້າພ້ອມ ແລະ ຊ່າງຈັກສາມຄົນສ້ອມແປງເຄື່ອງທີ່ເສຍ (Crane ແລະ Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	ຕ້ອງມີເຄື່ອງຈັກສຳຮອງ ແລະ ຊ່າງຈັກຈັກເທົ່າໃດ ເພື່ອໃຫ້ເຄື່ອງຈັກສິບເຄື່ອງເຮັດວຽກຕໍ່ໄປໄດ້?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	ເຄື່ອງຈັກສຳຮອງທີ່ລໍຖ້າຢູ່ບໍ່ສາມາດເສຍໄດ້: ໂດຍສະເລ່ຍເຄື່ອງຈັກເສຍ 3.47 ເຄື່ອງ ແລະ ເຮັດວຽກ 9.29 ເຄື່ອງ. ຊ່າງຈັກຄົນທີສີ່ຊ່ວຍໄດ້ປະມານເທົ່າກັບເຄື່ອງຈັກສຳຮອງອີກສີ່ເຄື່ອງ.
+	Locating a sensor	ການຊອກຫາຕຳແໜ່ງຂອງເຊັນເຊີ
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	ຈຸດອ້າງອີງສາມຈຸດທີ່ຮູ້ຕຳແໜ່ງ ວັດແທກໄລຍະຫ່າງໄປຫາເຊັນເຊີ ແຕ່ລະຈຸດມີຄວາມຜິດພາດແບບສຸ່ມ ແລະ ເຊັນເຊີທີ່ຊອກພົບຕຳແໜ່ງແລ້ວ ກໍຈະກາຍເປັນຈຸດອ້າງອີງຕໍ່ໄປ (Simeonov ແລະ Marinov, Environment. Technology. Resources., 2024).
+	How precisely can a sensor be located from three noisy distance readings?	ຈະຊອກຫາຕຳແໜ່ງຂອງເຊັນເຊີໄດ້ແມ່ນຍຳພຽງໃດ ຈາກການອ່ານໄລຍະຫ່າງສາມຄັ້ງທີ່ມີຄວາມຜິດພາດ?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	ຄວາມຜິດພາດສົ່ງຜ່ານເລຂາຄະນິດ: ໄລຍະຫ່າງທີ່ຜິດ 5 m ຊອກຫາເຊັນເຊີໄດ້ແມ່ນຍຳ 6.2 m ດ້ວຍວິທີກຳລັງສອງນ້ອຍສຸດ (10.7 m ດ້ວຍສູດລັດ) ແລະ 10.9 m ໃນລະດັບທີຫ້າ ບ່ອນທີ່ຈຸດອ້າງອີງເອງກໍຖືກຊອກຫາຕຳແໜ່ງມາ.
+	Science and engineering	ວິທະຍາສາດ ແລະ ວິສະວະກຳ
+	Working steps ({n})	ຂັ້ນຕອນການຄິດໄລ່ ({n})
+	Working steps in detail ({n})	ຂັ້ນຕອນການຄິດໄລ່ໂດຍລະອຽດ ({n})
+	The root mean square of {output} is {value} ± {half_width}.	ຮາກຂອງຄ່າສະເລ່ຍກຳລັງສອງຂອງ {output} ແມ່ນ {value} ± {half_width}.
+	The root mean square of {output} is {value}.	ຮາກຂອງຄ່າສະເລ່ຍກຳລັງສອງຂອງ {output} ແມ່ນ {value}.
+	In the results	ໃນຜົນໄດ້ຮັບ
+	Working step	ຂັ້ນຕອນການຄິດໄລ່
+	Root mean square	ຮາກຂອງຄ່າສະເລ່ຍກຳລັງສອງ
+	A step towards an answer: the results list it folded away under the answers.	ຂັ້ນຕອນໜຶ່ງໄປສູ່ຄຳຕອບ: ຜົນໄດ້ຮັບສະແດງມັນແບບພັບໄວ້ຢູ່ລຸ່ມຄຳຕອບ.
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	ສຳລັບປະລິມານກຳລັງສອງ ເຊັ່ນ ຄວາມຜິດພາດກຳລັງສອງ: ຜົນໄດ້ຮັບໃຫ້ຮາກທີສອງຂອງຄ່າສະເລ່ຍ ໃນຫົວໜ່ວຍຂອງປະລິມານນັ້ນເອງ.
+	Stop when	ຢຸດເມື່ອ
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	ການແລ່ນຈະຈົບຢູ່ຂັ້ນທຳອິດທີ່ເງື່ອນໄຂເປັນຈິງ ເຊັ່ນ u10 > 1000 (ຕົວແປ, > ຫຼື < ແລະ ຕົວເລກ) ແລະ ຜົນລັບຈະບອກວ່າຂ້າມຄ່າເມື່ອໃດ. ປະໄວ້ຫວ່າງເພື່ອແລ່ນຈົນຮອດເວລາສິ້ນສຸດ.
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	ຂຽນເງື່ອນໄຂເປັນຕົວແປ, > ຫຼື < ແລະ ຕົວເລກ ເຊັ່ນ u10 > 1000.
+	Changed the stop condition	ປ່ຽນເງື່ອນໄຂການຢຸດແລ້ວ
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	ຢຸດທີ່ t = {time} ເມື່ອ {variable} ຜ່ານ {value} (ຂ້າມທີ່ t = {crossing} ລະຫວ່າງສອງຂັ້ນສຸດທ້າຍ).
+	Stopped at t = {time}, when the stop condition held.	ຢຸດທີ່ t = {time} ເມື່ອເງື່ອນໄຂການຢຸດເປັນຈິງ.
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	ຢຸດທີ່ t = {time} ເຊິ່ງເປັນຂັ້ນສຸດທ້າຍທີ່ທຸກສະຕັອກ ແລະ ທຸກການໄຫຼຍັງເປັນຈຳນວນຈຳກັດ: {variables} ກາຍເປັນອະນັນ ຫຼື ບໍ່ແມ່ນຕົວເລກທີ່ t = {at}.
+	Runs that ended early: {n} of {total}. This is the first of them.	ການແລ່ນທີ່ຈົບກ່ອນກຳນົດ: {n} ຈາກ {total}. ນີ້ແມ່ນຄັ້ງທຳອິດໃນນັ້ນ.
+	Heat in a rod	ຄວາມຮ້ອນໃນທ່ອນເຫຼັກ
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	ທ່ອນເຫຼັກທີ່ປາຍທັງສອງຖືກຮັກສາໄວ້ທີ່ 0 ສ້າງຄວາມຮ້ອນຕາມກຳລັງສອງຂອງອຸນຫະພູມຂອງມັນ: 19 ສະຕັອກຕາມທ່ອນ ດ້ວຍວິທີເສັ້ນ (method of lines) (Soheili ແລະ Stockie, Applied Numerical Mathematics, 2008).
+	When does a rod heated from within run away?	ທ່ອນເຫຼັກທີ່ຖືກເຮັດໃຫ້ຮ້ອນຈາກພາຍໃນຈະຄວບຄຸມບໍ່ໄດ້ເມື່ອໃດ?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	ວິທີເສັ້ນປ່ຽນສົມຜົນຄວາມຮ້ອນເປັນສະຕັອກ ແລະ ການໄຫຼ ແລະ ແບບຈຳລອງອາດລະເບີດໃນເວລາຈຳກັດ: ຈຸດກາງຜ່ານ 10,000 ທີ່ t = 0.0821 ທ່ອນເຫຼັກຈຶ່ງຄວບຄຸມບໍ່ໄດ້ປະມານ 0.0822 ຕ່າງຈາກຄ່າທີ່ຕີພິມ 0.0824 ບໍ່ເກີນ 0.3%.
+	A job shop short of workers	ໂຮງງານທີ່ຂາດຄົນງານ
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	ເຄື່ອງຈັກສອງເຄື່ອງ ແລະ ຄົນງານໜຶ່ງຄົນ: ແຕ່ລະວຽກຕ້ອງການເຄື່ອງຈັກຂອງມັນ ແລະ ຄົນງານໃນເວລາດຽວກັນ (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	ຂໍ້ຈຳກັດແມ່ນຄົນງານ ຫຼື ເຄື່ອງຈັກ?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	ວຽກໜຶ່ງຈັບເຄື່ອງຈັກຂອງມັນ ແລະ ຄົນງານໄວ້ພ້ອມກັນ, ສະນັ້ນຄົນງານຄົນດຽວແມ່ນຂໍ້ຈຳກັດ: ວຽກລໍຖ້າຄືກັບແຖວທີ່ມີຜູ້ໃຫ້ບໍລິການຄົນດຽວ, 3 ເທົ່າຂອງເວລາບໍລິການເມື່ອຫຍຸ້ງ 75% ແລະ 9 ເທົ່າເມື່ອ 90%.
+	Delayed discharge	ການອອກໂຮງໝໍຊັກຊ້າ
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	ຄົນເຈັບທີ່ພ້ອມອອກໂຮງໝໍຕ້ອງການເຮືອນພະຍາບານ ຫຼື ການເບິ່ງແຍງຢູ່ເຮືອນ; ຜູ້ທີ່ບໍ່ພົບບ່ອນອອກໂຮງໝໍພ້ອມການປະເມີນຈະລໍຖ້າຢູ່ໂຮງໝໍ (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	ມີຄົນເຈັບທີ່ພ້ອມອອກໂຮງໝໍຈັກຄົນທີ່ຍັງຢູ່ໂຮງໝໍເພື່ອລໍຖ້າການເບິ່ງແຍງ?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	ບ່ອນອອກໂຮງໝໍພ້ອມການປະເມີນປະຕິເສດຄົນເຈັບແທນທີ່ຈະໃຫ້ເຂົ້າແຖວຄອຍ: ປະມານ 202 ຄົນລໍຖ້າຢູ່ໂຮງໝໍ, ແລະ ມີພຽງໄລຍະພັກສະເລ່ຍທີ່ມີຜົນ. ຕຽງເພີ່ມອີກສິບຕຽງຫຼຸດລົງປະມານ 10.
+	Share turned away	ສັດສ່ວນທີ່ຖືກປະຕິເສດ
+	Share of arrivals lost or turned away	ສັດສ່ວນການມາຮອດທີ່ສູນເສຍ ຫຼື ຖືກປະຕິເສດ
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: ຄຳນວນບໍ່ໄດ້ ເພາະຜົນໄດ້ຮັບໜຶ່ງທີ່ມັນລວມເຂົ້າກັນບໍ່ມີໃນຮອບຈຳລອງນີ້
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: ຄຳນວນບໍ່ໄດ້ ເພາະບໍ່ມີຮອບຈຳລອງໃດມີຄ່າສຳລັບທຸກຜົນໄດ້ຮັບທີ່ມັນລວມເຂົ້າກັນ
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	ທັງສອງອ່ານຕົວເລກສຸ່ມຈາກໄຟລ໌ດຽວກັນໃນຕຳແໜ່ງດຽວກັນ, ແຕ່ລະຮອບຈຶ່ງເລີ່ມຈາກຕົວເລກຊຸດດຽວກັນກັບຄູ່ຂອງມັນ ແລະ ປຽບທຽບຮອບແບບຈັບຄູ່. ການສຸ່ມແຕ່ລະຄັ້ງຈະເອົາຕົວເລກຖັດໄປໃນໄຟລ໌, ການປ່ຽນແປງຈຶ່ງອາດເຮັດໃຫ້ເຫດການໃດອ່ານຕົວເລກໃດເລື່ອນໄປ ແລະ ຄວາມແຕກຕ່າງຈາກການສຸ່ມອາດຖືກຕັດກັນໄດ້ໜ້ອຍລົງ; ຊ່ວງກໍພິຈາລະນາເລື່ອງນີ້ນຳ.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	ເສັ້ນຖານ ແລະ ຮອບນີ້ເອົາຕົວເລກສຸ່ມຈາກບ່ອນທີ່ແຕກຕ່າງກັນ (ເມັດສຸ່ມ, ໄຟລ໌ອື່ນ, ຫຼື ສ່ວນຂອງໄຟລ໌ດຽວກັນທີ່ບໍ່ຊ້ອນກັນ), ຈຶ່ງຖືວ່າເປັນຮອບທີ່ເປັນອິດສະຫຼະຕໍ່ກັນ ແລະ ຊ່ວງກວ້າງຂຶ້ນ.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	ເສັ້ນຖານ ແລະ ຮອບນີ້ອ່ານສ່ວນທີ່ຊ້ອນກັນຂອງໄຟລ໌ຕົວເລກສຸ່ມດຽວກັນ ແຕ່ບໍ່ແມ່ນຮອບຕໍ່ຮອບ, ຈຶ່ງບໍ່ເປັນອິດສະຫຼະ ແລະ ບໍ່ໄດ້ຈັບຄູ່ ແລະ ບໍ່ມີຊ່ວງໃດໃຊ້ໄດ້: ປຽບທຽບສະເພາະຄ່າສະເລ່ຍເທົ່ານັ້ນ. ໃຫ້ອ່ານທັງສອງຈາກຕຳແໜ່ງດຽວກັນໃນໄຟລ໌, ຫຼື ຈາກສ່ວນທີ່ບໍ່ຊ້ອນກັນ.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	ເສັ້ນຖານມີ {n_a} ຮອບ ແລະ ຮອບນີ້ມີ {n_b} ຮອບ, ຈຶ່ງປຽບທຽບ {n} ຮອບທຳອິດຂອງແຕ່ລະອັນແບບຈັບຄູ່; ເສັ້ນຖານ ແລະ ປັດຈຸບັນແມ່ນຄ່າສະເລ່ຍຂອງຮອບເຫຼົ່ານັ້ນ.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	ຕົວເລກສຸ່ມຈາກໄຟລ໌ {file} (SHA-256 {sha}…), {bytes} ໄບຕ໌ ສຳລັບແຕ່ລະຮອບ ເລີ່ມຈາກໄບຕ໌ {offset}
+	Seed {seed} taken from {source}	ເມັດສຸ່ມ {seed} ທີ່ເອົາມາຈາກ {source}
+	quantum	ຄວອນຕັມ
+	public beacon, for seeds only	ບີຄອນສາທາລະນະ, ສຳລັບເມັດສຸ່ມເທົ່ານັ້ນ
+	not quantum (atmospheric noise)	ບໍ່ແມ່ນຄວອນຕັມ (ສຽງລົບກວນໃນບັນຍາກາດ)
+	added by you	ທີ່ທ່ານເພີ່ມ
+	Draw a seed first.	ສຸ່ມເມັດສຸ່ມກ່ອນ.
+	Give the file of random bytes.	ລະບຸໄຟລ໌ໄບຕ໌ສຸ່ມ.
+	Random numbers	ຕົວເລກສຸ່ມ
+	Generator	ຕົວສ້າງ
+	Seed from a source	ເມັດສຸ່ມຈາກແຫຼ່ງທີ່ມາ
+	File of random bytes	ໄຟລ໌ໄບຕ໌ສຸ່ມ
+	Live from a source	ສົດຈາກແຫຼ່ງທີ່ມາ
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, ເລີ່ມຈາກເມັດສຸ່ມຂອງການທົດລອງ: ເຮັດຊ້ຳໄດ້, ແລະເປັນສິ່ງທີ່ການຈຳລອງໃຊ້ໂດຍທົ່ວໄປ.
+	Draw a seed	ສຸ່ມເມັດສຸ່ມ
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	ລະດັບຟຣີຂອງ ANU (100 ຄຳຂໍຕໍ່ເດືອນ) ໃຊ້ໄດ້ສຳລັບເມັດສຸ່ມ, ບໍ່ແມ່ນການປະມວນຜົນສົດ: ການປະມວນຜົນສົດຕ້ອງໃຊ້ລະດັບທີ່ເສຍເງິນ. ແຕ່ລະຮອບລໍຖ້າໄບຕ໌ຂອງມັນ, ແລະທຸກໄບຕ໌ຖືກບັນທຶກໄວ້ໃນໄຟລ໌, ດັ່ງນັ້ນຮອບນັ້ນຈຶ່ງເຮັດຊ້ຳຈາກໄຟລ໌ນັ້ນໄດ້.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	ຕົວເລກຈາກແຫຼ່ງທາງກາຍະພາບຄາດເດົາບໍ່ໄດ້ ແລະບອກວ່າມາຈາກໃສ. ເມື່ອທຽບກັບຕົວສ້າງທີ່ດີ ການສຶກສາຈົນເຖິງຕອນນີ້ບໍ່ພົບຄວາມແຕກຕ່າງດ້ານຄວາມຖືກຕ້ອງ; ຄູ່ມືສະຫຼຸບຫຼັກຖານໄວ້.
+	Hide the sources	ເຊື່ອງແຫຼ່ງທີ່ມາ
+	Sources and keys…	ແຫຼ່ງທີ່ມາ ແລະກະແຈ…
+	No key	ບໍ່ມີກະແຈ
+	From byte	ຈາກໄບຕ໌
+	Bytes per run	ໄບຕ໌ຕໍ່ຮອບ
+	from a pilot	ຈາກຮອບທົດລອງນຳ
+	Estimate	ການປະມານ
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} ໄບຕ໌ ສຳລັບ {runs} ຮອບ: {requests} ຄຳຂໍ, ຢ່າງໜ້ອຍ {time}
+	More than a month of the free tier allows.	ຫຼາຍກວ່າທີ່ລະດັບຟຣີອະນຸຍາດໃນໜຶ່ງເດືອນ.
+	Key kept	ເກັບກະແຈແລ້ວ
+	Forget key	ລືມກະແຈ
+	Key	ກະແຈ
+	Save key	ບັນທຶກກະແຈ
+	Add a source	ເພີ່ມແຫຼ່ງທີ່ມາ
+	Address, with {n} for the count	ທີ່ຢູ່, ໂດຍ {n} ແທນຈຳນວນ
+	Key header	ສ່ວນຫົວຂອງກະແຈ
+	JSON path	ເສັ້ນທາງ JSON
+	Encoding	ການເຂົ້າລະຫັດ
+	Add	ເພີ່ມ
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	ໃນບຣາວເຊີ, ກະແຈຖືກເກັບໄວ້ໃນບ່ອນເກັບຂໍ້ມູນໃນເຄື່ອງຂອງເວັບໄຊນີ້ໂດຍບໍ່ເຂົ້າລະຫັດ: ທຸກສິ່ງທີ່ເຮັດວຽກໃນໜ້ານີ້ ແລະທຸກຄົນທີ່ໃຊ້ໂປຣໄຟລ໌ບຣາວເຊີນີ້ສາມາດອ່ານມັນໄດ້. ໃຊ້ກະແຈທີ່ທ່ານຍົກເລີກໄດ້, ຫຼືແອັບເດັສທັອບ ທີ່ເກັບກະແຈໄວ້ໃນຊຸດກະແຈຂອງລະບົບ.
+	Scenario	ສະຖານະການ
+	Scenario: {name}	ສະຖານະການ: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	ການເປີດ {scenario} ຈະຍົກເລີກການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກໃນ {name}. ບັນທຶກກ່ອນບໍ?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} ສະຖານະການໃຫ້ປຽບທຽບ
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	ມັນຖືກບັນທຶກເປັນໄຟລ໌ໃໝ່ທີ່ມີພຽງສະຖານະການທີ່ເປີດຢູ່ ດັ່ງນັ້ນຈຶ່ງບໍ່ໄດ້ປ່ຽນໄປຫາ {scenario}.
+	Median time in system	ຄ່າກາງຂອງເວລາໃນລະບົບ
+	Time in system, 90th percentile	ເວລາໃນລະບົບ, ເປີເຊັນໄທລ໌ທີ 90
+	Time in system, 95th percentile	ເວລາໃນລະບົບ, ເປີເຊັນໄທລ໌ທີ 95
+	Share done within the target time	ສ່ວນທີ່ສຳເລັດພາຍໃນເວລາເປົ້າໝາຍ
+	Percentiles of time in system	ເປີເຊັນໄທລ໌ຂອງເວລາໃນລະບົບ
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	ສະແດງຄ່າກາງ, ເປີເຊັນໄທລ໌ທີ 90 ແລະ 95 ຂອງເວລາທີ່ແຕ່ລະສິ່ງໃຊ້ນັບແຕ່ຖືກສ້າງຈົນຮອດທາງອອກເຫຼົ່ານີ້ ແລະ ເມື່ອມີເວລາເປົ້າໝາຍ ກໍສະແດງສ່ວນທີ່ສຳເລັດພາຍໃນເວລານັ້ນ.
+	Target time ({unit})	ເວລາເປົ້າໝາຍ ({unit})
+	The target time is a time above 0	ເວລາເປົ້າໝາຍຕ້ອງຫຼາຍກວ່າ 0
+	Count only working time on	ນັບສະເພາະເວລາເຮັດວຽກຕາມ
+	Entities still inside when the run ends are left out, so stop the run once all are done.	ສິ່ງທີ່ຍັງຢູ່ພາຍໃນເມື່ອການແລ່ນສິ້ນສຸດ ບໍ່ຖືກນັບ ສະນັ້ນຢຸດການແລ່ນເມື່ອທັງໝົດສຳເລັດແລ້ວ.
+	Set the target time in system of {block} to a time above 0.	ຕັ້ງເວລາເປົ້າໝາຍໃນລະບົບຂອງ {block} ເປັນເວລາທີ່ຫຼາຍກວ່າ 0.
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	ເວລາໃນລະບົບຂອງ {block} ນັບເວລາເຮັດວຽກຕາມປະຕິທິນທີ່ບໍ່ມີຢູ່ ເລືອກປະຕິທິນທີ່ມີຢູ່
 	One machine's availability	ຄວາມພ້ອມໃຊ້ງານຂອງເຄື່ອງຈັກໜຶ່ງເຄື່ອງ
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	ເຄື່ອງຈັກໜຶ່ງເຄື່ອງທີ່ເສຍສະເລ່ຍທຸກ 90 ຊົ່ວໂມງ ແລະ ໃຊ້ເວລາ 4.5 ຊົ່ວໂມງໃນການສ້ອມ (Hristova, Denev ແລະ Tsankov, Environment. Technology. Resources, 2024).
 	How often is one machine down, and how much work does that cost?	ເຄື່ອງຈັກໜຶ່ງເຄື່ອງຢຸດເລື້ອຍປານໃດ ແລະ ເສຍງານຫຼາຍປານໃດ?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	ເຮັດວຽກ 90 ຊົ່ວໂມງ, ຢຸດ 4.5: ເຄື່ອງຈັກເຮັດວຽກ 95.2% ຂອງເວລາ ແລະ ເກີດເສຍທຸກ 94.5 ຊົ່ວໂມງ. ຖ້າເວລາສ້ອມຫຼຸດເຫຼືອເຄິ່ງໜຶ່ງ ຈະເພີ່ມເປັນ 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} ຢຸດ {down} ຂອງເວລາ (ຄວາມພ້ອມໃຊ້ງານ {up}); ບໍ່ມີຫຍັງລໍຖ້າມັນ.
+	Study room seats	ບ່ອນນັ່ງໃນຫ້ອງອ່ານໜັງສື
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	ນັກສຶກສາທີ່ພົບວ່າບ່ອນນັ່ງເຕັມໝົດຈະອອກໄປ; ການມາຮອດ ແລະ ໄລຍະເວລາຢູ່ ມາຈາກການນັບຕົວຈິງໃນຫ້ອງອ່ານໜັງສືຂອງມະຫາວິທະຍາໄລ ໃນ 44 ວັນເຮັດວຽກ (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	ຫ້ອງອ່ານໜັງສືຕ້ອງມີຈັກບ່ອນນັ່ງ?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	ບ່ອນນັ່ງປະຕິເສດນັກສຶກສາແທນທີ່ຈະໃຫ້ເຂົ້າແຖວຄອຍ, ແລະ ມີພຽງໄລຍະເວລາຢູ່ສະເລ່ຍທີ່ມີຜົນ. ຕາມມື້ສະເລ່ຍ 20 ບ່ອນນັ່ງປະຕິເສດໜ້ອຍກວ່າ 3%; ມື້ງຽບ ແລະ ມື້ຫຍຸ້ງຕົວຈິງເຮັດໃຫ້ເປັນປະມານ 1 ໃນ 10, ແລະ 28 ບ່ອນນັ່ງເຮັດໃຫ້ຕ່ຳກວ່າ 1%.
+	Choose a warm-up	ເລືອກໄລຍະອຸ່ນເຄື່ອງ
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	ກຣາຟຂອງ Welch: ຄ່າສະເລ່ຍຂອງການຈຳລອງໃນແຕ່ລະເວລາທີ່ບັນທຶກ, ເຮັດໃຫ້ລຽບດ້ວຍຄ່າສະເລ່ຍເຄື່ອນທີ່. ກຳນົດໄລຍະອຸ່ນເຄື່ອງບ່ອນທີ່ເສັ້ນໂຄ້ງຄົງທີ່; ຈຸດຕັດຂອງ MSER-5 ເປັນພຽງຈຸດເລີ່ມຕົ້ນ.
+	Number inside	ຈຳນວນພາຍໃນ
+	Busy units	ໜ່ວຍທີ່ບໍ່ຫວ່າງ
+	Leaving per interval	ອອກຕໍ່ຊ່ວງ
+	Entering per interval	ເຂົ້າຕໍ່ຊ່ວງ
+	The run recorded too few times to plot.	ການຈຳລອງບັນທຶກເວລາໜ້ອຍເກີນໄປສຳລັບກຣາຟ.
+	Points each side	ຈຸດແຕ່ລະຂ້າງ
+	1 to {max}	1 ຫາ {max}
+	Welch's plot of {measure} at {block}	ກຣາຟຂອງ Welch: {measure} ທີ່ {block}
+	MSER-5 suggests {value}.	MSER-5 ແນະນຳ {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 ບໍ່ແນະນຳຫຍັງຢູ່ນີ້: ຊຸດຂໍ້ມູນອາດຍັງບໍ່ຄົງທີ່ໃນເຄິ່ງທາງຂອງການຈຳລອງ.
+	The warm-up now is {value}.	ຕອນນີ້ໄລຍະອຸ່ນເຄື່ອງແມ່ນ {value}.
+	Later times, which fewer runs reached, are left out.	ເວລາຕໍ່ມາ ທີ່ການຈຳລອງໜ້ອຍກວ່າໄປເຖິງ ຖືກລະໄວ້.
+	New warm-up	ໄລຍະອຸ່ນເຄື່ອງໃໝ່
+	By inversion	ດ້ວຍການປີ້ນກັບ
+	Fast	ໄວ
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	ການປີ້ນກັບຮັກສາຕົວເລກສຸ່ມຂອງແຕ່ລະອົງປະກອບໃຫ້ກົງກັນລະຫວ່າງສະຖານະການ ເພື່ອໃຫ້ການປຽບທຽບຍຸຕິທຳ. ໄວແມ່ນໄວກວ່າ ແລະ ໃຫ້ຕົວເລກຂອງລຸ້ນກ່ອນວັນທີ 29 ພະຈິກ 2026.
+	A station's lifts	ລິບຂອງສະຖານີ
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	ລິບສອງໂຕຢູ່ສະຖານີລົດໄຟໃຕ້ດິນ ທີ່ເພ ແລະ ຖືກສ້ອມແປງຄືກັບລິບຂອງລົດໄຟໃຕ້ດິນນະຄອນນິວຢອກ ແຕ່ປີ 2015 ຫາ 2026 (ຂໍ້ມູນຂອງ MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	ໃນໜຶ່ງເດືອນ ສະຖານີບໍ່ມີລິບທີ່ໃຊ້ງານໄດ້ຈັກຊົ່ວໂມງ?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ລິບໜຶ່ງໂຕເພ 26 ຊົ່ວໂມງຕໍ່ເດືອນ. ເມື່ອມີລິບສອງໂຕ ທັງສອງເພພ້ອມກັນບໍ່ເຖິງ 1 ຊົ່ວໂມງຕໍ່ເດືອນ. ການສ້ອມແປງຍາວ ຫຼື ສັ້ນ ໃຫ້ຄຳຕອບດຽວກັນ: ມີແຕ່ເວລາສ້ອມແປງສະເລ່ຍທີ່ສຳຄັນ.
 	Confidence level	ລະດັບຄວາມໝັ້ນໃຈ
 	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	ທຸກ ± ໃນຜົນລັບແມ່ນຊ່ວງທີ່ລະດັບນີ້. ລະດັບສູງຂຶ້ນໃຫ້ຊ່ວງກວ້າງຂຶ້ນ ແລະ ຕ້ອງການການແລ່ນຫຼາຍຂຶ້ນເພື່ອຄວາມແມ່ນຍຳເທົ່າເດີມ.
 	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	ຄຳຕັດສິນເປັນຈິງເມື່ອຊ່ວງຂອງຄວາມແຕກຕ່າງບໍ່ລວມສູນ. {k} ແຖວຖືກຕັດສິນຮ່ວມກັນ: ທຸກຊ່ວງຂອງມັນຖືກຕ້ອງພ້ອມກັນດ້ວຍຄວາມໝັ້ນໃຈຢ່າງໜ້ອຍ {level}% (Bonferroni).

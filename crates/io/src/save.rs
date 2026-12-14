@@ -23,12 +23,13 @@ use crate::write::{
     abandoned_element, availability_param, balked_element, balking_element, batching_element,
     bpmn_local, breakdown_element, calendar_element, changeover_element, condition_element,
     conveyor_element, decision_element, demand_element, dist_element, edge_ends, estimate_element,
-    health_check_element, interruptible_param, mobility_element, numeric, observed_element,
-    observed_off_element, on_shift_end_element, own_marker, patience_element, planned_element,
-    power_element, probability_element, processing_by_element, processing_by_resource_element,
-    property_element, quantity_element, quantity_param, queue_capacity_element, rework_element,
-    routing_element, scenario_extensions, scenario_parameters, scrap_element, sequential_element,
-    sequential_off_element, size, start_param, starting_element, stop_element, timer_param,
+    headline_element, headline_off_element, health_check_element, interruptible_param,
+    mobility_element, numeric, observed_element, observed_off_element, on_shift_end_element,
+    own_marker, patience_element, planned_element, power_element, probability_element,
+    processing_by_element, processing_by_resource_element, property_element, quantity_element,
+    quantity_param, queue_capacity_element, rework_element, routing_element, scenario_extensions,
+    scenario_parameters, scrap_element, sequential_element, sequential_off_element, size,
+    start_param, starting_element, stop_element, time_in_system_element, timer_param,
     transfer_element, transport_element, turned_away_element, units_param, vendor_value_element,
 };
 use crate::xml::{self, Element, Node};
@@ -127,7 +128,12 @@ fn dist_parts(d: &Dist) -> (u8, Vec<f64>, Vec<f64>) {
         } => (5, vec![*mean, *std_dev, *min, *max], vec![]),
         Dist::LogNormal { mean, std_dev } => (6, vec![*mean, *std_dev], vec![]),
         Dist::Gamma { shape, scale } => (7, vec![*scale], vec![*shape]),
-        Dist::Beta { shape, scale } => (8, vec![], vec![*shape, *scale]),
+        Dist::Beta {
+            shape,
+            scale,
+            min,
+            max,
+        } => (8, vec![*min, *max], vec![*shape, *scale]),
         Dist::Erlang { mean, k } => (9, vec![*mean], vec![*k as f64]),
         Dist::Weibull { shape, scale } => (10, vec![*scale], vec![*shape]),
         Dist::Poisson { mean } => (11, vec![], vec![*mean]),
@@ -155,7 +161,7 @@ fn near_dist(a: &Dist, b: &Dist) -> bool {
 }
 
 /// StochCraft's vendor extensions that hold time distributions.
-const VENDOR_TIMES: [&str; 9] = [
+const VENDOR_TIMES: [&str; 10] = [
     crate::bpsim::BREAKDOWN,
     crate::bpsim::TRANSFER_TIME,
     crate::bpsim::CHANGEOVER,
@@ -165,6 +171,7 @@ const VENDOR_TIMES: [&str; 9] = [
     crate::bpsim::PATIENCE,
     crate::bpsim::HEALTH_CHECK,
     crate::bpsim::TRANSPORT,
+    crate::bpsim::TIME_IN_SYSTEM,
 ];
 
 /// Calls `f` on each distribution vendor extension `name` holds for an element, in order.
@@ -189,6 +196,22 @@ fn vendor_dists(kind: &mut ElementKind, name: &str, f: &mut dyn FnMut(&mut Dist)
         if let ElementKind::Transport { load, unload, .. } = kind {
             f(load);
             f(unload);
+        }
+        return;
+    }
+    // A sink's target time in system: a number, handled as a constant.
+    if name == crate::bpsim::TIME_IN_SYSTEM {
+        if let ElementKind::Sink {
+            time_in_system: Some(x),
+            ..
+        } = kind
+            && let Some(w) = x.within.as_mut()
+        {
+            let mut d = Dist::Constant(*w);
+            f(&mut d);
+            if let Dist::Constant(v) = d {
+                *w = v;
+            }
         }
         return;
     }
@@ -2522,8 +2545,45 @@ impl Editor {
                         ));
                     }
                     if on != needs {
-                        let v = crate::write::condition_element(&crate::selection::format(needs));
-                        writes.push((id.clone(), "ResourceParameters", "Selection", Some(v)));
+                        let selection = |alternatives: &[stochcraft_model::Need]| {
+                            crate::write::condition_element(&crate::selection::format(alternatives))
+                        };
+                        if needs.len() <= 1 {
+                            // One requirement: the task's own selection, as BPSim has it, and
+                            // no selection of a resource role, which would be read instead.
+                            let alternatives =
+                                needs.first().map_or(&[][..], |r| &r.alternatives[..]);
+                            let v = selection(alternatives);
+                            writes.push((id.clone(), "ResourceParameters", "Selection", Some(v)));
+                            for r in resources.selected_roles.get(&id).into_iter().flatten() {
+                                writes.push((r.clone(), "ResourceParameters", "Selection", None));
+                            }
+                        } else {
+                            // Several: each the selection of one of the task's resource roles,
+                            // which need ids to refer to, one role for each requirement.
+                            let roles: Option<Vec<String>> = resources
+                                .role_ids
+                                .get(&id)
+                                .and_then(|r| r.iter().cloned().collect());
+                            let Some(roles) = roles.filter(|r| r.len() == needs.len()) else {
+                                return Err(fail(format!(
+                                    "`{id}` needs units of several pools at once, one requirement for each of its performers, which this file does not have with ids; save to a new file (Save As) to keep it"
+                                )));
+                            };
+                            for (r, need) in roles.into_iter().zip(needs) {
+                                let v = selection(&need.alternatives);
+                                writes.push((r, "ResourceParameters", "Selection", Some(v)));
+                            }
+                            // The task's own selection goes, as the roles' are read instead.
+                            // One an inherited scenario sets is read past all the same and
+                            // could not be removed here, so it stays.
+                            let inherited = ancestors(root, scenario)
+                                .iter()
+                                .any(|a| sets_param(a, &id, "ResourceParameters", "Selection"));
+                            if !inherited {
+                                writes.push((id.clone(), "ResourceParameters", "Selection", None));
+                            }
+                        }
                     }
                     if op != priority {
                         let v = (*priority != 0.0)
@@ -2609,6 +2669,27 @@ impl Editor {
                     new_demand.map(|d| {
                         // The calendar it names as the file's encoding needs.
                         let mut v = demand_element(d);
+                        self.text_attrs(&mut v);
+                        v
+                    }),
+                ));
+            }
+            // Time in system by percentile at a sink.
+            let old_times = match was {
+                Some(ElementKind::Sink { time_in_system, .. }) => time_in_system.as_ref(),
+                _ => None,
+            };
+            let new_times = match &e.kind {
+                ElementKind::Sink { time_in_system, .. } => time_in_system.as_ref(),
+                _ => None,
+            };
+            if old_times != new_times {
+                vendor_writes.push((
+                    id.clone(),
+                    crate::bpsim::TIME_IN_SYSTEM,
+                    new_times.map(|x| {
+                        // The calendar it names as the file's encoding needs.
+                        let mut v = time_in_system_element(x);
                         self.text_attrs(&mut v);
                         v
                     }),
@@ -3297,6 +3378,18 @@ impl Editor {
                     || s.child(&NSS, "ScenarioParameters")
                         .is_some_and(|p| p.elements().any(is_observed))
             });
+        // The same for the headline: removing it must say so where an inherited scenario has one.
+        let is_headline = |x: &Element| {
+            x.is_any(&NSS, "VendorExtension")
+                && x.attr("name").as_deref() == Some(crate::bpsim::HEADLINE)
+        };
+        let inherited_headline = b.headline != a.headline
+            && a.headline.is_none()
+            && ancestors(root, scenario).iter().any(|s| {
+                s.elements().any(is_headline)
+                    || s.child(&NSS, "ScenarioParameters")
+                        .is_some_and(|p| p.elements().any(is_headline))
+            });
         let s = self.ensure_scenario(root, scenario)?;
         let mut rescaled = Vec::new();
         if relabel {
@@ -3430,6 +3523,19 @@ impl Editor {
                 &ns,
             );
         }
+        if b.sampling != a.sampling {
+            // Written even for inversion, so it overrides what an inherited scenario says.
+            set_scenario_extension(
+                s,
+                crate::bpsim::SAMPLING,
+                Some(vendor_value_element(
+                    crate::bpsim::SAMPLING,
+                    a.sampling.name(),
+                )),
+                &prefix,
+                &ns,
+            );
+        }
         if b.sequential != a.sequential {
             // Turned off: said only where an inherited scenario would otherwise turn them on.
             let written = match &a.sequential {
@@ -3451,6 +3557,19 @@ impl Editor {
                 None
             };
             set_scenario_extension(s, crate::bpsim::OBSERVED, written, &prefix, &ns);
+        }
+        if b.headline != a.headline {
+            // Removed: said only where an inherited scenario would otherwise bring it back.
+            let written = match &a.headline {
+                Some(h) => {
+                    let mut e = headline_element(h);
+                    self.text_attrs(&mut e);
+                    Some(e)
+                }
+                None if inherited_headline => Some(headline_off_element()),
+                None => None,
+            };
+            set_scenario_extension(s, crate::bpsim::HEADLINE, written, &prefix, &ns);
         }
         if relabel {
             self.keep_inheriting(root, scenario, b.time_unit, &rescaled, default_duration);
@@ -3640,8 +3759,9 @@ fn ancestors<'a>(root: &'a Element, id: Option<&str>) -> Vec<&'a Element> {
 /// Whether a scenario has values that name their own time unit.
 fn has_own_units(s: &Element) -> bool {
     s.descendants().iter().any(|v| {
-        v.ns.as_deref().is_some_and(|n| NSS.contains(&n))
-            && (v.attr("timeUnit").is_some() || v.local() == "DurationParameter")
+        (v.ns.as_deref().is_some_and(|n| NSS.contains(&n))
+            && (v.attr("timeUnit").is_some() || v.local() == "DurationParameter"))
+            || (crate::bpsim::is_scaled_beta(v) && v.attr("timeUnit").is_some())
     })
 }
 
@@ -3831,8 +3951,8 @@ fn written_as(v: f64, chain: &[(Unit, Unit)], base: TimeUnit) -> f64 {
 /// its smallest component: `PT1000M` becomes `PT60000M`, and `PT16H40M` (1000 min) also
 /// `PT60000M`; days and longer stay date designators (`P1D` under hours becomes
 /// `P0.016666666666666666D` under minutes, 24 min). A count
-/// distribution (beta, Poisson, binomial) does not scale; one naming the old base unit names
-/// the new one. Values in the base unit are left as they are. `outer` and `ctx` give the units
+/// distribution (BPSim's beta on [0, 1], Poisson, binomial) does not scale; one naming the old
+/// base unit names the new one. StochCraft's beta on a range scales its `min` and `max`. Values in the base unit are left as they are. `outer` and `ctx` give the units
 /// of the user distributions around `e` (see [`read_as`]); a scenario starts with none and the
 /// base unit.
 fn rescale_own_units(
@@ -3843,6 +3963,11 @@ fn rescale_own_units(
     to: TimeUnit,
 ) {
     for v in e.elements_mut() {
+        // StochCraft's beta on a range: its range is in its own time unit.
+        if crate::bpsim::is_scaled_beta(v) {
+            rescale_attrs(v, &["min", "max"], outer, ctx, from, to);
+            continue;
+        }
         // StochCraft's vendor extensions hold BPSim values (a breakdown's times, a transfer's).
         if v.ns.as_deref() == Some(STOCHCRAFT_NS) {
             rescale_own_units(v, outer, ctx, from, to);
@@ -3877,26 +4002,36 @@ fn rescale_own_units(
                 }
             }
             l => match time_attrs(l) {
-                Some(attrs) => {
-                    let mut chain = outer.to_vec();
-                    chain.push((Unit::of(v, ctx), ctx));
-                    // All in the base unit: relabelled as they are.
-                    if chain.iter().all(|(own, _)| *own == Unit::Base) {
-                        continue;
-                    }
-                    for a in attrs {
-                        let Some(x) = v.attr(a).and_then(|s| s.trim().parse::<f64>().ok()) else {
-                            continue;
-                        };
-                        let new = written_as(read_as(x, &chain, from), &chain, to);
-                        // A number that stays keeps its spelling.
-                        if new != x {
-                            v.set_attr(a, &num(new));
-                        }
-                    }
-                }
+                Some(attrs) => rescale_attrs(v, attrs, outer, ctx, from, to),
                 None => rescale_own_units(v, outer, ctx, from, to),
             },
+        }
+    }
+}
+
+/// Rewrites the time attributes `attrs` of value `v` as [`rescale_own_units`] does.
+fn rescale_attrs(
+    v: &mut Element,
+    attrs: &[&str],
+    outer: &[(Unit, Unit)],
+    ctx: Unit,
+    from: TimeUnit,
+    to: TimeUnit,
+) {
+    let mut chain = outer.to_vec();
+    chain.push((Unit::of(v, ctx), ctx));
+    // All in the base unit: relabelled as they are.
+    if chain.iter().all(|(own, _)| *own == Unit::Base) {
+        return;
+    }
+    for a in attrs {
+        let Some(x) = v.attr(a).and_then(|s| s.trim().parse::<f64>().ok()) else {
+            continue;
+        };
+        let new = written_as(read_as(x, &chain, from), &chain, to);
+        // A number that stays keeps its spelling.
+        if new != x {
+            v.set_attr(a, &num(new));
         }
     }
 }

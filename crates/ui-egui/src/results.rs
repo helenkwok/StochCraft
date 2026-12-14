@@ -11,6 +11,8 @@ use serde_json::Value;
 
 use crate::i18n::{t, tc, tf, tnf};
 use crate::theme;
+pub(crate) use stochcraft_engine::round::round_sig;
+use stochcraft_engine::round::{self, magnitude, pow10, round_to};
 
 /// A number for a table: about five significant digits, without a run of trailing zeros.
 pub fn number(v: f64) -> String {
@@ -56,6 +58,22 @@ pub(crate) fn metric<'a>(name: &'a str, kind: &str) -> (&'a str, Unit) {
     (label(name, kind), stochcraft_engine::precision::unit(name))
 }
 
+/// The label and unit of metric `name` on element `e` of the results, as [`metric`] gives them
+/// for its kind, except on a task with a way for those turned away (the engine's `turns_away`):
+/// there those it cannot take go on in the model, so its losses read as turned away, not lost.
+pub(crate) fn metric_of<'a>(name: &'a str, e: &Value) -> (&'a str, Unit) {
+    let kind = e["kind"].as_str().unwrap_or("");
+    let turned = e["turns_away"].as_bool() == Some(true);
+    match name {
+        "loss_probability" if turned => (
+            t("Share turned away"),
+            stochcraft_engine::precision::unit(name),
+        ),
+        "lost" if turned => (t("Turned away"), stochcraft_engine::precision::unit(name)),
+        _ => metric(name, kind),
+    }
+}
+
 /// The label of metric `name` on an element of kind `kind`.
 fn label<'a>(name: &'a str, kind: &str) -> &'a str {
     match name {
@@ -68,6 +86,10 @@ fn label<'a>(name: &'a str, kind: &str) -> &'a str {
         "work_in_progress" => t("Still inside at the end"),
         "mean_work_in_progress" => t("Mean work in progress"),
         "mean_time_in_system" => t("Mean time in system"),
+        "time_in_system_p50" => t("Median time in system"),
+        "time_in_system_p90" => t("Time in system, 90th percentile"),
+        "time_in_system_p95" => t("Time in system, 95th percentile"),
+        "within_target_share" => t("Share done within the target time"),
         "mean_blocked_time" => t("Mean time blocked"),
         "mean_time_on" => t("Mean time on the conveyor"),
         // A conveyor has no units: the share of time its front item waits at the end.
@@ -174,6 +196,59 @@ pub fn record_line(ui: &mut egui::Ui, results: &Value) {
             ],
         ),
     ));
+    if let Some(line) = random_line(r) {
+        ui.add(egui::Label::new(theme::weak(ui, line)).wrap());
+    }
+}
+
+/// A source as the window names it: its name, without the address a record gives after it in
+/// brackets (`NIST Randomness Beacon (https://…)`), which has no spaces to wrap at.
+pub(crate) fn source_name(source: &str) -> &str {
+    match source.find(" (http") {
+        Some(i) if source.ends_with(')') => &source[..i],
+        _ => source,
+    }
+}
+
+/// Where a run's random numbers came from, when not from the experiment's seed alone: a file of
+/// random bytes (named, with the start of its SHA-256, the bytes each run reads and where they
+/// start), or a seed drawn from a source. `None` for pseudo-random numbers from the seed, which
+/// the record line already gives.
+pub fn random_line(record: &Value) -> Option<String> {
+    let r = &record["random"];
+    match r["mode"].as_str()? {
+        "byte_file" => {
+            let file = r["file"].as_str().unwrap_or("");
+            let name = file.rsplit(['/', '\\']).next().unwrap_or(file);
+            let sha: String = r["sha256"]
+                .as_str()
+                .unwrap_or("")
+                .chars()
+                .take(12)
+                .collect();
+            let num = |v: &Value| {
+                v.as_u64()
+                    .map_or_else(|| "–".to_owned(), |n| grouped(n as f64))
+            };
+            Some(tf(
+                "Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}",
+                &[
+                    ("file", name),
+                    ("sha", &sha),
+                    ("bytes", &num(&r["segment_bytes"])),
+                    ("offset", &num(&r["offset"])),
+                ],
+            ))
+        }
+        "seed_source" => Some(tf(
+            "Seed {seed} taken from {source}",
+            &[
+                ("seed", &record["seed"].to_string()),
+                ("source", source_name(r["source"].as_str().unwrap_or(""))),
+            ],
+        )),
+        _ => None,
+    }
 }
 
 /// "n = k of N" for result `m` where only k of the N replications of `results` had a value;
@@ -238,7 +313,8 @@ fn named<'a>(results: &Value, watched: impl Iterator<Item = &'a Value>) -> Strin
                 .and_then(|e| e["name"].as_str())
                 .filter(|n| !n.is_empty())
                 .unwrap_or(id);
-            format!("{} ({block})", metric(key, kind).0)
+            let label = e.map_or_else(|| metric(key, kind).0, |e| metric_of(key, e).0);
+            format!("{label} ({block})")
         })
         .collect::<Vec<_>>()
         .join(", ")
@@ -359,9 +435,8 @@ fn precision(results: &Value) -> (Option<(&Value, &'static str, f64)>, usize, us
     let mut widest: Option<(&Value, &'static str, f64)> = None;
     let (mut wide, mut settled, mut judged) = (0, 0, 0);
     for e in results["elements"].as_array().into_iter().flatten() {
-        let kind = e["kind"].as_str().unwrap_or("");
         for key in key_of(e) {
-            let Some(s) = score(&e["metrics"][key], &metric(key, kind).1) else {
+            let Some(s) = score(&e["metrics"][key], &metric_of(key, e).1) else {
                 continue;
             };
             judged += 1;
@@ -460,8 +535,7 @@ pub fn trust(ui: &mut egui::Ui, results: &Value) -> Option<Fix> {
         } else if let Some((e, key, score)) = widest.filter(|(_, _, s)| *s > WIDE) {
             let id = e["id"].as_str().unwrap_or("");
             let block = e["name"].as_str().filter(|n| !n.is_empty()).unwrap_or(id);
-            let kind = e["kind"].as_str().unwrap_or("");
-            let (label, unit_kind) = metric(key, kind);
+            let (label, unit_kind) = metric_of(key, e);
             let (scale, unit) = scale_and_unit(&unit_kind, time);
             let (mean, hw) = mean_and_half_width(&e["metrics"][key], scale);
             // A share in points as the table shows it; anything else also as a share of its mean
@@ -659,7 +733,7 @@ pub fn show(ui: &mut egui::Ui, results: &Value) {
                 if m.is_null() || hidden(e, key) {
                     continue;
                 }
-                let (label, kind) = metric(key, e["kind"].as_str().unwrap_or(""));
+                let (label, kind) = metric_of(key, e);
                 let (scale, unit) = scale_and_unit(&kind, unit);
                 let (mean, hw) = mean_and_half_width(m, scale);
                 row(
@@ -831,7 +905,7 @@ fn key_measures(
                         key_row(ui, p, None, [t("Metric"), t("Mean"), &ci, ""]);
                         for (i, key) in keys.iter().enumerate() {
                             let m = &e["metrics"][*key];
-                            let (label, unit_kind) = metric(key, kind);
+                            let (label, unit_kind) = metric_of(key, e);
                             let (scale, unit) = scale_and_unit(&unit_kind, time);
                             let (mean, hw) = mean_and_half_width(m, scale);
                             let mean = match unit {
@@ -854,29 +928,79 @@ fn key_measures(
 /// One row of a block's key measures. `stripe` is `None` for the header row.
 fn key_row(ui: &mut egui::Ui, p: &theme::Palette, stripe: Option<bool>, cells: [&str; 4]) {
     let height = if stripe.is_some() { 26.0 } else { 20.0 };
-    let (rect, _) =
-        ui.allocate_exact_size(egui::vec2(KEY_COLUMNS[3].1, height), egui::Sense::hover());
-    if stripe == Some(true) {
-        ui.painter().rect_filled(rect, 4.0, p.stripe);
-    }
-    for (c, text) in cells.into_iter().enumerate() {
-        if text.is_empty() {
-            continue;
-        }
-        let (l, r) = KEY_COLUMNS[c];
-        let cell = egui::Rect::from_x_y_ranges(rect.left() + l..=rect.left() + r, rect.y_range());
-        let numeric = c == 1 || c == 2;
-        let layout = if numeric {
-            egui::Layout::right_to_left(egui::Align::Center)
-        } else {
-            egui::Layout::left_to_right(egui::Align::Center)
-        };
+    let texts = cells.into_iter().enumerate().map(|(c, text)| {
         let mut t = RichText::new(text);
         if stripe.is_none() {
             t = t.size(12.0).color(p.text_weak);
         } else if c == 2 || c == 3 {
             t = t.color(p.text_weak);
         }
+        t
+    });
+    table_row(ui, p, stripe, &KEY_COLUMNS, height, texts);
+}
+
+/// The gap kept between a row's label and the column after it.
+const LABEL_GAP: f32 = 8.0;
+
+/// One row of a results table with its cells between `columns`' edges: the first (the label)
+/// wrapped within its column, so a long label, or a long translation, takes more lines rather
+/// than run into the mean; the row as tall as that needs, at least `height`. The second and
+/// third cells (the numbers) are right-aligned, the others left-aligned, each on one line.
+fn table_row(
+    ui: &mut egui::Ui,
+    p: &theme::Palette,
+    stripe: Option<bool>,
+    columns: &[(f32, f32)],
+    height: f32,
+    texts: impl Iterator<Item = RichText>,
+) {
+    let texts: Vec<RichText> = texts.collect();
+    let label_width = columns
+        .first()
+        .map_or(0.0, |(l, r)| (r - l - LABEL_GAP).max(1.0));
+    let label = texts.first().filter(|t| !t.text().is_empty()).map(|t| {
+        egui::WidgetText::from(t.clone()).into_galley(
+            ui,
+            Some(egui::TextWrapMode::Wrap),
+            label_width,
+            egui::FontSelection::Default,
+        )
+    });
+    let label_height = label.as_ref().map_or(0.0, |g| g.size().y);
+    let height = height.max(label_height + 8.0);
+    let width = columns.last().map_or(0.0, |(_, r)| *r);
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(width, height), egui::Sense::hover());
+    if stripe == Some(true) {
+        ui.painter().rect_filled(rect, 4.0, p.stripe);
+    }
+    for (c, (t, (l, r))) in texts.into_iter().zip(columns).enumerate() {
+        if t.text().is_empty() {
+            continue;
+        }
+        if c == 0 {
+            // Centred in the row, wrapped to the column.
+            let top = rect.center().y - label_height / 2.0;
+            let cell = egui::Rect::from_min_size(
+                egui::pos2(rect.left() + l, top),
+                egui::vec2(label_width, label_height.max(1.0)),
+            );
+            ui.scope_builder(
+                egui::UiBuilder::new()
+                    .max_rect(cell)
+                    .layout(egui::Layout::top_down(egui::Align::Min)),
+                |ui| {
+                    ui.add(egui::Label::new(t).wrap());
+                },
+            );
+            continue;
+        }
+        let cell = egui::Rect::from_x_y_ranges(rect.left() + l..=rect.left() + r, rect.y_range());
+        let layout = if c == 1 || c == 2 {
+            egui::Layout::right_to_left(egui::Align::Center)
+        } else {
+            egui::Layout::left_to_right(egui::Align::Center)
+        };
         ui.scope_builder(egui::UiBuilder::new().max_rect(cell).layout(layout), |ui| {
             ui.label(t);
         });
@@ -911,56 +1035,17 @@ fn mean_and_half_width(m: &Value, scale: f64) -> (String, String) {
 /// A half-width of zero (every run gave the same value) or one that is not a number leaves the
 /// mean as [`grouped`] writes it.
 pub fn rounded(mean: f64, half_width: f64) -> (String, String) {
-    if !(mean.is_finite() && half_width.is_finite() && half_width > 0.0) {
-        return (grouped(mean), grouped(half_width));
+    // The places come from the one rule every table uses (`stochcraft_stats::round`); only the
+    // writing, in the user's region, is the window's.
+    match round::places(half_width).filter(|_| mean.is_finite()) {
+        Some(places) => (
+            fixed(round_to(mean, places), places),
+            fixed(round_to(half_width, places), places),
+        ),
+        None => (grouped(mean), grouped(half_width)),
     }
-    // The decimal place of the half-width's first significant figure; one place further where,
-    // once rounded there, it reads as a 1 (0.96 → 1.0, 0.14 → 0.14, 12.3 → 12).
-    let first = |v: f64| -magnitude(v);
-    let mut places = first(half_width);
-    let hw = round_to(half_width, places);
-    if (hw / pow10(magnitude(hw))).round() as i64 == 1 {
-        places = first(hw) + 1;
-    }
-    (
-        fixed(round_to(mean, places), places),
-        fixed(round_to(half_width, places), places),
-    )
 }
 
-/// The power of ten of `v`'s first significant figure (`v` finite and not zero), by repeated
-/// scaling rather than `log10`, as in [`number`].
-pub(crate) fn magnitude(v: f64) -> i32 {
-    let mut m = 0i32;
-    let mut a = v.abs();
-    while a >= 10.0 && m < 400 {
-        a /= 10.0;
-        m += 1;
-    }
-    while a < 1.0 && m > -400 {
-        a *= 10.0;
-        m -= 1;
-    }
-    m
-}
-
-/// Ten to the power `e`, by repeated multiplication (`powi` is disallowed: it can differ between
-/// platforms); exact for the few places a table rounds to.
-pub(crate) fn pow10(e: i32) -> f64 {
-    let f = (0..e.unsigned_abs().min(400)).fold(1.0, |f, _| f * 10.0);
-    if e < 0 { 1.0 / f } else { f }
-}
-
-/// `v` to `figures` significant figures (60.0014 → 60.0 to three), for a number with no interval
-/// to round it by.
-pub(crate) fn round_sig(v: f64, figures: i32) -> f64 {
-    if !v.is_finite() || v == 0.0 {
-        return v;
-    }
-    round_to(v, figures - 1 - magnitude(v))
-}
-
-/// `v` rounded to `places` decimal places (to tens, hundreds… where `places` is negative).
 /// An upper bound as a person would read it: rounded up, never down, to one decimal at 1 or
 /// more and to two significant figures below (25.86 → 25.9, 0.02995 → 0.03), so a bound above
 /// zero never shows as 0.
@@ -974,14 +1059,9 @@ fn up_to(v: f64) -> f64 {
     (v * f - 1e-9).ceil() / f
 }
 
-fn round_to(v: f64, places: i32) -> f64 {
-    let f = pow10(places);
-    (v * f).round() / f
-}
-
 /// `v` with `places` decimals (none where `places` is negative) in the user's region, grouped
 /// as [`grouped`] groups.
-fn fixed(v: f64, places: i32) -> String {
+pub(crate) fn fixed(v: f64, places: i32) -> String {
     let places = places.clamp(0, 12) as usize;
     // No "-0" where a small negative mean rounds to zero.
     let v = if v == 0.0 { 0.0 } else { v };
@@ -1130,6 +1210,90 @@ const LIMITS_BUSY: f64 = 0.85;
 /// held back by a later one, so it is only the busiest).
 const LIMITS_BLOCKED: f64 = 0.05;
 
+/// The model's headline result (the engine's `headline`) as a finding, with the block of its
+/// first term: its label, its mean with its 95% interval, and, where it adds up more than one
+/// result, each of them, as "Patients still in hospital: 198 ± 5 (Waiting for a nursing home
+/// 196 + Waiting for care at home 2.1)". Where fewer runs gave it than the run has, it says how
+/// many ("198 ± 5, n = 9 of 10"). Where it could not be worked out (the engine's `missing`), it
+/// says why, with no number. `None` without one.
+fn headline(results: &Value, time: &str) -> Option<(String, String)> {
+    let h = &results["headline"];
+    let label = h["label"].as_str()?;
+    if let Some(missing) = h["missing"].as_str() {
+        let text = if missing == "no_result" {
+            tf(
+                "{label}: cannot be worked out, since a result it adds up is missing from this run",
+                &[("label", label)],
+            )
+        } else {
+            tf(
+                "{label}: cannot be worked out, since no run has a value for every result it adds up",
+                &[("label", label)],
+            )
+        };
+        // Point at the block only where it has a card in the results to scroll to: a block
+        // removed from the model has none.
+        let id = h["term"]["element"].as_str().unwrap_or("");
+        let has_card = results["elements"]
+            .as_array()
+            .is_some_and(|es| es.iter().any(|e| e["id"].as_str() == Some(id)));
+        let block = if has_card {
+            id.to_owned()
+        } else {
+            String::new()
+        };
+        return Some((text, block));
+    }
+    let mean = h["mean"].as_f64()?;
+    let terms = h["terms"].as_array()?;
+    let first = terms.first()?;
+    let unit_of =
+        |t: &Value| stochcraft_engine::precision::unit(t["metric"].as_str().unwrap_or(""));
+    let (scale, unit) = scale_and_unit(&unit_of(first), time);
+    let value = match h["half_width"].as_f64() {
+        Some(hw) if hw.is_finite() && hw > 0.0 => {
+            let (m, w) = rounded(mean * scale, hw * scale);
+            format!("{m} ± {w}")
+        }
+        _ => grouped(round_sig(mean * scale, 3)),
+    };
+    let value = match unit {
+        "" => value,
+        "%" => format!("{value}%"),
+        u => format!("{value} {u}"),
+    };
+    // How many runs gave it, where fewer than the run has.
+    let value = match n_of(results, h) {
+        n if n.is_empty() => value,
+        n => format!("{value}, {n}"),
+    };
+    let block = first["element"].as_str().unwrap_or("").to_owned();
+    if terms.len() == 1 {
+        let text = tf("{label}: {value}", &[("label", label), ("value", &value)]);
+        return Some((text, block));
+    }
+    let parts: Vec<String> = terms
+        .iter()
+        .map(|t| {
+            let name = t["name"]
+                .as_str()
+                .filter(|n| !n.is_empty())
+                .or_else(|| t["element"].as_str())
+                .unwrap_or("");
+            format!("{name} {}", said(t, &unit_of(t), time).unwrap_or_default())
+        })
+        .collect();
+    let text = tf(
+        "{label}: {value} ({terms})",
+        &[
+            ("label", label),
+            ("value", &value),
+            ("terms", &parts.join(" + ")),
+        ],
+    );
+    Some((text, block))
+}
+
 /// The answers at the top of the results, before the trust line and the tables: what limits the
 /// flow (or the busiest block, where the evidence for a limit is not clear), where an entity's
 /// time goes, and what leaves against what arrives. Each comes with the block whose key measures
@@ -1141,6 +1305,10 @@ fn answers(results: &Value) -> Vec<(String, String)> {
         .map(Vec::as_slice)
         .unwrap_or(&[]);
     let mut out = Vec::new();
+    // The model's headline result, the answer to its question, comes first.
+    if let Some(h) = headline(results, time) {
+        out.push(h);
+    }
     // A mean the runs split on describes none of them: a sentence built on one is left out, and
     // the split's own finding says what happened instead.
     let split = |m: &Value| m["split"].is_object();
@@ -1318,7 +1486,8 @@ pub fn findings(ui: &mut egui::Ui, results: &Value) {
     for (text, block) in answers {
         ui.horizontal_wrapped(|ui| {
             ui.label(text);
-            if ui.link(t("See the numbers")).clicked() {
+            // A headline that could not be worked out may have no block to show.
+            if !block.is_empty() && ui.link(t("See the numbers")).clicked() {
                 ui.ctx()
                     .data_mut(|d| d.insert_temp(scroll_target(), block.clone()));
             }
@@ -1345,7 +1514,7 @@ fn finding(results: &Value, group: &Value) -> Option<String> {
         .iter()
         .find(|e| e["id"] == id)?;
     let name = e["name"].as_str().filter(|n| !n.is_empty()).unwrap_or(id);
-    let (label, _) = metric(key, e["kind"].as_str().unwrap_or(""));
+    let (label, _) = metric_of(key, e);
     if members.len() == 1 {
         return Some(tf(
             "{result} ({element}) split into two outcomes: see the table below.",
@@ -1380,23 +1549,8 @@ const COLUMNS: [(f32, f32); 5] = [
 /// One row of an element's results. `stripe` is `None` for the header row.
 fn row(ui: &mut egui::Ui, p: &theme::Palette, stripe: Option<bool>, cells: [&str; 5]) {
     let height = if stripe.is_some() { 28.0 } else { 22.0 };
-    let width = COLUMNS[4].1;
-    let (rect, _) = ui.allocate_exact_size(egui::vec2(width, height), egui::Sense::hover());
-    if stripe == Some(true) {
-        ui.painter().rect_filled(rect, 4.0, p.stripe);
-    }
-    for (c, text) in cells.into_iter().enumerate() {
-        if text.is_empty() {
-            continue;
-        }
-        let (l, r) = COLUMNS[c];
-        let cell = egui::Rect::from_x_y_ranges(rect.left() + l..=rect.left() + r, rect.y_range());
+    let texts = cells.into_iter().enumerate().map(|(c, text)| {
         let numeric = c == 1 || c == 2;
-        let layout = if numeric {
-            egui::Layout::right_to_left(egui::Align::Center)
-        } else {
-            egui::Layout::left_to_right(egui::Align::Center)
-        };
         let mut t = RichText::new(text);
         if stripe.is_none() {
             t = t.size(12.0).color(p.text_weak);
@@ -1408,10 +1562,9 @@ fn row(ui: &mut egui::Ui, p: &theme::Palette, stripe: Option<bool>, cells: [&str
         } else if c >= 3 {
             t = t.color(p.text_weak);
         }
-        ui.scope_builder(egui::UiBuilder::new().max_rect(cell).layout(layout), |ui| {
-            ui.label(t);
-        });
-    }
+        t
+    });
+    table_row(ui, p, stripe, &COLUMNS, height, texts);
 }
 
 thread_local! {
@@ -1470,6 +1623,82 @@ fn group(s: &str) -> String {
 mod tests {
     use super::number;
 
+    /// A model's headline result is the first answer, with what it adds up.
+    #[test]
+    fn the_headline_result_comes_first() {
+        let results = serde_json::json!({
+            "record": { "time_unit": "d" },
+            "elements": [],
+            "headline": {
+                "label": "Patients still in hospital",
+                "mean": 198.04,
+                "half_width": 4.6,
+                "std_dev": 9.8,
+                "n": 20,
+                "terms": [
+                    { "element": "a", "name": "Waiting A", "metric": "mean_contents",
+                      "mean": 196.0, "half_width": 4.5 },
+                    { "element": "b", "name": "Waiting B", "metric": "mean_contents",
+                      "mean": 2.07, "half_width": 0.98 },
+                ],
+            },
+        });
+        let answers = super::answers(&results);
+        assert_eq!(
+            answers
+                .first()
+                .map(|(text, block)| (text.as_str(), block.as_str())),
+            Some((
+                "Patients still in hospital: 198 ± 5 (Waiting A 196 + Waiting B 2.1)",
+                "a"
+            )),
+            "{answers:?}"
+        );
+        // Where fewer runs gave it than the run has, it says how many.
+        let mut fewer = results.clone();
+        fewer["replications"] = serde_json::json!(25);
+        assert_eq!(
+            super::answers(&fewer)
+                .first()
+                .map(|(text, _)| text.as_str()),
+            Some(
+                "Patients still in hospital: 198 ± 5, n = 20 of 25 (Waiting A 196 + Waiting B 2.1)"
+            ),
+        );
+        // Where it could not be worked out, it says why, with no number.
+        let mut missing = results.clone();
+        missing["headline"] = serde_json::json!({
+            "label": "Patients still in hospital",
+            "missing": "no_complete_replication",
+        });
+        assert_eq!(
+            super::answers(&missing)
+                .first()
+                .map(|(text, _)| text.as_str()),
+            Some(
+                "Patients still in hospital: cannot be worked out, since no run has a value for every result it adds up"
+            ),
+        );
+        // Without one, nothing is said of it.
+        let mut none = results.clone();
+        none["headline"] = serde_json::Value::Null;
+        assert!(super::answers(&none).is_empty());
+    }
+
+    /// A task's losses read as turned away where it has a way for those (the engine's
+    /// `turns_away`), and as lost where they leave the model.
+    #[test]
+    fn losses_that_go_on_by_a_way_read_as_turned_away() {
+        let way = serde_json::json!({ "kind": "server", "turns_away": true });
+        let none = serde_json::json!({ "kind": "server" });
+        let label = |name: &str, e: &serde_json::Value| super::metric_of(name, e).0.to_owned();
+        assert_eq!(label("loss_probability", &way), "Share turned away");
+        assert_eq!(label("lost", &way), "Turned away");
+        assert_eq!(label("loss_probability", &none), "Share of arrivals lost");
+        assert_eq!(label("lost", &none), "Lost (waiting room full)");
+        assert_eq!(label("utilisation", &way), "Utilisation");
+    }
+
     #[test]
     fn numbers_read_well() {
         assert_eq!(number(4.0), "4");
@@ -1505,6 +1734,90 @@ mod tests {
         // No "-0", and a mean every run agreed on is left as it is.
         assert_eq!(r(-0.004, 0.2), "0.0 ± 0.2");
         assert_eq!(r(12.5, 0.0), "12.5 ± 0");
+    }
+
+    /// The rule moved to `stochcraft_stats::round` (one rule for the window, the command line
+    /// and the engine's answers). This is the window's code as it was before the move, kept here
+    /// to show that every mean and half-width is still written byte for byte as before.
+    #[test]
+    fn rounding_reads_the_same_as_before_the_rule_moved() {
+        fn magnitude(v: f64) -> i32 {
+            let mut m = 0i32;
+            let mut a = v.abs();
+            while a >= 10.0 && m < 400 {
+                a /= 10.0;
+                m += 1;
+            }
+            while a < 1.0 && m > -400 {
+                a *= 10.0;
+                m -= 1;
+            }
+            m
+        }
+        fn pow10(e: i32) -> f64 {
+            let f = (0..e.unsigned_abs().min(400)).fold(1.0, |f, _| f * 10.0);
+            if e < 0 { 1.0 / f } else { f }
+        }
+        fn round_to(v: f64, places: i32) -> f64 {
+            let f = pow10(places);
+            (v * f).round() / f
+        }
+        fn before(mean: f64, half_width: f64) -> (String, String) {
+            if !(mean.is_finite() && half_width.is_finite() && half_width > 0.0) {
+                return (super::grouped(mean), super::grouped(half_width));
+            }
+            let first = |v: f64| -magnitude(v);
+            let mut places = first(half_width);
+            let hw = round_to(half_width, places);
+            if (hw / pow10(magnitude(hw))).round() as i64 == 1 {
+                places = first(hw) + 1;
+            }
+            (
+                super::fixed(round_to(mean, places), places),
+                super::fixed(round_to(half_width, places), places),
+            )
+        }
+        let means = [
+            0.0, -0.004, 0.3042, 1.0, 2.04, 5.03, 7.37, 9.95, 12.5, 38.4, 80.696, 999.5, 1234.0,
+            14990.0, -1.6, -250.25, 1.0e-6, 3.0e7,
+        ];
+        let widths = [
+            0.0,
+            -1.0,
+            f64::INFINITY,
+            f64::NAN,
+            1.0e-7,
+            0.0095,
+            0.0813,
+            0.095,
+            0.14,
+            0.15,
+            0.61,
+            0.95,
+            0.96,
+            0.99,
+            1.0,
+            1.4999,
+            2.8373,
+            9.5,
+            12.3,
+            56.0,
+            99.9,
+            312.0,
+            1.0e5,
+        ];
+        let mut checked = 0;
+        for &m in &means {
+            for &h in &widths {
+                // Also the values a table multiplies a share by to show it as a percentage.
+                for (m, h) in [(m, h), (m * 100.0, h * 100.0), (m / 3.0, h / 7.0)] {
+                    assert_eq!(super::rounded(m, h), before(m, h), "{m} ± {h}");
+                    checked += 1;
+                }
+            }
+        }
+        assert_eq!(checked, means.len() * widths.len() * 3);
+        assert_eq!(super::rounded(f64::NAN, 1.0), before(f64::NAN, 1.0));
     }
 
     #[test]
@@ -1543,6 +1856,56 @@ mod tests {
         h.get_by_label("All measures (2 more)");
         assert!(h.query_by_label("Time failed").is_none());
         assert!(h.query_by_label("OEE availability").is_none());
+    }
+
+    /// A long label wraps within its column in the key measures and in all measures, so it
+    /// never runs into the mean beside it, whatever the language makes of it.
+    #[test]
+    fn long_labels_wrap_clear_of_their_values() {
+        use egui_kittest::kittest::Queryable;
+        let long = "a deliberately long measure name standing in for a long translation of a label";
+        let m = |mean: f64, hw: f64| serde_json::json!({ "mean": mean, "half_width": hw, "std_dev": 1.0, "n": 10 });
+        let mut results = serde_json::json!({
+            "replications": 10,
+            "record": { "replications": 10, "time_unit": "min" },
+            "metrics": ["entered", "mean_time_in_system", "within_target_share",
+                        "time_in_system_p90", long],
+            "elements": [{
+                "id": "out", "name": "Customer leaves", "kind": "sink",
+                "metrics": {
+                    "entered": m(800.0, 30.0),
+                    "mean_time_in_system": m(5.04, 0.21),
+                    "within_target_share": m(0.437, 0.012),
+                    "time_in_system_p90": m(9.53, 0.41),
+                },
+            }],
+        });
+        results["elements"][0]["metrics"][long] = m(123.0, 4.0);
+        let mut h = draw(results);
+        h.get_by_label("All measures (1 more)").click();
+        h.run();
+        let pairs = [
+            ("Share done within the target time", ["43.7%", "43.7"]),
+            ("Time in system, 90th percentile", ["9.5 min", "9.5"]),
+            (long, ["123", "123"]),
+        ];
+        for (label, values) in pairs {
+            let labels: Vec<egui::Rect> = h.get_all_by_label(label).map(|n| n.rect()).collect();
+            assert!(!labels.is_empty(), "no {label}");
+            let mut seen = 0;
+            for value in values {
+                for v in h.get_all_by_label(value).map(|n| n.rect()) {
+                    seen += 1;
+                    for l in &labels {
+                        assert!(!l.intersects(v), "{label} {l:?} overlaps {value} {v:?}");
+                    }
+                }
+            }
+            assert!(seen > 0, "no value for {label}");
+        }
+        // The long one is in all measures only, on more than one line.
+        let tall = h.get_by_label(long).rect();
+        assert!(tall.height() > 30.0, "{tall:?}");
     }
 
     #[test]
@@ -1987,5 +2350,36 @@ mod tests {
             h.query_by_label_contains("still inside at the end")
                 .is_none()
         );
+    }
+
+    /// The line naming where a run's random numbers came from: a file or a seed's source, and
+    /// nothing for the seed's own pseudo-random numbers.
+    #[test]
+    fn the_random_number_source_is_named() {
+        use super::random_line;
+        use serde_json::json;
+        let file = json!({ "seed": 1, "random": {
+            "mode": "byte_file", "file": "/data/qrng/run-7.bin",
+            "sha256": "0123456789abcdef0123", "segment_bytes": 65536, "offset": 0 } });
+        let line = random_line(&file).unwrap_or_default();
+        assert!(
+            line.contains("run-7.bin") && !line.contains("/data"),
+            "{line}"
+        );
+        assert!(
+            line.contains("0123456789ab…") && !line.contains("0123456789abc…"),
+            "{line}"
+        );
+        let source =
+            json!({ "seed": 42, "random": { "mode": "seed_source", "source": "a beacon" } });
+        assert_eq!(
+            random_line(&source).as_deref(),
+            Some("Seed 42 taken from a beacon")
+        );
+        assert_eq!(
+            random_line(&json!({ "seed": 1, "random": { "mode": "prng" } })),
+            None
+        );
+        assert_eq!(random_line(&json!({ "seed": 1 })), None);
     }
 }

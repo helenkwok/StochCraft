@@ -49,11 +49,11 @@ use stochcraft_model::expr;
 pub use stochcraft_model::{
     BalkJoin, BalkRow, Balking, Breakdown, ByResource, ByValue, Change, ConveyorShape, Demand,
     DemandPer, HealthCheck, OnShiftEnd, OnTakeout, Patience, PatienceUntil, PlaceWhileOut, Power,
-    ProcessingBy, ProcessingByResource, QueueLimit, Routing, Scrap, Setup, Transfer,
+    ProcessingBy, ProcessingByResource, QueueLimit, Routing, Scrap, Setup, TimeInSystem, Transfer,
 };
 use stochcraft_model::{
     Connection, Diagnostic, Element, ElementId, ElementKind, Experiment, Model, Need, Problem,
-    Property, PropertyType, PropertyValue, ResourcePool, Severity, Timed,
+    Property, PropertyType, PropertyValue, Requirement, ResourcePool, Severity, Timed,
 };
 use stochcraft_random::{Dist, Rng};
 use stochcraft_stats::Summary;
@@ -308,6 +308,11 @@ pub enum RunError {
         time: f64,
         element: Option<(ElementId, String)>,
     },
+    /// The replication read a file of random bytes and its segment ran out at time `time`,
+    /// having read all `used` bytes of it; `needed` estimates the bytes the whole replication
+    /// would read (those asked for so far, scaled by the share of the run done). Its results are
+    /// discarded, and the file is never read again from the start.
+    RandomDataExhausted { time: f64, used: u64, needed: u64 },
 }
 
 /// Writes `element` as `"name" (id)`, or just the id when the name adds nothing.
@@ -355,6 +360,13 @@ impl std::fmt::Display for RunError {
                      can be represented; check its durations",
                 )
             }
+            RunError::RandomDataExhausted { time, used, needed } => write!(
+                f,
+                "the random-data file ran out: this replication used all {used} bytes of its \
+                 segment by time {time}, and would need about {needed} (an estimate). Give each \
+                 replication a longer segment (`segment_bytes`) or use a larger file; bytes are \
+                 never read twice"
+            ),
         }
     }
 }
@@ -403,6 +415,7 @@ fn compile_assign(p: &Property, slots: &[String], ty: PropertyType) -> Option<As
 /// warnings) so all of them can be fixed at once.
 pub fn compile(model: &Model) -> Result<Compiled, Vec<Diagnostic>> {
     let mut diagnostics = model.validate();
+    diagnostics.extend(headline_problems(model));
     // Transports can be built and saved, but there is no runtime for them yet (M5.2).
     diagnostics.extend(
         model
@@ -708,6 +721,20 @@ pub enum Metric {
     /// inside the model at the end (see [`Metric::WorkInProgress`]) are left out, so when work
     /// piles up the mean is biased low.
     MeanTimeInSystem,
+    /// Sinks that report time in system ([`stochcraft_model::TimeInSystem`]): the median of the
+    /// times from creation to arrival of the entities that arrived in the measured window (Hyndman
+    /// and Fan's type 7 sample quantile), counting only the calendar's active time when it names
+    /// one. Entities still inside the model at the end are left out (censored), so with work
+    /// piling up it is biased low: stop the run once all are done.
+    TimeInSystemP50,
+    /// Sinks that report time in system: the 90th percentile, as [`Metric::TimeInSystemP50`].
+    TimeInSystemP90,
+    /// Sinks that report time in system: the 95th percentile, as [`Metric::TimeInSystemP50`].
+    TimeInSystemP95,
+    /// Sinks that report time in system with a target: the share of the entities that arrived
+    /// whose time in system (working time, with a calendar) was at most the target. Entities
+    /// still inside at the end are left out, as for [`Metric::TimeInSystemP50`].
+    WithinTargetShare,
     /// Servers and delays sending to a finite buffer: mean time an entity that left waited,
     /// after its service or delay, for room in the next buffer (zero when there was room).
     MeanBlockedTime,
@@ -848,7 +875,7 @@ pub enum Metric {
 }
 
 impl Metric {
-    pub const ALL: [Metric; 45] = [
+    pub const ALL: [Metric; 49] = [
         Metric::Entered,
         Metric::Left,
         Metric::MeanQueueLength,
@@ -858,6 +885,10 @@ impl Metric {
         Metric::WorkInProgress,
         Metric::MeanWorkInProgress,
         Metric::MeanTimeInSystem,
+        Metric::TimeInSystemP50,
+        Metric::TimeInSystemP90,
+        Metric::TimeInSystemP95,
+        Metric::WithinTargetShare,
         Metric::MeanBlockedTime,
         Metric::MeanTimeOn,
         Metric::BlockingProbability,
@@ -913,6 +944,10 @@ impl Metric {
             Metric::WorkInProgress => "work_in_progress",
             Metric::MeanWorkInProgress => "mean_work_in_progress",
             Metric::MeanTimeInSystem => "mean_time_in_system",
+            Metric::TimeInSystemP50 => "time_in_system_p50",
+            Metric::TimeInSystemP90 => "time_in_system_p90",
+            Metric::TimeInSystemP95 => "time_in_system_p95",
+            Metric::WithinTargetShare => "within_target_share",
             Metric::MeanBlockedTime => "mean_blocked_time",
             Metric::MeanTimeOn => "mean_time_on",
             Metric::BlockingProbability => "blocking_probability",
@@ -951,6 +986,113 @@ impl Metric {
             Metric::Started => "started",
         }
     }
+}
+
+/// How a metric reads: `Time` takes the model's time unit, `Share` is a fraction shown as a
+/// percentage (and judged in percentage points).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Unit {
+    Count,
+    Time,
+    Share,
+    Items,
+    /// Kilowatt-hours.
+    Energy,
+}
+
+/// The unit of metric `name` (its name in the results, such as `mean_wait`), whatever the kind of
+/// element (a conveyor's `blocking_probability` is a share of time, another's a share of units).
+pub fn unit(name: &str) -> Unit {
+    match name {
+        "mean_queue_length"
+        | "mean_contents"
+        | "work_in_progress"
+        | "mean_work_in_progress"
+        | "mean_in_service" => Unit::Items,
+        "mean_wait"
+        | "mean_time_in_system"
+        | "time_in_system_p50"
+        | "time_in_system_p90"
+        | "time_in_system_p95"
+        | "mean_blocked_time"
+        | "mean_time_on"
+        | "abandoned_wait"
+        | "wasted"
+        | "takt"
+        | "cycle_time" => Unit::Time,
+        "utilisation"
+        | "blocking_probability"
+        | "loss_probability"
+        | "abandoned_share"
+        | "balked_share"
+        | "wasted_share"
+        | "availability"
+        | "time_off_shift"
+        | "time_processing"
+        | "time_starved"
+        | "time_blocked"
+        | "time_failed"
+        | "time_restarting"
+        | "time_setup"
+        | "oee_availability"
+        | "oee_effectiveness"
+        | "setup_ratio"
+        | "quality_ratio"
+        | "scrap_ratio"
+        | "rework_ratio"
+        | "oee"
+        | "demand_met"
+        | "within_target_share" => Unit::Share,
+        "energy" | "specific_energy" => Unit::Energy,
+        _ => Unit::Count,
+    }
+}
+
+/// The problems with the model's headline ([`stochcraft_model::Headline`]) that need the
+/// results' names and kinds, which [`Model::validate`] cannot know: a warning for each term whose
+/// metric is no [`Metric`] (the results then say why the headline cannot be worked out), and an
+/// error for each term whose metric is of another [`Unit`] than the first term's (a share and a
+/// count, a time and a count…), since their sum means nothing. A term for a block the model does
+/// not have is [`Model::validate`]'s. [`compile`] reports these with the rest, as does the
+/// engine's check of the model.
+pub fn headline_problems(model: &Model) -> Vec<Diagnostic> {
+    let mut out = Vec::new();
+    let Some(h) = &model.experiment.headline else {
+        return out;
+    };
+    if model.is_monte_carlo() || model.is_agents() {
+        return out;
+    }
+    // A kind is its unit and whether it is per item: energy (kWh) and energy per item (kWh an
+    // item) share a unit but not a dimension.
+    let mut first: Option<(&stochcraft_model::HeadlineTerm, (Unit, bool))> = None;
+    for term in &h.terms {
+        if Metric::from_name(&term.metric).is_none() {
+            out.push(Diagnostic {
+                severity: Severity::Warning,
+                at: Some(term.element.clone()),
+                problem: Problem::HeadlineUnknownMetric {
+                    metric: term.metric.clone(),
+                },
+            });
+            continue;
+        }
+        let kind = (unit(&term.metric), term.metric == "specific_energy");
+        match first {
+            None => first = Some((term, kind)),
+            Some((lead, lead_kind)) if lead_kind != kind => out.push(Diagnostic {
+                severity: Severity::Error,
+                at: Some(term.element.clone()),
+                problem: Problem::HeadlineMixedUnits {
+                    metric: term.metric.clone(),
+                    other: lead.element.clone(),
+                    other_metric: lead.metric.clone(),
+                },
+            }),
+            Some(_) => {}
+        }
+    }
+    out
 }
 
 /// The most bins a [`Histogram`] has.
@@ -1057,6 +1199,13 @@ pub struct ElementReport {
     /// [`Metric::MeanWorkInProgress`]: the time-average number inside.
     pub mean_work_in_progress: Option<f64>,
     pub mean_time_in_system: Option<f64>,
+    /// Sinks that report time in system: [`Metric::TimeInSystemP50`], [`Metric::TimeInSystemP90`]
+    /// and [`Metric::TimeInSystemP95`], and with a target [`Metric::WithinTargetShare`] (`None`
+    /// elsewhere, and where no entity arrived).
+    pub time_in_system_p50: Option<f64>,
+    pub time_in_system_p90: Option<f64>,
+    pub time_in_system_p95: Option<f64>,
+    pub within_target_share: Option<f64>,
     /// Only where a finite buffer is involved (`None` otherwise, so models without one report
     /// as before): see [`Metric::MeanBlockedTime`] and the metrics after it. `lost` is also
     /// reported by every exclusive gateway, buffer or not.
@@ -1166,6 +1315,10 @@ impl ElementReport {
             Metric::WorkInProgress => self.work_in_progress.map(|n| n as f64),
             Metric::MeanWorkInProgress => self.mean_work_in_progress,
             Metric::MeanTimeInSystem => self.mean_time_in_system,
+            Metric::TimeInSystemP50 => self.time_in_system_p50,
+            Metric::TimeInSystemP90 => self.time_in_system_p90,
+            Metric::TimeInSystemP95 => self.time_in_system_p95,
+            Metric::WithinTargetShare => self.within_target_share,
             Metric::MeanBlockedTime => self.mean_blocked_time,
             Metric::MeanTimeOn => self.mean_time_on,
             Metric::BlockingProbability => self.blocking_probability,
@@ -1228,6 +1381,8 @@ pub struct Report {
     pub after_warmup: bool,
     /// The values recorded at fixed times, when asked for ([`Compiled::record_every`]).
     pub recording: Option<Recording>,
+    /// The bytes it read from a file of random bytes (0 when its numbers are pseudo-random).
+    pub random_bytes: u64,
 }
 
 impl Report {
@@ -1989,12 +2144,26 @@ impl Builder {
     }
 
     /// A task whose units come from the shared pools: each entity takes what the first of
-    /// `needs` that can be met asks for, ahead of entities of tasks with a lower `priority`.
+    /// `needs` that can be met asks for (one requirement, with its alternatives), ahead of
+    /// entities of tasks with a lower `priority`.
     pub fn shared_task(
         &mut self,
         name: &str,
         service: Dist,
         needs: Vec<Need>,
+        priority: f64,
+    ) -> BlockId {
+        self.shared_task_all(name, service, vec![Requirement::new(needs)], priority)
+    }
+
+    /// A task that needs every one of `requirements` met together for each entity (a machine
+    /// and a worker), each by the first of its alternatives that can be met: the units are
+    /// taken all at once, and given back together.
+    pub fn shared_task_all(
+        &mut self,
+        name: &str,
+        service: Dist,
+        requirements: Vec<Requirement>,
         priority: f64,
     ) -> BlockId {
         self.add(
@@ -2003,7 +2172,7 @@ impl Builder {
                 processing_by: None,
                 processing_by_resource: None,
                 service,
-                needs,
+                needs: requirements,
                 priority,
             },
         )
@@ -2051,6 +2220,7 @@ impl Builder {
             ElementKind::Sink {
                 scrap: None,
                 demand: None,
+                time_in_system: None,
             },
         )
     }
@@ -2149,6 +2319,16 @@ impl Builder {
             .map(|(name, ..)| ElementId::unchecked(name));
         if let Some((_, ElementKind::Sink { scrap, .. }, _)) = self.elements.get_mut(block.0) {
             *scrap = Some(Scrap { charged_to });
+        }
+    }
+
+    /// Makes sink `block` report the percentiles of each entity's time in system, and the share
+    /// within a target (see [`TimeInSystem`]).
+    pub fn time_in_system(&mut self, block: BlockId, x: TimeInSystem) {
+        if let Some((_, ElementKind::Sink { time_in_system, .. }, _)) =
+            self.elements.get_mut(block.0)
+        {
+            *time_in_system = Some(x);
         }
     }
 

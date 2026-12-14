@@ -723,14 +723,18 @@ unit	yr	év
 	Could be chance	Lehet véletlen
 	No change	Nincs változás
 	Too few runs to tell	Túl kevés futás a döntéshez
+	Not judged	Nem értékelt
 	{value} points	{value} százalékpont
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	A viszonyítási alap a(z) {seed_a} véletlenszám-magot és {n_a} futást használt, ez a futás a(z) {seed_b} véletlenszám-magot és {n_b} futást, ezért független futásokként hasonlítjuk össze őket, és az intervallumok szélesebbek. Ugyanaz a véletlenszám-mag és futásszám páros összehasonlítást ad.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	A viszonyítási alap a(z) {seed_a} véletlenszám-magot használta, ez a futás pedig a(z) {seed_b} véletlenszám-magot, ezért független futásokként hasonlítjuk össze őket, és az intervallumok szélesebbek. Ugyanaz a véletlenszám-mag páros összehasonlítást ad.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	A viszonyítási alap az időt {a} egységben mérte, ez a futás {b} egységben, ezért az időket nem hasonlítjuk össze.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) {before} értékről {after} értékre csökkent, {change} értékkel: többel, mint amit a véletlen megmagyarázna.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) {before} értékről {after} értékre nőtt, {change} értékkel: többel, mint amit a véletlen megmagyarázna.
 	None of the key measures moved by more than chance: the change may do little, or more runs may show it.	Egyik fő mérőszám sem változott többel, mint amit a véletlen megmagyarázna: a változtatás talán keveset tesz, vagy több futás megmutathatja.
 	What the change did	Mit tett a változtatás
 	Baseline and now, key measures	Viszonyítási alap és most, fő mérőszámok
+	Difference (paired, 95%)	Különbség (páros, 95%)
+	Difference (95%)	Különbség (95%)
+	Difference of means	Átlagok különbsége
 	Difference (paired, {level}%)	Különbség (páros, {level}%)
 	Difference ({level}%)	Különbség ({level}%)
 	Measure	Mérőszám
@@ -962,7 +966,7 @@ unit	yr	év
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} probléma: {blocks}|{n} probléma: {blocks}
 @plural	Use {n} run|Use {n} runs	{n} futás használata|{n} futás használata
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	{n} futás használata (kb. ± 5%)|{n} futás használata (kb. ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Mindkettő a(z) {seed} véletlenszám-magot és ugyanazt a(z) {n} futást használta, így minden futás ugyanazokat a véletlen számokat kapja, mint a párja: a különbségek a változtatásból erednek, nem véletlen húzásokból.|Mindkettő a(z) {seed} véletlenszám-magot és ugyanazt a(z) {n} futást használta, így minden futás ugyanazokat a véletlen számokat kapja, mint a párja: a különbségek a változtatásból erednek, nem véletlen húzásokból.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Mindkettő a(z) {seed} véletlenszám-magot használta, így minden futás ugyanazokat a véletlen számokat kapja, mint a párja, és a futásokat páronként hasonlítjuk össze: a köztük lévő véletlen különbség nagy része kiesik, a maradékot pedig az intervallum figyelembe veszi.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	További {n} fő mérőszám nem változott többel, mint amennyit a véletlen okozhat.|További {n} fő mérőszám nem változott többel, mint amennyit a véletlen okozhat.
 @plural	and {n} more change|and {n} more changes	és még {n} módosítás|és még {n} módosítás
 	Conveyor	Szállítószalag
@@ -1049,6 +1053,7 @@ unit	yr	év
 	In “{field}” of {block}, set “{param}” to 1 or more.	A(z) {block} blokk „{field}” mezőjében a(z) „{param}” legyen 1 vagy nagyobb szám.
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	A(z) {block} blokk „{field}” mezőjében a(z) „{param}” legyen 0 és 1 közötti szám.
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	A(z) {block} blokk „{field}” mezőjében a „Minimum” értéke legyen kisebb, mint a „Maximum” értéke, és az esetleges „Legvalószínűbb” érték essen közéjük.
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	A(z) {block} blokk „{field}” mezőjében a „Minimum” értéke legyen kisebb, mint a „Maximum” értéke.
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	A(z) {block} blokk „{field}” mezőjében adjon meg olyan adatpontokat, amelyek valószínűségeinek összege nagyobb 0-nál.
 	{block} would never have a unit to work with. Give it at least 1 unit.	A(z) {block} blokknak soha nem lenne egysége, amellyel dolgozhatna. Adjon neki legalább 1 egységet.
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	A(z) {block} blokk véget nem érően hozna létre entitásokat, mert az „Érkezések közötti idő” mindig 0. Adjon meg 0-nál nagyobb időt, vagy adjon meg „Érkezési korlát” értéket.
@@ -1417,6 +1422,9 @@ unit	yr	év
 	Can't tell yet: more runs would decide	Még nem eldönthető: több futás eldöntené
 	No result	Nincs eredmény
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Megfigyelt adatok vannak megadva egy nem létező blokkhoz, ezért nincs eredmény, amellyel összevethetők lennének. Távolítsa el őket, vagy válasszon egy létező blokkot.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	A fő eredmény összeadja a(z) {block} {result} eredményét, de ez a blokk nem létezik. Távolítsa el a fő eredményből, vagy válasszon egy létező blokkot.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	A fő eredmény összeadja a(z) {block} {result} eredményét, ami nem olyan eredmény, amelyet a StochCraft ad. Válasszon a futás által mutatott eredmények közül.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	A fő eredmény összeadja a(z) {block} {result} és a(z) {other} {result2} eredményét, amelyek különböző fajta számok, például egy arány és egy darabszám. Csak egyféle eredményeket adjon össze.
 	The estimated chance that {output} is more than {value} is {percent}.	Annak becsült valószínűsége, hogy {output} nagyobb, mint {value}: {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Annak becsült valószínűsége, hogy {output} kisebb, mint {value}: {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Az intervallumuknak nincs szélessége, ami egyetlen becslésnek sincs, ezért az egyszerű eredmény marad.
@@ -1530,11 +1538,135 @@ connection	Flow	Folyamat
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	Tíz gépnek kell üzemelnie, négy tartalékgép készenlétben vár, és három szerelő javítja a meghibásodottakat (Crane és Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	Hány tartalékgép és szerelő tart üzemben tíz gépet?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	A készenlétben álló tartalékgépek nem hibásodhatnak meg: átlagosan 3.47 gép hibás, és 9.29 üzemel. Egy negyedik szerelő nagyjából annyit ér, mint négy további tartalékgép.
+	Locating a sensor	Érzékelő helyének meghatározása
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	Három ismert helyen álló horgonypont megméri a távolságát egy érzékelőtől, mindegyik véletlen hibával, és a már bemért érzékelők maguk is horgonyponttá válnak (Simeonov és Marinov, Environment. Technology. Resources., 2024).
+	How precisely can a sensor be located from three noisy distance readings?	Milyen pontosan határozható meg egy érzékelő helye három zajos távolságmérésből?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	A hibák a geometrián keresztül terjednek: az 5 m-es hibájú távolságok a legkisebb négyzetek módszerével 6.2 m pontossággal adják meg az érzékelő helyét (a rövid képlettel 10.7 m), az ötödik szinten pedig, ahol a horgonypontokat is bemérték, 10.9 m pontossággal.
+	Science and engineering	Tudomány és mérnöki munka
+	Working steps ({n})	Munkalépések ({n})
+	Working steps in detail ({n})	Munkalépések részletesen ({n})
+	The root mean square of {output} is {value} ± {half_width}.	{output} négyzetes közepe {value} ± {half_width}.
+	The root mean square of {output} is {value}.	{output} négyzetes közepe {value}.
+	In the results	Az eredményekben
+	Working step	Munkalépés
+	Root mean square	Négyzetes közép
+	A step towards an answer: the results list it folded away under the answers.	Egy lépés a válasz felé: az eredmények a válaszok alatt összecsukva mutatják.
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Négyzetes mennyiséghez, például egy hiba négyzetéhez: az eredmények az átlaga négyzetgyökét adják meg, a mennyiség saját mértékegységében.
+	Stop when	Leállítás, ha
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	A futás az első olyan lépésnél ér véget, ahol a feltétel teljesül, például u10 > 1000 (egy változó, > vagy < és egy szám), és az eredmények megmondják, mikor lépte át a küszöböt. Hagyja üresen, hogy a záró időpontig fusson.
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	Írja a feltételt változóként, > vagy < jelként és számként, például u10 > 1000.
+	Changed the stop condition	A leállítási feltétel megváltozott
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	Leállt t = {time} értéknél, amikor {variable} átlépte a(z) {value} értéket (átlépés t = {crossing} értéknél, az utolsó két lépés között).
+	Stopped at t = {time}, when the stop condition held.	Leállt t = {time} értéknél, amikor a leállítási feltétel teljesült.
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	Leállt t = {time} értéknél, az utolsó lépésnél, ahol minden készlet és minden folyamat véges szám volt: {variables} végtelenné vagy nem számmá vált t = {at} értéknél.
+	Runs that ended early: {n} of {total}. This is the first of them.	Korábban véget ért futások: {n} / {total}. Ez az első közülük.
+	Heat in a rod	Hő egy rúdban
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	Egy mindkét végén 0-n tartott rúd a hőmérséklete négyzetével arányos hőt termel: 19 készlet a rúd mentén, a vonalak módszerével (Soheili és Stockie, Applied Numerical Mathematics, 2008).
+	When does a rod heated from within run away?	Mikor szabadul el egy belülről melegedő rúd?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	A vonalak módszere a hővezetési egyenletet készletekké és folyamatokká alakítja, és egy modell véges idő alatt felrobbanhat: a közép t = 0.0821-nél lépi át a 10 000-et, így a rúd nagyjából 0.0822-nél szabadul el, 0.3%-on belül a közölt 0.0824-hez.
+	A job shop short of workers	Egy műhely, ahol kevés a munkás
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Két gép és egy munkás: minden munkához egyszerre kell a saját gépe és a munkás (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	A munkás vagy a gépek jelentik a korlátot?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Egy munka egyszerre foglalja a gépét és a munkást, így az egyetlen munkás a korlát: a munkák úgy várnak, mint egy egykiszolgálós sorban, 75%-os foglaltságnál 3, 90%-osnál 9 kiszolgálási időt.
+	Delayed discharge	Késleltetett elbocsátás
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	A kórházból elbocsátható betegeknek ápolási otthonra vagy otthoni ápolásra van szükségük; akik nem találnak helyet az elbocsátás utáni felmérésre, a kórházban várnak (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	Hány elbocsátható beteg van még a kórházban, ellátásra várva?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Az elbocsátás utáni felmérés helyei sorba állítás helyett visszautasítják a betegeket: körülbelül 202 vár a kórházban, és csak az átlagos tartózkodási idő számít. Tíz további fekvőbeteg-ágy körülbelül 10-zel csökkenti ezt.
+	Share turned away	Elutasítottak aránya
+	Share of arrivals lost or turned away	Elveszett vagy elutasított érkezések aránya
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: nem számítható ki, mert az egyik összeadott eredmény hiányzik ebből a futásból
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: nem számítható ki, mert egyik futásnak sincs értéke minden összeadott eredményre
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Mindkettő ugyanabból a fájlból, ugyanarról a helyről olvasta a véletlen számait, így minden futás ugyanazokból a számokból indul, mint a párja, és a futásokat páronként hasonlítjuk össze. Minden húzás a fájl következő számait veszi, így egy változtatás eltolhatja, hogy melyik esemény melyik számot olvassa, és a véletlen különbségből kevesebb eshet ki; az intervallum ezt figyelembe veszi.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	A viszonyítási alap és ez a futás a véletlen számait különböző helyekről vette (véletlenszám-magból, másik fájlból, vagy egy fájl egymást át nem fedő részeiből), ezért független futásokként kezeljük őket, és az intervallumok szélesebbek.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	A viszonyítási alap és ez a futás ugyanannak a véletlenszám-fájlnak egymással átfedő részeit olvasta, de nem futásról futásra, ezért nem függetlenek és nem is párosak, és egyetlen intervallum sem érvényes: csak az átlagokat hasonlítjuk össze. Olvassa mindkettőt a fájl ugyanazon helyéről, vagy olyan részekből, amelyek nem fedik át egymást.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	A viszonyítási alapnak {n_a} futása van, ennek a futásnak {n_b}, ezért mindkettő első {n} futását páronként hasonlítjuk össze; a viszonyítási alap és a mostani ezeknek a futásoknak az átlagai.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Véletlen számok a(z) {file} fájlból (SHA-256 {sha}…), futásonként {bytes} bájt a(z) {offset}. bájttól
+	Seed {seed} taken from {source}	A(z) {seed} véletlenszám-mag innen: {source}
+	quantum	kvantum
+	public beacon, for seeds only	nyilvános jeladó, csak magokhoz
+	not quantum (atmospheric noise)	nem kvantum (légköri zaj)
+	added by you	általad hozzáadva
+	Draw a seed first.	Előbb húzz egy véletlenszám-magot.
+	Give the file of random bytes.	Add meg a véletlen bájtok fájlját.
+	Random numbers	Véletlen számok
+	Generator	Generátor
+	Seed from a source	Véletlenszám-mag forrásból
+	File of random bytes	Véletlen bájtok fájlja
+	Live from a source	Élőben egy forrásból
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, a kísérlet véletlenszám-magjából indítva: megismételhető, és ezt használja a szimuláció általában.
+	Draw a seed	Véletlenszám-mag húzása
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	Az ANU ingyenes szintje (havi 100 kérés) magokat fedez, élő futásokat nem: az élő futáshoz a fizetős szint kell. Minden futás megvárja a saját bájtjait, és minden bájt rögzítésre kerül a fájlban, így a futás abból megismételhető.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	A fizikai forrásból származó számok kiszámíthatatlanok, és megmondják, honnan jöttek. Egy jó generátorral összevetve az eddigi vizsgálatok nem találnak különbséget a pontosságban; az útmutató összefoglalja a bizonyítékokat.
+	Hide the sources	Források elrejtése
+	Sources and keys…	Források és kulcsok…
+	No key	Nincs kulcs
+	From byte	Bájttól
+	Bytes per run	Bájt futásonként
+	from a pilot	próbafutásból
+	Estimate	Becslés
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} bájt {runs} futáshoz: {requests} kérés, legalább {time}
+	More than a month of the free tier allows.	Több, mint amit az ingyenes szint egy hónapban megenged.
+	Key kept	Kulcs megőrizve
+	Forget key	Kulcs elfelejtése
+	Key	Kulcs
+	Save key	Kulcs mentése
+	Add a source	Forrás hozzáadása
+	Address, with {n} for the count	Cím, ahol {n} a darabszám
+	Key header	Kulcs fejléce
+	JSON path	JSON-útvonal
+	Encoding	Kódolás
+	Add	Hozzáadás
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	A böngészőben a kulcsok titkosítatlanul az oldal helyi tárolójában maradnak: elolvashatja őket bármi, ami ezen az oldalon fut, és bárki, aki ezt a böngészőprofilt használja. Használj olyan kulcsot, amelyet vissza tudsz vonni, vagy az asztali alkalmazást, amely a kulcsokat a rendszer kulcstartójában őrzi.
+	Scenario	Forgatókönyv
+	Scenario: {name}	Forgatókönyv: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	A(z) {scenario} megnyitása elveti a(z) {name} mentetlen módosításait. Előbb menti őket?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} összehasonlítható forgatókönyv|{n} összehasonlítható forgatókönyv
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	Új fájlként lett mentve, amely csak a megnyitott forgatókönyvet tartalmazza, ezért nem történt váltás erre: {scenario}.
+	Median time in system	A rendszerben töltött idő mediánja
+	Time in system, 90th percentile	Rendszerben töltött idő, 90. percentilis
+	Time in system, 95th percentile	Rendszerben töltött idő, 95. percentilis
+	Share done within the target time	A célidőn belül elkészültek aránya
+	Percentiles of time in system	A rendszerben töltött idő percentilisei
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	Megmutatja, mennyi idő telt el az egyes egyedek létrejöttétől az itteni kilépésig: a mediánt, a 90. és a 95. percentilist, célidővel pedig az azon belül elkészültek arányát.
+	Target time ({unit})	Célidő ({unit})
+	The target time is a time above 0	A célidő 0-nál nagyobb idő
+	Count only working time on	Csak a munkaidő számít e szerint
+	Entities still inside when the run ends are left out, so stop the run once all are done.	A futás végén még bent lévő egyedek kimaradnak, ezért akkor állítsa le a futást, amikor mind elkészült.
+	Set the target time in system of {block} to a time above 0.	Állítsa a(z) {block} blokk rendszerben töltött célidejét 0-nál nagyobb időre.
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	A(z) {block} blokk rendszerben töltött ideje olyan naptár szerint számolja a munkaidőt, amely nem létezik. Válasszon létező naptárat.
 	One machine's availability	Egy gép rendelkezésre állása
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	Egy gép, amely átlagosan 90 óránként meghibásodik, és a javítása 4.5 órát vesz igénybe (Hristova, Denev és Tsankov, Environment. Technology. Resources, 2024).
 	How often is one machine down, and how much work does that cost?	Milyen gyakran áll egy gép, és mennyi munkába kerül ez?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	90 órát működik, 4.5 órát áll: a gép az idő 95.2%-ában dolgozik, és 94.5 óránként következik be egy hiba. Fele akkora javítási idővel ez 97.6%-ra nő.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} az idő {down}-ában áll (rendelkezésre állás {up}); semmi sem vár rá.
+	Study room seats	Olvasóterem ülőhelyei
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Azok a hallgatók, akik minden helyet foglaltnak találnak, elmennek; az érkezések és a tartózkodási idők egy egyetemi olvasóterem 44 munkanapon át végzett valós számlálásaiból származnak (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Hány ülőhely kell egy olvasóteremnek?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Az ülőhelyek sorba állítás helyett visszautasítják a hallgatókat, és csak az átlagos tartózkodási idő számít. Az átlagos nap szerint 20 hely kevesebb mint 3%-ot utasít vissza; a valódi csendes és zsúfolt napokkal ez nagyjából 10-ből 1, 28 hely pedig 1% alá viszi.
+	Choose a warm-up	Bemelegítés választása
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welch-ábra: a futások átlaga minden rögzített időpontban, mozgóátlaggal simítva. A bemelegítést ott állítsa be, ahol a görbe kiegyenlítődik; az MSER-5 vágása csak kiindulópont.
+	Number inside	Belső darabszám
+	Busy units	Foglalt egységek
+	Leaving per interval	Távozók intervallumonként
+	Entering per interval	Érkezők intervallumonként
+	The run recorded too few times to plot.	A futás túl kevés időpontot rögzített egy ábrához.
+	Points each side	Pontok mindkét oldalon
+	1 to {max}	1–{max}
+	Welch's plot of {measure} at {block}	Welch-ábra: {measure}, {block}
+	MSER-5 suggests {value}.	Az MSER-5 javaslata: {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	Az MSER-5 itt nem javasol semmit: a sor a futás felénél talán még nem állt be.
+	The warm-up now is {value}.	A bemelegítés most {value}.
+	Later times, which fewer runs reached, are left out.	A későbbi időpontok, amelyeket kevesebb futás ért el, kimaradnak.
+	New warm-up	Új bemelegítés
+	By inversion	Inverzióval
+	Fast	Gyors
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Az inverzió az egyes elemek véletlen számait a forgatókönyvek között összhangban tartja, így az összehasonlítások méltányosak. A gyors gyorsabb, és a 2026. november 29. előtti verziók számait adja.
+	A station's lifts	Egy állomás liftjei
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Két lift egy metróállomáson, amelyek úgy romlanak el és úgy javítják őket, ahogy a New York-i metró liftjeivel történt 2015 és 2026 között (az MTA adatai, data.ny.gov).
+	How many hours a month is a station without a working lift?	Havonta hány órán át nincs egy állomáson működő lift?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Egy lift havonta 26 órán át nem működik. Két lifttel havonta kevesebb mint 1 órán át nem működik egyik sem. Hosszú vagy rövid javítások ugyanazt a választ adják: csak az átlagos javítási idő számít.
 	Confidence level	Megbízhatósági szint
 	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Az eredményekben minden ± ezen a szinten vett intervallum. Magasabb szint szélesebb intervallumokat ad, és ugyanahhoz a pontossághoz több futás kell.
 	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Az ítélet valós, ha a különbség intervalluma kizárja a nullát. A(z) {k} sort együtt ítéljük meg: minden intervallumuk egyszerre teljesül legalább {level}%-os megbízhatósággal (Bonferroni).

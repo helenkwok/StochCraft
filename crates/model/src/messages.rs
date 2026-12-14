@@ -159,6 +159,10 @@ pub const TEMPLATES: &[(&str, &str)] = &[
         "In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.",
     ),
     (
+        "bad_distribution_range",
+        "In “{field}” of {block}, set “Minimum” below “Maximum”.",
+    ),
+    (
         "bad_distribution_no_points",
         "In “{field}” of {block}, add data points whose probabilities add up to more than 0.",
     ),
@@ -333,6 +337,14 @@ pub const TEMPLATES: &[(&str, &str)] = &[
     (
         "demand_calendar_unknown",
         "The demand of {block} names a calendar that does not exist. Choose a calendar that exists.",
+    ),
+    (
+        "time_in_system_within_not_positive",
+        "Set the target time in system of {block} to a time above 0.",
+    ),
+    (
+        "time_in_system_calendar_unknown",
+        "The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.",
     ),
     (
         "bad_probability",
@@ -545,6 +557,18 @@ pub const TEMPLATES: &[(&str, &str)] = &[
     (
         "bad_observation",
         "Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.",
+    ),
+    (
+        "headline_no_block",
+        "The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.",
+    ),
+    (
+        "headline_unknown_metric",
+        "The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.",
+    ),
+    (
+        "headline_mixed_units",
+        "The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.",
     ),
     (
         "bad_starting_missing",
@@ -908,13 +932,16 @@ impl Diagnostic {
                         Requirement::UnitInterval => "bad_distribution_share",
                     },
                     DistError::BadBounds => "bad_distribution_bounds",
+                    DistError::BadRange => "bad_distribution_range",
                     DistError::EmptyUserDistribution => "bad_distribution_no_points",
                 };
                 let param = match error {
                     DistError::NotFinite(p) | DistError::OutOfRange { parameter: p, .. } => {
                         param_key(p)
                     }
-                    DistError::BadBounds | DistError::EmptyUserDistribution => "",
+                    DistError::BadBounds
+                    | DistError::BadRange
+                    | DistError::EmptyUserDistribution => "",
                 };
                 let mut args = vec![b(), ("field", field_label(field_key(parameter)).to_owned())];
                 if !param.is_empty() {
@@ -1074,6 +1101,12 @@ impl Diagnostic {
             Problem::DemandNotPositive => part("demand_not_positive", vec![b()]),
             Problem::ShiftWithoutCalendar => part("shift_without_calendar", vec![b()]),
             Problem::DemandCalendarUnknown { .. } => part("demand_calendar_unknown", vec![b()]),
+            Problem::TimeInSystemWithinNotPositive => {
+                part("time_in_system_within_not_positive", vec![b()])
+            }
+            Problem::TimeInSystemCalendarUnknown { .. } => {
+                part("time_in_system_calendar_unknown", vec![b()])
+            }
             Problem::BadProbability { value } => part(
                 "bad_probability",
                 vec![("flow", flow_of(None)), ("value", num(*value))],
@@ -1306,6 +1339,26 @@ impl Diagnostic {
                 StopFault::NotATask => part("bad_stop_empty", vec![b()]),
             },
             Problem::BadObservation => part("bad_observation", vec![]),
+            Problem::HeadlineNoBlock { metric } => {
+                part("headline_no_block", vec![b(), ("result", metric.clone())])
+            }
+            Problem::HeadlineUnknownMetric { metric } => part(
+                "headline_unknown_metric",
+                vec![b(), ("result", metric.clone())],
+            ),
+            Problem::HeadlineMixedUnits {
+                metric,
+                other,
+                other_metric,
+            } => part(
+                "headline_mixed_units",
+                vec![
+                    b(),
+                    ("result", metric.clone()),
+                    ("other", names.name(other)),
+                    ("result2", other_metric.clone()),
+                ],
+            ),
             Problem::BadStarting { reason } => match reason {
                 StartingFault::NoSuchBlock => part("bad_starting_missing", vec![]),
                 StartingFault::CannotHold => part("bad_starting_kind", vec![b()]),

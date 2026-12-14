@@ -7,7 +7,7 @@
 //! A search box above the cards looks through every example, as example galleries usually do;
 //! the full list ("See all", or a search) is grouped under a heading per field.
 
-use crate::i18n::{t, td, tf};
+use crate::i18n::{t, td, tf, tn};
 use crate::theme;
 
 /// What an example asks, for the question filter.
@@ -51,12 +51,14 @@ pub enum Industry {
     ItOperations,
     /// Projects and their schedules.
     Projects,
+    /// Measurement, physics and engineering calculations: locating a sensor, heat in a rod.
+    ScienceEngineering,
     /// Not an industry: models for learning the tool itself.
     Reference,
 }
 
 impl Industry {
-    pub const ALL: [Industry; 9] = [
+    pub const ALL: [Industry; 10] = [
         Industry::Services,
         Industry::Manufacturing,
         Industry::Logistics,
@@ -65,6 +67,7 @@ impl Industry {
         Industry::ContactCentre,
         Industry::ItOperations,
         Industry::Projects,
+        Industry::ScienceEngineering,
         Industry::Reference,
     ];
 
@@ -78,6 +81,7 @@ impl Industry {
             Industry::ContactCentre => t("Contact centre"),
             Industry::ItOperations => t("IT operations"),
             Industry::Projects => t("Projects"),
+            Industry::ScienceEngineering => t("Science and engineering"),
             Industry::Reference => t("Reference"),
         }
     }
@@ -93,6 +97,7 @@ impl Industry {
             Industry::ContactCentre => "Contact centre",
             Industry::ItOperations => "IT operations",
             Industry::Projects => "Projects",
+            Industry::ScienceEngineering => "Science and engineering",
             Industry::Reference => "Reference",
         }
     }
@@ -155,6 +160,8 @@ pub struct Item<'a> {
     pub title: &'a str,
     pub about: &'a str,
     pub card: &'a Card,
+    /// How many scenarios its file holds: a card with more than one says so.
+    pub scenarios: usize,
 }
 
 /// The start page's choices.
@@ -212,11 +219,12 @@ fn matches(item: &Item, terms: &[String]) -> bool {
     terms.iter().all(|w| text.contains(w.as_str()))
 }
 
-/// Whether `item` passes the filters of `start`, `terms` being its search's words. A search looks
-/// through every example, not only the featured ones.
+/// Whether `item` passes the filters of `start`, `terms` being its search's words. A search, and
+/// a field chosen, look through every example, not only the featured ones, so a field whose
+/// examples are not featured still shows them.
 fn shown(item: &Item, start: &Start, terms: &[String]) -> bool {
     let c = item.card;
-    (start.all || !terms.is_empty() || c.featured)
+    (start.all || !terms.is_empty() || start.industry.is_some() || c.featured)
         && start.topic.is_none_or(|q| c.topics.contains(&q))
         && start.industry.is_none_or(|i| c.industry == i)
         && matches(item, terms)
@@ -380,9 +388,9 @@ fn examples(
     } else {
         grid(ui, p, &list, action);
     }
-    // A search already looks through every example.
+    // A search, or a field chosen, already shows every example it finds, featured or not.
     let hidden = cards.iter().filter(|c| !c.card.featured).count();
-    if hidden > 0 && terms.is_empty() {
+    if hidden > 0 && terms.is_empty() && start.industry.is_none() {
         let label = if start.all {
             t("Show the featured examples only").to_owned()
         } else {
@@ -410,7 +418,7 @@ fn grid(
     for row in list.chunks(per_row) {
         ui.horizontal_top(|ui| {
             for (i, c) in row {
-                if card(ui, p, c.card, width) {
+                if card(ui, p, c.card, c.scenarios, width) {
                     *action = Some(Action::Example(*i));
                 }
                 ui.add_space(gap);
@@ -420,8 +428,9 @@ fn grid(
     }
 }
 
-/// One example's card; true when clicked (or chosen from the keyboard).
-fn card(ui: &mut egui::Ui, p: &theme::Palette, c: &Card, width: f32) -> bool {
+/// One example's card, which says how many scenarios its file holds when it has more than one;
+/// true when clicked (or chosen from the keyboard).
+fn card(ui: &mut egui::Ui, p: &theme::Palette, c: &Card, scenarios: usize, width: f32) -> bool {
     let inner = egui::Frame::new()
         .stroke(egui::Stroke::new(1.0, p.border))
         .fill(p.raised)
@@ -503,6 +512,18 @@ fn card(ui: &mut egui::Ui, p: &theme::Palette, c: &Card, width: f32) -> bool {
                     ui.label(theme::strong(t("Teaches:")));
                     ui.label(t(c.teaches));
                 });
+                if scenarios > 1 {
+                    ui.add_space(4.0);
+                    ui.label(
+                        egui::RichText::new(tn(
+                            scenarios as u64,
+                            "{n} scenario to compare",
+                            "{n} scenarios to compare",
+                        ))
+                        .size(12.0)
+                        .color(p.text_weak),
+                    );
+                }
             })
         });
     let rect = inner.response.rect;
@@ -679,6 +700,7 @@ mod tests {
             title: "Title",
             about: "About",
             card,
+            scenarios: 0,
         }
     }
 
@@ -700,6 +722,9 @@ mod tests {
         start.topic = None;
         start.industry = Some(Industry::Services);
         assert!(shown(&a, &start, none) && !shown(&b, &start, none));
+        // A field chosen shows its examples, featured or not.
+        start.industry = Some(Industry::Reference);
+        assert!(shown(&c, &start, none) && !shown(&a, &start, none));
         start.industry = None;
         start.all = true;
         assert!(shown(&c, &start, none));
@@ -719,6 +744,7 @@ mod tests {
                 title: e.title,
                 about: e.about,
                 card: &e.card,
+                scenarios: 0,
             })
             .collect();
         let start = Start::default();

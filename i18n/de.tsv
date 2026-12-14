@@ -723,14 +723,18 @@ unit	yr	J.
 	Could be chance	Könnte Zufall sein
 	No change	Keine Änderung
 	Too few runs to tell	Zu wenige Läufe für ein Urteil
+	Not judged	Nicht beurteilt
 	{value} points	{value} Prozentpunkte
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	Die Referenz verwendete Startwert {seed_a} und {n_a} Läufe, dieser Lauf Startwert {seed_b} und {n_b} Läufe, daher werden sie als unabhängige Läufe verglichen und die Intervalle sind breiter. Derselbe Startwert und dieselbe Anzahl Läufe ergeben einen gepaarten Vergleich.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	Die Referenz verwendete Startwert {seed_a} und dieser Lauf Startwert {seed_b}, daher werden sie als unabhängige Läufe verglichen und die Intervalle sind breiter. Derselbe Startwert ergibt einen gepaarten Vergleich.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	Die Referenz hat die Zeit in {a} gemessen und dieser Lauf in {b}, daher werden Zeiten nicht verglichen.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) fiel von {before} auf {after}, um {change}: mehr, als der Zufall erklären würde.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) stieg von {before} auf {after}, um {change}: mehr, als der Zufall erklären würde.
 	None of the key measures moved by more than chance: the change may do little, or more runs may show it.	Keine der wichtigsten Kennzahlen hat sich stärker bewegt, als der Zufall erklären würde: Die Änderung bewirkt vielleicht wenig, oder mehr Läufe könnten es zeigen.
 	What the change did	Was die Änderung bewirkt hat
 	Baseline and now, key measures	Referenz und jetzt, wichtigste Kennzahlen
+	Difference (paired, 95%)	Differenz (gepaart, 95%)
+	Difference (95%)	Differenz (95%)
+	Difference of means	Differenz der Mittelwerte
 	Difference (paired, {level}%)	Differenz (gepaart, {level}%)
 	Difference ({level}%)	Differenz ({level}%)
 	Measure	Kennzahl
@@ -962,7 +966,7 @@ unit	yr	J.
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} Problem: {blocks}|{n} Probleme: {blocks}
 @plural	Use {n} run|Use {n} runs	{n} Lauf verwenden|{n} Läufe verwenden
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	{n} Lauf verwenden (etwa ± 5%)|{n} Läufe verwenden (etwa ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Beide verwendeten Startwert {seed} und denselben {n} Lauf, sodass jeder Lauf dieselben Zufallszahlen erhält wie sein Gegenstück: Die Unterschiede kommen von der Änderung, nicht von zufälligen Ziehungen.|Beide verwendeten Startwert {seed} und dieselben {n} Läufe, sodass jeder Lauf dieselben Zufallszahlen erhält wie sein Gegenstück: Die Unterschiede kommen von der Änderung, nicht von zufälligen Ziehungen.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Beide verwendeten Startwert {seed}, sodass jeder Lauf dieselben Zufallszahlen erhält wie sein Gegenstück und die Läufe paarweise verglichen werden: Ein großer Teil des zufälligen Unterschieds zwischen ihnen hebt sich auf, und das Intervall berücksichtigt den Rest.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	{n} weitere wichtige Kennzahl hat sich nicht stärker bewegt, als der Zufall es könnte.|{n} weitere wichtige Kennzahlen haben sich nicht stärker bewegt, als der Zufall es könnte.
 @plural	and {n} more change|and {n} more changes	und {n} weitere Änderung|und {n} weitere Änderungen
 	Conveyor	Förderband
@@ -1049,6 +1053,7 @@ unit	yr	J.
 	In “{field}” of {block}, set “{param}” to 1 or more.	Setzen Sie in „{field}“ von Block {block} den Wert „{param}“ auf 1 oder mehr.
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	Setzen Sie in „{field}“ von Block {block} den Wert „{param}“ auf eine Zahl von 0 bis 1.
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	Setzen Sie in „{field}“ von Block {block} „Minimum“ unter „Maximum“ und einen etwaigen „Wahrscheinlichster Wert“ dazwischen.
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	Setzen Sie in „{field}“ von Block {block} „Minimum“ unter „Maximum“.
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	Fügen Sie in „{field}“ von Block {block} Datenpunkte hinzu, deren Wahrscheinlichkeiten sich zu mehr als 0 summieren.
 	{block} would never have a unit to work with. Give it at least 1 unit.	Block {block} hätte nie eine Einheit zum Arbeiten. Geben Sie ihm mindestens 1 Einheit.
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	Block {block} würde endlos Entitäten erzeugen, weil seine „Zeit zwischen Ankünften“ immer 0 ist. Geben Sie ihm eine Zeit über 0 oder setzen Sie eine „Ankunftsgrenze“.
@@ -1417,6 +1422,9 @@ unit	yr	J.
 	Can't tell yet: more runs would decide	Noch nicht zu entscheiden: mehr Läufe würden entscheiden
 	No result	Kein Ergebnis
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Für einen Block, den es nicht gibt, sind beobachtete Daten angegeben, daher gibt es kein Ergebnis, gegen das sie geprüft werden könnten. Entfernen Sie sie, oder wählen Sie einen vorhandenen Block.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Das Hauptergebnis addiert {result} von {block}, einem Block, den es nicht gibt. Entfernen Sie es aus dem Hauptergebnis, oder wählen Sie einen vorhandenen Block.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Das Hauptergebnis addiert {result} von {block}, das kein Ergebnis ist, das StochCraft ausgibt. Wählen Sie eines der Ergebnisse, die der Lauf zeigt.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Das Hauptergebnis addiert {result} von {block} und {result2} von {other}, die verschiedene Arten von Zahlen sind, etwa ein Anteil und eine Anzahl. Addieren Sie nur Ergebnisse einer Art.
 	The estimated chance that {output} is more than {value} is {percent}.	Die geschätzte Wahrscheinlichkeit, dass {output} über {value} liegt, beträgt {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Die geschätzte Wahrscheinlichkeit, dass {output} unter {value} liegt, beträgt {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Ihr Intervall hat keine Breite, die keine Schätzung hat, daher bleibt das einfache Ergebnis bestehen.
@@ -1530,11 +1538,135 @@ connection	Flow	Verbindung
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	Zehn Maschinen müssen laufen, vier Reservemaschinen stehen bereit, und drei Instandhalter reparieren die ausgefallenen (Crane und Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	Wie viele Reservemaschinen und Instandhalter halten zehn Maschinen am Laufen?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	Bereitstehende Reservemaschinen können nicht ausfallen: Im Mittel sind 3.47 Maschinen ausgefallen und 9.29 laufen. Ein vierter Instandhalter bringt etwa so viel wie vier Reservemaschinen mehr.
+	Locating a sensor	Einen Sensor orten
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	Drei Anker an bekannten Orten messen ihren Abstand zu einem Sensor, jeder mit einem zufälligen Fehler, und geortete Sensoren dienen ihrerseits als Anker (Simeonov und Marinov, Environment. Technology. Resources., 2024).
+	How precisely can a sensor be located from three noisy distance readings?	Wie genau lässt sich ein Sensor aus drei verrauschten Abstandsmessungen orten?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	Fehler wirken über die Geometrie: Abstände mit 5 m Fehler orten den Sensor auf 6.2 m genau mit der Methode der kleinsten Quadrate (10.7 m mit der Kurzformel) und auf 10.9 m auf der fünften Stufe, deren Anker selbst geortet wurden.
+	Science and engineering	Wissenschaft und Technik
+	Working steps ({n})	Arbeitsschritte ({n})
+	Working steps in detail ({n})	Arbeitsschritte im Detail ({n})
+	The root mean square of {output} is {value} ± {half_width}.	Der quadratische Mittelwert von {output} ist {value} ± {half_width}.
+	The root mean square of {output} is {value}.	Der quadratische Mittelwert von {output} ist {value}.
+	In the results	In den Ergebnissen
+	Working step	Arbeitsschritt
+	Root mean square	Quadratischer Mittelwert
+	A step towards an answer: the results list it folded away under the answers.	Ein Schritt zu einer Antwort: Die Ergebnisse zeigen ihn eingeklappt unter den Antworten.
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Für eine quadrierte Größe, etwa einen quadrierten Fehler: Die Ergebnisse geben die Wurzel ihres Mittelwerts an, in der Einheit der Größe selbst.
+	Stop when	Anhalten, wenn
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	Der Lauf endet beim ersten Schritt, in dem die Bedingung gilt, etwa u10 > 1000 (eine Variable, > oder < und eine Zahl), und die Ergebnisse sagen, wann sie überschritten wurde. Leer lassen, um bis zur Endzeit zu laufen.
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	Schreiben Sie die Bedingung als Variable, > oder < und eine Zahl, etwa u10 > 1000.
+	Changed the stop condition	Abbruchbedingung geändert
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	Angehalten bei t = {time}, als {variable} {value} überschritt (überschritten bei t = {crossing}, zwischen den letzten beiden Schritten).
+	Stopped at t = {time}, when the stop condition held.	Angehalten bei t = {time}, als die Abbruchbedingung galt.
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	Angehalten bei t = {time}, dem letzten Schritt, in dem jeder Bestand und jeder Fluss eine endliche Zahl war: {variables} wurde bei t = {at} unendlich oder keine Zahl.
+	Runs that ended early: {n} of {total}. This is the first of them.	Vorzeitig beendete Läufe: {n} von {total}. Dies ist der erste davon.
+	Heat in a rod	Wärme in einem Stab
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	Ein Stab, an beiden Enden auf 0 gehalten, erzeugt Wärme proportional zum Quadrat seiner Temperatur: 19 Bestände entlang des Stabs, nach der Linienmethode (Soheili und Stockie, Applied Numerical Mathematics, 2008).
+	When does a rod heated from within run away?	Wann gerät ein von innen erhitzter Stab außer Kontrolle?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	Die Linienmethode macht aus einer Wärmeleitungsgleichung Bestände und Flüsse, und ein Modell kann in endlicher Zeit explodieren: Die Mitte überschreitet 10 000 bei t = 0.0821, also gerät der Stab bei etwa 0.0822 außer Kontrolle, innerhalb von 0.3% der veröffentlichten 0.0824.
+	A job shop short of workers	Eine Werkstatt mit zu wenig Personal
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Zwei Maschinen und ein Werker: Jeder Auftrag braucht gleichzeitig seine Maschine und den Werker (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	Begrenzt der Werker oder die Maschinen?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Ein Auftrag belegt seine Maschine und den Werker zugleich, also ist der eine Werker der Engpass: Aufträge warten wie in einer Warteschlange mit einer Bedienstelle, 3 Bedienzeiten bei 75 % Auslastung und 9 bei 90 %.
+	Delayed discharge	Verzögerte Entlassung
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Entlassfähige Patienten brauchen ein Pflegeheim oder Pflege zu Hause; wer keinen Platz für die Entlassung mit Bedarfsprüfung findet, wartet im Krankenhaus (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	Wie viele entlassfähige Patienten sind noch im Krankenhaus und warten auf Pflege?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Plätze für die Entlassung mit Bedarfsprüfung weisen Patienten ab, statt sie warten zu lassen: Etwa 202 warten im Krankenhaus, und nur die mittlere Verweildauer zählt. Zehn stationäre Betten mehr senken das um etwa 10.
+	Share turned away	Anteil abgewiesen
+	Share of arrivals lost or turned away	Anteil verlorener oder abgewiesener Ankünfte
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: kann nicht berechnet werden, da ein Ergebnis, das darin addiert wird, in diesem Lauf fehlt
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: kann nicht berechnet werden, da kein Lauf für jedes Ergebnis, das darin addiert wird, einen Wert hat
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Beide lasen ihre Zufallszahlen aus derselben Datei an derselben Stelle, sodass jeder Lauf von denselben Zahlen ausgeht wie sein Gegenstück und die Läufe paarweise verglichen werden. Jede Ziehung nimmt die nächsten Zahlen in der Datei, daher kann eine Änderung verschieben, welches Ereignis welche Zahl liest, und es hebt sich womöglich weniger vom zufälligen Unterschied auf; das Intervall berücksichtigt das.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	Die Referenz und dieser Lauf haben ihre Zufallszahlen von verschiedenen Stellen genommen (ein Startwert, eine andere Datei oder Teile einer Datei, die sich nicht überlappen), daher gelten sie als unabhängige Läufe und die Intervalle sind breiter.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	Die Referenz und dieser Lauf lasen sich überlappende Teile derselben Datei mit Zufallszahlen, aber nicht Lauf für Lauf; sie sind daher weder unabhängig noch gepaart, und kein Intervall gilt: Verglichen werden nur die Mittelwerte. Lesen Sie beide von derselben Stelle in der Datei oder aus Teilen, die sich nicht überlappen.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	Die Referenz hat {n_a} Läufe und dieser Lauf {n_b}, daher werden die ersten {n} von jedem paarweise verglichen; die Referenz und Jetzt sind ihre Mittelwerte über diese Läufe.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Zufallszahlen aus der Datei {file} (SHA-256 {sha}…), {bytes} Bytes für jeden Lauf ab Byte {offset}
+	Seed {seed} taken from {source}	Startwert {seed}, übernommen aus {source}
+	quantum	Quanten
+	public beacon, for seeds only	öffentlicher Beacon, nur für Startwerte
+	not quantum (atmospheric noise)	nicht quantenbasiert (atmosphärisches Rauschen)
+	added by you	von Ihnen hinzugefügt
+	Draw a seed first.	Ziehen Sie zuerst einen Startwert.
+	Give the file of random bytes.	Geben Sie die Datei mit den Zufallsbytes an.
+	Random numbers	Zufallszahlen
+	Generator	Generator
+	Seed from a source	Startwert aus einer Quelle
+	File of random bytes	Datei mit Zufallsbytes
+	Live from a source	Live aus einer Quelle
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, vom Startwert des Experiments aus gestartet: wiederholbar und das, was die Simulation normalerweise verwendet.
+	Draw a seed	Startwert ziehen
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	Das kostenlose Kontingent von ANU (100 Anfragen im Monat) deckt Startwerte ab, nicht Live-Läufe: Ein Live-Lauf braucht das kostenpflichtige Kontingent. Jeder Lauf wartet auf seine Bytes, und jedes Byte wird in der Datei festgehalten, sodass sich der Lauf daraus wiederholen lässt.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Zahlen aus einer physikalischen Quelle sind unvorhersagbar und sagen, woher sie stammen. Gegenüber einem guten Generator finden bisherige Studien keinen Unterschied in der Genauigkeit; das Benutzerhandbuch fasst die Belege zusammen.
+	Hide the sources	Quellen ausblenden
+	Sources and keys…	Quellen und Schlüssel…
+	No key	Kein Schlüssel
+	From byte	Ab Byte
+	Bytes per run	Bytes pro Lauf
+	from a pilot	aus einem Pilotlauf
+	Estimate	Schätzung
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} Bytes für {runs} Läufe: {requests} Anfragen, mindestens {time}
+	More than a month of the free tier allows.	Mehr, als das kostenlose Kontingent im Monat erlaubt.
+	Key kept	Schlüssel gespeichert
+	Forget key	Schlüssel vergessen
+	Key	Schlüssel
+	Save key	Schlüssel speichern
+	Add a source	Quelle hinzufügen
+	Address, with {n} for the count	Adresse, mit {n} für die Anzahl
+	Key header	Schlüssel-Header
+	JSON path	JSON-Pfad
+	Encoding	Kodierung
+	Add	Hinzufügen
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	Im Browser werden Schlüssel unverschlüsselt im lokalen Speicher dieser Website abgelegt: Alles, was auf dieser Seite läuft, und jeder, der dieses Browserprofil nutzt, kann sie lesen. Verwenden Sie einen Schlüssel, den Sie widerrufen können, oder die Desktop-App, die Schlüssel in der Schlüsselverwaltung des Systems aufbewahrt.
+	Scenario	Szenario
+	Scenario: {name}	Szenario: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Beim Öffnen von {scenario} gehen die ungespeicherten Änderungen an {name} verloren. Zuerst speichern?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} Szenario zum Vergleichen|{n} Szenarien zum Vergleichen
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	Es wurde als neue Datei gespeichert, die nur das geöffnete Szenario enthält, daher wurde nicht zu {scenario} gewechselt.
+	Median time in system	Median der Verweilzeit im System
+	Time in system, 90th percentile	Verweilzeit im System, 90. Perzentil
+	Time in system, 95th percentile	Verweilzeit im System, 95. Perzentil
+	Share done within the target time	Anteil fertig innerhalb der Zielzeit
+	Percentiles of time in system	Perzentile der Verweilzeit im System
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	Zeigt den Median, das 90. und das 95. Perzentil der Zeit, die jede Einheit von ihrer Entstehung bis zu diesen Abgängen brauchte, und mit einer Zielzeit den Anteil, der innerhalb davon fertig wurde.
+	Target time ({unit})	Zielzeit ({unit})
+	The target time is a time above 0	Die Zielzeit ist eine Zeit über 0
+	Count only working time on	Nur Arbeitszeit zählen nach
+	Entities still inside when the run ends are left out, so stop the run once all are done.	Einheiten, die am Ende des Laufs noch im System sind, gehen nicht ein; beenden Sie den Lauf daher erst, wenn alle fertig sind.
+	Set the target time in system of {block} to a time above 0.	Setzen Sie die Zielzeit im System von Block {block} auf eine Zeit über 0.
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	Die Verweilzeit im System von Block {block} zählt Arbeitszeit nach einem Kalender, der nicht existiert. Wählen Sie einen vorhandenen Kalender.
 	One machine's availability	Verfügbarkeit einer Maschine
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	Eine Maschine, die im Mittel alle 90 Stunden ausfällt und 4.5 Stunden bis zur Reparatur braucht (Hristova, Denev und Tsankov, Environment. Technology. Resources, 2024).
 	How often is one machine down, and how much work does that cost?	Wie oft steht eine Maschine still, und wie viel Arbeit kostet das?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	90 Stunden in Betrieb, 4.5 Stunden still: Die Maschine arbeitet 95.2 % der Zeit, und alle 94.5 Stunden tritt ein Ausfall auf. Halbiert man die Reparaturzeit, steigt der Wert auf 97.6 %.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} steht {down} der Zeit still (Verfügbarkeit {up}); nichts wartet auf sie.
+	Study room seats	Plätze im Lernraum
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Studierende, die alle Plätze belegt vorfinden, gehen wieder; Ankünfte und Aufenthaltsdauern stammen aus echten Zählungen in einem Lernraum einer Universität an 44 Werktagen (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Wie viele Plätze braucht ein Lernraum?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Plätze weisen Studierende ab, statt sie warten zu lassen, und nur die mittlere Aufenthaltsdauer zählt. Nach dem Durchschnittstag weisen 20 Plätze weniger als 3 % ab; mit den echten ruhigen und vollen Tagen ist es etwa 1 von 10, und 28 Plätze drücken es unter 1 %.
+	Choose a warm-up	Einschwingphase wählen
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welch-Diagramm: der Mittelwert der Läufe zu jedem aufgezeichneten Zeitpunkt, geglättet mit einem gleitenden Mittelwert. Legen Sie die Einschwingphase dort fest, wo die Kurve abflacht; der Schnitt von MSER-5 ist nur ein Ausgangspunkt.
+	Number inside	Anzahl im System
+	Busy units	Belegte Einheiten
+	Leaving per interval	Abgänge je Intervall
+	Entering per interval	Zugänge je Intervall
+	The run recorded too few times to plot.	Der Lauf hat zu wenige Zeitpunkte für ein Diagramm aufgezeichnet.
+	Points each side	Punkte je Seite
+	1 to {max}	1 bis {max}
+	Welch's plot of {measure} at {block}	Welch-Diagramm: {measure} bei {block}
+	MSER-5 suggests {value}.	MSER-5 schlägt {value} vor.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 schlägt hier nichts vor: Die Reihe schwingt sich zur Mitte des Laufs vielleicht noch ein.
+	The warm-up now is {value}.	Die Einschwingphase beträgt jetzt {value}.
+	Later times, which fewer runs reached, are left out.	Spätere Zeitpunkte, die weniger Läufe erreichten, sind ausgelassen.
+	New warm-up	Neue Einschwingphase
+	By inversion	Durch Inversion
+	Fast	Schnell
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Die Inversion hält die Zufallszahlen jedes Elements zwischen Szenarien im Gleichschritt, damit Vergleiche fair sind. Schnell ist schneller und liefert die Zahlen der Versionen vor dem 29. November 2026.
+	A station's lifts	Die Aufzüge einer Station
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Zwei Aufzüge in einer U-Bahn-Station, die so ausfallen und repariert werden wie die Aufzüge der New Yorker U-Bahn von 2015 bis 2026 (Daten der MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Wie viele Stunden im Monat hat eine Station keinen funktionierenden Aufzug?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Ein Aufzug ist 26 Stunden im Monat außer Betrieb. Mit zwei Aufzügen sind beide weniger als 1 Stunde im Monat außer Betrieb. Lange oder kurze Reparaturen ergeben dieselbe Antwort: Nur die mittlere Reparaturzeit zählt.
 	Confidence level	Konfidenzniveau
 	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Jedes ± in den Ergebnissen ist ein Intervall auf diesem Niveau. Ein höheres Niveau ergibt breitere Intervalle und braucht für dieselbe Genauigkeit mehr Läufe.
 	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Ein Urteil ist echt, wenn das Intervall der Differenz die Null ausschließt. Die {k} Zeilen werden gemeinsam beurteilt: Alle ihre Intervalle gelten zugleich mit mindestens {level}% Konfidenz (Bonferroni).

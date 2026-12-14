@@ -1,11 +1,42 @@
 //! The distributions of BPSim 2.0 (section 6.3.5 of the specification), plus a constant.
 //!
-//! Every sampler is exact and never panics: parameters that [`Dist::check`] rejects give a safe
-//! value (the lower bound, or 0) instead. Where the specification leaves a parameter's meaning
-//! open, the choice made here is stated on the variant.
+//! How the gamma, beta, truncated normal, Poisson, binomial and an Erlang above 64 phases are
+//! drawn depends on the stream's [`Sampling`]. By inversion (the default) each draw is
+//! x = F⁻¹(u) from exactly one uniform ([`crate::inverse`]), so a stream stays in step whatever
+//! the parameters; `Fast` draws them by the rejection and multiplication methods named on each
+//! variant, with a varying number of uniforms. The other distributions are drawn the same way
+//! under both.
+//!
+//! Every sampler draws its distribution exactly, up to floating-point rounding and these limits:
+//!
+//! - Uniforms carry 53 bits, so a draw that transforms uniforms directly never reaches the
+//!   outermost 2^-53 (about 1.1 × 10^-16) of probability: an exponential stops at 53 ln 2 ≈
+//!   36.7 means, and a normal (also inside the log-normal and, under `Fast`, the gamma) at about
+//!   8.57 standard deviations. The inverse samplers reach the same 2^-53 at each end, their
+//!   uniforms lying strictly inside (0, 1).
+//! - The inverse samplers' x is accurate to about 10^-13 of itself in the body and 10^-12 in the
+//!   tails (against 60-digit references), and a count is the exact discrete quantile except where
+//!   u lies within about 10^-12 of a step of the distribution function. Values below the smallest
+//!   `f64` are drawn as 0 (a gamma with shape 0.001 has half its probability below 10^-300), those
+//!   below the smallest normal `f64` (2.2 × 10^-308) carry the fewer digits a subnormal number
+//!   holds, and a beta's values within 2^-53 of 1 are drawn as 1.
+//! - A Poisson count with a mean of 10^15 or more is not exact: by inversion it is the
+//!   Cornish–Fisher expansion of the quantile to its skewness term, rounded (within about 1 of
+//!   the exact count, whose spread is above 3 × 10^7); under `Fast` a rounded normal draw, an
+//!   approximation whose relative error in shape is of order 1/√mean.
+//! - A count above 2^53 (about 9 × 10^15, so a binomial with that many expected successes) cannot
+//!   be held to the unit in an `f64`; such a draw is rounded to a value an `f64` can hold (by
+//!   inversion, the binomial is then the same expansion as the Poisson's).
+//! - The acceptance tests of the transformed rejection samplers (`Fast`: Poisson and binomial
+//!   from 10) compute the probabilities from ln Γ (Lanczos, about 15 significant digits) and
+//!   Stirling's series, so the counts follow those probabilities to that precision.
+//!
+//! No sampler panics: parameters that [`Dist::check`] rejects give a safe value (the lower bound,
+//! or 0) instead. Where the specification leaves a parameter's meaning open, the choice made here
+//! is stated on the variant.
 
-use crate::Rng;
 use crate::math::{cos, erf, erfc, exp, ln, powf, sin};
+use crate::{Rng, Sampling, inverse};
 
 /// A probability distribution, as a model describes a duration, a count or a property.
 #[derive(Debug, Clone, PartialEq)]
@@ -24,8 +55,9 @@ pub enum Dist {
     /// model's validation warns about a time drawn from one that is below 0 more than 1% of the
     /// time (`normal_often_negative`).
     Normal { mean: f64, std_dev: f64 },
-    /// Normal restricted to [min, max]. Exact rejection after Robert (1995), choosing a normal,
-    /// uniform or exponential proposal by where the interval lies.
+    /// Normal restricted to [min, max]. By inversion, Φ⁻¹ over [Φ(min), Φ(max)] worked in the
+    /// nearer tail; `Fast`, exact rejection after Robert (1995), choosing a normal, uniform or
+    /// exponential proposal by where the interval lies.
     TruncatedNormal {
         mean: f64,
         std_dev: f64,
@@ -35,26 +67,38 @@ pub enum Dist {
     /// Log-normal whose own mean and standard deviation are given (not those of its logarithm,
     /// which BPSim leaves unstated; this is the reading practitioners expect).
     LogNormal { mean: f64, std_dev: f64 },
-    /// Gamma with shape k and scale θ (mean kθ). Marsaglia and Tsang (2000), with the
-    /// shape-below-one boost.
+    /// Gamma with shape k and scale θ (mean kθ). By inversion of the regularised incomplete gamma
+    /// function; `Fast`, Marsaglia and Tsang (2000), with the shape-below-one boost.
     Gamma { shape: f64, scale: f64 },
-    /// Beta on [0, 1]. BPSim names its parameters `shape` and `scale`; they are taken as the two
-    /// shape parameters α = `shape`, β = `scale` (mean α / (α + β)). Ratio of two gammas, and
-    /// for a shape below 0.1 the same ratio formed from their logs.
-    Beta { shape: f64, scale: f64 },
-    /// Erlang: the sum of `k` exponentials, with overall mean `mean`.
+    /// Beta on [`min`, `max`] (BPSim's on [0, 1]: `min` 0 and `max` 1, see [`Dist::beta`]).
+    /// BPSim names its parameters `shape` and `scale`; they are taken as the two shape
+    /// parameters α = `shape`, β = `scale`, so the mean is min + (max − min) α / (α + β). By
+    /// inversion of the regularised incomplete beta function; under `Fast` a draw on [0, 1] is a
+    /// ratio of two gammas, and for a shape below 0.1 the same ratio formed
+    /// from their logs; it is then stretched to the range (min + (max − min) x, which leaves a
+    /// draw on [0, 1] exactly as it was).
+    Beta {
+        shape: f64,
+        scale: f64,
+        min: f64,
+        max: f64,
+    },
+    /// Erlang: the sum of `k` exponentials, with overall mean `mean`; above 64 phases, a gamma
+    /// with shape `k` (by inversion, or by Marsaglia and Tsang under `Fast`).
     Erlang { mean: f64, k: u64 },
     /// Weibull with shape k and scale λ. Inversion.
     Weibull { shape: f64, scale: f64 },
-    /// Poisson count with this mean. Below a mean of 10, Knuth's multiplication method. From 10,
+    /// Poisson count with this mean. By inversion, the smallest count whose cumulative
+    /// probability reaches u, searched from a Cornish–Fisher start. Under `Fast`: below a mean
+    /// of 10, Knuth's multiplication method. From 10,
     /// the transformed rejection method PTRS (Hörmann, "The transformed rejection method for
     /// generating Poisson random variables", Insurance: Mathematics and Economics 12, 1993,
     /// 39-45), whose cost does not grow with the mean. From a mean of 10^15, where adding 1 to
     /// a count in a `f64` starts to fail, a rounded normal draw (the relative error of its
     /// shape is of order 1/sqrt(mean)).
     Poisson { mean: f64 },
-    /// Binomial count of successes in `trials` with success `probability`. Geometric waiting
-    /// times while trials × min(probability, 1 − probability) is below 10 (cost grows with that
+    /// Binomial count of successes in `trials` with success `probability`. By inversion, as the
+    /// Poisson is. Under `Fast`: geometric waiting times while trials × min(probability, 1 − probability) is below 10 (cost grows with that
     /// product), using symmetry above probability 0.5. From 10, the transformed rejection
     /// method BTRS (Hörmann, "The generation of binomial random variates", Journal of
     /// Statistical Computation and Simulation 46, 1993, 101-110), whose cost does not grow with
@@ -104,8 +148,10 @@ pub enum DistError {
         parameter: &'static str,
         requirement: Requirement,
     },
-    /// `min` is not below `max` (or the mode lies outside them).
+    /// A triangular's `min` is not below its `max`, or its mode lies outside them.
     BadBounds,
+    /// `min` is not below `max` (a uniform, truncated normal or beta, which have no mode).
+    BadRange,
     /// A user distribution has no points or its probabilities do not sum to a positive number.
     EmptyUserDistribution,
 }
@@ -119,6 +165,7 @@ impl std::fmt::Display for DistError {
                 requirement,
             } => write!(f, "{parameter} must be {requirement}"),
             DistError::BadBounds => write!(f, "min must be below max, with any mode between them"),
+            DistError::BadRange => write!(f, "min must be below max"),
             DistError::EmptyUserDistribution => {
                 write!(
                     f,
@@ -493,7 +540,7 @@ fn entropy_excess(x: f64) -> f64 {
 
 /// ln k! − (k ln k − k + ½ ln(2πk)), by its asymptotic series, for k ≥ 32 (the next term is
 /// below 10^-17 there).
-fn stirling_tail(k: f64) -> f64 {
+pub(crate) fn stirling_tail(k: f64) -> f64 {
     let i = 1.0 / k;
     let i2 = i * i;
     i * (1.0 / 12.0 - i2 * (1.0 / 360.0 - i2 * (1.0 / 1260.0 - i2 / 1680.0)))
@@ -568,6 +615,16 @@ impl Dist {
         Dist::Exponential { mean }
     }
 
+    /// The beta on [0, 1] with shape parameters α = `shape`, β = `scale` (BPSim's).
+    pub fn beta(shape: f64, scale: f64) -> Self {
+        Dist::Beta {
+            shape,
+            scale,
+            min: 0.0,
+            max: 1.0,
+        }
+    }
+
     /// The distribution of `factor` times a draw from this one (a time measured on another
     /// scale, such as a service taking 10% longer), or `None` for a count (Poisson, binomial),
     /// which cannot be scaled, or a factor that is not a finite number above 0.
@@ -623,8 +680,19 @@ impl Dist {
                 points: points.iter().map(|(p, v)| (*p, v * f)).collect(),
                 discrete: *discrete,
             },
-            // A beta lives on [0, 1]; BPSim's has no scale to change.
-            Dist::Beta { .. } | Dist::Poisson { .. } | Dist::Binomial { .. } => return None,
+            // A beta keeps its shape; its range stretches.
+            Dist::Beta {
+                shape,
+                scale,
+                min,
+                max,
+            } => Dist::Beta {
+                shape: *shape,
+                scale: *scale,
+                min: min * f,
+                max: max * f,
+            },
+            Dist::Poisson { .. } | Dist::Binomial { .. } => return None,
         })
     }
 
@@ -639,7 +707,7 @@ impl Dist {
                 if min < max {
                     Ok(())
                 } else {
-                    Err(DistError::BadBounds)
+                    Err(DistError::BadRange)
                 }
             }
             Dist::Triangular { min, mode, max } => {
@@ -674,14 +742,28 @@ impl Dist {
                 if min < max {
                     Ok(())
                 } else {
-                    Err(DistError::BadBounds)
+                    Err(DistError::BadRange)
                 }
             }
-            Dist::Gamma { shape, scale }
-            | Dist::Beta { shape, scale }
-            | Dist::Weibull { shape, scale } => {
+            Dist::Gamma { shape, scale } | Dist::Weibull { shape, scale } => {
                 positive("shape", *shape)?;
                 positive("scale", *scale)
+            }
+            Dist::Beta {
+                shape,
+                scale,
+                min,
+                max,
+            } => {
+                positive("shape", *shape)?;
+                positive("scale", *scale)?;
+                finite("min", *min)?;
+                finite("max", *max)?;
+                if min < max {
+                    Ok(())
+                } else {
+                    Err(DistError::BadRange)
+                }
             }
             Dist::Erlang { mean, k } => {
                 non_negative("mean", *mean)?;
@@ -722,13 +804,19 @@ impl Dist {
         }
     }
 
-    /// Draws one value. Parameters [`Dist::check`] rejects give the lower bound or 0, never a panic.
+    /// Draws one value, by the stream's [`Sampling`]. Parameters [`Dist::check`] rejects give
+    /// the lower bound or 0, never a panic.
     pub fn sample(&self, rng: &mut Rng) -> f64 {
         if let Dist::User { points, discrete } = self {
             return sample_user(rng, points, *discrete);
         }
         if self.check().is_err() {
             return self.fallback();
+        }
+        if rng.sampling() == Sampling::Inverse
+            && let Some(x) = self.sample_by_inversion(rng)
+        {
+            return x;
         }
         match self {
             Dist::Constant(v) => v.max(0.0),
@@ -752,7 +840,13 @@ impl Dist {
                 exp(mu + s2.sqrt() * standard_normal(rng))
             }
             Dist::Gamma { shape, scale } => gamma_sample(rng, *shape, *scale),
-            Dist::Beta { shape, scale } => beta_sample(rng, *shape, *scale),
+            // On [0, 1], 0 + 1 · x is x exactly, so BPSim's beta draws as it always has.
+            Dist::Beta {
+                shape,
+                scale,
+                min,
+                max,
+            } => min + (max - min) * beta_sample(rng, *shape, *scale),
             // The sum of k exponentials costs k draws, so a large k (a fit to tightly clustered
             // data can give millions) is drawn as the gamma it is. Small k keep the sum, so
             // their fixed-seed draws stay as they were.
@@ -773,11 +867,57 @@ impl Dist {
         }
     }
 
+    /// A draw of the gamma, beta, truncated normal, Poisson, binomial or Erlang above
+    /// [`ERLANG_BY_SUM`] phases as F⁻¹(u), from exactly one uniform ([`crate::inverse`]);
+    /// `None` for the other distributions, which every [`Sampling`] draws alike. The parameters
+    /// have passed [`Dist::check`].
+    fn sample_by_inversion(&self, rng: &mut Rng) -> Option<f64> {
+        let draw = match self {
+            Dist::Gamma { .. }
+            | Dist::Beta { .. }
+            | Dist::TruncatedNormal { .. }
+            | Dist::Poisson { .. }
+            | Dist::Binomial { .. } => rng.uniform_pair(),
+            Dist::Erlang { k, .. } if *k > ERLANG_BY_SUM => rng.uniform_pair(),
+            _ => return None,
+        };
+        let (u, v) = draw;
+        Some(match self {
+            Dist::Gamma { shape, scale } => inverse::gamma_scaled(*shape, *scale, u, v),
+            Dist::Erlang { mean, k } => {
+                let k = *k as f64;
+                mean / k * inverse::gamma(k, u, v)
+            }
+            Dist::Beta {
+                shape,
+                scale,
+                min,
+                max,
+            } => min + (max - min) * inverse::beta(*shape, *scale, u, v),
+            Dist::TruncatedNormal {
+                mean,
+                std_dev,
+                min,
+                max,
+            } => {
+                let (a, b) = ((min - mean) / std_dev, (max - mean) / std_dev);
+                (mean + std_dev * inverse::truncated_normal(a, b, u, v)).clamp(*min, *max)
+            }
+            Dist::Poisson { mean } => inverse::poisson(*mean, u, v),
+            Dist::Binomial {
+                probability,
+                trials,
+            } => inverse::binomial(*probability, *trials, u, v) as f64,
+            _ => return None,
+        })
+    }
+
     fn fallback(&self) -> f64 {
         match self {
             Dist::Uniform { min, .. }
             | Dist::Triangular { min, .. }
             | Dist::TruncatedNormal { min, .. }
+            | Dist::Beta { min, .. }
                 if min.is_finite() =>
             {
                 *min
@@ -800,12 +940,10 @@ impl Dist {
             }
             Dist::Uniform { max, .. }
             | Dist::Triangular { max, .. }
-            | Dist::TruncatedNormal { max, .. } => *max > 0.0,
+            | Dist::TruncatedNormal { max, .. }
+            | Dist::Beta { max, .. } => *max > 0.0,
             Dist::Normal { mean, std_dev } => *mean > 0.0 || *std_dev > 0.0,
-            Dist::LogNormal { .. }
-            | Dist::Gamma { .. }
-            | Dist::Beta { .. }
-            | Dist::Weibull { .. } => true,
+            Dist::LogNormal { .. } | Dist::Gamma { .. } | Dist::Weibull { .. } => true,
             Dist::Binomial {
                 probability,
                 trials,
@@ -839,7 +977,12 @@ impl Dist {
             } => truncated_moments(*mean, *std_dev, *min, *max).0,
             Dist::Gamma { shape, scale } => shape * scale,
             // Written so that two shapes near the largest number do not overflow their sum.
-            Dist::Beta { shape, scale } => 1.0 / (1.0 + scale / shape),
+            Dist::Beta {
+                shape,
+                scale,
+                min,
+                max,
+            } => min + (max - min) * (1.0 / (1.0 + scale / shape)),
             Dist::Weibull { shape, scale } => scale * exp(ln_gamma(1.0 + 1.0 / shape)),
             Dist::Binomial {
                 probability,
@@ -880,7 +1023,15 @@ impl Dist {
                 max,
             } => truncated_moments(*mean, *std_dev, *min, *max).1,
             Dist::Gamma { shape, scale } => shape * scale * scale,
-            Dist::Beta { shape: a, scale: b } => a * b / ((a + b) * (a + b) * (a + b + 1.0)),
+            Dist::Beta {
+                shape: a,
+                scale: b,
+                min,
+                max,
+            } => {
+                let w = max - min;
+                w * w * (a * b / ((a + b) * (a + b) * (a + b + 1.0)))
+            }
             Dist::Erlang { mean, k } => mean * mean / *k as f64,
             Dist::Weibull { shape, scale } => {
                 let g1 = exp(ln_gamma(1.0 + 1.0 / shape));
@@ -1273,7 +1424,7 @@ mod tests {
             (0.002, 0.004, 24),
             (0.000_5, 3.0, 25),
         ] {
-            let d = Dist::Beta { shape: a, scale: b };
+            let d = Dist::beta(a, b);
             let mut rng = Rng::new(seed);
             let xs: Vec<f64> = (0..n).map(|_| d.sample(&mut rng)).collect();
             assert!(xs.iter().all(|x| (0.0..=1.0).contains(x)), "({a}, {b})");
@@ -1289,16 +1440,88 @@ mod tests {
     /// The beta mean does not overflow when both shapes are near the largest number.
     #[test]
     fn the_beta_mean_does_not_overflow() {
-        let big = Dist::Beta {
-            shape: 1e308,
-            scale: 1e308,
-        };
+        let big = Dist::beta(1e308, 1e308);
         assert_eq!(big.mean(), Some(0.5));
-        let d = Dist::Beta {
-            shape: 2.0,
-            scale: 3.0,
-        };
+        let d = Dist::beta(2.0, 3.0);
         assert!((d.mean().unwrap_or(f64::NAN) - 0.4).abs() < 1e-15);
+    }
+
+    /// A beta on [0, 1] draws bit for bit what the [0, 1] sampler draws, and has the [0, 1]
+    /// formulas' mean and variance exactly, so models and files with BPSim's beta keep their
+    /// results.
+    #[test]
+    fn a_beta_on_its_default_range_draws_exactly_as_before() {
+        for (a, b, seed) in [
+            (2.0, 5.0, 31),
+            (0.5, 0.5, 32),
+            (0.01, 3.0, 33),
+            (40.0, 7.0, 34),
+        ] {
+            let d = Dist::beta(a, b);
+            let (mut r1, mut r2) = (Rng::new(seed).with_sampling(Sampling::Fast), Rng::new(seed));
+            for _ in 0..2_000 {
+                assert_eq!(
+                    d.sample(&mut r1).to_bits(),
+                    beta_sample(&mut r2, a, b).to_bits(),
+                    "Beta({a}, {b})"
+                );
+            }
+            assert_eq!(
+                d.mean().map(f64::to_bits),
+                Some((1.0 / (1.0 + b / a)).to_bits())
+            );
+            assert_eq!(
+                d.variance().map(f64::to_bits),
+                Some((a * b / ((a + b) * (a + b) * (a + b + 1.0))).to_bits())
+            );
+        }
+    }
+
+    /// Beta(3, 5) stretched to [1, 4]: mean 1 + 3 · 3/8 = 2.125 and variance
+    /// 3² · 15 / (64 · 9) = 0.234375, every draw inside the range, and checks on the range.
+    #[test]
+    fn a_beta_on_a_range_has_its_mean_variance_and_bounds() {
+        let d = Dist::Beta {
+            shape: 3.0,
+            scale: 5.0,
+            min: 1.0,
+            max: 4.0,
+        };
+        assert!(d.mean().is_some_and(|m| (m - 2.125).abs() < 1e-15));
+        assert!(d.variance().is_some_and(|v| (v - 0.234_375).abs() < 1e-15));
+        let n = 100_000;
+        let mut rng = Rng::new(41);
+        let xs: Vec<f64> = (0..n).map(|_| d.sample(&mut rng)).collect();
+        assert!(xs.iter().all(|x| (1.0..=4.0).contains(x)));
+        let m = xs.iter().sum::<f64>() / n as f64;
+        assert!(
+            (m - 2.125).abs() < 7.0 * (0.234_375 / n as f64).sqrt(),
+            "{m}"
+        );
+        // A change of time unit stretches the range and keeps the shapes.
+        assert_eq!(
+            d.scaled(60.0),
+            Some(Dist::Beta {
+                shape: 3.0,
+                scale: 5.0,
+                min: 60.0,
+                max: 240.0,
+            })
+        );
+        assert!(d.can_be_positive());
+        let range = |min: f64, max: f64| Dist::Beta {
+            shape: 3.0,
+            scale: 5.0,
+            min,
+            max,
+        };
+        assert_eq!(range(4.0, 1.0).check(), Err(DistError::BadRange));
+        assert_eq!(range(2.0, 2.0).check(), Err(DistError::BadRange));
+        assert!(range(f64::NAN, 1.0).check().is_err());
+        assert!(range(0.0, f64::INFINITY).check().is_err());
+        assert!(!range(-2.0, 0.0).can_be_positive());
+        // Parameters it refuses draw its lower bound, never a panic.
+        assert_eq!(range(4.0, 1.0).sample(&mut rng), 4.0);
     }
 
     fn all() -> Vec<Dist> {
@@ -1357,14 +1580,8 @@ mod tests {
                 shape: 0.4,
                 scale: 2.0,
             },
-            Dist::Beta {
-                shape: 2.0,
-                scale: 5.0,
-            },
-            Dist::Beta {
-                shape: 0.5,
-                scale: 0.5,
-            },
+            Dist::beta(2.0, 5.0),
+            Dist::beta(0.5, 0.5),
             Dist::Erlang { mean: 6.0, k: 3 },
             Dist::Weibull {
                 shape: 1.5,
@@ -1387,6 +1604,13 @@ mod tests {
             Dist::User {
                 points: vec![(0.0, 0.0), (0.5, 2.0), (0.5, 10.0)],
                 discrete: false,
+            },
+            // Last, so the seeds of those before it stay as they were.
+            Dist::Beta {
+                shape: 3.0,
+                scale: 5.0,
+                min: 1.0,
+                max: 4.0,
             },
         ]
     }
@@ -1435,11 +1659,7 @@ mod tests {
             }
             .sample(&mut r);
             assert!((3.0..=3.4).contains(&t));
-            let b = Dist::Beta {
-                shape: 0.5,
-                scale: 0.5,
-            }
-            .sample(&mut r);
+            let b = Dist::beta(0.5, 0.5).sample(&mut r);
             assert!((0.0..=1.0).contains(&b));
             let p = Dist::Poisson { mean: 3.5 }.sample(&mut r);
             assert_eq!(p, p.trunc());
@@ -1501,10 +1721,7 @@ mod tests {
                 shape: 0.0,
                 scale: 1.0,
             },
-            Dist::Beta {
-                shape: 1.0,
-                scale: f64::NAN,
-            },
+            Dist::beta(1.0, f64::NAN),
             Dist::Erlang { mean: 1.0, k: 0 },
             Dist::Poisson { mean: -2.0 },
             Dist::Binomial {
@@ -1634,7 +1851,7 @@ mod tests {
     fn small_counts_keep_their_fixed_seed_draws() {
         for mean in [0.0, 0.3, 2.0, 3.5, 9.0, 9.999_999] {
             for seed in 0..40 {
-                let (mut a, mut b) = (Rng::new(seed), Rng::new(seed));
+                let (mut a, mut b) = (Rng::new(seed).with_sampling(Sampling::Fast), Rng::new(seed));
                 let d = Dist::Poisson { mean };
                 for _ in 0..50 {
                     assert_eq!(d.sample(&mut a), old_poisson(&mut b, mean), "mean {mean}");
@@ -1653,7 +1870,7 @@ mod tests {
             (0.4, 1),
         ] {
             for seed in 0..40 {
-                let (mut a, mut b) = (Rng::new(seed), Rng::new(seed));
+                let (mut a, mut b) = (Rng::new(seed).with_sampling(Sampling::Fast), Rng::new(seed));
                 let d = Dist::Binomial {
                     probability,
                     trials,
@@ -1763,11 +1980,21 @@ mod tests {
         top: u64,
         draws: usize,
         seed: u64,
+        sampling: Sampling,
     ) -> (f64, usize) {
-        let mut rng = Rng::new(seed);
+        let mut rng = Rng::new(seed).with_sampling(sampling);
         let mut counts = vec![0usize; top as usize + 1];
         for _ in 0..draws {
-            if let Some(c) = counts.get_mut(d.sample(&mut rng) as usize) {
+            let x = d.sample(&mut rng);
+            // A cast would send NaN to 0 and cut a fraction off, so each draw is checked first.
+            assert!(
+                x.is_finite() && x >= 0.0 && x.fract() == 0.0,
+                "{d:?}: {x} is not a count"
+            );
+            if let Dist::Binomial { trials, .. } = d {
+                assert!(x <= *trials as f64, "{d:?}: {x} is above the trials");
+            }
+            if let Some(c) = counts.get_mut(x as usize) {
                 *c += 1;
             }
         }
@@ -1786,8 +2013,16 @@ mod tests {
         (chi, cells)
     }
 
+    /// Both ways of drawing counts (the transformed rejection methods and inversion) fit the
+    /// exact probabilities.
     #[test]
     fn the_transformed_methods_fit_their_distributions() {
+        for sampling in [Sampling::Fast, Sampling::Inverse] {
+            counts_fit_their_distributions(sampling);
+        }
+    }
+
+    fn counts_fit_their_distributions(sampling: Sampling) {
         let draws = 400_000;
         let check = |name: String, (chi, cells): (f64, usize)| {
             // Chi-squared with cells − 1 degrees of freedom: its mean plus 8 standard
@@ -1807,8 +2042,9 @@ mod tests {
                 top,
                 draws,
                 seed,
+                sampling,
             );
-            check(format!("Poisson({mean})"), fit);
+            check(format!("Poisson({mean}), {sampling:?}"), fit);
         }
         for (p, n, seed) in [
             (0.3, 40u64, 41u64),
@@ -1822,15 +2058,21 @@ mod tests {
             };
             let pmf = |k: u64| exp(ln_binomial_pmf(k as f64, n as f64, p));
             check(
-                format!("Binomial({n}, {p})"),
-                chi_squared(&d, pmf, n, draws, seed),
+                format!("Binomial({n}, {p}), {sampling:?}"),
+                chi_squared(&d, pmf, n, draws, seed, sampling),
             );
         }
     }
 
     #[test]
     fn a_binomial_of_u64_max_trials_returns() {
-        let mut rng = Rng::new(51);
+        for sampling in [Sampling::Fast, Sampling::Inverse] {
+            a_binomial_of_u64_max_trials_returns_by(sampling);
+        }
+    }
+
+    fn a_binomial_of_u64_max_trials_returns_by(sampling: Sampling) {
+        let mut rng = Rng::new(51).with_sampling(sampling);
         let max = u64::MAX;
         // Waiting times: a mean of 1.8 successes.
         let d = Dist::Binomial {
@@ -2056,9 +2298,15 @@ mod proofs {
     #[kani::proof]
     fn shape_scale_kinds_and_binomial_are_accepted_only_in_range() {
         let (shape, scale) = (any_f64(), any_f64());
+        let (min, max) = (any_f64(), any_f64());
         let kinds = [
             Dist::Gamma { shape, scale },
-            Dist::Beta { shape, scale },
+            Dist::Beta {
+                shape,
+                scale,
+                min,
+                max,
+            },
             Dist::Weibull { shape, scale },
         ];
         for d in &kinds {
@@ -2066,6 +2314,10 @@ mod proofs {
                 assert!(shape.is_finite() && shape > 0.0);
                 assert!(scale.is_finite() && scale > 0.0);
             }
+        }
+        // A beta's range: finite, and min below max.
+        if kinds[1].check().is_ok() {
+            assert!(min.is_finite() && max.is_finite() && min < max);
         }
         let trials: u64 = kani::any();
         let probability = any_f64();
@@ -2083,7 +2335,7 @@ mod proofs {
     /// A constant never samples NaN, infinite or negative, whatever the value.
     #[kani::proof]
     fn a_constant_samples_finite_and_non_negative() {
-        let mut rng = Rng { s: [1, 2, 3, 4] };
+        let mut rng = Rng::from_state([1, 2, 3, 4]);
         let x = Dist::Constant(any_f64()).sample(&mut rng);
         assert!(x.is_finite() && x >= 0.0);
     }

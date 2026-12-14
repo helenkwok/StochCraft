@@ -482,7 +482,7 @@ trials (the rule of three) can go unseen in n trials: a 1-in-10,000 event does i
 about 90% of the time.
 
 **Control variates** ([`stochcraft_mc::control`](../crates/mc/src/control.rs); Law, *Simulation
-Modeling and Analysis*, 5th ed., §11.3; Glasserman, 2003, §4.1; Nelson, 1990). An output can name
+Modeling and Analysis*, 5th ed., §11.4; Glasserman, 2003, §4.1; Nelson, 1990). An output can name
 `controls` (`McOutput::controls`, in `mc.output.set` as `[{"input": "labour"}, {"output": "base",
 "expected": 5200}]`, in the file as `stochcraft:control` children of the output): an input, whose
 known mean is `Dist::mean`, or an earlier output with the mean the modeller types. The mean of an
@@ -665,7 +665,11 @@ one, gets `Layout::auto`.
   places and other display attributes of a shape, aliases, styles, display settings of a variable,
   another vendor's extensions and groups.
 - **Extensions of StochCraft:** `stochcraft:save_step` in `sim_specs` (the interval results are
-  saved at, by default the step), and a random function's fourth argument, the interval between
+  saved at, by default the step), `<stochcraft:stop_when variable="u10" above="1000"/>` (or
+  `below=`) in `sim_specs` (a condition that ends the run at the first step where it holds; the
+  results' `stopped` gives the step, the crossing interpolated between the last two steps, and
+  the reason, `condition` or `not_finite`, the second when a stock or flow stops being a finite
+  number), and a random function's fourth argument, the interval between
   draws: `NORMAL(mean, std_dev, seed, interval)` (by default one draw a time step of the file).
 
 **Numerics.** Time is `start + n * DT` from an integer counter. Variables are worked out in
@@ -1088,7 +1092,8 @@ The golden digests pin one search of a rule beside a count and one of a mean.
 ### The journal
 
 The engine records every command that is not a query in its journal. A new or opened document
-(`model.new`, `file.open`, and opening a file in the app) starts a new journal, so a journal is
+(`model.new`, `file.open`, `file.reopen` for another scenario of the same file, and opening a
+file or a scenario in the app) starts a new journal, so a journal is
 the history of one document. `exec --journal out.json` writes the journal of what the script did,
 also when a step failed (atomically, and never over the script, the file given with `--open` or
 the file the script opened or saved: those are refused), as a JSON object:
@@ -1183,6 +1188,152 @@ over the reals, not the values the Rust tests compute, their floating-point arit
 simulator; its README says what each theorem does and does not establish. A separate CI workflow
 (`.github/workflows/lean.yml`) builds it when `formal/` changes.
 
+### Random numbers
+
+**The generator** (`crates/random/src/lib.rs`) is xoshiro256** (Blackman and Vigna, ACM TOMS
+47(4), 2021), period 2^256 − 1. Every generator in StochCraft is made by `Rng::new(seed)` from a
+64-bit seed, which SplitMix64 expands into the 256-bit state. SplitMix64's output is a one-to-one
+function of its input, so different seeds give different starting states. Its tests pin the first
+outputs of SplitMix64 and of xoshiro256** against the published reference values.
+
+**How streams are derived.** No stream is a jump ahead along one sequence; each starts from its
+own seed:
+
+- A replication's stream: `Experiment::stream(i)` seeds it from SplitMix64 of
+  seed XOR (i × 0xd1b54a32d192ed03). The multiplier is odd, so different replications of one
+  experiment always get different seeds. Agents and system dynamics take
+  `Rng::keyed(seed, "replication/<r>")` instead.
+- A named stream: `Rng::keyed(base, key)` hashes the key with 64-bit FNV-1a, mixes the hash
+  through SplitMix64, XORs it with `base` and mixes the result again into the seed. In a process
+  run, `base` is one draw of the replication's stream. The keys are `<purpose>/<element id>`
+  (`element`, `transfer`, `patience`, `balking`, `properties`, `junction`, `divert`). Ids are XML
+  NCNames and contain no `/`, so two different purposes or ids never give the same key string.
+  Agents, Monte Carlo, designs and the optimiser key theirs the same way (see their sections).
+- Within an element, breakdowns, setups, health checks and times by value are seeded from the
+  element stream's next output XOR a fixed constant, without advancing it. Times by resource are
+  keyed `by-resource/<pool id>` under such a seed. Each unit's failures and health checks draw
+  from a fork of their stream.
+
+Because a stream depends only on its seed and key, adding or removing an element leaves every
+other stream as it was, which keeps paired comparisons paired.
+
+**How draws use a stream** (`Sampling`, `crates/random/src/inverse.rs`). Keyed streams keep
+elements apart, but within one element a scenario that changes a parameter must also leave the
+element's later draws where they were. Every stream therefore carries a `Sampling`, which every
+stream derived from it keeps, and the run sets it from the experiment's `sampling`
+(`Compiled::start` for a process model; the agents model and Monte Carlo random trials likewise):
+
+- `inverse` (the default): the gamma, beta, truncated normal, Poisson, binomial and an Erlang
+  above 64 phases are drawn as F⁻¹(u) from exactly one uniform (`Rng::uniform_pair`, which also
+  gives 1 − u exactly, so an upper tail is found from its own small probability). Each inverse is
+  Newton's method on the logarithm of the smaller tail, kept inside a bracket by bisection; the
+  module's notes give the published method for each start and each distribution function. A
+  count is the smallest k with F(k) ≥ u, from a Cornish–Fisher start and a walk of single steps
+  from the exact F there (incomplete gamma or beta), restarted from exact values when a step
+  leaves the decision closer than the sums can tell. A start where that tail is 0 (past a
+  binomial's last count) first moves one value towards the answer, and a binomial whose rarer
+  side expects fewer than 30 successes sums its probabilities for the tails instead, which keeps
+  a huge n with a tiny p (where 1 − p rounds to 1) exact.
+- `fast`: the rejection and multiplication samplers named on each `Dist` variant (Marsaglia and
+  Tsang, Robert, Knuth, PTRS, BTRS, geometric waiting times), which use a varying number of
+  uniforms. They are what every version before 29 November 2026 drew, so `fast` gives those
+  results back.
+
+The exponential, uniform, triangular, normal (Box–Muller, always two uniforms), log-normal,
+Weibull, Erlang up to 64 phases and user distributions are drawn the same way under both.
+
+*Accuracy.* `crates/random/tests/inverse.rs` checks each inverse against quantiles computed
+independently with 60-digit arithmetic (mpmath): x within 10^-15 of itself for the normal,
+2 × 10^-14 for the truncated normal, 5 × 10^-14 for the gamma and 10^-13 for the beta, plus the
+condition allowance where a tiny shape makes x about u^(1/shape) (Beta(0.001, 1) at u = 0.9 is
+off by 10^-12 of x, as rounding u alone accounts for 10^-13); and the Poisson (means 0.1, 10 and
+1,000) and binomial quantiles exactly. It also checks F(F⁻¹(u)) = u through StochCraft's own
+distribution functions over u from 10^-300 to 1 − 2^-53, shapes from 0.001 to 10^6, beta shapes
+below 1, Poisson means from 0.1 to 10^12 and binomials of 10^9 trials, allowing for the rounding
+of x itself (its condition number times a few units in the last place), and the same at 400
+uniforms drawn as a run draws them. For Poisson means of 10^6 and more and the largest
+binomials, those round trips use the same incomplete gamma and beta functions as the sampler,
+which were themselves checked against 60-digit values up to shape 10^6. The
+limits that remain are listed at the top of `dist.rs`: values below the smallest `f64` are 0 (a
+gamma with shape 0.001 has half its probability below 10^-300), a beta's values within 2^-53 of 1
+are 1, and a Poisson mean of 10^15 or more is drawn from the Cornish–Fisher expansion of its
+quantile, rounded.
+
+*Speed.* `cargo run --release --manifest-path bench/Cargo.toml -- samplers` times both for each
+distribution at a few parameters; CI's benchmark job runs it. Inversion costs a few incomplete
+gamma or beta evaluations a draw, so it is several times slower than the rejection samplers
+(see the job's output for the ratios on CI's machine); for most models sampling is a small part
+of a run's time.
+
+**The chance that two streams share numbers.** Two things could make two streams use the same
+numbers:
+
+1. Their seeds are equal, and so are the whole streams.
+2. Their seeds differ but their stretches of the cycle overlap.
+
+The estimate assumes:
+
+- the seeds of different streams behave like independent uniform 64-bit values (FNV-1a and
+  SplitMix64 are treated as random functions; this is assumed, not proved);
+- a starting state is a random point on xoshiro256**'s single cycle of length P = 2^256 − 1.
+
+For n streams of at most L draws each:
+
+- P(some pair of seeds equal) ≈ 1 − exp(−n(n − 1) / 2^65), about n² / 2^65;
+- P(some pair of stretches overlap) ≤ n² L / P.
+
+| Streams n | Example | Equal seeds | Overlap, L = 10^12 draws |
+|---|---|---|---|
+| 10^3 | one replication of a large line | 2.7 × 10^-14 | 8.6 × 10^-60 |
+| 10^6 | 1,000 replications × 1,000 streams | 2.7 × 10^-8 | 8.6 × 10^-54 |
+| 10^7 | 10,000 replications × 1,000 streams | 2.7 × 10^-6 | 8.6 × 10^-52 |
+| 10^9 | 1,000 replications × a million agents' streams | 0.027 | 8.6 × 10^-48 |
+
+The two cases are not equally likely:
+
+- **Overlapping stretches** are out of reach at any size.
+- **Equal seeds** are the realistic case, and only for very large counts.
+  - Replications of one experiment never share a seed. Within a replication, keyed streams under
+    the same base differ unless their keys' 64-bit hashes collide, at the rate of the first rows.
+  - At 10^9 streams over a whole experiment, about 3 runs in 100 contain one pair of identical
+    streams. Such a pair is almost always in two different replications, where it makes those two
+    replications share one element's numbers. That is a small dependence, not a wrong value.
+
+**Empirical tests in CI** (`crates/random/tests/generator_checks.rs`). The tests of Law,
+*Simulation Modeling and Analysis*, 5th ed., §7.4.1, are written once and run on two generators.
+
+They are first checked on the book's own generator (App. 7A, the prime-modulus multiplicative
+generator with multiplier 630,360,016 and streams 100,000 draws apart). There they reproduce the
+book's Examples 7.6–7.9 (pp. 410–413):
+
+- χ² = 4141.0;
+- χ²(2) = 4016.5 and χ²(3) = 4174.5;
+- runs up (808, 1026, 448, 139, 43, 4) with R = 9.3;
+- A₁…A₆ as printed, except A₂. It computes to −1.02498, while −1.03 is printed.
+
+Then StochCraft's generator, on fixed keyed streams, must pass each test at level 0.001. The
+values it gives are pinned:
+
+- χ² = 4111.5 (k = 4096, n = 32,768; 5% point 4245.0, 0.1% point 4380.4);
+- χ²(2) = 4155.5 and χ²(3) = 4100.0;
+- runs up on 100,000 draws, R = 8.45 (0.1% point 22.46);
+- A₁…A₆ on 100,000 draws each: −0.55, 0.10, 0.40, −0.11, −0.42, −0.55;
+- two neighbouring keyed streams side by side, χ²(2) = 3954.0;
+- 100 keyed streams under the χ² test at level 0.05: 10 reject. More than 13 has probability
+  0.00046.
+
+**A standard battery, run once.** PractRand 0.96 (public domain, CC0) was run as a separate
+program, `RNG_test stdin64 -tlmax 64GB -multithreaded`, with the core tests and standard folding.
+Its input was `tools/rng-battery/stream.c`, a C transcription of the generator. The transcription
+checks itself against the values pinned in `lib.rs` before it runs; its keyed streams agree with
+the CI fixtures above. Two inputs were tested:
+
+- one stream, `Rng::new(1)`: no anomalies at any length from 512 MB to 64 GB (2^36 bytes; 308 test results at 64 GB);
+- 1,000 keyed streams `Rng::keyed(12345, "element/<i>")`, interleaved one word each in turn:
+  no anomalies at any length from 512 MB to 64 GB.
+
+The battery tested the transcription, not the Rust build. Run 2026-11-27.
+
 ### Machine-checked proofs
 
 A few invariants are proved, not only tested, with [Kani](https://github.com/model-checking/kani)
@@ -1199,7 +1350,8 @@ Proved, for every input the harness allows:
 
 - Random streams (`crates/random/src/lib.rs`): seeding never gives the all-zero state and a
   xoshiro256** step keeps a non-zero state non-zero; `uniform` is in [0, 1) and `uniform_open0`
-  in (0, 1] from any state.
+  in (0, 1] from any state; a draw over any eight bytes of a file is strictly inside (0, 1), and
+  so is one minus it.
 - Distribution parameters (`crates/random/src/dist.rs`): when `Dist::check` accepts a Uniform,
   Triangular, Truncated normal, Exponential, Poisson, Normal, Log-normal, Erlang, Gamma, Beta,
   Weibull or Binomial, its parameters are finite and in the documented ranges, for any `f64`
@@ -1211,7 +1363,7 @@ Proved, for every input the harness allows:
   half-width of two replications of moderate size (up to 1e6) is finite and not negative.
 
 Not proved: that different seeds, bases or keys give different streams (the 64-bit multiplications
-of SplitMix64 are too slow for the checker; key strings also hash to 64 bits, so collisions exist), the statistical quality of the generator, the shape of any distribution's
+of SplitMix64 are too slow for the checker; key strings also hash to 64 bits, so collisions exist; see [Random numbers](#random-numbers) for their odds), the statistical quality of the generator (tested empirically, see the same section), the shape of any distribution's
 samples or the bounds of `uniform_range` and `triangular` (floating-point arithmetic on symbolic
 values is beyond the checker in CI time; transcendental functions, rejection samplers and loops
 are out of its reach too; the statistical tests cover them), confidence intervals for more than two replications,

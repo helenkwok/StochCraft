@@ -723,14 +723,18 @@ unit	yr	r.
 	Could be chance	Může být náhoda
 	No change	Beze změny
 	Too few runs to tell	Příliš málo běhů k posouzení
+	Not judged	Neposouzeno
 	{value} points	{value} p. b.
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	Reference použila počáteční hodnotu generátoru {seed_a} a počet běhů {n_a}, tento běh hodnotu {seed_b} a počet běhů {n_b}, takže se porovnávají jako nezávislé běhy a intervaly jsou širší. Stejná počáteční hodnota a stejný počet běhů dávají párové porovnání.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	Reference použila počáteční hodnotu generátoru {seed_a} a tento běh hodnotu {seed_b}, takže se porovnávají jako nezávislé běhy a intervaly jsou širší. Stejná počáteční hodnota dává párové porovnání.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	Reference měřila čas v jednotkách {a} a tento běh v {b}, takže časy se neporovnávají.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) klesl z {before} na {after}, o {change}: víc, než by vysvětlila náhoda.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) stoupl z {before} na {after}, o {change}: víc, než by vysvětlila náhoda.
 	None of the key measures moved by more than chance: the change may do little, or more runs may show it.	Žádná z klíčových metrik se nepohnula víc, než by vysvětlila náhoda: změna možná dělá málo, nebo to ukáže více běhů.
 	What the change did	Co změna udělala
 	Baseline and now, key measures	Reference a nyní, klíčové metriky
+	Difference (paired, 95%)	Rozdíl (párový, 95%)
+	Difference (95%)	Rozdíl (95%)
+	Difference of means	Rozdíl průměrů
 	Difference (paired, {level}%)	Rozdíl (párový, {level}%)
 	Difference ({level}%)	Rozdíl ({level}%)
 	Measure	Metrika
@@ -962,7 +966,7 @@ unit	yr	r.
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} problém: {blocks}|{n} problémy: {blocks}|{n} problémů: {blocks}
 @plural	Use {n} run|Use {n} runs	Použít {n} běh|Použít {n} běhy|Použít {n} běhů
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	Použít {n} běh (asi ± 5%)|Použít {n} běhy (asi ± 5%)|Použít {n} běhů (asi ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Oba použily počáteční hodnotu generátoru {seed} a tentýž {n} běh, takže každý běh dostane stejná náhodná čísla jako jeho protějšek: rozdíly pocházejí ze změny, ne z náhodných tahů.|Oba použily počáteční hodnotu generátoru {seed} a tytéž {n} běhy, takže každý běh dostane stejná náhodná čísla jako jeho protějšek: rozdíly pocházejí ze změny, ne z náhodných tahů.|Oba použily počáteční hodnotu generátoru {seed} a tytéž {n} běhů, takže každý běh dostane stejná náhodná čísla jako jeho protějšek: rozdíly pocházejí ze změny, ne z náhodných tahů.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Oba použily počáteční hodnotu generátoru {seed}, takže každý běh dostane stejná náhodná čísla jako jeho protějšek a běhy se porovnávají po párech: velká část náhodného rozdílu mezi nimi se vzájemně vyruší a interval počítá s tím, co zbyde.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	Ještě {n} klíčová metrika se nepohnula víc, než by dokázala náhoda.|Ještě {n} klíčové metriky se nepohnuly víc, než by dokázala náhoda.|Ještě {n} klíčových metrik se nepohnulo víc, než by dokázala náhoda.
 @plural	and {n} more change|and {n} more changes	a ještě {n} změna|a ještě {n} změny|a ještě {n} změn
 	Conveyor	Dopravník
@@ -1049,6 +1053,7 @@ unit	yr	r.
 	In “{field}” of {block}, set “{param}” to 1 or more.	V poli „{field}“ bloku {block} nastavte „{param}“ na 1 nebo více.
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	V poli „{field}“ bloku {block} nastavte „{param}“ na číslo od 0 do 1.
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	V poli „{field}“ bloku {block} nastavte „Minimum“ pod „Maximum“ a případnou hodnotu „Nejpravděpodobnější“ mezi ně.
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	V poli „{field}“ bloku {block} nastavte „Minimum“ pod „Maximum“.
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	V poli „{field}“ bloku {block} přidejte datové body, jejichž pravděpodobnosti dohromady dávají víc než 0.
 	{block} would never have a unit to work with. Give it at least 1 unit.	{block} by nikdy neměl jednotku, se kterou by pracoval. Dejte mu alespoň 1 jednotku.
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	{block} by vytvářel entity donekonečna, protože jeho „Doba mezi příchody“ je vždy 0. Zadejte dobu větší než 0, nebo nastavte „Limit příchodů“.
@@ -1417,6 +1422,9 @@ unit	yr	r.
 	Can't tell yet: more runs would decide	Zatím nelze říci: více běhů by rozhodlo
 	No result	Žádný výsledek
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Pozorovaná data jsou zadána pro blok, který neexistuje, takže není s čím je porovnat. Odeberte je nebo vyberte existující blok.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Hlavní výsledek sčítá {result} bloku {block}, který neexistuje. Odeberte jej z hlavního výsledku nebo vyberte existující blok.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Hlavní výsledek sčítá {result} bloku {block}, což není výsledek, který StochCraft vykazuje. Vyberte jeden z výsledků, které běh ukazuje.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Hlavní výsledek sčítá {result} bloku {block} a {result2} bloku {other}, což jsou různé druhy čísel, například podíl a počet. Sčítejte jen výsledky jednoho druhu.
 	The estimated chance that {output} is more than {value} is {percent}.	Odhadovaná pravděpodobnost, že {output} bude větší než {value}, je {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Odhadovaná pravděpodobnost, že {output} bude menší než {value}, je {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Jejich interval nemá žádnou šířku, což žádný odhad nemá, proto zůstává obyčejný výsledek.
@@ -1530,11 +1538,135 @@ connection	Flow	Tok
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	Deset strojů musí běžet, čtyři záložní čekají v pohotovosti a tři opraváři opravují ty, které se porouchají (Crane a Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	Kolik záložních strojů a opravářů udrží deset strojů v chodu?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	Záložní stroje v pohotovosti se nemohou porouchat: v průměru je porouchaných 3.47 strojů a běží 9.29. Čtvrtý opravář pomůže zhruba tolik jako čtyři záložní stroje navíc.
+	Locating a sensor	Určení polohy senzoru
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	Tři kotvy na známých místech měří vzdálenost k senzoru, každá s náhodnou chybou, a senzory s určenou polohou slouží dále jako kotvy (Simeonov a Marinov, Environment. Technology. Resources., 2024).
+	How precisely can a sensor be located from three noisy distance readings?	Jak přesně lze určit polohu senzoru ze tří nepřesných měření vzdálenosti?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	Chyby se přenášejí geometrií: vzdálenosti s chybou 5 m určí senzor na 6.2 m metodou nejmenších čtverců (10.7 m zkráceným vzorcem) a na 10.9 m na páté úrovni, kde byly polohy kotev samy určeny.
+	Science and engineering	Věda a technika
+	Working steps ({n})	Pracovní kroky ({n})
+	Working steps in detail ({n})	Pracovní kroky podrobně ({n})
+	The root mean square of {output} is {value} ± {half_width}.	Kvadratický průměr {output} je {value} ± {half_width}.
+	The root mean square of {output} is {value}.	Kvadratický průměr {output} je {value}.
+	In the results	Ve výsledcích
+	Working step	Pracovní krok
+	Root mean square	Kvadratický průměr
+	A step towards an answer: the results list it folded away under the answers.	Krok k odpovědi: výsledky jej ukazují sbalený pod odpověďmi.
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Pro umocněnou veličinu, například čtverec chyby: výsledky uvádějí odmocninu jejího průměru, v jednotce samotné veličiny.
+	Stop when	Zastavit, když
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	Běh skončí v prvním kroku, ve kterém podmínka platí, například u10 > 1000 (proměnná, > nebo < a číslo), a výsledky řeknou, kdy byla mez překročena. Nechte prázdné, aby běh pokračoval do koncového času.
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	Napište podmínku jako proměnnou, > nebo < a číslo, například u10 > 1000.
+	Changed the stop condition	Podmínka zastavení změněna
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	Zastaveno v t = {time}, když {variable} překročila {value} (překročení v t = {crossing}, mezi posledními dvěma kroky).
+	Stopped at t = {time}, when the stop condition held.	Zastaveno v t = {time}, když platila podmínka zastavení.
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	Zastaveno v t = {time}, v posledním kroku, kdy každá zásoba a každý tok byly konečné číslo: {variables} se v t = {at} stala nekonečnou nebo přestala být číslem.
+	Runs that ended early: {n} of {total}. This is the first of them.	Běhy ukončené dříve: {n} z {total}. Toto je první z nich.
+	Heat in a rod	Teplo v tyči
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	Tyč držená na obou koncích na 0 vytváří teplo úměrně druhé mocnině své teploty: 19 zásob podél tyče, metodou přímek (Soheili a Stockie, Applied Numerical Mathematics, 2008).
+	When does a rod heated from within run away?	Kdy se tyč ohřívaná zevnitř vymkne kontrole?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	Metoda přímek převádí rovnici vedení tepla na zásoby a toky a model může explodovat v konečném čase: střed překročí 10 000 v t = 0.0821, takže se tyč vymkne kontrole zhruba v 0.0822, do 0.3% od publikovaných 0.0824.
+	A job shop short of workers	Dílna s nedostatkem pracovníků
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Dva stroje a jeden pracovník: každá zakázka potřebuje současně svůj stroj a pracovníka (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	Omezuje provoz pracovník, nebo stroje?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Zakázka drží svůj stroj a pracovníka zároveň, takže omezením je jediný pracovník: zakázky čekají jako ve frontě s jednou obsluhou, 3 doby obsluhy při vytížení 75 % a 9 při 90 %.
+	Delayed discharge	Odložené propuštění
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Pacienti připravení k propuštění z nemocnice potřebují pečovatelský domov nebo péči doma; ti, kdo nenajdou místo pro propuštění s posouzením, čekají v nemocnici (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	Kolik pacientů připravených k propuštění je stále v nemocnici a čeká na péči?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Místa pro propuštění s posouzením pacienty odmítají, místo aby je nechala čekat ve frontě: asi 202 jich čeká v nemocnici a záleží jen na průměrné délce pobytu. Deset lůžek navíc ubere asi 10.
+	Share turned away	Podíl odmítnutých
+	Share of arrivals lost or turned away	Podíl ztracených nebo odmítnutých příchodů
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: nelze spočítat, protože výsledek, který sčítá, v tomto běhu chybí
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: nelze spočítat, protože žádný běh nemá hodnotu pro každý výsledek, který sčítá
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Oba četly svá náhodná čísla ze stejného souboru na stejném místě, takže každý běh začíná ze stejných čísel jako jeho protějšek a běhy se porovnávají po párech. Každé losování bere další čísla v souboru, takže změna může posunout, která událost čte které číslo, a méně náhodného rozdílu se může vyrušit; interval s tím počítá.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	Reference a tento běh vzaly svá náhodná čísla z různých míst (počáteční hodnota, jiný soubor nebo části jednoho souboru, které se nepřekrývají), takže se berou jako nezávislé běhy a intervaly jsou širší.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	Reference a tento běh četly překrývající se části téhož souboru náhodných čísel, ale ne běh po běhu, takže nejsou ani nezávislé, ani párové a žádný interval neplatí: porovnávají se jen průměry. Čtěte obojí ze stejného místa v souboru nebo z částí, které se nepřekrývají.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	Reference má {n_a} běhů a tento běh {n_b}, takže prvních {n} z každého se porovnává po párech; reference a nyní jsou jejich průměry z těchto běhů.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Náhodná čísla ze souboru {file} (SHA-256 {sha}…), {bytes} bajtů pro každý běh od bajtu {offset}
+	Seed {seed} taken from {source}	Počáteční hodnota generátoru {seed} převzatá z {source}
+	quantum	kvantový
+	public beacon, for seeds only	veřejný maják, jen pro počáteční hodnoty
+	not quantum (atmospheric noise)	nekvantový (atmosférický šum)
+	added by you	přidáno vámi
+	Draw a seed first.	Nejdřív vylosujte počáteční hodnotu.
+	Give the file of random bytes.	Zadejte soubor náhodných bajtů.
+	Random numbers	Náhodná čísla
+	Generator	Generátor
+	Seed from a source	Počáteční hodnota ze zdroje
+	File of random bytes	Soubor náhodných bajtů
+	Live from a source	Živě ze zdroje
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, nastavený z počáteční hodnoty experimentu: opakovatelný a to, co simulace běžně používá.
+	Draw a seed	Vylosovat počáteční hodnotu
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	Bezplatná úroveň ANU (100 požadavků měsíčně) pokrývá počáteční hodnoty, ne živé běhy: živý běh potřebuje placenou úroveň. Každý běh čeká na své bajty a každý bajt se zapisuje do souboru, takže se běh dá z něj zopakovat.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Čísla z fyzického zdroje jsou nepředvídatelná a říkají, odkud pocházejí. Oproti dobrému generátoru dosavadní studie nenacházejí v přesnosti žádný rozdíl; příručka shrnuje důkazy.
+	Hide the sources	Skrýt zdroje
+	Sources and keys…	Zdroje a klíče…
+	No key	Žádný klíč
+	From byte	Od bajtu
+	Bytes per run	Bajtů na běh
+	from a pilot	z pilotního běhu
+	Estimate	Odhad
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} bajtů pro {runs} běhů: {requests} požadavků, nejméně {time}
+	More than a month of the free tier allows.	Více, než dovoluje bezplatná úroveň za měsíc.
+	Key kept	Klíč uložen
+	Forget key	Zapomenout klíč
+	Key	Klíč
+	Save key	Uložit klíč
+	Add a source	Přidat zdroj
+	Address, with {n} for the count	Adresa, kde {n} je počet
+	Key header	Hlavička klíče
+	JSON path	Cesta JSON
+	Encoding	Kódování
+	Add	Přidat
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	V prohlížeči se klíče ukládají nešifrované do místního úložiště tohoto webu: přečíst je může cokoli, co na této stránce běží, i každý, kdo používá tento profil prohlížeče. Použijte klíč, který můžete odvolat, nebo desktopovou aplikaci, která klíče ukládá do klíčenky systému.
+	Scenario	Scénář
+	Scenario: {name}	Scénář: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Otevřením scénáře {scenario} se zahodí neuložené změny v {name}. Uložit je nejprve?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} scénář k porovnání|{n} scénáře k porovnání|{n} scénářů k porovnání
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	Byl uložen jako nový soubor, který obsahuje jen otevřený scénář, takže k přepnutí na {scenario} nedošlo.
+	Median time in system	Medián doby v systému
+	Time in system, 90th percentile	Doba v systému, 90. percentil
+	Time in system, 95th percentile	Doba v systému, 95. percentil
+	Share done within the target time	Podíl hotových v cílové době
+	Percentiles of time in system	Percentily doby v systému
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	Zobrazí medián, 90. a 95. percentil doby, kterou každá entita strávila od svého vzniku do těchto výstupů, a s cílovou dobou podíl hotových v ní.
+	Target time ({unit})	Cílová doba ({unit})
+	The target time is a time above 0	Cílová doba je doba větší než 0
+	Count only working time on	Počítat jen pracovní dobu podle
+	Entities still inside when the run ends are left out, so stop the run once all are done.	Entity, které jsou na konci běhu stále uvnitř, nejsou zahrnuty, proto běh zastavte, až budou všechny hotové.
+	Set the target time in system of {block} to a time above 0.	Nastavte cílovou dobu v systému bloku {block} na dobu větší než 0.
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	Doba v systému bloku {block} počítá pracovní dobu podle kalendáře, který neexistuje. Vyberte existující kalendář.
 	One machine's availability	Dostupnost jednoho stroje
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	Jeden stroj, který se v průměru porouchá každých 90 hodin a oprava trvá 4.5 hodiny (Hristova, Denev a Tsankov, Environment. Technology. Resources, 2024).
 	How often is one machine down, and how much work does that cost?	Jak často stojí jeden stroj a kolik práce to stojí?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	V provozu 90 hodin, mimo provoz 4.5: stroj pracuje 95.2 % času a porucha nastává každých 94.5 hodiny. Poloviční doba opravy to zvýší na 97.6 %.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} stojí {down} času (dostupnost {up}); nic na něj nečeká.
+	Study room seats	Místa ve studovně
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Studenti, kteří najdou všechna místa obsazená, odejdou; příchody a délky pobytu pocházejí ze skutečných počtů v univerzitní studovně za 44 pracovních dnů (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Kolik míst potřebuje studovna?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Místa studenty odmítají, místo aby je nechala čekat ve frontě, a záleží jen na průměrné délce pobytu. Podle průměrného dne odmítne 20 míst méně než 3 %; skutečné klidné a rušné dny z toho udělají asi 1 z 10 a 28 míst to sníží pod 1 %.
+	Choose a warm-up	Zvolit zahřívání
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welchův graf: průměr běhů v každém zaznamenaném čase, vyhlazený klouzavým průměrem. Nastavte zahřívání tam, kde se křivka vyrovná; řez MSER-5 je jen výchozí bod.
+	Number inside	Počet uvnitř
+	Busy units	Obsazené jednotky
+	Leaving per interval	Odchody za interval
+	Entering per interval	Příchody za interval
+	The run recorded too few times to plot.	Běh zaznamenal příliš málo časů pro graf.
+	Points each side	Bodů na každé straně
+	1 to {max}	1 až {max}
+	Welch's plot of {measure} at {block}	Welchův graf: {measure} v {block}
+	MSER-5 suggests {value}.	MSER-5 navrhuje {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 zde nic nenavrhuje: řada se možná v polovině běhu stále ustaluje.
+	The warm-up now is {value}.	Zahřívání je nyní {value}.
+	Later times, which fewer runs reached, are left out.	Pozdější časy, kterých dosáhlo méně běhů, jsou vynechány.
+	New warm-up	Nové zahřívání
+	By inversion	Inverzí
+	Fast	Rychle
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inverze udržuje náhodná čísla každého prvku mezi scénáři v souladu, takže srovnání jsou spravedlivá. Rychlé je rychlejší a dává čísla verzí před 29. listopadem 2026.
+	A station's lifts	Výtahy jedné stanice
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dva výtahy ve stanici metra, které se porouchají a opravují tak, jako výtahy newyorského metra v letech 2015 až 2026 (data MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Kolik hodin měsíčně je stanice bez funkčního výtahu?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Jeden výtah je mimo provoz 26 hodin měsíčně. Se dvěma výtahy jsou oba mimo provoz méně než 1 hodinu měsíčně. Dlouhé i krátké opravy dávají stejnou odpověď: počítá se jen průměrná doba opravy.
 	Confidence level	Hladina spolehlivosti
 	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Každé ± ve výsledcích je interval na této hladině. Vyšší hladina dává širší intervaly a pro stejnou přesnost potřebuje více běhů.
 	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Verdikt je skutečný, když interval rozdílu nezahrnuje nulu. {k} řádků se posuzuje společně: všechny jejich intervaly platí současně se spolehlivostí alespoň {level}% (Bonferroni).

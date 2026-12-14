@@ -98,7 +98,8 @@ use std::collections::BTreeMap;
 
 use stochcraft_model::expr::{self, Expr, Kind, Value};
 pub use stochcraft_model::{
-    Control, Dist, McCorrelation, McInput, McOutput, McStop, McTarget, MonteCarlo, Sampling,
+    Control, Dist, McCorrelation, McInput, McOutput, McStop, McTarget, MonteCarlo, OutputRole,
+    OutputSummary, Sampling,
 };
 use stochcraft_random::Rng;
 use stochcraft_stats::precision::{self, Reason, Scale, Step};
@@ -496,6 +497,8 @@ pub fn check(mc: &MonteCarlo) -> Vec<Problem> {
 pub struct Compiled {
     seed: u64,
     sampling: Sampling,
+    /// How random trials draw each input's distribution (`stochcraft_random::Sampling`).
+    draws: stochcraft_random::Sampling,
     inputs: Vec<McInput>,
     outputs: Vec<(McOutput, Expr)>,
     /// Where each name's value is in a trial's values: inputs, then outputs.
@@ -551,6 +554,7 @@ pub fn compile(mc: &MonteCarlo, seed: u64) -> Result<Compiled, Vec<Problem>> {
     Ok(Compiled {
         seed,
         sampling: mc.sampling,
+        draws: stochcraft_random::Sampling::default(),
         inputs: mc.inputs.clone(),
         outputs,
         names,
@@ -602,6 +606,14 @@ impl Compiled {
         self.seed
     }
 
+    /// Random trials draw each input's distribution by `draws`: by inversion, one uniform each
+    /// (the default), or by the faster rejection methods (`stochcraft_random::Sampling`). Latin
+    /// hypercube, antithetic and Sobol trials always go through the quantile functions.
+    pub fn drawing(mut self, draws: stochcraft_random::Sampling) -> Self {
+        self.draws = draws;
+        self
+    }
+
     /// Whether trials within a batch are dependent (Latin hypercube sampling, or correlations
     /// that reorder them), so that intervals come from batch means and runs are whole batches.
     pub fn batched(&self) -> bool {
@@ -647,7 +659,7 @@ impl Compiled {
                 } else {
                     format!("mc/{}/input/{}", job.index, input.name)
                 };
-                let mut rng = Rng::keyed(self.seed, &key);
+                let mut rng = Rng::keyed(self.seed, &key).with_sampling(self.draws);
                 match self.sampling {
                     Sampling::Random => (0..n).map(|_| draw(&input.dist, &mut rng)).collect(),
                     Sampling::LatinHypercube => {
@@ -1653,6 +1665,10 @@ pub struct InputResult {
 pub struct OutputResult {
     pub name: String,
     pub unit: String,
+    /// The output's role in the model: an answer, or a working step.
+    pub role: OutputRole,
+    /// The summary the model asks for beside the mean, if any ([`OutputSummary::of`]).
+    pub summary: Option<OutputSummary>,
     /// Trials whose value is a finite number.
     pub valid: u64,
     /// Trials whose value is not (left out of everything below).
@@ -1935,6 +1951,8 @@ fn describe_output(out: &McOutput, sorted: &[f64], total: usize, ps: &[f64]) -> 
     OutputResult {
         name: out.name.clone(),
         unit: out.unit.clone(),
+        role: out.role,
+        summary: out.summary,
         valid,
         invalid: (total as u64).saturating_sub(valid),
         mean: s.map(|s| s.mean),
@@ -2018,6 +2036,8 @@ mod tests {
             unit: String::new(),
             target: None,
             controls: Vec::new(),
+            role: Default::default(),
+            summary: None,
         }
     }
 

@@ -200,11 +200,9 @@ jobs:
           C:\msys64\usr\bin\pacman.exe -Sy --noconfirm --needed mingw-w64-x86_64-libxml2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "C:\msys64\mingw64\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-      # Git for Windows' usr/bin has the unzip that fetch-bpsim needs; it goes last on PATH.
+      # fetch-bpsim unpacks with Windows' own tar, which reads zip files.
       - name: cargo xtask fetch-bpsim
-        run: |
-          $env:PATH = "$env:PATH;C:\Program Files\Git\usr\bin"
-          cargo xtask fetch-bpsim
+        run: cargo xtask fetch-bpsim
       - name: cargo test (reference models and schema)
         env:
           STOCHCRAFT_REQUIRE_BPSIM: "1"
@@ -239,7 +237,7 @@ jobs:
           key: wasm
       # Node runs the wasm32-wasip1 test binary through its built-in WASI (xtask/wasi-run.mjs). This
       # job uses the latest LTS release of Node; wasi-run.mjs works around a Node 22 crash (#102).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
       - run: cargo xtask wasm
@@ -250,7 +248,7 @@ jobs:
       - run: cargo xtask golden
       # Again on Node 22, the oldest Node LTS CONTRIBUTING supports, so the wasi-run.mjs
       # workaround for its crash stays tested (#102). The test binary is already built.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - run: node --version && cargo xtask golden
@@ -278,6 +276,8 @@ jobs:
       # The model benchmarks fail when a check does (W against theory, event counts).
       - run: cargo test --release --manifest-path bench/Cargo.toml --locked
       - run: cargo run --release --manifest-path bench/Cargo.toml --locked -- tandem 20000
+      - run: cargo run --release --manifest-path bench/Cargo.toml --locked -- rng 50000000 9
+      - run: cargo run --release --manifest-path bench/Cargo.toml --locked -- samplers 1000000 5
       - run: cargo run --release --manifest-path bench/Cargo.toml --locked -- hold 200000
       - run: cargo run --release --manifest-path bench/Cargo.toml --locked -- devstone 60 20
 
@@ -316,7 +316,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd # v2.1.3
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
         with:
           command: check licenses sources bans
 
@@ -331,7 +331,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd # v2.1.3
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
         with:
           command: check advisories
 

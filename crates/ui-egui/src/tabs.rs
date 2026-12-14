@@ -88,6 +88,10 @@ impl App {
                     if self.sd_canvas.on && view != 6 {
                         self.sd_flush_drafts();
                     }
+                    // So is the Model tab's stop condition; one refused keeps the tab, to say why.
+                    if self.is_sd() && current == 0 && view != 0 && !self.sd_flush_stop() {
+                        continue;
+                    }
                     self.show_results = view == 1;
                     self.show_analysis = view == 2;
                     self.show_capacity = view == 3;

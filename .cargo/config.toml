@@ -1,2 +1,11 @@
 [alias]
 xtask = "run --quiet --package xtask --"
+
+# 128-bit SIMD in the browser and in the golden-results test (Node), which every engine the web
+# build runs on supports (https://webassembly.org/features/). LLVM vectorises loops with it;
+# floating-point results are unchanged, as it never reorders floating-point arithmetic.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]
+
+[target.wasm32-wasip1]
+rustflags = ["-C", "target-feature=+simd128"]
