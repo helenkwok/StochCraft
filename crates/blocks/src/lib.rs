@@ -1562,7 +1562,7 @@ pub fn summarise_at(reports: &[Report], level: f64) -> ExperimentSummary {
                 used: r.after_warmup,
             })
             .collect(),
-        series: summarise_series(reports),
+        series: summarise_series(reports, level),
     }
 }
 

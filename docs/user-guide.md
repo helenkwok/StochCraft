@@ -537,9 +537,9 @@ The **Results** tab shows, from the top:
    rather than "38.42 ± 12.31".
 5. **Two charts:** where an entity's time in the system goes (time worked on and waiting at each
    task, for a model that is one straight line; the mean wait per block otherwise), and the
-   waiting before the busiest block over the run, with its 95% band and the warm-up shaded.
-   Hover for the numbers. The other charts (utilisation, queue length, time in system, blocked and
-   lost) are under **More charts**.
+   waiting before the busiest block over the run, with its band at the results' confidence level
+   and the warm-up shaded. Hover for the numbers. The other charts (utilisation, queue length,
+   time in system, blocked and lost) are under **More charts**.
 6. **All measures:** every other result in a table per block, folded. Tasks with a resource also
    report the time spent processing, starved, blocked, failed, off shift and setting up, and OEE
    when a planned run time is set. Departures with a demand report takt time, demand met and

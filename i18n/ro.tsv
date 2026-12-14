@@ -711,6 +711,7 @@ unit	yr	a
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Părțile însumează {sum}; restul din {total} este timp blocat sau între blocuri.
 	Waiting before {block} over the run	Așteptarea în fața {block} pe parcursul rulării
 	Mean number waiting, with its 95% band	Numărul mediu în așteptare, cu banda de 95%
+	Mean number waiting, with its {level}% band	Numărul mediu în așteptare, cu banda de {level}%
 	At {time}: {value} waiting	La {time}: {value} în așteptare
 	Still settling at the end of the run: run it longer to see where it levels off.	Încă se stabilizează la finalul rulării: prelungiți-o pentru a vedea unde se nivelează.
 	More charts	Mai multe grafice

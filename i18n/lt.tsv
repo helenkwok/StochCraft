@@ -711,6 +711,7 @@ unit	yr	m.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Dalių suma {sum}; likusi {total} dalis yra blokavimo arba tarp blokų laikas.
 	Waiting before {block} over the run	Laukimas prieš {block} per vykdymą
 	Mean number waiting, with its 95% band	Vidutinis laukiančiųjų skaičius su 95% juosta
+	Mean number waiting, with its {level}% band	Vidutinis laukiančiųjų skaičius su {level}% juosta
 	At {time}: {value} waiting	{time}: laukia {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	Vykdymo pabaigoje dar nusistovi: pailginkite jį, kad pamatytumėte, kur išsilygina.
 	More charts	Daugiau diagramų

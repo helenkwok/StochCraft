@@ -429,6 +429,15 @@ fn the_confidence_level_sets_every_half_width() {
     assert!((t90 - 1.894579).abs() < 1e-6 && (t99 - 3.499483).abs() < 1e-6);
     assert!((h90 / h95 - t90 / 2.365).abs() < 1e-12, "{h90} {h95}");
     assert!((h99 / h95 - t99 / 2.365).abs() < 1e-12, "{h99} {h95}");
+    // The spread of the last run (at 99%) gives its mean the same interval as the results.
+    let d = ok(
+        &mut e,
+        "results.distribution",
+        json!({ "element": "serve", "metric": "mean_wait" }),
+    );
+    assert_eq!(d["confidence"], 0.99, "{d}");
+    let hw = d["half_width"].as_f64().unwrap_or(f64::NAN);
+    assert!((hw - h99).abs() <= 1e-12 * h99, "{hw} {h99}");
     // Back to 95%: the results are the same as before, bit for bit.
     let again = at(&mut e, 0.95);
     assert_eq!(numbers(&again), numbers(&r95));

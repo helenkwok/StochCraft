@@ -711,6 +711,7 @@ unit	yr	년
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	각 부분의 합은 {sum}입니다. {total}의 나머지는 막힌 시간이나 블록 사이의 시간입니다.
 	Waiting before {block} over the run	실행 동안 {block} 앞의 대기
 	Mean number waiting, with its 95% band	평균 대기 수와 95% 띠
+	Mean number waiting, with its {level}% band	평균 대기 수와 {level}% 띠
 	At {time}: {value} waiting	{time}: {value} 대기
 	Still settling at the end of the run: run it longer to see where it levels off.	실행이 끝날 때도 아직 안정되는 중입니다: 어디서 평탄해지는지 보려면 실행을 늘리세요.
 	More charts	차트 더 보기

@@ -711,6 +711,7 @@ unit	yr	ஆண்டு
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	பகுதிகளின் கூட்டுத்தொகை {sum}; {total}-இல் மீதி தடுக்கப்பட்ட அல்லது தொகுதிகளுக்கு இடையிலான நேரம்.
 	Waiting before {block} over the run	இயக்கம் முழுவதும் {block} முன் காத்திருப்பு
 	Mean number waiting, with its 95% band	சராசரி காத்திருப்போர் எண்ணிக்கை, 95% பட்டையுடன்
+	Mean number waiting, with its {level}% band	சராசரி காத்திருப்போர் எண்ணிக்கை, {level}% பட்டையுடன்
 	At {time}: {value} waiting	{time}-இல்: {value} காத்திருப்பு
 	Still settling at the end of the run: run it longer to see where it levels off.	இயக்கத்தின் முடிவிலும் இன்னும் நிலைபெறுகிறது: எங்கே சமமாகிறது என்று பார்க்க அதை நீட்டவும்.
 	More charts	மேலும் வரைபடங்கள்

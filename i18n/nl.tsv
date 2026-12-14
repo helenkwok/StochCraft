@@ -711,6 +711,7 @@ unit	yr	j
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	De delen tellen op tot {sum}; de rest van de {total} is tijd geblokkeerd of tussen blokken.
 	Waiting before {block} over the run	Wachten voor {block} tijdens de uitvoering
 	Mean number waiting, with its 95% band	Gemiddeld aantal wachtenden, met 95%-band
+	Mean number waiting, with its {level}% band	Gemiddeld aantal wachtenden, met {level}%-band
 	At {time}: {value} waiting	Op {time}: {value} wachtend
 	Still settling at the end of the run: run it longer to see where it levels off.	Aan het eind van de uitvoering nog aan het stabiliseren: maak haar langer om te zien waar het afvlakt.
 	More charts	Meer grafieken

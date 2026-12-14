@@ -711,6 +711,7 @@ unit	yr	ປີ
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	ສ່ວນຕ່າງໆລວມເປັນ {sum}; ສ່ວນທີ່ເຫຼືອຂອງ {total} ແມ່ນເວລາຖືກກີດຂວາງ ຫຼື ລະຫວ່າງບລັອກ.
 	Waiting before {block} over the run	ການລໍຖ້າກ່ອນ {block} ຕະຫຼອດການຈຳລອງ
 	Mean number waiting, with its 95% band	ຈຳນວນລໍຖ້າສະເລ່ຍ ພ້ອມແຖບ 95%
+	Mean number waiting, with its {level}% band	ຈຳນວນລໍຖ້າສະເລ່ຍ ພ້ອມແຖບ {level}%
 	At {time}: {value} waiting	ທີ່ {time}: {value} ລໍຖ້າ
 	Still settling at the end of the run: run it longer to see where it levels off.	ຍັງບໍ່ຄົງທີ່ໃນຕອນທ້າຍການຈຳລອງ: ໃຫ້ຍືດອອກເພື່ອເບິ່ງວ່າມັນຄົງທີ່ຢູ່ໃສ.
 	More charts	ແຜນພູມເພີ່ມເຕີມ

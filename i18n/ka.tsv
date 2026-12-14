@@ -711,6 +711,7 @@ unit	yr	წელი
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	ნაწილების ჯამია {sum}; {total}-ის დანარჩენი ბლოკირების ან ბლოკებს შორის დროა.
 	Waiting before {block} over the run	ლოდინი {block}-ის წინ გაშვების განმავლობაში
 	Mean number waiting, with its 95% band	ლოდინში მყოფთა საშუალო რაოდენობა, 95% ზოლით
+	Mean number waiting, with its {level}% band	ლოდინში მყოფთა საშუალო რაოდენობა, {level}% ზოლით
 	At {time}: {value} waiting	{time}-ზე: ლოდინში {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	გაშვების ბოლოსაც ჯერ კიდევ სტაბილიზდება: გაახანგრძლივეთ, რომ ნახოთ, სად სწორდება.
 	More charts	მეტი დიაგრამა

@@ -711,6 +711,7 @@ unit	yr	έτ
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Τα μέρη αθροίζουν {sum}· το υπόλοιπο των {total} είναι χρόνος μπλοκαρίσματος ή μεταξύ μπλοκ.
 	Waiting before {block} over the run	Αναμονή πριν από το {block} κατά την εκτέλεση
 	Mean number waiting, with its 95% band	Μέσος αριθμός σε αναμονή, με τη ζώνη 95%
+	Mean number waiting, with its {level}% band	Μέσος αριθμός σε αναμονή, με τη ζώνη {level}%
 	At {time}: {value} waiting	Στο {time}: {value} σε αναμονή
 	Still settling at the end of the run: run it longer to see where it levels off.	Ακόμη σταθεροποιείται στο τέλος της εκτέλεσης: επιμηκύνετέ την για να δείτε πού ισορροπεί.
 	More charts	Περισσότερα διαγράμματα

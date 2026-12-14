@@ -711,6 +711,7 @@ unit	yr	г.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Частите са общо {sum}; останалото от {total} е време в блокиране или между блоковете.
 	Waiting before {block} over the run	Чакане пред {block} по време на изпълнението
 	Mean number waiting, with its 95% band	Среден брой чакащи с 95% интервал
+	Mean number waiting, with its {level}% band	Среден брой чакащи с {level}% интервал
 	At {time}: {value} waiting	При {time}: чакат {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	Още се установява в края на изпълнението: удължете го, за да видите къде се изравнява.
 	More charts	Още диаграми

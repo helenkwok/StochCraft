@@ -711,6 +711,7 @@ unit	yr	yıl
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Parçaların toplamı {sum}; {total} süresinin geri kalanı engellenmiş ya da bloklar arasında geçen süre.
 	Waiting before {block} over the run	Çalıştırma boyunca {block} önünde bekleme
 	Mean number waiting, with its 95% band	Ortalama bekleyen sayısı, %95 bandıyla
+	Mean number waiting, with its {level}% band	Ortalama bekleyen sayısı, %{level} bandıyla
 	At {time}: {value} waiting	{time} anında: {value} bekliyor
 	Still settling at the end of the run: run it longer to see where it levels off.	Çalıştırmanın sonunda hâlâ oturuyor: nerede dengelendiğini görmek için uzatın.
 	More charts	Daha fazla grafik

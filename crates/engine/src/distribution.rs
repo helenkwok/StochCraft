@@ -31,7 +31,8 @@ pub struct Params {
     /// most this, with its interval.
     #[serde(default)]
     pub at_most: Option<f64>,
-    /// For the band and the interval; 0.95 by default.
+    /// For the mean's interval, the percentiles' intervals, the band and the probability's
+    /// interval; by default the results' confidence level (0.95 unless the run set another).
     #[serde(default)]
     pub confidence: Option<f64>,
     /// The percentiles to report, from 0 to 100; 5, 10, 25, 50, 75, 90 and 95 by default.
@@ -100,7 +101,10 @@ pub fn empirical(sorted: &[f64]) -> Option<Dist> {
 
 /// The answer to `results.distribution` from a run's `results`.
 pub fn describe(results: &Value, p: &Params) -> Result<Value, CommandError> {
-    let confidence = p.confidence.unwrap_or(0.95);
+    let confidence = p
+        .confidence
+        .or_else(|| results["record"]["confidence"].as_f64())
+        .unwrap_or(stochcraft_stats::critical::DEFAULT_LEVEL);
     if !(confidence > 0.0 && confidence < 1.0) {
         return Err(invalid("`confidence` must be between 0 and 1"));
     }
@@ -141,7 +145,7 @@ pub fn describe(results: &Value, p: &Params) -> Result<Value, CommandError> {
             (format!("{q}"), i)
         })
         .collect();
-    let summary = Summary::of(finite);
+    let summary = Summary::at(finite, confidence);
     let mut v = json!({
         "metric": p.metric,
         "element": p.element,

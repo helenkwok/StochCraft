@@ -711,6 +711,7 @@ unit	yr	год.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Делови укупно износе {sum}; остатак од {total} је време блокирања или између блокова.
 	Waiting before {block} over the run	Чекање испред блока {block} током покретања
 	Mean number waiting, with its 95% band	Просечан број на чекању, са 95% појасом
+	Mean number waiting, with its {level}% band	Просечан број на чекању, са {level}% појасом
 	At {time}: {value} waiting	У {time}: чека {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	Још се устаљује на крају покретања: продужите га да видите где се изравнава.
 	More charts	Више графикона

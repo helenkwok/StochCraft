@@ -487,7 +487,7 @@ fn queue_never_forms(results: &Value, block: &Value) -> bool {
 }
 
 /// "Waiting before {block} over the run": the mean number waiting at the busiest task at each
-/// recorded time across the runs, with its 95% band, the warm-up shaded, a crosshair and a
+/// recorded time across the runs, with its band at the results' confidence level, the warm-up shaded, a crosshair and a
 /// tooltip on hover, and a note where it is still settling at the end.
 fn over_run_chart(
     ui: &mut egui::Ui,
@@ -529,7 +529,19 @@ fn over_run_chart(
         ))
         .size(13.0),
     );
-    ui.label(theme::weak(ui, t("Mean number waiting, with its 95% band")).size(11.0));
+    let level = crate::results::grouped(
+        (results["record"]["confidence"].as_f64().unwrap_or(0.95) * 1000.0).round() / 10.0,
+    );
+    ui.label(
+        theme::weak(
+            ui,
+            tf(
+                "Mean number waiting, with its {level}% band",
+                &[("level", &level)],
+            ),
+        )
+        .size(11.0),
+    );
     ui.add_space(4.0);
 
     let axis_w = 40.0;
@@ -600,7 +612,7 @@ fn over_run_chart(
         );
         v += x_step;
     }
-    // The 95% band, as quads between consecutive times that have one.
+    // The band, as quads between consecutive times that have one.
     let band = p.chart.linear_multiply(0.22);
     for i in 1..times.len() {
         if let (Some(a), Some(b)) = (hw[i - 1], hw[i]) {

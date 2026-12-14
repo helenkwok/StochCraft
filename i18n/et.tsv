@@ -711,6 +711,7 @@ unit	yr	a
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Osad annavad kokku {sum}; ülejäänu {total}-st on blokeeritud aeg või aeg plokkide vahel.
 	Waiting before {block} over the run	Ootamine ploki {block} ees käivitamise jooksul
 	Mean number waiting, with its 95% band	Keskmine ootajate arv koos 95% vahemikuga
+	Mean number waiting, with its {level}% band	Keskmine ootajate arv koos {level}% vahemikuga
 	At {time}: {value} waiting	Ajal {time}: ootel {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	Käivitamise lõpus alles stabiliseerub: pikenda seda, et näha, kus see ühtlustub.
 	More charts	Rohkem diagramme

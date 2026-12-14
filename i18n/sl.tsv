@@ -711,6 +711,7 @@ unit	yr	l.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Deli skupaj dajo {sum}; ostanek od {total} je čas blokiranja ali med bloki.
 	Waiting before {block} over the run	Čakanje pred blokom {block} med zagonom
 	Mean number waiting, with its 95% band	Povprečno število čakajočih s 95-odstotnim pasom
+	Mean number waiting, with its {level}% band	Povprečno število čakajočih s {level}-odstotnim pasom
 	At {time}: {value} waiting	Ob {time}: čaka {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	Ob koncu zagona se še ustaljuje: podaljšajte ga, da vidite, kje se izravna.
 	More charts	Več grafikonov

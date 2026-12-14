@@ -711,6 +711,7 @@ unit	yr	సం.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	భాగాల మొత్తం {sum}; {total}లో మిగిలినది అడ్డుకోబడిన లేదా బ్లాక్‌ల మధ్య సమయం.
 	Waiting before {block} over the run	అమలు పొడవునా {block} ముందు వేచి ఉండటం
 	Mean number waiting, with its 95% band	వేచి ఉన్న సగటు సంఖ్య, 95% పట్టీతో
+	Mean number waiting, with its {level}% band	వేచి ఉన్న సగటు సంఖ్య, {level}% పట్టీతో
 	At {time}: {value} waiting	{time} వద్ద: {value} వేచి ఉన్నాయి
 	Still settling at the end of the run: run it longer to see where it levels off.	అమలు చివరలోనూ ఇంకా స్థిరపడుతోంది: ఎక్కడ సమమవుతుందో చూడటానికి దాన్ని పొడిగించండి.
 	More charts	మరిన్ని చార్ట్‌లు

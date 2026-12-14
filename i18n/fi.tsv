@@ -711,6 +711,7 @@ unit	yr	v
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Osat ovat yhteensä {sum}; loput ajasta {total} on estettynä tai lohkojen välissä.
 	Waiting before {block} over the run	Odotus ennen lohkoa {block} ajon aikana
 	Mean number waiting, with its 95% band	Odottavien keskimääräinen määrä ja sen 95 %:n vyöhyke
+	Mean number waiting, with its {level}% band	Odottavien keskimääräinen määrä ja sen {level} %:n vyöhyke
 	At {time}: {value} waiting	Kohdassa {time}: {value} odottaa
 	Still settling at the end of the run: run it longer to see where it levels off.	Vakiintuu yhä ajon lopussa: pidennä sitä nähdäksesi, mihin se tasaantuu.
 	More charts	Lisää kaavioita

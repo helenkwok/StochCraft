@@ -1255,6 +1255,9 @@ fields (`“Service time”`) are named in the messages by their own rows.
   machine-drafted from the plain meaning of the English, with each language's everyday word for
   a data set. Not reviewed by native speakers; the least certain are lo, th, ta, te, bn, ka
   and kk.
+- The row "Mean number waiting, with its {level}% band" is each catalog's row for the 95% band
+  with the number replaced by `{level}`, so it keeps that row's wording and the catalog's way of
+  writing a percentage.
 
 **Adding or changing a string:** add the English in the code through `i18n::t` (or `tf`, `tn`),
 then add its row to each catalog here, or leave it out to show English until it is translated.

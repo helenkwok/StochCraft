@@ -711,6 +711,7 @@ unit	yr	năm
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Các phần cộng lại là {sum}; phần còn lại của {total} là thời gian bị chặn hoặc giữa các khối.
 	Waiting before {block} over the run	Chờ trước {block} trong suốt lần chạy
 	Mean number waiting, with its 95% band	Số trung bình đang chờ, với dải 95%
+	Mean number waiting, with its {level}% band	Số trung bình đang chờ, với dải {level}%
 	At {time}: {value} waiting	Tại {time}: {value} đang chờ
 	Still settling at the end of the run: run it longer to see where it levels off.	Vẫn đang ổn định ở cuối lần chạy: hãy kéo dài lần chạy để xem nó ổn định ở đâu.
 	More charts	Thêm biểu đồ

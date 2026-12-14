@@ -711,6 +711,7 @@ unit	yr	г.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Части в сумме дают {sum}; остальное из {total} — время блокировки или между блоками.
 	Waiting before {block} over the run	Ожидание перед {block} в ходе запуска
 	Mean number waiting, with its 95% band	Среднее число ожидающих с 95% полосой
+	Mean number waiting, with its {level}% band	Среднее число ожидающих с {level}% полосой
 	At {time}: {value} waiting	В {time}: ждут {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	К концу запуска ещё устанавливается: удлините его, чтобы увидеть, где оно выравнивается.
 	More charts	Ещё диаграммы

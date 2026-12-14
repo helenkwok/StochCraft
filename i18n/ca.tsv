@@ -711,6 +711,7 @@ unit	yr	a
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Les parts sumen {sum}; la resta dels {total} és temps bloquejat o entre blocs.
 	Waiting before {block} over the run	Espera davant de {block} durant l'execució
 	Mean number waiting, with its 95% band	Nombre mitjà en espera, amb la seva banda del 95%
+	Mean number waiting, with its {level}% band	Nombre mitjà en espera, amb la seva banda del {level}%
 	At {time}: {value} waiting	A {time}: {value} en espera
 	Still settling at the end of the run: run it longer to see where it levels off.	Encara s'està estabilitzant al final de l'execució: allargueu-la per veure on s'anivella.
 	More charts	Més gràfics

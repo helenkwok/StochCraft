@@ -711,6 +711,7 @@ unit	yr	বছর
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	অংশগুলির যোগফল {sum}; {total}-এর বাকিটা আটকে থাকা বা ব্লকগুলির মাঝের সময়।
 	Waiting before {block} over the run	পুনরাবৃত্তি জুড়ে {block}-এর সামনে অপেক্ষা
 	Mean number waiting, with its 95% band	গড় অপেক্ষমাণ সংখ্যা, 95% ব্যবধানসহ
+	Mean number waiting, with its {level}% band	গড় অপেক্ষমাণ সংখ্যা, {level}% ব্যবধানসহ
 	At {time}: {value} waiting	{time}-এ: {value}টি অপেক্ষায়
 	Still settling at the end of the run: run it longer to see where it levels off.	পুনরাবৃত্তির শেষেও স্থির হচ্ছে: কোথায় সমান হয় দেখতে এটি দীর্ঘ করুন।
 	More charts	আরও চার্ট

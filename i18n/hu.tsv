@@ -711,6 +711,7 @@ unit	yr	év
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	A részek összesen {sum}; a {total} többi része blokkolt idő vagy a blokkok közötti idő.
 	Waiting before {block} over the run	Várakozás a(z) {block} előtt a futás során
 	Mean number waiting, with its 95% band	A várakozók átlagos száma 95%-os sávval
+	Mean number waiting, with its {level}% band	A várakozók átlagos száma {level}%-os sávval
 	At {time}: {value} waiting	{time} időpontban: {value} várakozik
 	Still settling at the end of the run: run it longer to see where it levels off.	A futás végén még nem állt be: hosszabbítsa meg, hogy lássa, hol egyenlítődik ki.
 	More charts	További diagramok

@@ -711,6 +711,7 @@ unit	yr	thn
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Bagian-bagiannya berjumlah {sum}; sisa dari {total} adalah waktu terblokir atau di antara blok.
 	Waiting before {block} over the run	Antrean di depan {block} sepanjang eksekusi
 	Mean number waiting, with its 95% band	Rata-rata jumlah yang menunggu, dengan pita 95%
+	Mean number waiting, with its {level}% band	Rata-rata jumlah yang menunggu, dengan pita {level}%
 	At {time}: {value} waiting	Pada {time}: {value} menunggu
 	Still settling at the end of the run: run it longer to see where it levels off.	Masih menstabil di akhir eksekusi: perpanjang untuk melihat di mana ia mendatar.
 	More charts	Bagan lainnya

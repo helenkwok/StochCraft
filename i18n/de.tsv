@@ -711,6 +711,7 @@ unit	yr	J.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Die Teile ergeben zusammen {sum}; der Rest der {total} ist Blockierzeit oder Zeit zwischen Blöcken.
 	Waiting before {block} over the run	Warten vor {block} im Verlauf des Laufs
 	Mean number waiting, with its 95% band	Mittlere Anzahl Wartender mit 95-%-Band
+	Mean number waiting, with its {level}% band	Mittlere Anzahl Wartender mit {level}-%-Band
 	At {time}: {value} waiting	Bei {time}: {value} wartend
 	Still settling at the end of the run: run it longer to see where it levels off.	Am Ende des Laufs noch nicht eingeschwungen: verlängern Sie ihn, um zu sehen, wo es sich einpendelt.
 	More charts	Weitere Diagramme

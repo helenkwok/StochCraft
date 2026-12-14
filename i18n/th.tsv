@@ -711,6 +711,7 @@ unit	yr	ปี
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	ส่วนต่างๆ รวมกันได้ {sum} ส่วนที่เหลือของ {total} คือเวลาที่ถูกกีดขวางหรืออยู่ระหว่างบล็อก
 	Waiting before {block} over the run	การรอหน้า {block} ตลอดการรัน
 	Mean number waiting, with its 95% band	จำนวนที่รอโดยเฉลี่ย พร้อมแถบ 95%
+	Mean number waiting, with its {level}% band	จำนวนที่รอโดยเฉลี่ย พร้อมแถบ {level}%
 	At {time}: {value} waiting	ที่ {time}: รอ {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	ยังไม่คงที่เมื่อสิ้นสุดการรัน: ให้ยืดการรันเพื่อดูว่าจะคงที่ที่ใด
 	More charts	แผนภูมิเพิ่มเติม

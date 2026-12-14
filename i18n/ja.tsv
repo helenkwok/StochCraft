@@ -711,6 +711,7 @@ unit	yr	年
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	各部分の合計は {sum} です。{total} の残りはブロックされた時間またはブロック間の時間です。
 	Waiting before {block} over the run	実行中の {block} 前の待ち
 	Mean number waiting, with its 95% band	待ちの平均数と 95% の帯
+	Mean number waiting, with its {level}% band	待ちの平均数と {level}% の帯
 	At {time}: {value} waiting	{time} 時点: {value} が待ち
 	Still settling at the end of the run: run it longer to see where it levels off.	実行の終わりでもまだ安定していません: どこで落ち着くかを見るには実行を長くしてください。
 	More charts	その他のグラフ

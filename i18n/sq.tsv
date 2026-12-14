@@ -711,6 +711,7 @@ unit	yr	v
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Pjesët mblidhen në {sum}; pjesa tjetër e {total} është kohë e bllokuar ose mes blloqeve.
 	Waiting before {block} over the run	Pritja përpara {block} gjatë ekzekutimit
 	Mean number waiting, with its 95% band	Numri mesatar në pritje, me brezin e tij 95%
+	Mean number waiting, with its {level}% band	Numri mesatar në pritje, me brezin e tij {level}%
 	At {time}: {value} waiting	Në {time}: {value} në pritje
 	Still settling at the end of the run: run it longer to see where it levels off.	Ende po stabilizohet në fund të ekzekutimit: zgjateni për të parë ku niveluhet.
 	More charts	Më shumë grafikë

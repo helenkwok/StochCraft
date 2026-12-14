@@ -711,6 +711,7 @@ unit	yr	年
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	各部分合计 {sum}；{total} 的其余部分是受阻时间或区块之间的时间。
 	Waiting before {block} over the run	运行期间 {block} 前的等待
 	Mean number waiting, with its 95% band	平均等待数量及其 95% 区间带
+	Mean number waiting, with its {level}% band	平均等待数量及其 {level}% 区间带
 	At {time}: {value} waiting	在 {time}：{value} 在等待
 	Still settling at the end of the run: run it longer to see where it levels off.	运行结束时仍在趋于稳定：请延长运行以查看它在何处趋平。
 	More charts	更多图表

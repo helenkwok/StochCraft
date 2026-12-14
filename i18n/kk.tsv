@@ -711,6 +711,7 @@ unit	yr	ж.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Бөліктердің қосындысы {sum}; {total} уақыттың қалғаны бұғатталған немесе блоктар арасындағы уақыт.
 	Waiting before {block} over the run	Іске қосу бойы {block} алдындағы күту
 	Mean number waiting, with its 95% band	Күтетіндердің орташа саны, 95% жолағымен
+	Mean number waiting, with its {level}% band	Күтетіндердің орташа саны, {level}% жолағымен
 	At {time}: {value} waiting	{time} кезінде: {value} күтуде
 	Still settling at the end of the run: run it longer to see where it levels off.	Іске қосудың соңында әлі тұрақталып жатыр: қай жерде теңесетінін көру үшін ұзартыңыз.
 	More charts	Тағы диаграммалар

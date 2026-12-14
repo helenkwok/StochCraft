@@ -711,6 +711,7 @@ unit	yr	r.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Časti spolu dávajú {sum}; zvyšok z {total} je čas blokovania alebo medzi blokmi.
 	Waiting before {block} over the run	Čakanie pred blokom {block} počas behu
 	Mean number waiting, with its 95% band	Priemerný počet čakajúcich s 95 % pásmom
+	Mean number waiting, with its {level}% band	Priemerný počet čakajúcich s {level} % pásmom
 	At {time}: {value} waiting	V čase {time}: čaká {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	Na konci behu sa stále ustaľuje: predĺžte ho, aby ste videli, kde sa vyrovná.
 	More charts	Ďalšie grafy

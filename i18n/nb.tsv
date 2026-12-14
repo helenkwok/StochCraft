@@ -711,6 +711,7 @@ unit	yr	år
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Delene utgjør til sammen {sum}; resten av de {total} er tid blokkert eller mellom blokker.
 	Waiting before {block} over the run	Venting foran {block} gjennom kjøringen
 	Mean number waiting, with its 95% band	Gjennomsnittlig antall som venter, med 95 %-bånd
+	Mean number waiting, with its {level}% band	Gjennomsnittlig antall som venter, med {level} %-bånd
 	At {time}: {value} waiting	Ved {time}: {value} venter
 	Still settling at the end of the run: run it longer to see where it levels off.	Er fortsatt ikke stabil ved slutten av kjøringen: gjør den lengre for å se hvor den flater ut.
 	More charts	Flere diagrammer
