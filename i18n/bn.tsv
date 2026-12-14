@@ -723,8 +723,9 @@ unit	yr	বছর
 	Could be chance	দৈবক্রম হতে পারে
 	No change	কোনো পরিবর্তন নেই
 	Too few runs to tell	বলার জন্য পুনরাবৃত্তি খুব কম
+	Not judged	বিচার করা হয়নি
 	{value} points	{value} শতাংশ বিন্দু
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	ভিত্তিরেখা যদৃচ্ছ বীজ {seed_a} এবং {n_a}টি পুনরাবৃত্তি ব্যবহার করেছে, এই রান যদৃচ্ছ বীজ {seed_b} এবং {n_b}টি পুনরাবৃত্তি, তাই এগুলোকে স্বাধীন পুনরাবৃত্তি হিসেবে তুলনা করা হয় এবং ব্যবধান প্রশস্ততর হয়। একই যদৃচ্ছ বীজ ও একই সংখ্যক পুনরাবৃত্তি জোড়াভিত্তিক তুলনা দেয়।
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	ভিত্তিরেখা যদৃচ্ছ বীজ {seed_a} ব্যবহার করেছে এবং এই রান যদৃচ্ছ বীজ {seed_b}, তাই এগুলোকে স্বাধীন পুনরাবৃত্তি হিসেবে তুলনা করা হয় এবং ব্যবধান প্রশস্ততর হয়। একই যদৃচ্ছ বীজ জোড়াভিত্তিক তুলনা দেয়।
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	ভিত্তিরেখা সময় মেপেছে {a}-এ এবং এই রান {b}-এ, তাই সময়ের তুলনা করা হয় না।
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) {before} থেকে কমে {after} হয়েছে, {change} কমেছে: দৈবক্রম যা ব্যাখ্যা করতে পারে তার চেয়ে বেশি।
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) {before} থেকে বেড়ে {after} হয়েছে, {change} বেড়েছে: দৈবক্রম যা ব্যাখ্যা করতে পারে তার চেয়ে বেশি।
@@ -733,6 +734,7 @@ unit	yr	বছর
 	Baseline and now, key measures	ভিত্তিরেখা ও এখন, প্রধান পরিমাপক
 	Difference (paired, 95%)	পার্থক্য (জোড়াভিত্তিক, ৯৫%)
 	Difference (95%)	পার্থক্য (৯৫%)
+	Difference of means	গড়ের পার্থক্য
 	Measure	পরিমাপক
 	Baseline	ভিত্তিরেখা
 	Now	এখন
@@ -962,7 +964,7 @@ unit	yr	বছর
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n}টি সমস্যা: {blocks}|{n}টি সমস্যা: {blocks}
 @plural	Use {n} run|Use {n} runs	{n}টি পুনরাবৃত্তি ব্যবহার করুন|{n}টি পুনরাবৃত্তি ব্যবহার করুন
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	{n}টি পুনরাবৃত্তি ব্যবহার করুন (প্রায় ± 5%)|{n}টি পুনরাবৃত্তি ব্যবহার করুন (প্রায় ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	দুটিই যদৃচ্ছ বীজ {seed} এবং একই {n}টি পুনরাবৃত্তি ব্যবহার করেছে, তাই প্রতিটি পুনরাবৃত্তি তার জোড়ার মতো একই যদৃচ্ছ সংখ্যা পায়: পার্থক্য আসে পরিবর্তন থেকে, দৈবক্রমের টানা থেকে নয়।|দুটিই যদৃচ্ছ বীজ {seed} এবং একই {n}টি পুনরাবৃত্তি ব্যবহার করেছে, তাই প্রতিটি পুনরাবৃত্তি তার জোড়ার মতো একই যদৃচ্ছ সংখ্যা পায়: পার্থক্য আসে পরিবর্তন থেকে, দৈবক্রমের টানা থেকে নয়।
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	দুটিই যদৃচ্ছ বীজ {seed} ব্যবহার করেছে, তাই প্রতিটি পুনরাবৃত্তি তার জোড়ার মতো একই যদৃচ্ছ সংখ্যা পায় এবং পুনরাবৃত্তিগুলো জোড়ায় জোড়ায় তুলনা করা হয়: তাদের মধ্যে দৈবক্রমের পার্থক্যের বড় অংশ কাটাকাটি হয়ে যায়, আর ব্যবধান বাকিটুকু বিবেচনা করে।
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	আরও {n}টি প্রধান পরিমাপক দৈবক্রমের সীমার চেয়ে বেশি নড়েনি।|আরও {n}টি প্রধান পরিমাপক দৈবক্রমের সীমার চেয়ে বেশি নড়েনি।
 @plural	and {n} more change|and {n} more changes	এবং আরও {n}টি পরিবর্তন|এবং আরও {n}টি পরিবর্তন
 	Conveyor	কনভেয়র
@@ -1049,6 +1051,7 @@ unit	yr	বছর
 	In “{field}” of {block}, set “{param}” to 1 or more.	{block}-এর “{field}”-এ “{param}”-কে 1 বা তার বেশি করুন।
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	{block}-এর “{field}”-এ “{param}”-কে 0 থেকে 1-এর মধ্যে একটি সংখ্যা করুন।
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	{block}-এর “{field}”-এ “সর্বনিম্ন” “সর্বাধিক”-এর কম করুন, আর “সবচেয়ে সম্ভাব্য” কোনো মান থাকলে তা এ দুটির মাঝে রাখুন।
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	{block}-এর “{field}”-এ “সর্বনিম্ন” “সর্বাধিক”-এর কম করুন।
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	{block}-এর “{field}”-এ এমন ডেটা বিন্দু যোগ করুন যাদের সম্ভাবনার যোগফল 0-এর বেশি।
 	{block} would never have a unit to work with. Give it at least 1 unit.	{block}-এর কাজ করার মতো কোনো একক কখনো থাকবে না। কমপক্ষে 1টি একক দিন।
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	{block} অবিরাম সত্তা তৈরি করবে, কারণ এর “আগমনের মধ্যবর্তী সময়” সব সময় 0। 0-এর বেশি একটি সময় দিন, অথবা একটি “আগমনের সীমা” ঠিক করুন।
@@ -1417,6 +1420,9 @@ unit	yr	বছর
 	Can't tell yet: more runs would decide	এখনো বলা যায় না: আরও পুনরাবৃত্তি সিদ্ধান্ত দিত
 	No result	কোনো ফলাফল নেই
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	যে ব্লক নেই তার জন্য পর্যবেক্ষিত ডেটা দেওয়া হয়েছে, তাই মিলিয়ে দেখার মতো কোনো ফলাফল নেই। এটি সরান, অথবা এমন একটি ব্লক বেছে নিন যা আছে।
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	মূল ফলাফলটি {block}-এর {result} যোগ করে, কিন্তু এই ব্লক নেই। এটি মূল ফলাফল থেকে সরান, অথবা এমন একটি ব্লক বেছে নিন যা আছে।
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	মূল ফলাফলটি {block}-এর {result} যোগ করে, যা StochCraft দেয় এমন কোনো ফলাফল নয়। পুনরাবৃত্তিতে দেখানো ফলাফলগুলোর একটি বেছে নিন।
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	মূল ফলাফলটি {block}-এর {result} এবং {other}-এর {result2} যোগ করে, যা ভিন্ন ধরনের সংখ্যা, যেমন একটি অংশ ও একটি গণনা। কেবল এক ধরনের ফলাফল যোগ করুন।
 	The estimated chance that {output} is more than {value} is {percent}.	{output} {value}-এর বেশি হওয়ার আনুমানিক সম্ভাবনা {percent}।
 	The estimated chance that {output} is less than {value} is {percent}.	{output} {value}-এর কম হওয়ার আনুমানিক সম্ভাবনা {percent}।
 	Their interval has no width, which no estimate has, so the plain result stands.	এদের ব্যবধানের কোনো প্রস্থ নেই, যা কোনো আনুমানিক মানের থাকে না, তাই সাধারণ ফলাফলই থাকছে।
@@ -1530,11 +1536,135 @@ connection	Flow	প্রবাহ
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	দশটি মেশিন চালু থাকতেই হবে, চারটি অতিরিক্ত মেশিন প্রস্তুত থাকে এবং তিনজন মিস্ত্রি বিকল মেশিন সারান (Crane ও Iglehart, Winter Simulation Conference, 1973)।
 	How many spares and repairmen keep ten machines running?	দশটি মেশিন চালু রাখতে কতগুলো অতিরিক্ত মেশিন ও কতজন মিস্ত্রি লাগবে?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	প্রস্তুত থাকা অতিরিক্ত মেশিন বিকল হতে পারে না: গড়ে 3.47টি মেশিন বিকল থাকে এবং 9.29টি চলে। চতুর্থ একজন মিস্ত্রি প্রায় আরও চারটি অতিরিক্ত মেশিনের সমান কাজ করেন।
+	Locating a sensor	একটি সেন্সরের অবস্থান নির্ণয়
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	জানা জায়গায় থাকা তিনটি অ্যাঙ্কর একটি সেন্সর পর্যন্ত দূরত্ব মাপে, প্রতিটিতে একটি এলোমেলো ত্রুটি থাকে, এবং অবস্থান-নির্ণীত সেন্সরগুলি পালাক্রমে অ্যাঙ্কর হিসেবে কাজ করে (Simeonov ও Marinov, Environment. Technology. Resources., 2024)।
+	How precisely can a sensor be located from three noisy distance readings?	তিনটি ত্রুটিপূর্ণ দূরত্ব-পাঠ থেকে একটি সেন্সরের অবস্থান কতটা নির্ভুলভাবে নির্ণয় করা যায়?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	ত্রুটি জ্যামিতির মধ্য দিয়ে বয়ে যায়: 5 m ভুল দূরত্ব থেকে লিস্ট স্কোয়ার্স পদ্ধতিতে সেন্সরের অবস্থান 6.2 m পর্যন্ত নির্ভুল হয় (সংক্ষিপ্ত সূত্রে 10.7 m), এবং পঞ্চম স্তরে, যেখানে অ্যাঙ্করগুলিরও অবস্থান নির্ণয় করা হয়েছিল, 10.9 m।
+	Science and engineering	বিজ্ঞান ও প্রকৌশল
+	Working steps ({n})	কাজের ধাপ ({n})
+	Working steps in detail ({n})	কাজের ধাপের বিস্তারিত ({n})
+	The root mean square of {output} is {value} ± {half_width}.	{output}-এর বর্গমূল গড় বর্গ {value} ± {half_width}।
+	The root mean square of {output} is {value}.	{output}-এর বর্গমূল গড় বর্গ {value}।
+	In the results	ফলাফলে
+	Working step	কাজের ধাপ
+	Root mean square	বর্গমূল গড় বর্গ
+	A step towards an answer: the results list it folded away under the answers.	উত্তরের দিকে একটি ধাপ: ফলাফলে এটি উত্তরগুলির নিচে ভাঁজ করে রাখা থাকে।
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	বর্গ রাশির জন্য, যেমন ত্রুটির বর্গ: ফলাফল তার গড়ের বর্গমূল দেয়, রাশিটির নিজস্ব এককে।
+	Stop when	কখন থামবে
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	যে প্রথম ধাপে শর্তটি সত্য হয় সেখানে রান শেষ হয়, যেমন u10 > 1000 (একটি চলক, > বা <, এবং একটি সংখ্যা), এবং ফলাফল বলে কখন সীমা পেরোল। শেষ সময় পর্যন্ত চালাতে খালি রাখুন।
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	শর্তটি একটি চলক, > বা <, এবং একটি সংখ্যা হিসেবে লিখুন, যেমন u10 > 1000।
+	Changed the stop condition	থামার শর্ত বদলানো হয়েছে
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	t = {time}-এ থেমেছে যখন {variable} {value} পেরোল (t = {crossing}-এ পেরিয়েছে, শেষ দুই ধাপের মাঝে)।
+	Stopped at t = {time}, when the stop condition held.	t = {time}-এ থেমেছে, যখন থামার শর্ত সত্য হল।
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	t = {time}-এ থেমেছে, শেষ ধাপ যেখানে প্রতিটি মজুত ও প্রতিটি প্রবাহ একটি সসীম সংখ্যা ছিল: {variables} t = {at}-এ অসীম বা অ-সংখ্যা হয়ে গেছে।
+	Runs that ended early: {n} of {total}. This is the first of them.	আগে শেষ হওয়া রান: {total}-এর মধ্যে {n}। এটি তাদের প্রথমটি।
+	Heat in a rod	একটি দণ্ডে তাপ
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	দুই প্রান্তে 0-তে রাখা একটি দণ্ড তার তাপমাত্রার বর্গের অনুপাতে তাপ তৈরি করে: দণ্ড বরাবর 19টি মজুত, রেখা পদ্ধতিতে (Soheili ও Stockie, Applied Numerical Mathematics, 2008)।
+	When does a rod heated from within run away?	ভেতর থেকে গরম হওয়া দণ্ড কখন নিয়ন্ত্রণের বাইরে যায়?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	রেখা পদ্ধতি তাপ সমীকরণকে মজুত ও প্রবাহে বদলায়, এবং একটি মডেল সসীম সময়ে বিস্ফোরিত হতে পারে: মাঝখান t = 0.0821-এ 10,000 পেরোয়, তাই দণ্ড প্রায় 0.0822-এ নিয়ন্ত্রণের বাইরে যায়, প্রকাশিত 0.0824-এর 0.3%-এর মধ্যে।
+	A job shop short of workers	কর্মীর ঘাটতিতে একটি জব শপ
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	দুটি মেশিন ও একজন কর্মী: প্রতিটি কাজের একই সময়ে নিজের মেশিন ও কর্মীকে দরকার (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973)।
+	Is the worker or the machines the constraint?	সীমাবদ্ধতা কি কর্মী, না মেশিনগুলো?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	একটি কাজ তার মেশিন ও কর্মীকে একসঙ্গে ধরে রাখে, তাই একমাত্র কর্মীই সীমাবদ্ধতা: কাজগুলো এক-সেবাদাতার সারির মতো অপেক্ষা করে, 75% ব্যস্ততায় 3টি সেবা-সময় আর 90%-এ 9টি।
+	Delayed discharge	বিলম্বিত ছাড়পত্র
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	হাসপাতাল ছাড়ার উপযুক্ত রোগীদের নার্সিং হোম বা বাড়িতে সেবা প্রয়োজন; যারা ছাড়পত্র-পরবর্তী মূল্যায়নের কোনো জায়গা পায় না, তারা হাসপাতালে অপেক্ষা করে (Boyle et al., OR Society Simulation Workshop, 2023)।
+	How many patients who are fit to leave are still in hospital, waiting for care?	হাসপাতাল ছাড়ার উপযুক্ত কতজন রোগী এখনও সেবার অপেক্ষায় হাসপাতালে আছে?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	ছাড়পত্র-পরবর্তী মূল্যায়নের জায়গা রোগীদের সারিতে না রেখে ফিরিয়ে দেয়: প্রায় 202 জন হাসপাতালে অপেক্ষা করে, এবং কেবল গড় অবস্থানকালই গুরুত্বপূর্ণ। আরও দশটি ভর্তি শয্যা প্রায় 10 জন কমায়।
+	Share turned away	ফিরিয়ে দেওয়াদের অনুপাত
+	Share of arrivals lost or turned away	হারানো বা ফিরিয়ে দেওয়া আগমনের অনুপাত
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: হিসাব করা যায় না, কারণ এটি যে ফলাফলগুলো যোগ করে তার একটি এই পুনরাবৃত্তিতে নেই
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: হিসাব করা যায় না, কারণ কোনো পুনরাবৃত্তিতেই এটি যে সব ফলাফল যোগ করে তার প্রতিটির মান নেই
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	দুটিই একই ফাইলের একই জায়গা থেকে তাদের যদৃচ্ছ সংখ্যা পড়েছে, তাই প্রতিটি পুনরাবৃত্তি তার জোড়ার মতো একই সংখ্যা থেকে শুরু করে এবং পুনরাবৃত্তিগুলো জোড়ায় জোড়ায় তুলনা করা হয়। প্রতিটি টানে ফাইলের পরবর্তী সংখ্যাগুলো নেওয়া হয়, তাই কোনো পরিবর্তন কোন ঘটনা কোন সংখ্যা পড়বে তা সরিয়ে দিতে পারে এবং দৈবক্রমের পার্থক্যের কম অংশ কাটাকাটি হতে পারে; ব্যবধান সেটি বিবেচনা করে।
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	ভিত্তিরেখা এবং এই রান তাদের যদৃচ্ছ সংখ্যা ভিন্ন জায়গা থেকে (একটি যদৃচ্ছ বীজ, অন্য ফাইল, বা একই ফাইলের ওভারল্যাপ করে না এমন অংশ) নিয়েছে, তাই এগুলোকে স্বাধীন পুনরাবৃত্তি ধরা হয় এবং ব্যবধান প্রশস্ততর হয়।
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	ভিত্তিরেখা এবং এই রান যদৃচ্ছ সংখ্যার একই ফাইলের পরস্পর-ওভারল্যাপ করা অংশ পড়েছে, কিন্তু পুনরাবৃত্তি ধরে ধরে নয়, তাই এগুলো স্বাধীনও নয়, জোড়াভিত্তিকও নয় এবং কোনো ব্যবধান খাটে না: শুধু গড়গুলো তুলনা করা হয়। দুটিই ফাইলের একই জায়গা থেকে, অথবা ওভারল্যাপ করে না এমন অংশ থেকে পড়ুন।
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	ভিত্তিরেখায় {n_a}টি এবং এই রানে {n_b}টি পুনরাবৃত্তি আছে, তাই প্রতিটির প্রথম {n}টি জোড়ায় জোড়ায় তুলনা করা হয়; ভিত্তিরেখা ও এখন হলো সেই পুনরাবৃত্তিগুলোর গড়।
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	{file} ফাইল থেকে যদৃচ্ছ সংখ্যা (SHA-256 {sha}…), প্রতিটি পুনরাবৃত্তির জন্য বাইট {offset} থেকে {bytes} বাইট
+	Seed {seed} taken from {source}	যদৃচ্ছ বীজ {seed}, {source} থেকে নেওয়া
+	quantum	কোয়ান্টাম
+	public beacon, for seeds only	পাবলিক বিকন, শুধু বীজের জন্য
+	not quantum (atmospheric noise)	কোয়ান্টাম নয় (বায়ুমণ্ডলীয় গোলমাল)
+	added by you	আপনার যোগ করা
+	Draw a seed first.	আগে একটি বীজ নিন।
+	Give the file of random bytes.	যদৃচ্ছ বাইটের ফাইল দিন।
+	Random numbers	যদৃচ্ছ সংখ্যা
+	Generator	জেনারেটর
+	Seed from a source	উৎস থেকে বীজ
+	File of random bytes	যদৃচ্ছ বাইটের ফাইল
+	Live from a source	উৎস থেকে সরাসরি
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, পরীক্ষার বীজ থেকে শুরু: পুনরাবৃত্তিযোগ্য, এবং সিমুলেশন সাধারণত যা ব্যবহার করে।
+	Draw a seed	বীজ নিন
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	ANU-এর বিনামূল্যের স্তর (মাসে 100টি অনুরোধ) বীজের জন্য, সরাসরি পুনরাবৃত্তির জন্য নয়: সরাসরি পুনরাবৃত্তির জন্য এর পেইড স্তর লাগে। প্রতিটি পুনরাবৃত্তি তার বাইটের জন্য অপেক্ষা করে, এবং প্রতিটি বাইট ফাইলে রেকর্ড হয়, তাই পুনরাবৃত্তি সেখান থেকেই আবার চালানো যায়।
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	ভৌত উৎসের সংখ্যা অনুমান-অযোগ্য এবং জানায় তারা কোথা থেকে এসেছে। একটি ভালো জেনারেটরের তুলনায় এ পর্যন্ত গবেষণায় নির্ভুলতায় কোনো পার্থক্য পাওয়া যায়নি; নির্দেশিকা প্রমাণগুলোর সারসংক্ষেপ দেয়।
+	Hide the sources	উৎস লুকান
+	Sources and keys…	উৎস ও কী…
+	No key	কী নেই
+	From byte	বাইট থেকে
+	Bytes per run	প্রতি পুনরাবৃত্তিতে বাইট
+	from a pilot	পাইলট থেকে
+	Estimate	অনুমান
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{runs}টি পুনরাবৃত্তির জন্য {bytes} বাইট: {requests}টি অনুরোধ, কমপক্ষে {time}
+	More than a month of the free tier allows.	বিনামূল্যের স্তর এক মাসে যতটা দেয়, তার চেয়ে বেশি।
+	Key kept	কী রাখা হয়েছে
+	Forget key	কী ভুলুন
+	Key	কী
+	Save key	কী সংরক্ষণ
+	Add a source	একটি উৎস যোগ করুন
+	Address, with {n} for the count	ঠিকানা, যেখানে {n} গণনার জন্য
+	Key header	কী হেডার
+	JSON path	JSON পাথ
+	Encoding	এনকোডিং
+	Add	যোগ করুন
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	ব্রাউজারে কী এই সাইটের লোকাল স্টোরেজে এনক্রিপ্ট ছাড়া রাখা হয়: এই পাতায় যা কিছু চলে এবং এই ব্রাউজার প্রোফাইল যে-ই ব্যবহার করে, সে-ই তা পড়তে পারে। এমন কী ব্যবহার করুন যা আপনি বাতিল করতে পারেন, অথবা ডেস্কটপ অ্যাপ, যা কী সিস্টেমের কীচেইনে রাখে।
+	Scenario	দৃশ্যকল্প
+	Scenario: {name}	দৃশ্যকল্প: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	{scenario} খুললে {name}-এর অসংরক্ষিত পরিবর্তনগুলি হারিয়ে যাবে। আগে সংরক্ষণ করবেন?
+@plural	{n} scenario to compare|{n} scenarios to compare	তুলনার জন্য {n}টি দৃশ্যকল্প|তুলনার জন্য {n}টি দৃশ্যকল্প
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	এটি একটি নতুন ফাইল হিসেবে সংরক্ষিত হয়েছে, যাতে কেবল খোলা দৃশ্যকল্পটি আছে, তাই {scenario}-এ যাওয়া হয়নি।
+	Median time in system	সিস্টেমে সময়ের মধ্যমা
+	Time in system, 90th percentile	সিস্টেমে সময়, ৯০তম শতাংশক
+	Time in system, 95th percentile	সিস্টেমে সময়, ৯৫তম শতাংশক
+	Share done within the target time	লক্ষ্য সময়ের মধ্যে শেষ হওয়ার অংশ
+	Percentiles of time in system	সিস্টেমে সময়ের শতাংশক
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	প্রতিটি সত্তা তৈরি হওয়া থেকে এই প্রস্থানগুলিতে পৌঁছাতে যে সময় নিয়েছে তার মধ্যমা, ৯০তম ও ৯৫তম শতাংশক দেখায়, আর লক্ষ্য সময় দিলে তার মধ্যে শেষ হওয়ার অংশ।
+	Target time ({unit})	লক্ষ্য সময় ({unit})
+	The target time is a time above 0	লক্ষ্য সময় 0-এর বেশি একটি সময় হতে হবে
+	Count only working time on	শুধু কাজের সময় গুনুন এতে
+	Entities still inside when the run ends are left out, so stop the run once all are done.	রান শেষ হলে যেগুলো এখনও ভেতরে, সেগুলো বাদ থাকে, তাই সবগুলো শেষ হলে রান থামান।
+	Set the target time in system of {block} to a time above 0.	{block}-এর সিস্টেমে লক্ষ্য সময় 0-এর বেশি একটি সময়ে সেট করুন।
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	{block}-এর সিস্টেমে সময় এমন একটি ক্যালেন্ডারে কাজের সময় গোনে যা নেই। এমন ক্যালেন্ডার বেছে নিন যা আছে।
 	One machine's availability	একটি যন্ত্রের প্রাপ্যতা
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	একটি যন্ত্র গড়ে প্রতি ৯০ ঘণ্টায় বিকল হয় এবং মেরামত হতে ৪.৫ ঘণ্টা লাগে (Hristova, Denev ও Tsankov, Environment. Technology. Resources, 2024)।
 	How often is one machine down, and how much work does that cost?	একটি যন্ত্র কত ঘন ঘন বিকল থাকে, এবং তাতে কত কাজ নষ্ট হয়?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	৯০ ঘণ্টা চালু, ৪.৫ ঘণ্টা বন্ধ: যন্ত্রটি ৯৫.২% সময় কাজ করে এবং প্রতি ৯৪.৫ ঘণ্টায় একবার বিকল হয়। মেরামতের সময় অর্ধেক করলে তা ৯৭.৬% হয়।
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} {down} সময় বন্ধ থাকে (প্রাপ্যতা {up}); এর জন্য কিছুই অপেক্ষা করে না।
+	Study room seats	পাঠকক্ষের আসন
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	সব আসন ভরা দেখলে শিক্ষার্থীরা চলে যান; আগমন ও অবস্থানকাল একটি বিশ্ববিদ্যালয়ের পাঠকক্ষে 44টি কর্মদিবসের প্রকৃত গণনা থেকে নেওয়া (Schwee et al., Scientific Data, 2019)।
+	How many seats does a study room need?	একটি পাঠকক্ষে কতগুলো আসন দরকার?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	আসন শিক্ষার্থীদের সারিতে না রেখে ফিরিয়ে দেয়, এবং কেবল গড় অবস্থানকালই গুরুত্বপূর্ণ। গড় দিন ধরলে 20টি আসন 3%-এর কম ফিরিয়ে দেয়; প্রকৃত শান্ত ও ব্যস্ত দিনে তা প্রায় 10 জনে 1 জন হয়, আর 28টি আসন তা 1%-এর নিচে নামায়।
+	Choose a warm-up	প্রাথমিক প্রস্তুতিকাল বেছে নিন
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	ওয়েলচের লেখচিত্র: প্রতিটি নথিভুক্ত সময়ে পুনরাবৃত্তিগুলোর গড়, চলমান গড় দিয়ে মসৃণ করা। বক্ররেখা যেখানে সমান হয় সেখানে প্রাথমিক প্রস্তুতিকাল নির্ধারণ করুন; MSER-5-এর কাটা শুধু একটি সূচনা বিন্দু।
+	Number inside	ভেতরে সংখ্যা
+	Busy units	ব্যস্ত একক
+	Leaving per interval	প্রতি ব্যবধানে বের হওয়া
+	Entering per interval	প্রতি ব্যবধানে প্রবেশ
+	The run recorded too few times to plot.	লেখচিত্রের জন্য পুনরাবৃত্তিতে খুব কম সময় নথিভুক্ত হয়েছে।
+	Points each side	প্রতি পাশে বিন্দু
+	1 to {max}	1 থেকে {max}
+	Welch's plot of {measure} at {block}	{block}-এ {measure}-এর ওয়েলচ লেখচিত্র
+	MSER-5 suggests {value}.	MSER-5 প্রস্তাব করে {value}।
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 এখানে কিছু প্রস্তাব করে না: পুনরাবৃত্তির মাঝামাঝিতেও ধারাটি হয়তো স্থির হচ্ছে।
+	The warm-up now is {value}.	এখন প্রাথমিক প্রস্তুতিকাল {value}।
+	Later times, which fewer runs reached, are left out.	পরের যে সময়গুলোতে কম পুনরাবৃত্তি পৌঁছেছে, সেগুলো বাদ দেওয়া হয়েছে।
+	New warm-up	নতুন প্রাথমিক প্রস্তুতিকাল
+	By inversion	বিপরীতকরণ দিয়ে
+	Fast	দ্রুত
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	বিপরীতকরণ প্রতিটি উপাদানের দৈব সংখ্যা পরিস্থিতিগুলোর মধ্যে মিলিয়ে রাখে, তাই তুলনা ন্যায্য হয়। দ্রুত পদ্ধতিটি দ্রুততর এবং ২৯ নভেম্বর ২০২৬-এর আগের সংস্করণের সংখ্যা দেয়।
+	A station's lifts	একটি স্টেশনের লিফট
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	একটি পাতাল রেল স্টেশনের দুটি লিফট, যেগুলো 2015 থেকে 2026 সাল পর্যন্ত নিউ ইয়র্ক সিটির পাতাল রেলের লিফটের মতোই বিকল হয় ও মেরামত হয় (MTA-র তথ্য, data.ny.gov)।
+	How many hours a month is a station without a working lift?	মাসে কত ঘণ্টা একটি স্টেশনে কোনো চালু লিফট থাকে না?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	একটি লিফট মাসে ২৬ ঘণ্টা বিকল থাকে। দুটি লিফট থাকলে দুটিই একসঙ্গে বিকল থাকে মাসে ১ ঘণ্টারও কম। মেরামত দীর্ঘ হোক বা ছোট, উত্তর একই: শুধু গড় মেরামতের সময়টাই গুরুত্বপূর্ণ।
 	Analyse runs from another tool…	অন্য প্রোগ্রামের পুনরাবৃত্তি বিশ্লেষণ করুন…
 	Runs from another tool	অন্য প্রোগ্রামের পুনরাবৃত্তি
 	What each column holds	প্রতিটি কলামে কী আছে
@@ -1542,7 +1672,6 @@ connection	Flow	প্রবাহ
 	One row per run	প্রতি পুনরাবৃত্তিতে একটি সারি
 	One row per value	প্রতি মানে একটি সারি
 	A time series	একটি সময়-ধারা
-	Scenario	দৃশ্যকল্প
 	Run number	পুনরাবৃত্তি নম্বর
 	Measure name	পরিমাপকের নাম
 	Not used	ব্যবহৃত নয়

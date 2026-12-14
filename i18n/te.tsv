@@ -723,8 +723,9 @@ unit	yr	సం.
 	Could be chance	యాదృచ్ఛికం కావచ్చు
 	No change	మార్పు లేదు
 	Too few runs to tell	చెప్పడానికి అమలులు చాలా తక్కువ
+	Not judged	తీర్పు లేదు
 	{value} points	{value} శాతం పాయింట్లు
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	ప్రాతిపదిక యాదృచ్ఛిక బీజం {seed_a} మరియు {n_a} అమలులను ఉపయోగించింది, ఈ అమలు యాదృచ్ఛిక బీజం {seed_b} మరియు {n_b} అమలులను, కాబట్టి వాటిని స్వతంత్ర అమలులుగా పోలుస్తారు మరియు అంతరాలు విశాలంగా ఉంటాయి. అదే యాదృచ్ఛిక బీజం మరియు అదే సంఖ్యలో అమలులు జత పోలికను ఇస్తాయి.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	ప్రాతిపదిక యాదృచ్ఛిక బీజం {seed_a} ఉపయోగించింది, ఈ అమలు యాదృచ్ఛిక బీజం {seed_b} ఉపయోగించింది, కాబట్టి వాటిని స్వతంత్ర అమలులుగా పోలుస్తారు మరియు అంతరాలు విశాలంగా ఉంటాయి. అదే యాదృచ్ఛిక బీజం జత పోలికను ఇస్తుంది.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	ప్రాతిపదిక సమయాన్ని {a}లో కొలిచింది, ఈ అమలు {b}లో, కాబట్టి సమయాలను పోల్చరు.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) {before} నుండి {after}కి తగ్గింది, {change} మేర: యాదృచ్ఛికత వివరించగలదానికంటే ఎక్కువ.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) {before} నుండి {after}కి పెరిగింది, {change} మేర: యాదృచ్ఛికత వివరించగలదానికంటే ఎక్కువ.
@@ -733,6 +734,7 @@ unit	yr	సం.
 	Baseline and now, key measures	ప్రాతిపదిక మరియు ఇప్పుడు, ముఖ్య కొలమానాలు
 	Difference (paired, 95%)	తేడా (జత, 95%)
 	Difference (95%)	తేడా (95%)
+	Difference of means	సగటుల తేడా
 	Measure	కొలమానం
 	Baseline	ప్రాతిపదిక
 	Now	ఇప్పుడు
@@ -962,7 +964,7 @@ unit	yr	సం.
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} సమస్య: {blocks}|{n} సమస్యలు: {blocks}
 @plural	Use {n} run|Use {n} runs	{n} అమలును ఉపయోగించు|{n} అమలులను ఉపయోగించు
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	{n} అమలును ఉపయోగించు (సుమారు ± 5%)|{n} అమలులను ఉపయోగించు (సుమారు ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	రెండూ యాదృచ్ఛిక బీజం {seed} మరియు అదే {n} అమలును ఉపయోగించాయి, కాబట్టి ప్రతి అమలుకు దాని జతకు వచ్చిన అవే యాదృచ్ఛిక సంఖ్యలు వస్తాయి: తేడాలు యాదృచ్ఛిక ఎంపికల నుండి కాక మార్పు నుండి వస్తాయి.|రెండూ యాదృచ్ఛిక బీజం {seed} మరియు అవే {n} అమలులను ఉపయోగించాయి, కాబట్టి ప్రతి అమలుకు దాని జతకు వచ్చిన అవే యాదృచ్ఛిక సంఖ్యలు వస్తాయి: తేడాలు యాదృచ్ఛిక ఎంపికల నుండి కాక మార్పు నుండి వస్తాయి.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	రెండూ యాదృచ్ఛిక బీజం {seed} ఉపయోగించాయి, కాబట్టి ప్రతి అమలుకు దాని జతకు వచ్చిన అవే యాదృచ్ఛిక సంఖ్యలు వస్తాయి మరియు అమలులను జతలుగా పోలుస్తారు: వాటి మధ్య యాదృచ్ఛిక తేడాలో చాలా భాగం రద్దయిపోతుంది, మిగిలినదాన్ని అంతరం పరిగణనలోకి తీసుకుంటుంది.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	మరో {n} ముఖ్య కొలమానం యాదృచ్ఛికత చేయగలదానికంటే ఎక్కువ మారలేదు.|మరో {n} ముఖ్య కొలమానాలు యాదృచ్ఛికత చేయగలదానికంటే ఎక్కువ మారలేదు.
 @plural	and {n} more change|and {n} more changes	మరియు మరో {n} మార్పు|మరియు మరో {n} మార్పులు
 	Conveyor	కన్వేయర్
@@ -1049,6 +1051,7 @@ unit	yr	సం.
 	In “{field}” of {block}, set “{param}” to 1 or more.	{block} యొక్క “{field}” లో “{param}” ను 1 లేదా అంతకంటే ఎక్కువగా సెట్ చేయండి.
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	{block} యొక్క “{field}” లో “{param}” ను 0 నుండి 1 మధ్య సంఖ్యగా సెట్ చేయండి.
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	{block} యొక్క “{field}” లో “కనిష్ఠం” ను “గరిష్ఠం” కంటే తక్కువగా, “అత్యంత సంభావ్య విలువ” ఉంటే వాటి మధ్య సెట్ చేయండి.
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	{block} యొక్క “{field}” లో “కనిష్ఠం” ను “గరిష్ఠం” కంటే తక్కువగా సెట్ చేయండి.
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	{block} యొక్క “{field}” లో సంభావ్యతల మొత్తం 0 కంటే ఎక్కువ ఉండే డేటా బిందువులను జోడించండి.
 	{block} would never have a unit to work with. Give it at least 1 unit.	{block} కు పని చేయడానికి ఒక్క యూనిట్ కూడా ఉండదు. కనీసం 1 యూనిట్ ఇవ్వండి.
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	{block} యొక్క “రాకల మధ్య సమయం” ఎల్లప్పుడూ 0 కాబట్టి అది అంతులేకుండా ఎంటిటీలను సృష్టిస్తుంది. 0 కంటే ఎక్కువ సమయం ఇవ్వండి, లేదా “రాకల పరిమితి” సెట్ చేయండి.
@@ -1417,6 +1420,9 @@ unit	yr	సం.
 	Can't tell yet: more runs would decide	ఇంకా చెప్పలేము: మరిన్ని అమలులు నిర్ణయిస్తాయి
 	No result	ఫలితం లేదు
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	ఉనికిలో లేని బ్లాక్ కోసం పరిశీలించిన డేటా ఇవ్వబడింది, కాబట్టి దాన్ని తనిఖీ చేయడానికి ఫలితం ఏదీ లేదు. దాన్ని తొలగించండి, లేదా ఉన్న ఒక బ్లాక్ ఎంచుకోండి.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	ముఖ్య ఫలితం {block} యొక్క {result}ను కూడుతుంది, కానీ ఆ బ్లాక్ లేదు. దాన్ని ముఖ్య ఫలితం నుండి తొలగించండి, లేదా ఉన్న ఒక బ్లాక్ ఎంచుకోండి.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	ముఖ్య ఫలితం {block} యొక్క {result}ను కూడుతుంది, ఇది StochCraft ఇచ్చే ఫలితం కాదు. అమలు చూపే ఫలితాలలో ఒకదాన్ని ఎంచుకోండి.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	ముఖ్య ఫలితం {block} యొక్క {result}ను, {other} యొక్క {result2}ను కూడుతుంది, ఇవి వాటా, లెక్క వంటి వేర్వేరు రకాల సంఖ్యలు. ఒకే రకం ఫలితాలను మాత్రమే కూడండి.
 	The estimated chance that {output} is more than {value} is {percent}.	{output} {value} కంటే ఎక్కువ ఉండే అంచనా సంభావ్యత {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	{output} {value} కంటే తక్కువ ఉండే అంచనా సంభావ్యత {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	వాటి అంతరానికి వెడల్పు లేదు, ఏ అంచనాకూ ఉండదు, కాబట్టి సాధారణ ఫలితమే ఉంటుంది.
@@ -1530,11 +1536,135 @@ connection	Flow	ప్రవాహం
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	పది యంత్రాలు నడుస్తూ ఉండాలి, నాలుగు విడి యంత్రాలు సిద్ధంగా వేచి ఉంటాయి, ముగ్గురు మెకానిక్‌లు పాడైనవాటిని బాగుచేస్తారు (Crane మరియు Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	పది యంత్రాలను నడుపుతూ ఉంచడానికి ఎన్ని విడి యంత్రాలు, ఎంతమంది మెకానిక్‌లు కావాలి?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	సిద్ధంగా వేచి ఉన్న విడి యంత్రాలు పాడవవు: సగటున 3.47 యంత్రాలు పాడై ఉంటాయి, 9.29 నడుస్తాయి. నాలుగో మెకానిక్ మరో నాలుగు విడి యంత్రాలంత ఉపయోగపడతాడు.
+	Locating a sensor	సెన్సర్ స్థానాన్ని కనుగొనడం
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	తెలిసిన చోట్ల ఉన్న మూడు యాంకర్లు ఒక సెన్సర్ వరకు దూరాన్ని కొలుస్తాయి, ప్రతి దానిలో యాదృచ్ఛిక దోషం ఉంటుంది; స్థానం కనుగొన్న సెన్సర్లు తరువాత యాంకర్లుగా పనిచేస్తాయి (Simeonov మరియు Marinov, Environment. Technology. Resources., 2024).
+	How precisely can a sensor be located from three noisy distance readings?	దోషాలున్న మూడు దూర కొలతల నుంచి ఒక సెన్సర్ స్థానాన్ని ఎంత ఖచ్చితంగా కనుగొనవచ్చు?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	దోషాలు జ్యామితి ద్వారా వ్యాపిస్తాయి: 5 m దోషమున్న దూరాలు కనిష్ఠ వర్గాల పద్ధతిలో సెన్సర్‌ను 6.2 m ఖచ్చితత్వంతో కనుగొంటాయి (సంక్షిప్త సూత్రంతో 10.7 m), యాంకర్ల స్థానాలు కూడా కనుగొనబడిన ఐదవ స్థాయిలో 10.9 m.
+	Science and engineering	విజ్ఞానం మరియు ఇంజినీరింగ్
+	Working steps ({n})	మధ్యంతర దశలు ({n})
+	Working steps in detail ({n})	మధ్యంతర దశలు వివరంగా ({n})
+	The root mean square of {output} is {value} ± {half_width}.	{output} యొక్క వర్గ సగటు మూలం {value} ± {half_width}.
+	The root mean square of {output} is {value}.	{output} యొక్క వర్గ సగటు మూలం {value}.
+	In the results	ఫలితాల్లో
+	Working step	మధ్యంతర దశ
+	Root mean square	వర్గ సగటు మూలం
+	A step towards an answer: the results list it folded away under the answers.	సమాధానం వైపు ఒక దశ: ఫలితాలు దీన్ని సమాధానాల కింద మడిచి చూపుతాయి.
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	దోష వర్గం వంటి వర్గ రాశికి: ఫలితాలు దాని సగటు యొక్క వర్గమూలాన్ని ఆ రాశి స్వంత ప్రమాణంలో ఇస్తాయి.
+	Stop when	ఎప్పుడు ఆపాలి
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	షరతు నిజమయ్యే మొదటి అడుగులో రన్ ముగుస్తుంది, ఉదా. u10 > 1000 (ఒక చరరాశి, > లేదా <, ఒక సంఖ్య), పరిమితి ఎప్పుడు దాటిందో ఫలితాలు చెబుతాయి. ఆపే సమయం వరకు నడపడానికి ఖాళీగా వదలండి.
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	షరతును ఒక చరరాశి, > లేదా <, ఒక సంఖ్యగా రాయండి, ఉదా. u10 > 1000.
+	Changed the stop condition	ఆపే షరతు మార్చబడింది
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	t = {time} వద్ద ఆగింది, {variable} {value}ను దాటినప్పుడు (t = {crossing} వద్ద దాటింది, చివరి రెండు అడుగుల మధ్య).
+	Stopped at t = {time}, when the stop condition held.	t = {time} వద్ద ఆగింది, ఆపే షరతు నిజమైనప్పుడు.
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	t = {time} వద్ద ఆగింది, ప్రతి నిల్వ మరియు ప్రతి ప్రవాహం పరిమిత సంఖ్యగా ఉన్న చివరి అడుగు: {variables} t = {at} వద్ద అనంతం లేదా సంఖ్య కానిదిగా మారింది.
+	Runs that ended early: {n} of {total}. This is the first of them.	ముందుగా ముగిసిన రన్‌లు: {total}లో {n}. ఇది వాటిలో మొదటిది.
+	Heat in a rod	ఒక కడ్డీలో వేడి
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	రెండు చివరలను 0 వద్ద ఉంచిన కడ్డీ తన ఉష్ణోగ్రత వర్గానికి అనుపాతంగా వేడిని పుట్టిస్తుంది: కడ్డీ పొడవునా 19 నిల్వలు, రేఖల పద్ధతిలో (Soheili మరియు Stockie, Applied Numerical Mathematics, 2008).
+	When does a rod heated from within run away?	లోపలి నుంచి వేడెక్కే కడ్డీ ఎప్పుడు అదుపు తప్పుతుంది?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	రేఖల పద్ధతి ఉష్ణ సమీకరణాన్ని నిల్వలు, ప్రవాహాలుగా మారుస్తుంది, ఒక మోడల్ పరిమిత సమయంలో పేలవచ్చు: మధ్యభాగం t = 0.0821 వద్ద 10,000ను దాటుతుంది, కాబట్టి కడ్డీ సుమారు 0.0822 వద్ద అదుపు తప్పుతుంది, ప్రచురించిన 0.0824కు 0.3% లోపల.
+	A job shop short of workers	కార్మికుల కొరత ఉన్న ఒక జాబ్ షాప్
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	రెండు యంత్రాలు, ఒక కార్మికుడు: ప్రతి పనికి ఒకేసారి దాని యంత్రం, కార్మికుడు ఇద్దరూ కావాలి (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	పరిమితి కార్మికుడా, యంత్రాలా?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	ఒక పని తన యంత్రాన్ని, కార్మికుడిని కలిపి పట్టి ఉంచుతుంది, కాబట్టి ఒక్క కార్మికుడే పరిమితి: పనులు ఒకే సేవకుడి వరుసలో లాగా వేచి ఉంటాయి, 75% రద్దీలో 3 సేవా సమయాలు, 90%లో 9.
+	Delayed discharge	ఆలస్యమైన డిశ్చార్జ్
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	ఆసుపత్రి నుంచి వెళ్లడానికి సిద్ధంగా ఉన్న రోగులకు నర్సింగ్ హోమ్ లేదా ఇంటి వద్ద సంరక్షణ అవసరం; డిశ్చార్జ్ తర్వాతి అంచనా కోసం చోటు దొరకనివారు ఆసుపత్రిలో వేచి ఉంటారు (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	వెళ్లడానికి సిద్ధంగా ఉన్న ఎంత మంది రోగులు ఇంకా సంరక్షణ కోసం ఆసుపత్రిలో వేచి ఉన్నారు?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	డిశ్చార్జ్ తర్వాతి అంచనా చోట్లు రోగులను క్యూలో ఉంచకుండా తిప్పి పంపుతాయి: సుమారు 202 మంది ఆసుపత్రిలో వేచి ఉంటారు, సగటు బస సమయం మాత్రమే ముఖ్యం. మరో పది ఇన్‌పేషెంట్ పడకలు సుమారు 10 మందిని తగ్గిస్తాయి.
+	Share turned away	తిప్పి పంపినవాటి వాటా
+	Share of arrivals lost or turned away	కోల్పోయిన లేదా తిప్పి పంపిన రాకల వాటా
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: లెక్కించలేము, ఎందుకంటే ఇది కూడే ఫలితాలలో ఒకటి ఈ అమలులో లేదు
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: లెక్కించలేము, ఎందుకంటే ఇది కూడే ప్రతి ఫలితానికి విలువ ఉన్న అమలు ఏదీ లేదు
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	రెండూ తమ యాదృచ్ఛిక సంఖ్యలను ఒకే ఫైల్ నుండి, ఒకే చోట చదివాయి, కాబట్టి ప్రతి అమలు దాని జత ప్రారంభించిన అవే సంఖ్యలతో మొదలవుతుంది మరియు అమలులను జతలుగా పోలుస్తారు. ప్రతి ఎంపిక ఫైల్‌లోని తదుపరి సంఖ్యలను తీసుకుంటుంది, కాబట్టి ఏ సంఘటన ఏ సంఖ్యను చదువుతుందో మార్పు మార్చవచ్చు, యాదృచ్ఛిక తేడాలో తక్కువ భాగమే రద్దు కావచ్చు; అంతరం దీన్ని పరిగణనలోకి తీసుకుంటుంది.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	ప్రాతిపదిక మరియు ఈ అమలు తమ యాదృచ్ఛిక సంఖ్యలను వేర్వేరు చోట్ల నుండి (ఒక యాదృచ్ఛిక బీజం, మరో ఫైల్, లేదా ఒకే ఫైల్‌లోని ఒకదానిపై ఒకటి రాని భాగాలు) తీసుకున్నాయి, కాబట్టి వాటిని స్వతంత్ర అమలులుగా తీసుకుంటారు మరియు అంతరాలు విశాలంగా ఉంటాయి.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	ప్రాతిపదిక మరియు ఈ అమలు ఒకే యాదృచ్ఛిక సంఖ్యల ఫైల్‌లోని ఒకదానిపై ఒకటి వచ్చే భాగాలను చదివాయి, కానీ అమలు వారీగా కాదు, కాబట్టి అవి స్వతంత్రమూ కావు, జతా కావు, ఏ అంతరమూ చెల్లదు: సగటులను మాత్రమే పోలుస్తారు. రెండింటినీ ఫైల్‌లో ఒకే చోట నుండి, లేదా ఒకదానిపై ఒకటి రాని భాగాల నుండి చదవండి.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	ప్రాతిపదికలో {n_a} అమలులు, ఈ అమలులో {n_b} ఉన్నాయి, కాబట్టి ప్రతిదాని మొదటి {n}ను జతలుగా పోలుస్తారు; ప్రాతిపదిక మరియు ఇప్పుడు అనేవి ఆ అమలులపై వాటి సగటులు.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	ఫైల్ {file} నుండి యాదృచ్ఛిక సంఖ్యలు (SHA-256 {sha}…), ప్రతి అమలుకు బైట్ {offset} నుండి {bytes} బైట్లు
+	Seed {seed} taken from {source}	{source} నుండి తీసుకున్న యాదృచ్ఛిక బీజం {seed}
+	quantum	క్వాంటం
+	public beacon, for seeds only	పబ్లిక్ బీకన్, బీజాలకు మాత్రమే
+	not quantum (atmospheric noise)	క్వాంటం కాదు (వాతావరణ శబ్దం)
+	added by you	మీరు జోడించినది
+	Draw a seed first.	ముందుగా ఒక బీజాన్ని తీయండి.
+	Give the file of random bytes.	యాదృచ్ఛిక బైట్ల ఫైల్‌ను ఇవ్వండి.
+	Random numbers	యాదృచ్ఛిక సంఖ్యలు
+	Generator	జనరేటర్
+	Seed from a source	మూలం నుండి బీజం
+	File of random bytes	యాదృచ్ఛిక బైట్ల ఫైల్
+	Live from a source	మూలం నుండి ప్రత్యక్షంగా
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, ప్రయోగం యొక్క బీజం నుండి ప్రారంభం: పునరావృతం చేయదగినది, మరియు అనుకరణ సాధారణంగా ఉపయోగించేది.
+	Draw a seed	బీజాన్ని తీయి
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	ANU ఉచిత స్థాయి (నెలకు 100 అభ్యర్థనలు) బీజాలకు వర్తిస్తుంది, ప్రత్యక్ష అమలులకు కాదు: ప్రత్యక్ష అమలుకు చెల్లింపు స్థాయి కావాలి. ప్రతి అమలు తన బైట్ల కోసం వేచి ఉంటుంది, ప్రతి బైట్ ఫైల్‌లో నమోదవుతుంది, కాబట్టి అమలును దాని నుండి మళ్లీ చేయవచ్చు.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	భౌతిక మూలం నుండి వచ్చిన సంఖ్యలు ఊహించలేనివి, అవి ఎక్కడి నుండి వచ్చాయో చెబుతాయి. మంచి జనరేటర్‌తో పోలిస్తే, ఇప్పటివరకు జరిగిన అధ్యయనాలు ఖచ్చితత్వంలో తేడాను కనుగొనలేదు; గైడ్ ఆధారాలను సంక్షిప్తంగా తెలియజేస్తుంది.
+	Hide the sources	మూలాలను దాచు
+	Sources and keys…	మూలాలు మరియు కీలు…
+	No key	కీ లేదు
+	From byte	బైట్ నుండి
+	Bytes per run	ఒక అమలుకు బైట్లు
+	from a pilot	పైలట్ అమలు నుండి
+	Estimate	అంచనా
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{runs} అమలులకు {bytes} బైట్లు: {requests} అభ్యర్థనలు, కనీసం {time}
+	More than a month of the free tier allows.	ఉచిత స్థాయి ఒక నెలలో అనుమతించే దానికంటే ఎక్కువ.
+	Key kept	కీ ఉంచబడింది
+	Forget key	కీని మర్చిపో
+	Key	కీ
+	Save key	కీని సేవ్ చేయి
+	Add a source	ఒక మూలాన్ని జోడించు
+	Address, with {n} for the count	చిరునామా, {n} అంటే లెక్క
+	Key header	కీ హెడర్
+	JSON path	JSON మార్గం
+	Encoding	ఎన్‌కోడింగ్
+	Add	జోడించు
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	బ్రౌజర్‌లో కీలు ఈ సైట్ యొక్క స్థానిక నిల్వలో ఎన్‌క్రిప్ట్ చేయకుండా ఉంచబడతాయి: ఈ పేజీలో నడిచే ఏదైనా, మరియు ఈ బ్రౌజర్ ప్రొఫైల్‌ను ఉపయోగించే ఎవరైనా వాటిని చదవగలరు. మీరు రద్దు చేయగల కీని ఉపయోగించండి, లేదా కీలను సిస్టమ్ కీచైన్‌లో ఉంచే డెస్క్‌టాప్ యాప్‌ను ఉపయోగించండి.
+	Scenario	దృశ్యం
+	Scenario: {name}	దృశ్యం: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	{scenario} ను తెరిస్తే {name} లో సేవ్ చేయని మార్పులు పోతాయి. ముందుగా సేవ్ చేయాలా?
+@plural	{n} scenario to compare|{n} scenarios to compare	పోల్చడానికి {n} దృశ్యం|పోల్చడానికి {n} దృశ్యాలు
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	తెరిచి ఉన్న దృశ్యం మాత్రమే ఉన్న కొత్త ఫైల్‌గా ఇది సేవ్ చేయబడింది, కాబట్టి {scenario} కు మారలేదు.
+	Median time in system	వ్యవస్థలో గడిపిన సమయం మధ్యగతం
+	Time in system, 90th percentile	వ్యవస్థలో గడిపిన సమయం, 90వ శతాంశం
+	Time in system, 95th percentile	వ్యవస్థలో గడిపిన సమయం, 95వ శతాంశం
+	Share done within the target time	లక్ష్య సమయంలో పూర్తయిన వాటా
+	Percentiles of time in system	వ్యవస్థలో గడిపిన సమయం శతాంశాలు
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	ప్రతి అంశం సృష్టించబడినప్పటి నుంచి ఈ నిష్క్రమణలకు చేరే వరకు తీసుకున్న సమయం యొక్క మధ్యగతం, 90వ మరియు 95వ శతాంశాలను చూపుతుంది; లక్ష్య సమయం ఇస్తే దానిలో పూర్తయిన వాటాను కూడా చూపుతుంది.
+	Target time ({unit})	లక్ష్య సమయం ({unit})
+	The target time is a time above 0	లక్ష్య సమయం 0 కంటే ఎక్కువ సమయం కావాలి
+	Count only working time on	పని సమయాన్ని మాత్రమే లెక్కించే క్యాలెండర్
+	Entities still inside when the run ends are left out, so stop the run once all are done.	అమలు ముగిసేటప్పుడు ఇంకా లోపల ఉన్నవి లెక్కించబడవు, కాబట్టి అన్నీ పూర్తయిన తర్వాత అమలును ఆపండి.
+	Set the target time in system of {block} to a time above 0.	{block} యొక్క వ్యవస్థలో లక్ష్య సమయాన్ని 0 కంటే ఎక్కువ సమయానికి సెట్ చేయండి.
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	{block} యొక్క వ్యవస్థలో గడిపిన సమయం లేని క్యాలెండర్ ప్రకారం పని సమయాన్ని లెక్కిస్తోంది. ఉన్న క్యాలెండర్‌ను ఎంచుకోండి.
 	One machine's availability	ఒక యంత్రం అందుబాటు
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	సగటున ప్రతి 90 గంటలకు చెడిపోయి, మరమ్మతుకు 4.5 గంటలు పట్టే ఒక యంత్రం (Hristova, Denev మరియు Tsankov, Environment. Technology. Resources, 2024).
 	How often is one machine down, and how much work does that cost?	ఒక యంత్రం ఎంత తరచుగా ఆగిపోతుంది, దానివల్ల ఎంత పని పోతుంది?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	90 గంటలు పని, 4.5 గంటలు ఆగుదల: యంత్రం 95.2% సమయం పనిచేస్తుంది, ప్రతి 94.5 గంటలకు ఒక చెడిపోవడం జరుగుతుంది. మరమ్మతు సమయాన్ని సగం చేస్తే అది 97.6% అవుతుంది.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} {down} సమయం ఆగిపోతుంది (అందుబాటు {up}); దాని కోసం ఏదీ వేచి ఉండదు.
+	Study room seats	అధ్యయన గది సీట్లు
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	అన్ని సీట్లు నిండి ఉన్నట్లు చూసిన విద్యార్థులు వెళ్లిపోతారు; రాకలు, ఉండే సమయం ఒక విశ్వవిద్యాలయ అధ్యయన గదిలో 44 పని దినాల్లో చేసిన వాస్తవ లెక్కింపుల నుంచి వచ్చాయి (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	ఒక అధ్యయన గదికి ఎన్ని సీట్లు కావాలి?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	సీట్లు విద్యార్థులను క్యూలో ఉంచకుండా తిప్పి పంపుతాయి, సగటు ఉండే సమయం మాత్రమే ముఖ్యం. సగటు రోజు ప్రకారం 20 సీట్లు 3% కంటే తక్కువ మందిని తిప్పి పంపుతాయి; నిజమైన ప్రశాంతమైన, రద్దీ రోజుల్లో ఇది దాదాపు 10 మందిలో 1 అవుతుంది, 28 సీట్లు దీన్ని 1% కంటే తక్కువకు తెస్తాయి.
+	Choose a warm-up	ప్రారంభ సర్దుబాటు సమయాన్ని ఎంచుకోండి
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	వెల్చ్ గ్రాఫ్: నమోదైన ప్రతి సమయంలో అమలుల సగటు, కదిలే సగటుతో సున్నితం చేసింది. వక్రరేఖ సమమయ్యే చోట ప్రారంభ సర్దుబాటు సమయాన్ని సెట్ చేయండి; MSER-5 కోత కేవలం ఒక ప్రారంభ బిందువు.
+	Number inside	లోపల ఉన్న సంఖ్య
+	Busy units	పనిలో ఉన్న యూనిట్లు
+	Leaving per interval	ప్రతి వ్యవధికి వెళ్లేవి
+	Entering per interval	ప్రతి వ్యవధికి వచ్చేవి
+	The run recorded too few times to plot.	గ్రాఫ్ కోసం అమలు చాలా తక్కువ సమయాలను నమోదు చేసింది.
+	Points each side	ప్రతి వైపు బిందువులు
+	1 to {max}	1 నుండి {max} వరకు
+	Welch's plot of {measure} at {block}	{block} వద్ద {measure} వెల్చ్ గ్రాఫ్
+	MSER-5 suggests {value}.	MSER-5 సూచన {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 ఇక్కడ ఏమీ సూచించదు: అమలు మధ్యలోనూ శ్రేణి ఇంకా స్థిరపడుతుండవచ్చు.
+	The warm-up now is {value}.	ఇప్పుడు ప్రారంభ సర్దుబాటు సమయం {value}.
+	Later times, which fewer runs reached, are left out.	తక్కువ అమలులు చేరిన తర్వాతి సమయాలు వదిలివేయబడ్డాయి.
+	New warm-up	కొత్త ప్రారంభ సర్దుబాటు సమయం
+	By inversion	విలోమం ద్వారా
+	Fast	వేగంగా
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	విలోమం ప్రతి మూలకం యాదృచ్ఛిక సంఖ్యలను దృశ్యాల మధ్య ఒకేలా ఉంచుతుంది, కాబట్టి పోలికలు న్యాయంగా ఉంటాయి. వేగంగా అనేది త్వరితమైనది, 29 నవంబర్ 2026కి ముందటి వెర్షన్ల సంఖ్యలను ఇస్తుంది.
+	A station's lifts	ఒక స్టేషన్ లిఫ్టులు
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	ఒక సబ్‌వే స్టేషన్‌లోని రెండు లిఫ్టులు; 2015 నుంచి 2026 వరకు న్యూయార్క్ నగర సబ్‌వే లిఫ్టులు పాడై మరమ్మతు అయినట్లే ఇవీ పాడై మరమ్మతు అవుతాయి (MTA డేటా, data.ny.gov).
+	How many hours a month is a station without a working lift?	నెలకు ఎన్ని గంటలు ఒక స్టేషన్‌లో పనిచేసే లిఫ్టు ఉండదు?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ఒక లిఫ్టు నెలకు 26 గంటలు పనిచేయదు. రెండు లిఫ్టులు ఉంటే, రెండూ ఒకేసారి పనిచేయని సమయం నెలకు 1 గంట కన్నా తక్కువ. మరమ్మతులు పొడవైనవైనా చిన్నవైనా సమాధానం ఒకటే: సగటు మరమ్మతు సమయం మాత్రమే ముఖ్యం.
 	Analyse runs from another tool…	మరో సాధనం నుండి వచ్చిన అమలులను విశ్లేషించు…
 	Runs from another tool	మరో సాధనం నుండి వచ్చిన అమలులు
 	What each column holds	ప్రతి నిలువు వరుసలో ఏముంది
@@ -1542,7 +1672,6 @@ connection	Flow	ప్రవాహం
 	One row per run	ఒక్కో అమలుకు ఒక అడ్డు వరుస
 	One row per value	ఒక్కో విలువకు ఒక అడ్డు వరుస
 	A time series	ఒక కాల శ్రేణి
-	Scenario	దృశ్యం
 	Run number	అమలు సంఖ్య
 	Measure name	కొలమానం పేరు
 	Not used	ఉపయోగించబడదు

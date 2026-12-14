@@ -41,8 +41,10 @@ mod observed;
 mod pools;
 mod prefs;
 mod props;
+mod random;
 mod results;
 mod runs;
+mod scenarios;
 mod sd;
 mod sd_canvas;
 mod start;
@@ -51,6 +53,7 @@ pub mod theme;
 mod theme_editor;
 mod view3d;
 mod views;
+mod welch;
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -59,6 +62,17 @@ use serde_json::Value;
 use stochcraft_engine::Engine;
 
 use crate::i18n::{t, tf};
+
+/// How many scenarios each of [`EXAMPLES`] holds, read from its file once.
+pub(crate) fn example_scenarios() -> &'static [usize] {
+    static COUNTS: std::sync::OnceLock<Vec<usize>> = std::sync::OnceLock::new();
+    COUNTS.get_or_init(|| {
+        EXAMPLES
+            .iter()
+            .map(|e| stochcraft_engine::file_scenarios(e.bytes).len())
+            .collect()
+    })
+}
 
 /// The models offered on the start page and under File ▸ Open Example, built in so the browser
 /// app has something to open: the golden models of `stochcraft-testkit` and the published
@@ -404,6 +418,27 @@ pub const EXAMPLES: &[Example] = &[
         },
     },
     Example {
+        title: "A job shop short of workers",
+        about: "Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).",
+        file: "job-shop.bpmn",
+        bytes: include_bytes!("../../../tests/models/job-shop.bpmn"),
+        card: start::Card {
+            question: "Is the worker or the machines the constraint?",
+            industry: start::Industry::Manufacturing,
+            topics: &[start::Topic::Bottleneck, start::Topic::Staffing],
+            teaches: "A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.",
+            minutes: 3,
+            proof: Some(start::Proof::Theory),
+            flow: &[
+                start::Glyph::Arrivals,
+                start::Glyph::Decision,
+                start::Glyph::Shared,
+                start::Glyph::Departures,
+            ],
+            featured: false,
+        },
+    },
+    Example {
         title: "Inspection with rework",
         about: "Half the parts fail inspection, are reworked and are inspected again.",
         file: "rework.bpmn",
@@ -586,6 +621,62 @@ pub const EXAMPLES: &[Example] = &[
         },
     },
     Example {
+        title: "Locating a sensor",
+        about: "Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).",
+        file: "sensor-location.bpmn",
+        bytes: include_bytes!("../../../tests/models/sensor-location.bpmn"),
+        card: start::Card {
+            question: "How precisely can a sensor be located from three noisy distance readings?",
+            industry: start::Industry::ScienceEngineering,
+            topics: &[],
+            teaches: "Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.",
+            minutes: 3,
+            proof: Some(start::Proof::Probability),
+            // A calculation, not a process: no blocks to show.
+            flow: &[],
+            featured: false,
+        },
+    },
+    Example {
+        title: "Heat in a rod",
+        about: "A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).",
+        file: "heat-rod.xmile",
+        bytes: include_bytes!("../../../tests/models/heat-rod.xmile"),
+        card: start::Card {
+            question: "When does a rod heated from within run away?",
+            industry: start::Industry::ScienceEngineering,
+            topics: &[],
+            teaches: "The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.",
+            minutes: 3,
+            proof: Some(start::Proof::Published),
+            // Stocks and flows, not a process: no blocks to show.
+            flow: &[],
+            featured: false,
+        },
+    },
+    Example {
+        title: "Delayed discharge",
+        about: "Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).",
+        file: "delayed-discharge.bpmn",
+        bytes: include_bytes!("../../../tests/models/delayed-discharge.bpmn"),
+        card: start::Card {
+            question: "How many patients who are fit to leave are still in hospital, waiting for care?",
+            industry: start::Industry::Healthcare,
+            topics: &[start::Topic::Staffing],
+            teaches: "Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.",
+            minutes: 3,
+            proof: Some(start::Proof::Theory),
+            flow: &[
+                start::Glyph::Arrivals,
+                start::Glyph::Decision,
+                start::Glyph::Resource,
+                start::Glyph::Task,
+                start::Glyph::Departures,
+            ],
+            featured: false,
+        },
+    },
+    Example {
         title: "One machine's availability",
         about: "One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).",
         file: "machine-availability.bpmn",
@@ -598,6 +689,46 @@ pub const EXAMPLES: &[Example] = &[
             minutes: 2,
             proof: Some(start::Proof::Probability),
             flow: &[start::Glyph::Resource, start::Glyph::Task],
+            featured: false,
+        },
+    },
+    Example {
+        title: "A station's lifts",
+        about: "Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).",
+        file: "station-lifts.bpmn",
+        bytes: include_bytes!("../../../tests/models/station-lifts.bpmn"),
+        card: start::Card {
+            question: "How many hours a month is a station without a working lift?",
+            industry: start::Industry::PublicServices,
+            topics: &[start::Topic::Breakdown, start::Topic::Change],
+            teaches: "One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.",
+            minutes: 2,
+            proof: Some(start::Proof::Probability),
+            flow: &[
+                start::Glyph::Arrivals,
+                start::Glyph::Resource,
+                start::Glyph::Departures,
+            ],
+            featured: false,
+        },
+    },
+    Example {
+        title: "Study room seats",
+        about: "Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).",
+        file: "study-room.bpmn",
+        bytes: include_bytes!("../../../tests/models/study-room.bpmn"),
+        card: start::Card {
+            question: "How many seats does a study room need?",
+            industry: start::Industry::PublicServices,
+            topics: &[start::Topic::Staffing],
+            teaches: "Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.",
+            minutes: 3,
+            proof: Some(start::Proof::Theory),
+            flow: &[
+                start::Glyph::Arrivals,
+                start::Glyph::Resource,
+                start::Glyph::Departures,
+            ],
             featured: false,
         },
     },
@@ -684,6 +815,8 @@ enum Replace {
     Recent(usize),
     /// A file dropped on the window (held in `App::dropped`).
     Dropped,
+    /// Another scenario of the opened file (held in `App::scenario_next`).
+    Scenario,
     Quit,
 }
 
@@ -770,6 +903,10 @@ pub struct Prefs {
     pub appearance: Appearance,
     pub files: Files,
     pub keyboard: Keyboard,
+    /// The random number sources: the presets' states and the user's own (never a key: keys are
+    /// in the keychain, or the browser's storage).
+    #[serde(skip_serializing_if = "stochcraft_qrng::SourcesSettings::is_empty")]
+    pub random_sources: stochcraft_qrng::SourcesSettings,
 }
 
 /// The user's own shortcuts: craft-keymap's overrides of the defaults (`{"file.save": "Ctrl+S"}`,
@@ -913,6 +1050,10 @@ pub struct App {
     about: bool,
     /// A file dropped on the window, waiting on the unsaved-changes question.
     dropped: Option<(String, Vec<u8>)>,
+    /// The scenario to open once the save in progress is written ([`Replace::Scenario`]).
+    scenario_next: Option<String>,
+    /// A scenario chosen with unsaved changes, waiting on the question beside the choice.
+    scenario_ask: Option<scenarios::Ask>,
     requests: Vec<Request>,
     /// The title last shown, so the shell sets it only when it changes.
     title: String,
@@ -977,6 +1118,8 @@ pub struct App {
     capacity: capacity::State,
     /// The M2.8 screens' choices and last answers.
     decide: decide::Decide,
+    /// "Choose a warm-up" under the results: Welch's plot and its choices.
+    welch: welch::Welch,
     /// The Help panel.
     help: help::Help,
     /// The guided first model: "Show me" in Getting started.
@@ -990,6 +1133,8 @@ pub struct App {
     mc: montecarlo::Mc,
     /// The system dynamics screens' state (an XMILE document).
     sd: sd::Sd,
+    /// Experiment settings ▸ Random numbers: the choices and the source manager.
+    random: random::RandomUi,
     /// Where the charts are drawn this frame (none until the work area draws them), for
     /// exporting them.
     charts_rect: Option<egui::Rect>,
@@ -1085,6 +1230,8 @@ impl App {
             pick_for: None,
             about: false,
             dropped: None,
+            scenario_next: None,
+            scenario_ask: None,
             requests: Vec::new(),
             title: String::new(),
             styled: None,
@@ -1113,12 +1260,14 @@ impl App {
             layout_view: layout_view::LayoutView::default(),
             capacity: capacity::State::default(),
             decide: decide::Decide::default(),
+            welch: welch::Welch::default(),
             help: help::Help::default(),
             guide: guide::Guide::default(),
             start: start::Start::default(),
             building: false,
             mc: montecarlo::Mc::default(),
             sd: sd::Sd::default(),
+            random: random::RandomUi::default(),
             charts_rect: None,
             screenshot: std::sync::Arc::default(),
             pending_png: None,

@@ -367,9 +367,15 @@ enum Command {
         /// The scenario column (default: one headed `scenario`, if any).
         #[arg(long)]
         scenario: Option<String>,
+        /// No scenario column, even if one is headed `scenario`: the table is one scenario.
+        #[arg(long, conflicts_with = "scenario")]
+        no_scenario: bool,
         /// The replication column (default: one headed `replication`, `rep` or `run`, if any).
         #[arg(long)]
         replication: Option<String>,
+        /// No replication column, even if one is headed like one: rows are numbered in order.
+        #[arg(long, conflicts_with = "replication")]
+        no_replication: bool,
         /// A long table's column naming the measure (default: one headed `measure` or `metric`).
         #[arg(long)]
         measure: Option<String>,
@@ -405,6 +411,9 @@ enum Command {
         /// The scenario column, if any (default: one headed `scenario`, if any).
         #[arg(long)]
         scenario: Option<String>,
+        /// No scenario column, even if one is headed `scenario`.
+        #[arg(long, conflicts_with = "scenario")]
+        no_scenario: bool,
         /// Print the engine's answer as JSON.
         #[arg(long)]
         json: bool,
@@ -640,7 +649,7 @@ fn new(template: &str, list: bool, file: Option<&Path>, force: bool) -> Result<u
             file.display()
         )));
     }
-    let mut engine = Engine::new();
+    let mut engine = net_engine();
     for (command, params) in (t.steps)() {
         engine.execute(command, params)?;
     }
@@ -650,7 +659,7 @@ fn new(template: &str, list: bool, file: Option<&Path>, force: bool) -> Result<u
 }
 
 fn validate(file: &Path, scenario: Option<&str>, format: CheckFormat) -> Result<u8, Failure> {
-    let mut engine = Engine::new();
+    let mut engine = net_engine();
     let opened = open(&mut engine, file, scenario)?;
     let notes = opened["notes"].as_array().cloned().unwrap_or_default();
     let mut diagnostics = opened["diagnostics"]
@@ -707,7 +716,7 @@ fn explain(
     target: f64,
     format: CheckFormat,
 ) -> Result<u8, Failure> {
-    let mut engine = Engine::new();
+    let mut engine = net_engine();
     let opened = open(&mut engine, file, scenario)?;
     if opened["kind"] == "agents" {
         return Err(Failure(format!(
@@ -911,7 +920,7 @@ fn balance(
     if let Some(h) = heuristic {
         params["heuristic"] = json!(h.name());
     }
-    let answer = match Engine::new().execute("line.balance", params) {
+    let answer = match net_engine().execute("line.balance", params) {
         Ok(v) => v,
         Err(err) => {
             eprintln!("error: {}", err.message);
@@ -1003,7 +1012,7 @@ fn run(
     allow_approximations: bool,
 ) -> Result<u8, Failure> {
     refuse_overwriting_input(out, &[file])?;
-    let mut engine = Engine::new();
+    let mut engine = net_engine();
     let opened = open(&mut engine, file, scenario)?;
     if opened["kind"] == "system_dynamics" {
         if warmup.is_some()
@@ -1311,7 +1320,7 @@ fn inputs(
 ) -> Result<u8, Failure> {
     // `--out` writes the table of the model: not over the model.
     refuse_overwriting_input(out, &[file])?;
-    let mut engine = Engine::new();
+    let mut engine = net_engine();
     let opened = open(&mut engine, file, None)?;
     match import {
         None => {
@@ -1388,7 +1397,7 @@ struct DesignArgs<'a> {
 
 fn design(a: &DesignArgs) -> Result<u8, Failure> {
     refuse_overwriting_input(a.out, &[a.file])?;
-    let mut engine = Engine::new();
+    let mut engine = net_engine();
     open(&mut engine, a.file, a.scenario)?;
     let mut params = json!({
         "factors": a.factors.iter().map(|f| factor(f)).collect::<Result<Vec<_>, _>>()?,
@@ -1607,7 +1616,7 @@ fn optimize(a: &OptimizeArgs) -> Result<u8, Failure> {
             finite_number(flag, &x.to_string(), x)?;
         }
     }
-    let mut engine = Engine::new();
+    let mut engine = net_engine();
     open(&mut engine, a.file, a.scenario)?;
     let (sense, flag, terms) = if a.maximize.is_empty() {
         ("minimise", "--minimize", a.minimize)
@@ -1764,7 +1773,7 @@ fn evaluate(a: &EvaluateArgs) -> Result<u8, Failure> {
         .iter()
         .map(|r| decision_range(r))
         .collect::<Result<Vec<_>, _>>()?;
-    let mut engine = Engine::new();
+    let mut engine = net_engine();
     open(&mut engine, a.file, a.scenario)?;
     let mut out = std::io::stdout().lock();
     let mut tally = Tally::default();
@@ -1858,7 +1867,7 @@ fn exec(
             serde_json::from_value(value).map_err(not_a_script)?,
         ))
     };
-    let mut engine = Engine::new();
+    let mut engine = net_engine();
     if let Some(f) = open_file {
         // A journal opens the scenario it was recorded from, so its starting model (and its
         // digest) is the one the journal began with; a bare script reads the first scenario.
@@ -1982,7 +1991,7 @@ fn mcp(
     } else {
         stochcraft_mcp::Roots::default()
     };
-    let (backend, note) = stochcraft_mcp::backend(stochcraft_mcp::Options {
+    let (mut backend, note) = stochcraft_mcp::backend(stochcraft_mcp::Options {
         connect,
         token,
         token_file: None,
@@ -1991,6 +2000,9 @@ fn mcp(
     .map_err(Failure)?;
     if let Some(note) = note {
         eprintln!("stochcraft-cli mcp: {note}");
+    }
+    if let Some(e) = backend.engine_mut() {
+        give_net(e);
     }
     let mut server = stochcraft_mcp::Server::new(backend);
     server
@@ -2185,7 +2197,9 @@ fn main() -> ExitCode {
         Command::Analyse {
             file,
             scenario,
+            no_scenario,
             replication,
+            no_replication,
             measure,
             value,
             baseline,
@@ -2195,7 +2209,9 @@ fn main() -> ExitCode {
         } => data::analyse(&data::AnalyseArgs {
             file: &file,
             scenario: scenario.as_deref(),
+            no_scenario,
             replication: replication.as_deref(),
+            no_replication,
             measure: measure.as_deref(),
             value: value.as_deref(),
             baseline: baseline.as_deref(),
@@ -2208,12 +2224,14 @@ fn main() -> ExitCode {
             time,
             replication,
             scenario,
+            no_scenario,
             json,
         } => data::warmup(&data::WarmupArgs {
             file: &file,
             time: time.as_deref(),
             replication: replication.as_deref(),
             scenario: scenario.as_deref(),
+            no_scenario,
             json,
         }),
         Command::Exec {
@@ -2239,4 +2257,23 @@ fn main() -> ExitCode {
             ExitCode::from(1)
         }
     }
+}
+
+/// Gives `engine` the network and the OS keychain, for the random number sources
+/// (`random.seed.draw`, `random.fetch`, live runs).
+fn give_net(engine: &mut Engine) {
+    engine.set_random_net(
+        Box::new(stochcraft_qrng_net::HttpFetch::new(concat!(
+            "StochCraft/",
+            env!("CARGO_PKG_VERSION")
+        ))),
+        Box::new(stochcraft_qrng_net::Keychain),
+    );
+}
+
+/// An engine that can fetch from random number sources.
+fn net_engine() -> Engine {
+    let mut e = Engine::new();
+    give_net(&mut e);
+    e
 }

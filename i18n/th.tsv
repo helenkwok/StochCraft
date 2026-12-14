@@ -723,8 +723,9 @@ unit	yr	ปี
 	Could be chance	อาจเป็นความบังเอิญ
 	No change	ไม่เปลี่ยนแปลง
 	Too few runs to tell	จำนวนการรันน้อยเกินไปที่จะบอกได้
+	Not judged	ไม่ได้ตัดสิน
 	{value} points	{value} จุดร้อยละ
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	เส้นฐานใช้เมล็ดสุ่ม {seed_a} และรัน {n_a} รอบ การรันนี้ใช้เมล็ดสุ่ม {seed_b} และรัน {n_b} รอบ จึงเปรียบเทียบแบบการรันที่เป็นอิสระต่อกันและช่วงจะกว้างขึ้น การใช้เมล็ดสุ่มและจำนวนรอบเดียวกันจะให้การเปรียบเทียบแบบจับคู่
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	เส้นฐานใช้เมล็ดสุ่ม {seed_a} และการรันนี้ใช้เมล็ดสุ่ม {seed_b} จึงเปรียบเทียบแบบการรันที่เป็นอิสระต่อกันและช่วงจะกว้างขึ้น การใช้เมล็ดสุ่มเดียวกันจะให้การเปรียบเทียบแบบจับคู่
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	เส้นฐานวัดเวลาเป็น {a} ส่วนการรันนี้วัดเป็น {b} จึงไม่เปรียบเทียบเวลา
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) ลดลงจาก {before} เป็น {after} ต่างกัน {change}: มากกว่าที่ความบังเอิญจะอธิบายได้
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) เพิ่มขึ้นจาก {before} เป็น {after} ต่างกัน {change}: มากกว่าที่ความบังเอิญจะอธิบายได้
@@ -733,6 +734,7 @@ unit	yr	ปี
 	Baseline and now, key measures	เส้นฐานและปัจจุบัน ตัวชี้วัดหลัก
 	Difference (paired, 95%)	ผลต่าง (จับคู่, 95%)
 	Difference (95%)	ผลต่าง (95%)
+	Difference of means	ผลต่างของค่าเฉลี่ย
 	Measure	ตัวชี้วัด
 	Baseline	เส้นฐาน
 	Now	ปัจจุบัน
@@ -962,7 +964,7 @@ unit	yr	ปี
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	ปัญหา {n} รายการ: {blocks}
 @plural	Use {n} run|Use {n} runs	ใช้การรัน {n} รอบ
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	ใช้การรัน {n} รอบ (ประมาณ ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	ทั้งสองใช้เมล็ดสุ่ม {seed} และการรัน {n} รอบชุดเดียวกัน แต่ละการรันจึงได้ตัวเลขสุ่มชุดเดียวกับคู่ของมัน: ความแตกต่างมาจากการเปลี่ยนแปลง ไม่ใช่จากการสุ่มโดยบังเอิญ
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	ทั้งสองใช้เมล็ดสุ่ม {seed} แต่ละการรันจึงได้ตัวเลขสุ่มชุดเดียวกับคู่ของมัน และเปรียบเทียบการรันแบบจับคู่: ความแตกต่างจากความบังเอิญระหว่างทั้งสองส่วนใหญ่หักล้างกันไป และช่วงจะคำนึงถึงส่วนที่เหลือ
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	ตัวชี้วัดหลักอื่นอีก {n} ตัวเปลี่ยนไปไม่เกินที่ความบังเอิญจะทำได้
 @plural	and {n} more change|and {n} more changes	และการเปลี่ยนแปลงอื่นอีก {n} รายการ
 	Conveyor	สายพานลำเลียง
@@ -1049,6 +1051,7 @@ unit	yr	ปี
 	In “{field}” of {block}, set “{param}” to 1 or more.	ใน “{field}” ของ {block} ให้กำหนด “{param}” เป็น 1 หรือมากกว่า
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	ใน “{field}” ของ {block} ให้กำหนด “{param}” เป็นตัวเลขตั้งแต่ 0 ถึง 1
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	ใน “{field}” ของ {block} ให้กำหนด “ค่าต่ำสุด” ให้น้อยกว่า “ค่าสูงสุด” และให้ค่า “ค่าที่เป็นไปได้มากที่สุด” (ถ้ามี) อยู่ระหว่างสองค่านั้น
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	ใน “{field}” ของ {block} ให้กำหนด “ค่าต่ำสุด” ให้น้อยกว่า “ค่าสูงสุด”
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	ใน “{field}” ของ {block} ให้เพิ่มจุดข้อมูลที่มีความน่าจะเป็นรวมกันมากกว่า 0
 	{block} would never have a unit to work with. Give it at least 1 unit.	{block} จะไม่มีหน่วยให้ทำงานด้วยเลย ให้กำหนดอย่างน้อย 1 หน่วย
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	{block} จะสร้างเอนทิตีไม่หยุด เพราะ “เวลาระหว่างการมาถึง” เป็น 0 เสมอ ให้กำหนดเวลาที่มากกว่า 0 หรือกำหนด “จำนวนขาเข้าสูงสุด”
@@ -1417,6 +1420,9 @@ unit	yr	ปี
 	Can't tell yet: more runs would decide	ยังบอกไม่ได้: การรันเพิ่มจะช่วยตัดสินได้
 	No result	ไม่มีผลลัพธ์
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	มีการระบุข้อมูลที่สังเกตได้สำหรับบล็อกที่ไม่มีอยู่ จึงไม่มีผลลัพธ์ให้ตรวจสอบ ให้นำออก หรือเลือกบล็อกที่มีอยู่
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	ผลลัพธ์หลักรวม {result} ของ {block} ซึ่งเป็นบล็อกที่ไม่มีอยู่ ให้นำออกจากผลลัพธ์หลัก หรือเลือกบล็อกที่มีอยู่
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	ผลลัพธ์หลักรวม {result} ของ {block} ซึ่งไม่ใช่ผลลัพธ์ที่ StochCraft รายงาน ให้เลือกผลลัพธ์หนึ่งที่การรันแสดง
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	ผลลัพธ์หลักรวม {result} ของ {block} และ {result2} ของ {other} ซึ่งเป็นตัวเลขต่างชนิดกัน เช่น สัดส่วนกับจำนวนนับ ให้รวมเฉพาะผลลัพธ์ชนิดเดียวกัน
 	The estimated chance that {output} is more than {value} is {percent}.	ความน่าจะเป็นโดยประมาณที่ {output} จะมากกว่า {value} คือ {percent}
 	The estimated chance that {output} is less than {value} is {percent}.	ความน่าจะเป็นโดยประมาณที่ {output} จะน้อยกว่า {value} คือ {percent}
 	Their interval has no width, which no estimate has, so the plain result stands.	ช่วงของค่าเหล่านี้ไม่มีความกว้าง ซึ่งไม่มีการประมาณใดเป็นเช่นนั้น จึงใช้ผลลัพธ์ธรรมดาต่อไป
@@ -1530,11 +1536,135 @@ connection	Flow	โฟลว์
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	เครื่องจักรสิบเครื่องต้องทำงาน เครื่องจักรสำรองสี่เครื่องรอพร้อมใช้ และช่างซ่อมสามคนซ่อมเครื่องที่ขัดข้อง (Crane และ Iglehart, Winter Simulation Conference, 1973)
 	How many spares and repairmen keep ten machines running?	ต้องมีเครื่องจักรสำรองและช่างซ่อมเท่าใด จึงจะให้เครื่องจักรสิบเครื่องทำงานต่อไปได้?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	เครื่องจักรสำรองที่รออยู่ขัดข้องไม่ได้: โดยเฉลี่ยเครื่องจักรเสีย 3.47 เครื่องและทำงาน 9.29 เครื่อง ช่างซ่อมคนที่สี่ช่วยได้พอ ๆ กับเครื่องจักรสำรองอีกสี่เครื่อง
+	Locating a sensor	การหาตำแหน่งของเซนเซอร์
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	จุดอ้างอิงสามจุดที่รู้ตำแหน่งวัดระยะทางไปยังเซนเซอร์ แต่ละจุดมีความคลาดเคลื่อนแบบสุ่ม และเซนเซอร์ที่หาตำแหน่งได้แล้วจะกลายเป็นจุดอ้างอิงต่อไป (Simeonov และ Marinov, Environment. Technology. Resources., 2024)
+	How precisely can a sensor be located from three noisy distance readings?	หาตำแหน่งของเซนเซอร์ได้แม่นยำเพียงใดจากการอ่านระยะทางสามค่าที่มีความคลาดเคลื่อน?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	ความคลาดเคลื่อนส่งผ่านเรขาคณิต: ระยะทางที่คลาดเคลื่อน 5 m หาตำแหน่งเซนเซอร์ได้แม่นยำ 6.2 m ด้วยวิธีกำลังสองน้อยที่สุด (10.7 m ด้วยสูตรลัด) และ 10.9 m ในระดับที่ห้า ซึ่งจุดอ้างอิงเองก็ถูกหาตำแหน่งมาแล้ว
+	Science and engineering	วิทยาศาสตร์และวิศวกรรม
+	Working steps ({n})	ขั้นตอนการคำนวณ ({n})
+	Working steps in detail ({n})	ขั้นตอนการคำนวณโดยละเอียด ({n})
+	The root mean square of {output} is {value} ± {half_width}.	ค่ารากที่สองของค่าเฉลี่ยกำลังสองของ {output} คือ {value} ± {half_width}
+	The root mean square of {output} is {value}.	ค่ารากที่สองของค่าเฉลี่ยกำลังสองของ {output} คือ {value}
+	In the results	ในผลลัพธ์
+	Working step	ขั้นตอนการคำนวณ
+	Root mean square	รากที่สองของค่าเฉลี่ยกำลังสอง
+	A step towards an answer: the results list it folded away under the answers.	ขั้นตอนหนึ่งไปสู่คำตอบ: ผลลัพธ์แสดงขั้นตอนนี้แบบพับไว้ใต้คำตอบ
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	สำหรับปริมาณกำลังสอง เช่น ความคลาดเคลื่อนกำลังสอง: ผลลัพธ์ให้รากที่สองของค่าเฉลี่ย ในหน่วยของปริมาณนั้นเอง
+	Stop when	หยุดเมื่อ
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	การรันจะจบที่ขั้นแรกที่เงื่อนไขเป็นจริง เช่น u10 > 1000 (ตัวแปร, > หรือ < และตัวเลข) และผลลัพธ์จะบอกว่าข้ามค่าเมื่อใด เว้นว่างไว้เพื่อรันจนถึงเวลาสิ้นสุด
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	เขียนเงื่อนไขเป็นตัวแปร, > หรือ < และตัวเลข เช่น u10 > 1000
+	Changed the stop condition	เปลี่ยนเงื่อนไขการหยุดแล้ว
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	หยุดที่ t = {time} เมื่อ {variable} ผ่าน {value} (ข้ามที่ t = {crossing} ระหว่างสองขั้นสุดท้าย)
+	Stopped at t = {time}, when the stop condition held.	หยุดที่ t = {time} เมื่อเงื่อนไขการหยุดเป็นจริง
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	หยุดที่ t = {time} ซึ่งเป็นขั้นสุดท้ายที่ทุกสต็อกและทุกโฟลว์ยังเป็นจำนวนจำกัด: {variables} กลายเป็นอนันต์หรือไม่ใช่ตัวเลขที่ t = {at}
+	Runs that ended early: {n} of {total}. This is the first of them.	การรันที่จบก่อนกำหนด: {n} จาก {total} นี่คือครั้งแรกในนั้น
+	Heat in a rod	ความร้อนในแท่ง
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	แท่งที่ปลายทั้งสองถูกคงไว้ที่ 0 สร้างความร้อนตามกำลังสองของอุณหภูมิของมัน: 19 สต็อกตามแนวแท่ง ด้วยวิธีเส้น (method of lines) (Soheili และ Stockie, Applied Numerical Mathematics, 2008)
+	When does a rod heated from within run away?	แท่งที่ถูกทำให้ร้อนจากภายในจะควบคุมไม่ได้เมื่อใด?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	วิธีเส้นเปลี่ยนสมการความร้อนเป็นสต็อกและโฟลว์ และแบบจำลองอาจระเบิดได้ในเวลาจำกัด: จุดกึ่งกลางผ่าน 10,000 ที่ t = 0.0821 แท่งจึงควบคุมไม่ได้ราว 0.0822 ต่างจากค่าที่ตีพิมพ์ 0.0824 ไม่เกิน 0.3%
+	A job shop short of workers	โรงงานที่ขาดคนงาน
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	เครื่องจักรสองเครื่องและคนงานหนึ่งคน: งานแต่ละงานต้องใช้เครื่องจักรของตนและคนงานพร้อมกัน (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973)
+	Is the worker or the machines the constraint?	ข้อจำกัดคือคนงานหรือเครื่องจักร?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	งานหนึ่งยึดเครื่องจักรของตนและคนงานไว้พร้อมกัน คนงานคนเดียวจึงเป็นข้อจำกัด: งานรอเหมือนในแถวคอยที่มีผู้ให้บริการคนเดียว 3 เท่าของเวลาบริการเมื่อยุ่ง 75% และ 9 เท่าเมื่อ 90%
+	Delayed discharge	การจำหน่ายผู้ป่วยล่าช้า
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	ผู้ป่วยที่พร้อมออกจากโรงพยาบาลต้องการสถานบริบาลหรือการดูแลที่บ้าน ผู้ที่ไม่ได้ที่สำหรับการจำหน่ายพร้อมการประเมินจะรออยู่ในโรงพยาบาล (Boyle et al., OR Society Simulation Workshop, 2023)
+	How many patients who are fit to leave are still in hospital, waiting for care?	มีผู้ป่วยที่พร้อมออกจากโรงพยาบาลกี่คนที่ยังรอการดูแลอยู่ในโรงพยาบาล?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	ที่สำหรับการจำหน่ายพร้อมการประเมินปฏิเสธผู้ป่วยแทนที่จะให้เข้าคิว: ราว 202 คนรออยู่ในโรงพยาบาล และมีเพียงระยะเวลาพักเฉลี่ยที่มีผล เตียงผู้ป่วยในเพิ่มอีกสิบเตียงลดลงราว 10 คน
+	Share turned away	สัดส่วนที่ถูกปฏิเสธ
+	Share of arrivals lost or turned away	สัดส่วนขาเข้าที่สูญเสียหรือถูกปฏิเสธ
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: คำนวณไม่ได้ เพราะผลลัพธ์หนึ่งที่นำมารวมไม่มีในการรันนี้
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: คำนวณไม่ได้ เพราะไม่มีการรันใดที่มีค่าของทุกผลลัพธ์ที่นำมารวม
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	ทั้งสองอ่านตัวเลขสุ่มจากไฟล์เดียวกันที่ตำแหน่งเดียวกัน แต่ละการรันจึงเริ่มจากตัวเลขชุดเดียวกับคู่ของมัน และเปรียบเทียบการรันแบบจับคู่ การสุ่มแต่ละครั้งจะหยิบตัวเลขถัดไปในไฟล์ การเปลี่ยนแปลงจึงอาจทำให้เหตุการณ์ใดอ่านตัวเลขใดเลื่อนไป และความแตกต่างจากความบังเอิญอาจหักล้างกันได้น้อยลง ช่วงจะคำนึงถึงเรื่องนี้ด้วย
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	เส้นฐานและการรันนี้นำตัวเลขสุ่มมาจากคนละที่ (เมล็ดสุ่ม ไฟล์อื่น หรือส่วนของไฟล์เดียวกันที่ไม่ทับซ้อนกัน) จึงถือเป็นการรันที่เป็นอิสระต่อกันและช่วงจะกว้างขึ้น
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	เส้นฐานและการรันนี้อ่านส่วนที่ทับซ้อนกันของไฟล์ตัวเลขสุ่มไฟล์เดียวกัน แต่ไม่ได้ตรงกันทีละการรัน จึงไม่เป็นอิสระต่อกันและไม่ได้จับคู่กัน และไม่มีช่วงใดใช้ได้: เปรียบเทียบเฉพาะค่าเฉลี่ยเท่านั้น ให้อ่านทั้งสองจากตำแหน่งเดียวกันในไฟล์ หรือจากส่วนที่ไม่ทับซ้อนกัน
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	เส้นฐานมี {n_a} รอบ และการรันนี้มี {n_b} รอบ จึงเปรียบเทียบ {n} รอบแรกของแต่ละอันแบบจับคู่ เส้นฐานและปัจจุบันคือค่าเฉลี่ยของรอบเหล่านั้น
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	ตัวเลขสุ่มจากไฟล์ {file} (SHA-256 {sha}…), {bytes} ไบต์ต่อการรันแต่ละครั้ง เริ่มจากไบต์ที่ {offset}
+	Seed {seed} taken from {source}	เมล็ดสุ่ม {seed} ที่นำมาจาก {source}
+	quantum	ควอนตัม
+	public beacon, for seeds only	บีคอนสาธารณะ สำหรับเมล็ดสุ่มเท่านั้น
+	not quantum (atmospheric noise)	ไม่ใช่ควอนตัม (สัญญาณรบกวนในบรรยากาศ)
+	added by you	คุณเพิ่มเอง
+	Draw a seed first.	สุ่มเมล็ดสุ่มก่อน
+	Give the file of random bytes.	ระบุไฟล์ไบต์สุ่ม
+	Random numbers	ตัวเลขสุ่ม
+	Generator	ตัวสร้าง
+	Seed from a source	เมล็ดสุ่มจากแหล่งที่มา
+	File of random bytes	ไฟล์ไบต์สุ่ม
+	Live from a source	สดจากแหล่งที่มา
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256** เริ่มจากเมล็ดสุ่มของการทดลอง: ทำซ้ำได้ และเป็นสิ่งที่การจำลองใช้ตามปกติ
+	Draw a seed	สุ่มเมล็ดสุ่ม
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	ระดับฟรีของ ANU (100 คำขอต่อเดือน) ครอบคลุมเมล็ดสุ่ม ไม่ครอบคลุมการรันสด: การรันสดต้องใช้ระดับที่เสียเงิน การรันแต่ละครั้งรอไบต์ของตน และทุกไบต์จะถูกบันทึกในไฟล์ จึงรันซ้ำจากไฟล์นั้นได้
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	ตัวเลขจากแหล่งทางกายภาพคาดเดาไม่ได้และบอกว่ามาจากที่ใด เมื่อเทียบกับตัวสร้างที่ดี การศึกษาที่ผ่านมายังไม่พบความแตกต่างด้านความแม่นยำ คู่มือสรุปหลักฐานไว้ให้
+	Hide the sources	ซ่อนแหล่งที่มา
+	Sources and keys…	แหล่งที่มาและคีย์…
+	No key	ไม่มีคีย์
+	From byte	จากไบต์ที่
+	Bytes per run	ไบต์ต่อการรัน
+	from a pilot	จากการรันนำร่อง
+	Estimate	การประมาณ
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} ไบต์สำหรับ {runs} การรัน: {requests} คำขอ อย่างน้อย {time}
+	More than a month of the free tier allows.	มากกว่าที่ระดับฟรีอนุญาตในหนึ่งเดือน
+	Key kept	เก็บคีย์ไว้แล้ว
+	Forget key	ลืมคีย์
+	Key	คีย์
+	Save key	บันทึกคีย์
+	Add a source	เพิ่มแหล่งที่มา
+	Address, with {n} for the count	ที่อยู่ โดย {n} แทนจำนวน
+	Key header	ส่วนหัวของคีย์
+	JSON path	พาธ JSON
+	Encoding	การเข้ารหัส
+	Add	เพิ่ม
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	ในเบราว์เซอร์ คีย์จะถูกเก็บไว้ในที่เก็บข้อมูลภายในเครื่องของเว็บไซต์นี้โดยไม่เข้ารหัส: ทุกสิ่งที่ทำงานบนหน้านี้และทุกคนที่ใช้โปรไฟล์เบราว์เซอร์นี้อ่านคีย์ได้ ใช้คีย์ที่คุณเพิกถอนได้ หรือแอปเดสก์ท็อปซึ่งเก็บคีย์ไว้ในพวงกุญแจของระบบ
+	Scenario	สถานการณ์
+	Scenario: {name}	สถานการณ์: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	การเปิด {scenario} จะทิ้งการเปลี่ยนแปลงที่ยังไม่ได้บันทึกใน {name} บันทึกก่อนหรือไม่
+@plural	{n} scenario to compare|{n} scenarios to compare	สถานการณ์ให้เปรียบเทียบ {n} แบบ
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	บันทึกเป็นไฟล์ใหม่ที่มีเฉพาะสถานการณ์ที่เปิดอยู่ จึงไม่ได้สลับไปที่ {scenario}
+	Median time in system	ค่ามัธยฐานของเวลาในระบบ
+	Time in system, 90th percentile	เวลาในระบบ เปอร์เซ็นไทล์ที่ 90
+	Time in system, 95th percentile	เวลาในระบบ เปอร์เซ็นไทล์ที่ 95
+	Share done within the target time	สัดส่วนที่เสร็จภายในเวลาเป้าหมาย
+	Percentiles of time in system	เปอร์เซ็นไทล์ของเวลาในระบบ
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	แสดงค่ามัธยฐาน เปอร์เซ็นไทล์ที่ 90 และ 95 ของเวลาที่แต่ละสิ่งใช้ตั้งแต่ถูกสร้างจนถึงทางออกเหล่านี้ และเมื่อมีเวลาเป้าหมาย จะแสดงสัดส่วนที่เสร็จภายในเวลานั้นด้วย
+	Target time ({unit})	เวลาเป้าหมาย ({unit})
+	The target time is a time above 0	เวลาเป้าหมายต้องมากกว่า 0
+	Count only working time on	นับเฉพาะเวลาทำงานตาม
+	Entities still inside when the run ends are left out, so stop the run once all are done.	สิ่งที่ยังอยู่ภายในเมื่อการรันสิ้นสุดจะไม่ถูกนับ จึงควรหยุดการรันเมื่อทุกสิ่งเสร็จแล้ว
+	Set the target time in system of {block} to a time above 0.	ตั้งเวลาเป้าหมายในระบบของ {block} ให้มากกว่า 0
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	เวลาในระบบของ {block} นับเวลาทำงานตามปฏิทินที่ไม่มีอยู่ ให้เลือกปฏิทินที่มีอยู่
 	One machine's availability	ความพร้อมใช้งานของเครื่องจักรหนึ่งเครื่อง
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	เครื่องจักรหนึ่งเครื่องที่เสียเฉลี่ยทุก 90 ชั่วโมงและใช้เวลาซ่อม 4.5 ชั่วโมง (Hristova, Denev และ Tsankov, Environment. Technology. Resources, 2024)
 	How often is one machine down, and how much work does that cost?	เครื่องจักรหนึ่งเครื่องหยุดบ่อยแค่ไหน และทำให้เสียงานไปเท่าใด
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	ทำงาน 90 ชั่วโมง หยุด 4.5 ชั่วโมง: เครื่องทำงาน 95.2% ของเวลา และเกิดเหตุขัดข้องทุก 94.5 ชั่วโมง ถ้าลดเวลาซ่อมลงครึ่งหนึ่ง จะเพิ่มเป็น 97.6%
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} หยุด {down} ของเวลา (ความพร้อมใช้งาน {up}) และไม่มีอะไรรออยู่
+	Study room seats	ที่นั่งในห้องอ่านหนังสือ
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	นักศึกษาที่พบว่าที่นั่งเต็มทุกที่จะกลับไป เวลามาถึงและระยะเวลาที่อยู่มาจากการนับจริงในห้องอ่านหนังสือของมหาวิทยาลัยตลอด 44 วันทำการ (Schwee et al., Scientific Data, 2019)
+	How many seats does a study room need?	ห้องอ่านหนังสือต้องมีที่นั่งกี่ที่?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	ที่นั่งปฏิเสธนักศึกษาแทนที่จะให้เข้าคิว และมีเพียงระยะเวลาที่อยู่เฉลี่ยที่มีผล ตามวันเฉลี่ย 20 ที่นั่งปฏิเสธน้อยกว่า 3% แต่วันที่เงียบและวันที่คนแน่นจริงทำให้เป็นราว 1 ใน 10 และ 28 ที่นั่งทำให้ต่ำกว่า 1%
+	Choose a warm-up	เลือกระยะอุ่นเครื่อง
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	กราฟของ Welch: ค่าเฉลี่ยของการรันในแต่ละเวลาที่บันทึก ปรับให้เรียบด้วยค่าเฉลี่ยเคลื่อนที่ กำหนดระยะอุ่นเครื่องตรงที่เส้นโค้งคงที่ จุดตัดของ MSER-5 เป็นเพียงจุดเริ่มต้น
+	Number inside	จำนวนภายใน
+	Busy units	หน่วยที่ไม่ว่าง
+	Leaving per interval	ออกต่อช่วง
+	Entering per interval	เข้าต่อช่วง
+	The run recorded too few times to plot.	การรันบันทึกเวลาน้อยเกินไปสำหรับกราฟ
+	Points each side	จุดแต่ละข้าง
+	1 to {max}	1 ถึง {max}
+	Welch's plot of {measure} at {block}	กราฟของ Welch: {measure} ที่ {block}
+	MSER-5 suggests {value}.	MSER-5 แนะนำ {value}
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 ไม่แนะนำอะไรที่นี่: อนุกรมอาจยังไม่คงที่เมื่อถึงครึ่งทางของการรัน
+	The warm-up now is {value}.	ตอนนี้ระยะอุ่นเครื่องคือ {value}
+	Later times, which fewer runs reached, are left out.	เวลาหลังจากนั้นที่การรันไปถึงน้อยกว่าถูกตัดออก
+	New warm-up	ระยะอุ่นเครื่องใหม่
+	By inversion	ด้วยการผกผัน
+	Fast	เร็ว
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	การผกผันทำให้ตัวเลขสุ่มของแต่ละองค์ประกอบสอดคล้องกันระหว่างสถานการณ์ การเปรียบเทียบจึงยุติธรรม แบบเร็วทำงานเร็วกว่าและให้ตัวเลขเดียวกับรุ่นก่อนวันที่ 29 พฤศจิกายน 2026
+	A station's lifts	ลิฟต์ของสถานี
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	ลิฟต์สองตัวที่สถานีรถไฟใต้ดิน ซึ่งเสียและได้รับการซ่อมแบบเดียวกับลิฟต์รถไฟใต้ดินของนครนิวยอร์กระหว่างปี 2015 ถึง 2026 (ข้อมูลของ MTA, data.ny.gov)
+	How many hours a month is a station without a working lift?	ในหนึ่งเดือน สถานีไม่มีลิฟต์ที่ใช้งานได้กี่ชั่วโมง
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ลิฟต์หนึ่งตัวเสีย 26 ชั่วโมงต่อเดือน เมื่อมีลิฟต์สองตัว ทั้งสองตัวเสียพร้อมกันไม่ถึง 1 ชั่วโมงต่อเดือน การซ่อมจะนานหรือสั้นก็ได้คำตอบเดียวกัน สิ่งที่สำคัญมีเพียงเวลาซ่อมเฉลี่ย
 	Analyse runs from another tool…	วิเคราะห์การรันจากเครื่องมืออื่น…
 	Runs from another tool	การรันจากเครื่องมืออื่น
 	What each column holds	แต่ละคอลัมน์เก็บข้อมูลอะไร
@@ -1542,7 +1672,6 @@ connection	Flow	โฟลว์
 	One row per run	หนึ่งแถวต่อการรันหนึ่งรอบ
 	One row per value	หนึ่งแถวต่อหนึ่งค่า
 	A time series	อนุกรมเวลา
-	Scenario	สถานการณ์
 	Run number	หมายเลขรอบ
 	Measure name	ชื่อตัวชี้วัด
 	Not used	ไม่ใช้

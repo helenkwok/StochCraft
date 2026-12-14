@@ -723,8 +723,9 @@ unit	yr	г.
 	Could be chance	Може да е случайност
 	No change	Без промяна
 	Too few runs to tell	Твърде малко изпълнения за извод
+	Not judged	Без оценка
 	{value} points	{value} процентни пункта
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	Базовият вариант използва начална стойност {seed_a} и {n_a} изпълнения, а това изпълнение — начална стойност {seed_b} и {n_b} изпълнения, затова се сравняват като независими изпълнения и интервалите са по-широки. Същата начална стойност и същият брой изпълнения дават сдвоено сравнение.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	Базовият вариант използва начална стойност {seed_a}, а това изпълнение — начална стойност {seed_b}, затова се сравняват като независими изпълнения и интервалите са по-широки. Същата начална стойност дава сдвоено сравнение.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	Базовият вариант е измервал времето в {a}, а това изпълнение — в {b}, затова времената не се сравняват.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) спадна от {before} на {after}, с {change}: повече, отколкото би обяснила случайността.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) се повиши от {before} на {after}, с {change}: повече, отколкото би обяснила случайността.
@@ -733,6 +734,7 @@ unit	yr	г.
 	Baseline and now, key measures	Базов вариант и сега, основни показатели
 	Difference (paired, 95%)	Разлика (сдвоена, 95%)
 	Difference (95%)	Разлика (95%)
+	Difference of means	Разлика на средните
 	Measure	Показател
 	Baseline	Базов вариант
 	Now	Сега
@@ -962,7 +964,7 @@ unit	yr	г.
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} проблем: {blocks}|{n} проблема: {blocks}
 @plural	Use {n} run|Use {n} runs	Използване на {n} изпълнение|Използване на {n} изпълнения
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	Използване на {n} изпълнение (около ± 5%)|Използване на {n} изпълнения (около ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	И двете използваха начална стойност {seed} и същото {n} изпълнение, така че всяко изпълнение получава същите случайни числа като своята двойка: разликите идват от промяната, а не от случайни тегления.|И двете използваха начална стойност {seed} и същите {n} изпълнения, така че всяко изпълнение получава същите случайни числа като своята двойка: разликите идват от промяната, а не от случайни тегления.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	И двете използваха начална стойност {seed}, така че всяко изпълнение получава същите случайни числа като своята двойка и изпълненията се сравняват по двойки: голяма част от случайната разлика между тях се премахва, а интервалът отчита остатъка.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	Още {n} основен показател не се промени повече, отколкото би могла случайността.|Още {n} основни показателя не се промениха повече, отколкото би могла случайността.
 @plural	and {n} more change|and {n} more changes	и още {n} промяна|и още {n} промени
 	Conveyor	Конвейер
@@ -1049,6 +1051,7 @@ unit	yr	г.
 	In “{field}” of {block}, set “{param}” to 1 or more.	В „{field}“ на блок {block} задайте „{param}“ да е 1 или повече.
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	В „{field}“ на блок {block} задайте „{param}“ да е число от 0 до 1.
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	В „{field}“ на блок {block} задайте „Минимум“ под „Максимум“, а евентуалната „Най-вероятна стойност“ между тях.
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	В „{field}“ на блок {block} задайте „Минимум“ под „Максимум“.
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	В „{field}“ на блок {block} добавете точки от данни, чиито вероятности се събират до повече от 0.
 	{block} would never have a unit to work with. Give it at least 1 unit.	Блокът {block} никога не би имал единица, с която да работи. Задайте поне 1 единица.
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	Блокът {block} би създавал същности безкрай, защото „Време между пристиганията“ винаги е 0. Задайте време над 0 или задайте „Лимит на пристиганията“.
@@ -1417,6 +1420,9 @@ unit	yr	г.
 	Can't tell yet: more runs would decide	Още не може да се определи: повече изпълнения биха решили
 	No result	Няма резултат
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Зададени са наблюдавани данни за блок, който не съществува, затова няма резултат, с който да се сверят. Премахнете ги или изберете блок, който съществува.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Основният резултат сумира {result} на {block}, блок, който не съществува. Премахнете го от основния резултат или изберете блок, който съществува.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Основният резултат сумира {result} на {block}, което не е резултат, който StochCraft отчита. Изберете един от резултатите, които изпълнението показва.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Основният резултат сумира {result} на {block} и {result2} на {other}, които са различни видове числа, например дял и брой. Сумирайте само резултати от един вид.
 	The estimated chance that {output} is more than {value} is {percent}.	Прогнозната вероятност {output} да е над {value} е {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Прогнозната вероятност {output} да е под {value} е {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Техният интервал няма ширина, каквато няма никоя оценка, затова остава обикновеният резултат.
@@ -1530,11 +1536,135 @@ connection	Flow	Поток
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	Десет машини трябва да работят, четири резервни чакат в готовност, а трима монтьори поправят повредените (Crane и Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	Колко резервни машини и монтьори поддържат десет машини в работа?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	Резервните машини в готовност не могат да се повредят: средно 3.47 машини са повредени и 9.29 работят. Четвърти монтьор помага почти колкото четири резервни машини повече.
+	Locating a sensor	Определяне на местоположението на сензор
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	Три опорни точки с известно положение измерват разстоянието си до сензор, всяко със случайна грешка, а вече локализирани сензори на свой ред служат като опорни точки (Simeonov и Marinov, Environment. Technology. Resources., 2024).
+	How precisely can a sensor be located from three noisy distance readings?	Колко точно може да се определи местоположението на сензор по три неточни измервания на разстояние?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	Грешките се пренасят през геометрията: разстояния с грешка 5 m определят сензора с точност 6.2 m по метода на най-малките квадрати (10.7 m по бързата формула) и 10.9 m на петото ниво, където самите опорни точки са били локализирани.
+	Science and engineering	Наука и инженерство
+	Working steps ({n})	Работни стъпки ({n})
+	Working steps in detail ({n})	Работни стъпки подробно ({n})
+	The root mean square of {output} is {value} ± {half_width}.	Средноквадратичната стойност на {output} е {value} ± {half_width}.
+	The root mean square of {output} is {value}.	Средноквадратичната стойност на {output} е {value}.
+	In the results	В резултатите
+	Working step	Работна стъпка
+	Root mean square	Средноквадратична стойност
+	A step towards an answer: the results list it folded away under the answers.	Стъпка към отговор: резултатите я показват сгъната под отговорите.
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	За величина на квадрат, например квадрат на грешка: резултатите дават квадратния корен от средното ѝ, в единицата на самата величина.
+	Stop when	Спри, когато
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	Изпълнението свършва на първата стъпка, в която условието е изпълнено, например u10 > 1000 (променлива, > или < и число), а резултатите казват кога прагът е преминат. Оставете празно, за да се изпълни до крайното време.
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	Напишете условието като променлива, > или < и число, например u10 > 1000.
+	Changed the stop condition	Условието за спиране е променено
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	Спряно при t = {time}, когато {variable} премина {value} (премина при t = {crossing}, между последните две стъпки).
+	Stopped at t = {time}, when the stop condition held.	Спряно при t = {time}, когато условието за спиране беше изпълнено.
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	Спряно при t = {time}, последната стъпка, в която всеки запас и всеки поток беше крайно число: {variables} стана безкрайно или не-число при t = {at}.
+	Runs that ended early: {n} of {total}. This is the first of them.	Изпълнения, завършили по-рано: {n} от {total}. Това е първото от тях.
+	Heat in a rod	Топлина в прът
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	Прът, държан на 0 в двата края, отделя топлина пропорционално на квадрата на температурата си: 19 запаса по дължината му, по метода на правите (Soheili и Stockie, Applied Numerical Mathematics, 2008).
+	When does a rod heated from within run away?	Кога прът, нагряван отвътре, излиза извън контрол?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	Методът на правите превръща уравнението на топлопроводността в запаси и потоци, а моделът може да избухне за крайно време: средата преминава 10 000 при t = 0.0821, така че прътът излиза извън контрол около 0.0822, в рамките на 0.3% от публикуваните 0.0824.
+	A job shop short of workers	Цех с недостиг на работници
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Две машини и един работник: всяка задача се нуждае едновременно от своята машина и от работника (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	Работникът ли е ограничението, или машините?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Задачата държи машината си и работника заедно, така че единственият работник е ограничението: задачите чакат като в опашка с един обслужващ, 3 времена на обслужване при 75% заетост и 9 при 90%.
+	Delayed discharge	Забавено изписване
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Пациентите, готови за изписване, се нуждаят от старчески дом или грижи у дома; онези, които не намерят място за изписване с оценка, чакат в болницата (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	Колко пациенти, готови за изписване, все още са в болницата и чакат грижи?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Местата за изписване с оценка отпращат пациентите, вместо да ги нареждат на опашка: около 202 чакат в болницата и има значение само средният престой. Още десет стационарни легла намаляват броя с около 10.
+	Share turned away	Дял на отпратените
+	Share of arrivals lost or turned away	Дял на загубените или отпратените пристигания
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: не може да се изчисли, защото резултат, който то сумира, липсва в това изпълнение
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: не може да се изчисли, защото нито едно изпълнение няма стойност за всеки резултат, който то сумира
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	И двете са чели случайните си числа от един и същ файл на едно и също място, така че всяко изпълнение започва от същите числа като своята двойка и изпълненията се сравняват по двойки. Всяко теглене взема следващите числа във файла, затова промяната може да измести кое събитие кое число чете и по-малка част от случайната разлика да се премахне; интервалът го отчита.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	Базовият вариант и това изпълнение са взели случайните си числа от различни места (начална стойност, друг файл или части от един файл, които не се припокриват), затова се приемат за независими изпълнения и интервалите са по-широки.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	Базовият вариант и това изпълнение са чели припокриващи се части от един и същ файл със случайни числа, но не изпълнение за изпълнение, затова не са нито независими, нито сдвоени и никакъв интервал не е валиден: сравняват се само средните. Четете и двете от едно и също място във файла или от части, които не се припокриват.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	Базовият вариант има {n_a} изпълнения, а това изпълнение {n_b}, затова първите {n} от всяко се сравняват по двойки; базовият вариант и сега са техните средни за тези изпълнения.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Случайни числа от файла {file} (SHA-256 {sha}…), {bytes} байта за всяко изпълнение от байт {offset}
+	Seed {seed} taken from {source}	Начална стойност {seed}, взета от {source}
+	quantum	квантов
+	public beacon, for seeds only	публичен маяк, само за начални стойности
+	not quantum (atmospheric noise)	неквантов (атмосферен шум)
+	added by you	добавен от вас
+	Draw a seed first.	Първо изтеглете начална стойност.
+	Give the file of random bytes.	Задайте файла със случайни байтове.
+	Random numbers	Случайни числа
+	Generator	Генератор
+	Seed from a source	Начална стойност от източник
+	File of random bytes	Файл със случайни байтове
+	Live from a source	На живо от източник
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, стартиран от началната стойност на експеримента: повторяем и това, което симулацията обикновено използва.
+	Draw a seed	Изтегляне на начална стойност
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	Безплатното ниво на ANU (100 заявки на месец) покрива начални стойности, не изпълнения на живо: изпълнение на живо изисква платеното ниво. Всяко изпълнение чака своите байтове, а всеки байт се записва във файла, така че изпълнението може да се повтори от него.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Числата от физически източник са непредсказуеми и казват откъде идват. В сравнение с добър генератор проучванията досега не откриват разлика в точността; ръководството обобщава доказателствата.
+	Hide the sources	Скриване на източниците
+	Sources and keys…	Източници и ключове…
+	No key	Няма ключ
+	From byte	От байт
+	Bytes per run	Байтове на изпълнение
+	from a pilot	от пилотно изпълнение
+	Estimate	Оценка
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} байта за {runs} изпълнения: {requests} заявки, поне {time}
+	More than a month of the free tier allows.	Повече, отколкото позволява безплатното ниво за месец.
+	Key kept	Ключът е запазен
+	Forget key	Забравяне на ключа
+	Key	Ключ
+	Save key	Запазване на ключа
+	Add a source	Добавяне на източник
+	Address, with {n} for the count	Адрес, където {n} е броят
+	Key header	Заглавна част на ключа
+	JSON path	JSON път
+	Encoding	Кодиране
+	Add	Добавяне
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	В браузъра ключовете се съхраняват некриптирани в локалното хранилище на този сайт: могат да ги прочетат всичко, което работи на тази страница, и всеки, който ползва този профил на браузъра. Използвайте ключ, който можете да отмените, или настолното приложение, което пази ключовете в ключодържателя на системата.
+	Scenario	Сценарий
+	Scenario: {name}	Сценарий: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Отварянето на {scenario} отхвърля незаписаните промени в {name}. Да се запишат ли първо?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} сценарий за сравнение|{n} сценария за сравнение
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	Записан е като нов файл, който съдържа само отворения сценарий, затова превключването към {scenario} не беше направено.
+	Median time in system	Медиана на времето в системата
+	Time in system, 90th percentile	Време в системата, 90-и персентил
+	Time in system, 95th percentile	Време в системата, 95-и персентил
+	Share done within the target time	Дял, завършени в целевото време
+	Percentiles of time in system	Персентили на времето в системата
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	Показва медианата, 90-ия и 95-ия персентил на времето, което всеки обект е прекарал от създаването си до тези изходи, а с целево време — дела, завършени в него.
+	Target time ({unit})	Целево време ({unit})
+	The target time is a time above 0	Целевото време е време над 0
+	Count only working time on	Брой само работното време по
+	Entities still inside when the run ends are left out, so stop the run once all are done.	Обектите, които са още вътре при края на изпълнението, не се включват, затова спирайте изпълнението, когато всички са готови.
+	Set the target time in system of {block} to a time above 0.	Задайте целевото време в системата на блок {block} на време над 0.
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	Времето в системата на блок {block} брои работно време по календар, който не съществува. Изберете съществуващ календар.
 	One machine's availability	Наличност на една машина
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	Една машина, която се поврежда средно на всеки 90 часа и се ремонтира за 4.5 часа (Hristova, Denev и Tsankov, Environment. Technology. Resources, 2024).
 	How often is one machine down, and how much work does that cost?	Колко често е спряна една машина и колко работа струва това?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Работи 90 часа, спряна 4.5: машината работи 95.2% от времето и повреда настъпва на всеки 94.5 часа. Ако ремонтът е два пъти по-кратък, това става 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} не работи {down} от времето (налична {up}); нищо не чака за нея.
+	Study room seats	Места в читалня
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Студентите, които заварят всички места заети, си тръгват; пристиганията и престоят са от реални преброявания в университетска читалня за 44 работни дни (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Колко места са нужни на една читалня?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Местата отпращат студентите, вместо да ги нареждат на опашка, и има значение само средният престой. По средния ден 20 места отпращат под 3%; реалните спокойни и натоварени дни правят това около 1 на 10, а 28 места го свалят под 1%.
+	Choose a warm-up	Избор на загряване
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Графика на Уелч: средното от изпълненията във всеки записан момент, изгладено с плъзгаща средна. Задайте загряването там, където кривата се изравнява; прекъсването на MSER-5 е само отправна точка.
+	Number inside	Брой вътре
+	Busy units	Заети единици
+	Leaving per interval	Излизащи за интервал
+	Entering per interval	Влизащи за интервал
+	The run recorded too few times to plot.	Изпълнението е записало твърде малко моменти за графика.
+	Points each side	Точки от всяка страна
+	1 to {max}	1 до {max}
+	Welch's plot of {measure} at {block}	Графика на Уелч: {measure} при {block}
+	MSER-5 suggests {value}.	MSER-5 предлага {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 не предлага нищо тук: редът може още да се установява в средата на изпълнението.
+	The warm-up now is {value}.	Загряването сега е {value}.
+	Later times, which fewer runs reached, are left out.	По-късните моменти, достигнати от по-малко изпълнения, са изпуснати.
+	New warm-up	Ново загряване
+	By inversion	Чрез обръщане
+	Fast	Бързо
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Обръщането държи случайните числа на всеки елемент в синхрон между сценариите, така че сравненията са честни. Бързото е по-бързо и дава числата на версиите отпреди 29 ноември 2026 г.
+	A station's lifts	Асансьорите на една станция
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Два асансьора в метростанция, които се повреждат и се ремонтират така, както асансьорите на метрото в Ню Йорк от 2015 до 2026 г. (данни на MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Колко часа на месец една станция е без работещ асансьор?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Един асансьор е повреден 26 часа на месец. С два асансьора и двата са повредени по-малко от 1 час на месец. Дълги или кратки ремонти дават същия отговор: важи само средното време за ремонт.
 	Analyse runs from another tool…	Анализ на изпълнения от друга програма…
 	Runs from another tool	Изпълнения от друга програма
 	What each column holds	Какво съдържа всяка колона
@@ -1542,7 +1672,6 @@ connection	Flow	Поток
 	One row per run	Един ред за всяко изпълнение
 	One row per value	Един ред за всяка стойност
 	A time series	Времеви ред
-	Scenario	Сценарий
 	Run number	Номер на изпълнението
 	Measure name	Име на показателя
 	Not used	Не се използва

@@ -87,6 +87,7 @@ driving the app is the channel's token (below).
 | `inspect_model` | — | `model.get` (elements, connections, pools, calendars, experiment) and `history` (what undo and redo would do, unsaved changes). |
 | `check_model` | — | `model.validate`: every problem, errors first, with the element, a stable code and a message in English that starts with its severity, names the block by its name and says what to do. The same text comes as `parts` (each a template `key` and the `args` that fill it) and, for a problem with one field, `field`: the window builds its translated message from those, and a client may do the same. The code never changes with the wording. |
 | `open` | `path`, `scenario?` | `file.open`: a `.bpmn` or `.xpdl` file with BPSim data, a system dynamics model in XMILE (`.xmile`, `.stmx`), or an agent-based model with the charts and link lists beside it. |
+| `scenarios` | — | `file.scenarios`: the opened file's input scenarios, each with its `id`, `name`, `description`, the scenario it `inherits` from and whether it is the `open` one. `execute` with `file.reopen` (`scenario`, `discard_changes?`) opens another of them from the file as it was opened or last saved; it refuses while there are unsaved changes unless `discard_changes` is `true`. An agent-based model keeps the charts and lists of links it was opened with (the texts `agents.open` was given, or the files read from beside it) and reads them from there; a model opened from texts reads nothing from disk. |
 | `save` | `path?`, `as_new?`, `allow_loss?` | `file.save`: into the model's own file (keeping what StochCraft does not understand), or to `path`. A save that would leave out content of the opened file that StochCraft does not keep is refused, naming it, unless `allow_loss` is `true`. |
 | `run` | `replications?`, `seed?` | `run`: each element's metrics as means with 95% confidence intervals, the warm-up MSER-5 suggests (`warmup_suggestion`), the warnings about the results, and the run record. The values over the run (`series`) are left out, since they multiply the reply's size; `execute` with `run` gives them. An experiment with sequential replications (`experiment.set` with `sequential`) adds replications until its key measures are precise enough, and `sequential` in the results says how many ran and why it stopped. |
 | `undo`, `redo` | — | `undo`, `redo`. |
@@ -116,6 +117,15 @@ simulated interval meets it and fails only when the whole interval violates it, 
 `inconclusive` where the interval straddles it (more replications would decide) or there are
 fewer than 2. Observed data for a block that is gone is the warning `bad_observation` in
 `check_model` (the run still goes, and says `no_result`).
+
+Random number sources are reached with `execute`: `random.sources`, `random.source.set`,
+`random.estimate`, `random.seed.draw`, `random.fetch` and `random.status`, and `run.start` with
+`random` `{"mode": "live", "source", "file"}` (see the user guide, "Random numbers from a file").
+No command takes or returns a key: an agent sees only whether a source has one (`key`: `present`,
+`absent` or `not_needed`), and keys are entered in the window's source manager. Headless, the
+server fetches and reads keys from the OS keychain itself. With confined roots, a fetch's file and
+a live run's recorded file must lie in the write root. A draw or a fetch waits until it is done
+unless `wait` is false; then `random.status` follows it.
 
 Resources: `stochcraft://model` (`model.get`) and `stochcraft://commands` (the command catalogue).
 
@@ -216,9 +226,25 @@ The server treats its input as hostile:
 ```
 
 `results.compare` compares the last run with the one before it (or any two runs' results given
-as `a` and `b`). Runs with the same seed and replications share their random numbers, so it
-compares them replication by replication (a paired-t interval); otherwise it uses Welch's
-two-sample t interval and says so.
+as `a` and `b`), and says how in `class` (with the reason in `basis` and `method`):
+
+- `paired`: the runs share their random numbers replication by replication, so it compares them
+  in pairs (a paired-t interval). That is so for the same seed, and for the same random-data
+  file read from the same offset with the same segment length. Replication i's numbers do not
+  depend on how many replications a run has, so runs of 10 and 20 replications pair over the
+  first 10: `paired_replications` gives that number, and each comparison's `pairs` how many of
+  those had a value in both.
+- `independent`: other seeds, a seed against a file, two files, or parts of one file that do not
+  overlap. It uses Welch's two-sample t interval. Other seeds' streams and other files are taken
+  to be independent; that is assumed, not checked.
+- `dependent`: the runs read overlapping parts of one file, but not replication for replication
+  (another offset or segment length), so neither interval holds. Each comparison gives the two
+  means and b's minus a's, with `interval` `"none"` and no `half_width`, `df` or `significant`,
+  and `reason` says why.
+
+`paired` stays as before (true for the paired class). A record whose `random` names a file
+without a valid SHA-256, offset and segment length, or values that are not one per replication,
+is refused.
 
 Results made by another tool need no model. `data.analyse` takes per-replication results as CSV
 text (`csv`: a wide table with a column per measure, or a long one with `measure` and `value`
@@ -227,7 +253,10 @@ means with their 95% intervals, how sure they are and two outcomes where the run
 scenario against the `baseline`, judged as the check against observed data judges a difference
 (with an optional `tolerance` per measure). Pairing by replication id is used only when `paired`
 is declared: whether the scenarios shared their random numbers cannot be seen from the numbers.
-`data.warmup` takes a time series per replication and suggests a warm-up by MSER-5.
+`data.warmup` takes a time series per replication and suggests a warm-up by MSER-5. In both, a
+column role (`scenario`, `replication`, `measure`, `value`, `time`) left out is guessed from the
+headers, a string names the column, and `false` says there is none, so a column headed like the
+role is read as a measure (or left out, without numbers) instead.
 
 Each metric in `run`'s results carries `n`, the replications that had a value for it, which can
 be fewer than `replications` (a server no entity reached, or replications that stopped inside
@@ -317,9 +346,22 @@ each output's variance, alone and with its interactions (it needs independent in
 
 A system dynamics model (stocks and flows, an XMILE file) is opened with `file.open` or `sd.open`
 (the text of the file), run with `sd.run` (`replications` and `seed` for a model with a random
-function, `dt`, `dt_check` to run again at half the step (it reports `inconclusive` rather than 0% when a stock cannot be compared, and `draws_matched`), `time_unit`) and read with `sd.get`. A
+function, `dt`, `dt_check` to run again at half the step (it reports `inconclusive` rather than 0% when a stock cannot be compared or the run at half the step cannot be made, and `draws_matched`), `time_unit`) and read with `sd.get`. A
 run gives every variable over time: the mean, and for a replicated model the median and the 5th
-and 95th percentiles. `run` refuses such a model and names `sd.run`. `sd.new` starts an empty model
+and 95th percentiles. A model's stop condition (`sd.specs.set` with
+`stop_when: {"variable": "u10", "above": 1000}`, or `below`; `null` takes it away) ends a run at
+the first step before the stop time where it holds; a stock or flow that stops being a finite
+number ends it at the last step where all were. Either way the results' `stopped` gives the
+reason (`condition` or `not_finite`), the time the results end at, the crossing interpolated
+between the last two steps (for a condition; `null` when it already held at the start, or when
+the variable was not a finite number at the step before), the
+variables that were not finite and when (for `not_finite`), and a `message`. A condition first
+met at the stop time ends nothing early, so there is no `stopped`. A value that is not a finite
+number (an auxiliary's gap) never meets the condition. A stock or flow that is not a
+finite number at the start leaves no step to keep: `sd.run` then returns an error, not results. With replications, `stopped` is the run that ended first (its `time` and `crossing`)
+and `runs` how many ended early, while the shared results end at the last saved time every run
+reached: the last entry of `times` can be earlier than `stopped.time` when that run stopped
+between saving intervals. `run` refuses such a model and names `sd.run`. `sd.new` starts an empty model
 (name, start, stop, `dt`, method, time unit) and `sd.variable.add`, `sd.variable.set` (with
 `rename`), `sd.variable.remove`, `sd.specs.set` and `sd.layout.set` edit the open one. An edit is
 compiled before it is kept: a bad equation, a name that is not there or an algebraic loop is

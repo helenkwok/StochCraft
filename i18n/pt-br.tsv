@@ -723,8 +723,9 @@ unit	yr	a
 	Could be chance	Pode ser acaso
 	No change	Sem alteração
 	Too few runs to tell	Poucas execuções para saber
+	Not judged	Não julgado
 	{value} points	{value} pontos percentuais
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	A referência usou a semente {seed_a} e {n_a} execuções, e esta execução a semente {seed_b} e {n_b} execuções, então elas são comparadas como execuções independentes e os intervalos são mais largos. A mesma semente e o mesmo número de execuções dão uma comparação pareada.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	A referência usou a semente {seed_a} e esta execução a semente {seed_b}, então elas são comparadas como execuções independentes e os intervalos são mais largos. A mesma semente dá uma comparação pareada.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	A referência mediu o tempo em {a} e esta execução em {b}, então os tempos não são comparados.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) caiu de {before} para {after}, em {change}: mais do que o acaso explicaria.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) subiu de {before} para {after}, em {change}: mais do que o acaso explicaria.
@@ -733,6 +734,7 @@ unit	yr	a
 	Baseline and now, key measures	Referência e agora, métricas principais
 	Difference (paired, 95%)	Diferença (pareada, 95%)
 	Difference (95%)	Diferença (95%)
+	Difference of means	Diferença das médias
 	Measure	Métrica
 	Baseline	Referência
 	Now	Agora
@@ -962,7 +964,7 @@ unit	yr	a
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} problema: {blocks}|{n} problemas: {blocks}
 @plural	Use {n} run|Use {n} runs	Usar {n} execução|Usar {n} execuções
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	Usar {n} execução (cerca de ± 5%)|Usar {n} execuções (cerca de ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Ambas usaram a semente {seed} e a mesma {n} execução, então cada execução recebe os mesmos números aleatórios que seu par: as diferenças vêm da mudança, não de sorteios ao acaso.|Ambas usaram a semente {seed} e as mesmas {n} execuções, então cada execução recebe os mesmos números aleatórios que seu par: as diferenças vêm da mudança, não de sorteios ao acaso.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Ambas usaram a semente {seed}, então cada execução recebe os mesmos números aleatórios que seu par e as execuções são comparadas em pares: grande parte da diferença devida ao acaso entre elas se cancela, e o intervalo leva em conta o que sobra.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	{n} outra métrica principal não mudou mais do que o acaso poderia.|{n} outras métricas principais não mudaram mais do que o acaso poderia.
 @plural	and {n} more change|and {n} more changes	e mais {n} alteração|e mais {n} alterações
 	Conveyor	Esteira transportadora
@@ -1049,6 +1051,7 @@ unit	yr	a
 	In “{field}” of {block}, set “{param}” to 1 or more.	Em “{field}” de {block}, defina “{param}” como 1 ou mais.
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	Em “{field}” de {block}, defina “{param}” como um número de 0 a 1.
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	Em “{field}” de {block}, defina “Mínimo” abaixo de “Máximo”, e qualquer valor de “Mais provável” entre os dois.
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	Em “{field}” de {block}, defina “Mínimo” abaixo de “Máximo”.
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	Em “{field}” de {block}, adicione pontos de dados cujas probabilidades somem mais de 0.
 	{block} would never have a unit to work with. Give it at least 1 unit.	{block} nunca teria uma unidade com a qual trabalhar. Dê a ele pelo menos 1 unidade.
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	{block} criaria entidades sem parar, porque o seu “Tempo entre chegadas” é sempre 0. Dê a ele um tempo maior que 0 ou defina um “Limite de chegadas”.
@@ -1417,6 +1420,9 @@ unit	yr	a
 	Can't tell yet: more runs would decide	Ainda não é possível dizer: mais execuções decidiriam
 	No result	Sem resultado
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Foram informados dados observados para um bloco que não existe, então não há resultado com o qual conferi-los. Remova-os ou escolha um bloco que exista.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	O resultado principal soma {result} de {block}, um bloco que não existe. Remova-o do resultado principal ou escolha um bloco que exista.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	O resultado principal soma {result} de {block}, que não é um resultado fornecido pelo StochCraft. Escolha um dos resultados que a execução mostra.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	O resultado principal soma {result} de {block} e {result2} de {other}, que são números de tipos diferentes, como uma proporção e uma contagem. Some apenas resultados de um mesmo tipo.
 	The estimated chance that {output} is more than {value} is {percent}.	A probabilidade estimada de {output} ser maior que {value} é {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	A probabilidade estimada de {output} ser menor que {value} é {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	O intervalo deles não tem largura, algo que nenhuma estimativa tem, então o resultado simples permanece.
@@ -1530,11 +1536,135 @@ connection	Flow	Fluxo
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	Dez máquinas precisam funcionar, quatro reservas aguardam prontas e três mecânicos consertam as que quebram (Crane e Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	Quantas máquinas reservas e quantos mecânicos mantêm dez máquinas funcionando?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	Máquinas reservas em espera não podem quebrar: em média 3.47 máquinas estão quebradas e 9.29 funcionam. Um quarto mecânico rende quase o mesmo que mais quatro máquinas reservas.
+	Locating a sensor	Localizar um sensor
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	Três âncoras em lugares conhecidos medem a distância até um sensor, cada uma com um erro aleatório, e os sensores localizados servem por sua vez de âncoras (Simeonov e Marinov, Environment. Technology. Resources., 2024).
+	How precisely can a sensor be located from three noisy distance readings?	Com que precisão um sensor pode ser localizado a partir de três leituras de distância com ruído?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	Os erros passam pela geometria: distâncias com erro de 5 m localizam o sensor a 6.2 m por mínimos quadrados (10.7 m pela fórmula direta), e a 10.9 m no quinto nível, onde as próprias âncoras tinham sido localizadas.
+	Science and engineering	Ciência e engenharia
+	Working steps ({n})	Etapas de cálculo ({n})
+	Working steps in detail ({n})	Etapas de cálculo em detalhe ({n})
+	The root mean square of {output} is {value} ± {half_width}.	A média quadrática de {output} é {value} ± {half_width}.
+	The root mean square of {output} is {value}.	A média quadrática de {output} é {value}.
+	In the results	Nos resultados
+	Working step	Etapa de cálculo
+	Root mean square	Média quadrática
+	A step towards an answer: the results list it folded away under the answers.	Uma etapa rumo a uma resposta: os resultados a mostram recolhida sob as respostas.
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Para uma grandeza ao quadrado, como um erro ao quadrado: os resultados dão a raiz quadrada da sua média, na unidade da própria grandeza.
+	Stop when	Parar quando
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	A execução termina no primeiro passo em que a condição vale, como u10 > 1000 (uma variável, > ou <, e um número), e os resultados dizem quando ela foi cruzada. Deixe vazio para ir até o tempo final.
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	Escreva a condição como uma variável, > ou <, e um número, como u10 > 1000.
+	Changed the stop condition	Condição de parada alterada
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	Parou em t = {time} quando {variable} passou de {value} (cruzou em t = {crossing}, entre os dois últimos passos).
+	Stopped at t = {time}, when the stop condition held.	Parou em t = {time}, quando a condição de parada valeu.
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	Parou em t = {time}, o último passo em que cada estoque e cada fluxo era um número finito: {variables} ficou infinito ou não numérico em t = {at}.
+	Runs that ended early: {n} of {total}. This is the first of them.	Execuções que terminaram antes: {n} de {total}. Esta é a primeira.
+	Heat in a rod	Calor em uma barra
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	Uma barra mantida a 0 nas duas pontas gera calor proporcional ao quadrado da sua temperatura: 19 estoques ao longo dela, pelo método das linhas (Soheili e Stockie, Applied Numerical Mathematics, 2008).
+	When does a rod heated from within run away?	Quando uma barra aquecida por dentro dispara?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	O método das linhas transforma uma equação do calor em estoques e fluxos, e um modelo pode explodir em tempo finito: o meio passa de 10.000 em t = 0.0821, então a barra dispara por volta de 0.0822, a 0.3% do valor publicado de 0.0824.
+	A job shop short of workers	Uma oficina com falta de trabalhadores
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Duas máquinas e um trabalhador: cada trabalho precisa ao mesmo tempo de sua máquina e do trabalhador (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	A restrição é o trabalhador ou as máquinas?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Um trabalho retém sua máquina e o trabalhador juntos, então o único trabalhador é a restrição: os trabalhos esperam como numa fila de um só servidor, 3 tempos de serviço com 75% de ocupação e 9 com 90%.
+	Delayed discharge	Alta atrasada
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Pacientes prontos para a alta precisam de uma casa de repouso ou de cuidados em casa; os que não encontram vaga de alta com avaliação esperam no hospital (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	Quantos pacientes prontos para a alta ainda estão no hospital, esperando cuidados?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	As vagas de alta com avaliação recusam pacientes em vez de colocá-los na fila: cerca de 202 esperam no hospital, e só a permanência média importa. Dez leitos de internação a mais tiram cerca de 10.
+	Share turned away	Proporção recusada
+	Share of arrivals lost or turned away	Proporção de chegadas perdidas ou recusadas
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: não pode ser calculado, pois falta nesta execução um resultado que ele soma
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: não pode ser calculado, pois nenhuma execução tem um valor para cada resultado que ele soma
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Ambas leram seus números aleatórios do mesmo arquivo no mesmo lugar, então cada execução parte dos mesmos números que seu par e as execuções são comparadas em pares. Cada sorteio toma os números seguintes do arquivo, então uma mudança pode deslocar qual evento lê qual número e pode se cancelar menos da diferença devida ao acaso; o intervalo leva isso em conta.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	A referência e esta execução tomaram seus números aleatórios de lugares diferentes (uma semente, outro arquivo ou partes de um mesmo arquivo que não se sobrepõem), então são tratadas como execuções independentes e os intervalos são mais largos.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	A referência e esta execução leram partes sobrepostas do mesmo arquivo de números aleatórios, mas não execução por execução, então não são nem independentes nem pareadas e nenhum intervalo vale: só as médias são comparadas. Leia ambas do mesmo lugar do arquivo, ou de partes que não se sobreponham.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	A referência tem {n_a} execuções e esta execução {n_b}, então as primeiras {n} de cada uma são comparadas em pares; a referência e agora são suas médias sobre essas execuções.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Números aleatórios do arquivo {file} (SHA-256 {sha}…), {bytes} bytes para cada execução a partir do byte {offset}
+	Seed {seed} taken from {source}	Semente {seed} tirada de {source}
+	quantum	quântico
+	public beacon, for seeds only	beacon público, só para sementes
+	not quantum (atmospheric noise)	não quântico (ruído atmosférico)
+	added by you	adicionada por você
+	Draw a seed first.	Primeiro obtenha uma semente.
+	Give the file of random bytes.	Informe o arquivo de bytes aleatórios.
+	Random numbers	Números aleatórios
+	Generator	Gerador
+	Seed from a source	Semente de uma fonte
+	File of random bytes	Arquivo de bytes aleatórios
+	Live from a source	Ao vivo de uma fonte
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, inicializado com a semente do experimento: repetível, e o que a simulação normalmente usa.
+	Draw a seed	Obter uma semente
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	O nível gratuito da ANU (100 solicitações por mês) cobre sementes, não execuções ao vivo: uma execução ao vivo precisa do nível pago. Cada execução espera pelos seus bytes, e cada byte é registrado no arquivo, de modo que a execução se repete a partir dele.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Números de uma fonte física são imprevisíveis e dizem de onde vieram. Em comparação com um bom gerador, os estudos até agora não encontram diferença na precisão; o guia resume as evidências.
+	Hide the sources	Ocultar as fontes
+	Sources and keys…	Fontes e chaves…
+	No key	Sem chave
+	From byte	A partir do byte
+	Bytes per run	Bytes por execução
+	from a pilot	de uma execução piloto
+	Estimate	Estimativa
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} bytes para {runs} execuções: {requests} solicitações, no mínimo {time}
+	More than a month of the free tier allows.	Mais do que o nível gratuito permite em um mês.
+	Key kept	Chave guardada
+	Forget key	Esquecer chave
+	Key	Chave
+	Save key	Salvar chave
+	Add a source	Adicionar uma fonte
+	Address, with {n} for the count	Endereço, com {n} para a quantidade
+	Key header	Cabeçalho da chave
+	JSON path	Caminho JSON
+	Encoding	Codificação
+	Add	Adicionar
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	No navegador, as chaves ficam no armazenamento local deste site, sem criptografia: qualquer coisa que rode nesta página, e qualquer pessoa que use este perfil do navegador, pode lê-las. Use uma chave que você possa revogar, ou o app de desktop, que guarda as chaves no chaveiro do sistema.
+	Scenario	Cenário
+	Scenario: {name}	Cenário: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Abrir {scenario} descarta as alterações não salvas em {name}. Salvá-las primeiro?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} cenário para comparar|{n} cenários para comparar
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	Foi salvo como um arquivo novo que contém só o cenário aberto, então a troca para {scenario} não foi feita.
+	Median time in system	Mediana do tempo no sistema
+	Time in system, 90th percentile	Tempo no sistema, percentil 90
+	Time in system, 95th percentile	Tempo no sistema, percentil 95
+	Share done within the target time	Fração concluída dentro do tempo-alvo
+	Percentiles of time in system	Percentis do tempo no sistema
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	Mostra a mediana e os percentis 90 e 95 do tempo que cada entidade levou desde a criação até estas saídas e, com um tempo-alvo, a fração concluída dentro dele.
+	Target time ({unit})	Tempo-alvo ({unit})
+	The target time is a time above 0	O tempo-alvo é um tempo maior que 0
+	Count only working time on	Contar só o tempo de trabalho de
+	Entities still inside when the run ends are left out, so stop the run once all are done.	Entidades ainda no sistema quando a execução termina ficam de fora, então pare a execução quando todas tiverem terminado.
+	Set the target time in system of {block} to a time above 0.	Defina o tempo-alvo no sistema de {block} como um tempo maior que 0.
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	O tempo no sistema de {block} conta o tempo de trabalho de um calendário que não existe. Escolha um calendário que exista.
 	One machine's availability	Disponibilidade de uma máquina
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	Uma máquina que quebra em média a cada 90 horas e leva 4.5 horas para ser consertada (Hristova, Denev e Tsankov, Environment. Technology. Resources, 2024).
 	How often is one machine down, and how much work does that cost?	Com que frequência uma máquina fica parada e quanto trabalho isso custa?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Funciona 90 horas, fica parada 4.5: a máquina trabalha 95.2% do tempo e uma quebra acontece a cada 94.5 horas. Reduzir o tempo de conserto pela metade eleva isso a 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} fica parado {down} do tempo (disponibilidade {up}); nada espera por ela.
+	Study room seats	Lugares de uma sala de estudo
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Os estudantes que encontram todos os lugares ocupados vão embora; as chegadas e as permanências vêm de contagens reais em uma sala de estudo universitária em 44 dias úteis (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Quantos lugares uma sala de estudo precisa?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Os lugares recusam estudantes em vez de colocá-los na fila, e só a permanência média importa. Pelo dia médio, 20 lugares recusam menos de 3%; os dias calmos e movimentados reais levam isso a cerca de 1 em 10, e 28 lugares baixam para menos de 1%.
+	Choose a warm-up	Escolher um aquecimento
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Gráfico de Welch: a média das execuções em cada instante registrado, suavizada por uma média móvel. Defina o aquecimento onde a curva se nivela; o corte do MSER-5 é apenas um ponto de partida.
+	Number inside	Número no sistema
+	Busy units	Unidades ocupadas
+	Leaving per interval	Saídas por intervalo
+	Entering per interval	Entradas por intervalo
+	The run recorded too few times to plot.	A execução registrou instantes de menos para um gráfico.
+	Points each side	Pontos de cada lado
+	1 to {max}	De 1 a {max}
+	Welch's plot of {measure} at {block}	Gráfico de Welch de {measure} em {block}
+	MSER-5 suggests {value}.	O MSER-5 sugere {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	O MSER-5 não sugere nada aqui: a série talvez ainda esteja se estabilizando na metade da execução.
+	The warm-up now is {value}.	O aquecimento agora é de {value}.
+	Later times, which fewer runs reached, are left out.	Os instantes posteriores, alcançados por menos execuções, foram omitidos.
+	New warm-up	Novo aquecimento
+	By inversion	Por inversão
+	Fast	Rápido
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	A inversão mantém os números aleatórios de cada elemento sincronizados entre cenários, para que as comparações sejam justas. Rápido é mais veloz e dá os números das versões anteriores a 29 de novembro de 2026.
+	A station's lifts	Os elevadores de uma estação
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dois elevadores em uma estação de metrô que quebram e são consertados como os elevadores do metrô de Nova York de 2015 a 2026 (dados da MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Quantas horas por mês uma estação fica sem nenhum elevador funcionando?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Um elevador fica parado 26 horas por mês. Com dois elevadores, os dois ficam parados menos de 1 hora por mês. Consertos longos ou curtos dão a mesma resposta: só conta o tempo médio de conserto.
 	Analyse runs from another tool…	Analisar execuções de outra ferramenta…
 	Runs from another tool	Execuções de outra ferramenta
 	What each column holds	O que cada coluna contém
@@ -1542,7 +1672,6 @@ connection	Flow	Fluxo
 	One row per run	Uma linha por execução
 	One row per value	Uma linha por valor
 	A time series	Uma série temporal
-	Scenario	Cenário
 	Run number	Número da execução
 	Measure name	Nome da métrica
 	Not used	Não usado

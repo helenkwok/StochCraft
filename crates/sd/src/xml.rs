@@ -23,6 +23,9 @@ pub(crate) struct Element {
     pub name: String,
     /// The prefix, if the name had one (`ext` in `ext:thing`).
     pub prefix: Option<String>,
+    /// The namespace the name is in, once [`resolve_namespaces`] has read the declarations:
+    /// `None` when none is declared for it.
+    pub ns: Option<String>,
     pub attrs: Vec<(String, String)>,
     pub children: Vec<Node>,
 }
@@ -100,6 +103,7 @@ fn resolve_in(e: &mut Element, wanted: &str, scope: &mut Vec<(String, String)>) 
         .rev()
         .find(|(p, _)| *p == key)
         .map(|(_, u)| u.clone());
+    e.ns = uri.clone().filter(|u| !u.is_empty());
     match uri {
         Some(u) if u == wanted => e.prefix = None,
         // `xmlns=""` takes the default namespace away: the element has none, as if undeclared.
@@ -137,6 +141,7 @@ fn open(e: &quick_xml::events::BytesStart<'_>) -> Res<Element> {
     Ok(Element {
         name,
         prefix,
+        ns: None,
         attrs: attributes(e)?,
         children: Vec::new(),
     })

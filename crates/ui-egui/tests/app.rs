@@ -332,7 +332,7 @@ fn the_start_page_asks_what_to_find_out() {
     h.get_by_role_and_label(egui::accesskit::Role::Button, case_a);
     click(&mut h, "All");
     // See all (below the fold, so as from the keyboard) shows the reference models too.
-    h.get_by_label("See all 26 examples, including reference models")
+    h.get_by_label("See all 32 examples, including reference models")
         .click_accesskit();
     settle(&mut h);
     h.get_by_role_and_label(
@@ -347,8 +347,9 @@ fn the_start_page_asks_what_to_find_out() {
     };
     let manufacturing = heading(&h, "Manufacturing");
     let logistics = heading(&h, "Logistics and warehousing");
+    let science = heading(&h, "Science and engineering");
     let reference = heading(&h, "Reference");
-    assert!(manufacturing < logistics && logistics < reference);
+    assert!(manufacturing < logistics && logistics < science && science < reference);
     h.get_by_label("Show the featured examples only")
         .click_accesskit();
     settle(&mut h);
@@ -382,7 +383,7 @@ fn the_start_page_asks_what_to_find_out() {
             .is_none()
     );
     assert!(
-        h.query_by_label("See all 26 examples, including reference models")
+        h.query_by_label("See all 32 examples, including reference models")
             .is_none(),
         "a search already covers every example"
     );
@@ -460,10 +461,12 @@ fn help_opens_beside_the_work_and_follows_the_model() {
     h.get_by_label("5 of 5 done");
 
     // Search narrows the glossary to the matching terms.
-    let search = h.get_by_role(egui::accesskit::Role::TextInput);
+    // By its name: the results below have number fields too.
+    let field = "Search help and terms";
+    let search = h.get_by_role_and_label(egui::accesskit::Role::TextInput, field);
     search.click();
     settle(&mut h);
-    h.get_by_role(egui::accesskit::Role::TextInput)
+    h.get_by_role_and_label(egui::accesskit::Role::TextInput, field)
         .type_text("random");
     settle(&mut h);
     h.get_by_label_contains("The starting point of the random numbers");

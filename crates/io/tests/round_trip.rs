@@ -85,10 +85,7 @@ pub fn showcase() -> Model {
             min: 1.0,
             max: 1000.0,
         },
-        Dist::Beta {
-            shape: 2.0,
-            scale: 5.0,
-        },
+        Dist::beta(2.0, 5.0),
         Dist::Weibull {
             shape: 1.5,
             scale: 2.0,
@@ -217,6 +214,8 @@ pub fn showcase() -> Model {
         result_frequency: Some(1_800.0),
         sequential: None,
         observed: Vec::new(),
+        headline: None,
+        sampling: stochcraft_model::DrawMethod::Fast,
     });
     model.name = "Showcase & <friends>".into();
     model
@@ -1319,6 +1318,99 @@ fn scrap_and_rework_are_written_saved_and_removed() {
     assert_eq!(read(&removed).map(|l| l.model).ok(), Some(edited));
 }
 
+/// Beta(3, 5) on [1, 4].
+fn ranged_beta() -> Dist {
+    Dist::Beta {
+        shape: 3.0,
+        scale: 5.0,
+        min: 1.0,
+        max: 4.0,
+    }
+}
+
+/// A beta on a range is StochCraft's `stochcraft:BetaDistribution` wherever a BPSim value goes
+/// (a time between arrivals, a service, a delay, a repair time inside a vendor extension, a
+/// property's random value), and BPSim's own on [0, 1] is written as before; both read back,
+/// and a saved edit turns one into the other in place.
+#[test]
+fn a_beta_on_a_range_is_written_read_back_and_saved() {
+    let mut m = Builder::new();
+    let src = m.source("arrivals", ranged_beta(), Some(100));
+    let desk = m.server("desk", 2, ranged_beta());
+    m.breakdown(
+        desk,
+        stochcraft_blocks::Breakdown {
+            time_to_failure: Dist::Exponential { mean: 120.0 },
+            repair: ranged_beta(),
+            interruptible: true,
+            hands_on_while_down: true,
+        },
+    );
+    m.property(
+        src,
+        "score",
+        Some(PropertyType::Double),
+        PropertyValue::Random(Dist::Beta {
+            shape: 2.0,
+            scale: 2.0,
+            min: -1.0,
+            max: 2.0,
+        }),
+    );
+    let wait = m.delay("wait", Dist::beta(2.0, 5.0));
+    let out = m.sink("out");
+    m.connect(src, desk);
+    m.connect(desk, wait);
+    m.connect(wait, out);
+    let model = m.build(Experiment::default());
+    let bytes = write_new(&model);
+    let text = String::from_utf8_lossy(&bytes);
+    let ranged = r#"shape="3" scale="5" min="1" max="4"/>"#;
+    assert_eq!(
+        text.matches(&format!("<stochcraft:BetaDistribution xmlns:stochcraft=\"https://helenkwok.github.io/StochCraft/bpsim/1\" {ranged}")).count(),
+        3,
+        "{text}"
+    );
+    assert!(
+        text.contains(r#"shape="2" scale="2" min="-1" max="2"/>"#),
+        "{text}"
+    );
+    assert!(
+        text.contains(r#"<bpsim:BetaDistribution shape="2" scale="5"/>"#),
+        "{text}"
+    );
+    let Ok(loaded) = read(&bytes) else {
+        unreachable!()
+    };
+    assert!(loaded.notes.is_empty(), "{:?}", loaded.notes);
+    assert_eq!(loaded.model, laid_out(model));
+
+    // The delay's beta on [0, 1] becomes one on [1, 4], and back.
+    let mut edited = loaded.model.clone();
+    let set_wait = |m: &mut Model, d: Dist| {
+        for e in &mut m.elements {
+            if let ElementKind::Delay { duration, .. } = &mut e.kind
+                && e.id.as_str() == "wait"
+            {
+                *duration = d.clone();
+            }
+        }
+    };
+    set_wait(&mut edited, ranged_beta());
+    let Ok(saved) = loaded.opened.save(&edited) else {
+        unreachable!()
+    };
+    assert_eq!(read(&saved).map(|l| l.model).ok(), Some(edited.clone()));
+    let Ok(again) = read(&saved) else {
+        unreachable!()
+    };
+    set_wait(&mut edited, Dist::beta(2.0, 5.0));
+    let Ok(back) = again.opened.save(&edited) else {
+        unreachable!()
+    };
+    assert_eq!(read(&back).map(|l| l.model).ok(), Some(edited));
+}
+
 /// A customer demand per shift of a calendar is StochCraft's vendor extension: written, read
 /// back, changed and removed in place.
 #[test]
@@ -1385,6 +1477,106 @@ fn a_demand_is_written_saved_and_removed() {
     };
     let text = String::from_utf8_lossy(&removed);
     assert!(!text.contains("stochcraft:demand"), "{text}");
+    assert_eq!(read(&removed).map(|l| l.model).ok(), Some(edited));
+}
+
+/// Time in system by percentile is StochCraft's vendor extension: a target time and a calendar
+/// of working time, written, read back, changed and removed in place. A target written as a
+/// BPSim duration reads in the scenario's time unit; one that is not above 0 is left out with
+/// a note.
+#[test]
+fn a_time_in_system_is_written_saved_and_removed() {
+    let mut m = Builder::new();
+    m.calendar(
+        "weekdays",
+        vec![stochcraft_blocks::Event {
+            start: stochcraft_model::DateTime::new(2016, 1, 4, 0, 0, 0)
+                .unwrap_or(stochcraft_model::DateTime(0)),
+            end: stochcraft_model::DateTime::new(2016, 1, 9, 0, 0, 0)
+                .unwrap_or(stochcraft_model::DateTime(0)),
+            rule: stochcraft_blocks::Rule::parse("FREQ=WEEKLY").ok(),
+        }],
+    );
+    let src = m.source("parts", Dist::Exponential { mean: 5.0 }, None);
+    let out = m.sink("out");
+    m.time_in_system(
+        out,
+        stochcraft_blocks::TimeInSystem {
+            within: Some(60.0),
+            calendar: Some(stochcraft_model::ElementId::unchecked("weekdays")),
+        },
+    );
+    m.connect(src, out);
+    let model = m.build(Experiment::default());
+    let bytes = write_new(&model);
+    let text = String::from_utf8_lossy(&bytes);
+    let target = r#"<bpsim:FloatingParameter value="60"/>"#;
+    assert!(
+        text.contains(r#"<stochcraft:timeInSystem calendar="weekdays">"#)
+            && text.contains("<stochcraft:within>")
+            && text.matches(target).count() == 1,
+        "{text}"
+    );
+    let Ok(loaded) = read(&bytes) else {
+        unreachable!()
+    };
+    assert!(loaded.notes.is_empty(), "{:#?}", loaded.notes);
+    assert_eq!(loaded.model, laid_out(model.clone()));
+
+    // An hour as a BPSim duration is 60 minutes; a target of 0 is refused.
+    let hour = text.replace(target, r#"<bpsim:DurationParameter value="PT1H"/>"#);
+    assert_eq!(
+        read(hour.as_bytes()).map(|l| l.model).ok(),
+        Some(laid_out(model.clone()))
+    );
+    let zero = text.replace(target, r#"<bpsim:FloatingParameter value="0"/>"#);
+    let Ok(bad) = read(zero.as_bytes()) else {
+        unreachable!()
+    };
+    assert!(
+        bad.notes
+            .iter()
+            .any(|n| n.message.contains("target time in system")),
+        "{:#?}",
+        bad.notes
+    );
+    assert!(bad.model.elements.iter().any(|e| matches!(
+        &e.kind,
+        ElementKind::Sink {
+            time_in_system: Some(x),
+            ..
+        } if x.within.is_none()
+    )));
+
+    let mut edited = loaded.model.clone();
+    for e in &mut edited.elements {
+        if let ElementKind::Sink {
+            time_in_system: Some(x),
+            ..
+        } = &mut e.kind
+        {
+            x.within = Some(90.0);
+            x.calendar = None;
+        }
+    }
+    let Ok(saved) = loaded.opened.save(&edited) else {
+        unreachable!()
+    };
+    assert_eq!(read(&saved).map(|l| l.model).ok(), Some(edited.clone()));
+
+    for e in &mut edited.elements {
+        if let ElementKind::Sink { time_in_system, .. } = &mut e.kind {
+            *time_in_system = None;
+        }
+    }
+    let Ok(again) = read(&saved) else {
+        unreachable!()
+    };
+    let Ok(removed) = again.opened.save(&edited) else {
+        unreachable!()
+    };
+    let text = String::from_utf8_lossy(&removed);
+    assert!(!text.contains("stochcraft:timeInSystem"), "{text}");
     assert_eq!(read(&removed).map(|l| l.model).ok(), Some(edited));
 }
 
@@ -2160,6 +2352,7 @@ fn belt_model() -> Model {
                 ElementKind::Sink {
                     scrap: None,
                     demand: None,
+                    time_in_system: None,
                 },
             ),
         ],
@@ -2350,6 +2543,7 @@ fn carry_model() -> Model {
                 ElementKind::Sink {
                     scrap: None,
                     demand: None,
+                    time_in_system: None,
                 },
             ),
         ],
@@ -2585,6 +2779,76 @@ fn observed_data_are_written_saved_and_removed() {
     assert_eq!(read(&removed).map(|l| l.model).ok(), Some(edited));
 }
 
+/// A headline result (`stochcraft:headline` on the scenario) is written in a new file, read back
+/// exactly, saved into an opened file when it changes, kept through an unrelated edit, and
+/// removed.
+#[test]
+fn a_headline_result_is_written_saved_and_removed() {
+    use stochcraft_model::{ElementId, Headline, HeadlineTerm};
+    let mut model = showcase();
+    assert!(!String::from_utf8_lossy(&write_new(&model)).contains("stochcraft:headline"));
+    let term = |element: &str, metric: &str| HeadlineTerm {
+        element: ElementId::unchecked(element),
+        metric: metric.to_owned(),
+    };
+    model.experiment.headline = Some(Headline {
+        label: "Parts waiting & in work".into(),
+        terms: vec![
+            term("cut", "mean_queue_length"),
+            term("cut", "mean_in_service"),
+        ],
+    });
+    let bytes = write_new(&model);
+    let text = String::from_utf8_lossy(&bytes);
+    for expected in [
+        r#"name="stochcraft:headline""#,
+        r#"<stochcraft:headline name="Parts waiting &amp; in work">"#,
+        r#"<stochcraft:term element="cut" metric="mean_queue_length"/>"#,
+        r#"<stochcraft:term element="cut" metric="mean_in_service"/>"#,
+    ] {
+        assert!(text.contains(expected), "{expected}: {text}");
+    }
+    let Ok(loaded) = read(&bytes) else {
+        unreachable!()
+    };
+    assert_eq!(loaded.model, laid_out(model));
+
+    // An unrelated edit keeps it.
+    let mut edited = loaded.model.clone();
+    edited.experiment.replications += 1;
+    let Ok(saved) = loaded.opened.save(&edited) else {
+        unreachable!()
+    };
+    assert_eq!(read(&saved).map(|l| l.model).ok(), Some(edited.clone()));
+
+    // Changed: one term fewer and a new label.
+    let Ok(opened) = read(&saved) else {
+        unreachable!()
+    };
+    if let Some(h) = &mut edited.experiment.headline {
+        h.label = "Parts waiting".into();
+        h.terms.truncate(1);
+    }
+    let Ok(changed) = opened.opened.save(&edited) else {
+        unreachable!()
+    };
+    let text = String::from_utf8_lossy(&changed);
+    assert!(!text.contains("mean_in_service"), "{text}");
+    assert_eq!(read(&changed).map(|l| l.model).ok(), Some(edited.clone()));
+
+    // Removed: nothing is left in the file.
+    edited.experiment.headline = None;
+    let Ok(again) = read(&changed) else {
+        unreachable!()
+    };
+    let Ok(removed) = again.opened.save(&edited) else {
+        unreachable!()
+    };
+    let text = String::from_utf8_lossy(&removed);
+    assert!(!text.contains("stochcraft:headline"), "{text}");
+    assert_eq!(read(&removed).map(|l| l.model).ok(), Some(edited));
+}
+
 /// Only elements in StochCraft's own namespace are observed data: the same names in another
 /// namespace are left alone, and the file still reads.
 #[test]
@@ -2809,15 +3073,20 @@ fn scenario_extensions_are_read_from_the_scenario_and_from_its_parameters() {
     assert_eq!(new.model.experiment.length_unit, LengthUnit::Feet);
     assert_eq!(new.model.experiment.layout_scale, 2.5);
     assert_eq!(new.model.experiment.sequential, Some(Sequential::default()));
+    // The showcase draws by the fast samplers, which is written too.
+    assert_eq!(
+        new.model.experiment.sampling,
+        stochcraft_model::DrawMethod::Fast
+    );
 
-    // The same three, moved inside the parameters as older files have them.
+    // The same four, moved inside the parameters as older files have them.
     let Some(last) = text[first..].find("</bpsim:Scenario>") else {
         unreachable!("{text}")
     };
     let block = &text[first..first + last];
     assert_eq!(
         block.matches("<bpsim:VendorExtension").count(),
-        3,
+        4,
         "{block}"
     );
     let mut old = text.replace(block, "");
@@ -3181,6 +3450,45 @@ fn an_inherited_scene_cleared_is_saved_as_an_empty_scene() {
     assert_eq!(base.map(|m| m.site.scene.len()), Ok(1));
 }
 
+/// A scenario that inherits the fast samplers, saved drawing by inversion again, says so: the
+/// default is written there, so reading it back does not inherit the fast samplers again, and the
+/// scenario it inherits from keeps its own.
+#[test]
+fn an_inherited_sampling_set_back_to_inversion_is_saved() {
+    use stochcraft_model::DrawMethod;
+    let model = showcase();
+    assert_eq!(model.experiment.sampling, DrawMethod::Fast);
+    let text = String::from_utf8_lossy(&write_new(&model)).into_owned();
+    let start = text.find("<bpsim:Scenario id=\"").map(|i| i + 20);
+    let parent = start
+        .and_then(|i| text[i..].find('"').map(|j| text[i..i + j].to_owned()))
+        .unwrap_or_default();
+    assert!(!parent.is_empty());
+    let text = text.replace(
+        "</bpsim:BPSimData>",
+        &format!(
+            "<bpsim:Scenario id=\"child\" name=\"Child\" inherits=\"{parent}\"><bpsim:ScenarioParameters/></bpsim:Scenario></bpsim:BPSimData>"
+        ),
+    );
+    let Ok(child) = stochcraft_io::read_scenario(text.as_bytes(), Some("child")) else {
+        unreachable!()
+    };
+    assert_eq!(
+        child.model.experiment.sampling,
+        DrawMethod::Fast,
+        "inherited"
+    );
+    let mut inverse = child.model.clone();
+    inverse.experiment.sampling = DrawMethod::Inverse;
+    let saved = child.opened.save(&inverse);
+    assert!(saved.is_ok(), "{saved:?}");
+    let Ok(saved) = saved else { unreachable!() };
+    let back = stochcraft_io::read_scenario(&saved, Some("child")).map(|l| l.model);
+    assert_eq!(back.map(|m| m.experiment.sampling), Ok(DrawMethod::Inverse));
+    let base = stochcraft_io::read_scenario(&saved, Some(parent.as_str())).map(|l| l.model);
+    assert_eq!(base.map(|m| m.experiment.sampling), Ok(DrawMethod::Fast));
+}
+
 /// A layout in millimetres: the step a typed length may differ by is 0.1 mm there too, and
 /// lengths agreeing with the path to within it are the path's.
 #[test]
@@ -3244,4 +3552,223 @@ fn scenery_in_a_file_that_is_not_utf8_is_written_as_character_references() {
     assert!(saved.is_ascii(), "the file stays ASCII");
     let back = read(&saved).map(|l| l.model.site.scene);
     assert_eq!(back, Ok(model.site.scene.clone()));
+}
+
+/// A job shop's job needs a machine and a worker at once: a shared task with two requirements.
+fn job_shop() -> Model {
+    let mut m = Builder::new();
+    m.pool("machines", 2, &[]);
+    m.pool("worker", 2, &[]);
+    let src = m.source("jobs", Dist::Exponential { mean: 1.0 }, None);
+    let one = |id: &str| {
+        stochcraft_model::Requirement::new(vec![Need::Resource {
+            id: stochcraft_model::ElementId::unchecked(id),
+            quantity: 1,
+        }])
+    };
+    let job = m.shared_task_all(
+        "job",
+        Dist::Exponential { mean: 0.75 },
+        vec![one("machines"), one("worker")],
+        0.0,
+    );
+    let out = m.sink("out");
+    m.connect(src, job);
+    m.connect(job, out);
+    m.build(Experiment::default())
+}
+
+fn needs_of(m: &Model, id: &str) -> Vec<stochcraft_model::Requirement> {
+    m.elements
+        .iter()
+        .find(|e| e.id.as_str() == id)
+        .and_then(|e| match &e.kind {
+            ElementKind::SharedTask { needs, .. } => Some(needs.clone()),
+            _ => None,
+        })
+        .unwrap_or_default()
+}
+
+/// Each requirement is a resource role of the task (a performer with an id) with its own BPSim
+/// selection, and the task has none of its own: written, read back, saved unchanged, edited in
+/// place, and back to one requirement in place.
+#[test]
+fn a_task_needing_several_pools_has_a_performer_for_each() {
+    let model = job_shop();
+    assert_eq!(model.validate(), vec![]);
+    let bytes = write_new(&model);
+    let text = String::from_utf8_lossy(&bytes).into_owned();
+    for (role, pool) in [("job_need1", "machines"), ("job_need2", "worker")] {
+        assert!(
+            text.contains(&format!(
+                "<bpmn:performer id=\"{role}\">\n        <bpmn:resourceRef>{pool}</bpmn:resourceRef>"
+            )),
+            "{text}"
+        );
+        assert!(
+            text.contains(&format!("<bpsim:ElementParameters elementRef=\"{role}\">")),
+            "{text}"
+        );
+        assert!(
+            text.contains(&format!("getResource('{pool}', 1)")),
+            "{text}"
+        );
+    }
+    // Only the roles have a selection.
+    assert_eq!(text.matches("<bpsim:Selection>").count(), 2, "{text}");
+    let Ok(loaded) = read(&bytes) else {
+        unreachable!()
+    };
+    assert!(loaded.notes.is_empty(), "{:#?}", loaded.notes);
+    assert_eq!(loaded.model, laid_out(model));
+    assert_eq!(loaded.opened.save(&loaded.model), Ok(bytes.clone()));
+
+    // In place: the job now needs both workers.
+    let mut edited = loaded.model.clone();
+    if let ElementKind::SharedTask { needs, .. } = &mut edited.elements[1].kind
+        && let Some(Need::Resource { quantity, .. }) = needs[1].alternatives.first_mut()
+    {
+        *quantity = 2;
+    }
+    let saved = loaded.opened.save(&edited);
+    assert!(saved.is_ok(), "{saved:?}");
+    let Ok(saved) = saved else { return };
+    let saved_text = String::from_utf8_lossy(&saved).into_owned();
+    assert!(
+        saved_text.contains("getResource('worker', 2)"),
+        "{saved_text}"
+    );
+    let back = read(&saved);
+    assert!(
+        back.as_ref().is_ok_and(|l| l.notes.is_empty()),
+        "{:?}",
+        back.as_ref().map(|l| &l.notes)
+    );
+    assert_eq!(back.map(|l| l.model).ok(), Some(edited.clone()));
+
+    // Back to one requirement in place: the task's own selection, and no role's.
+    let mut single = edited.clone();
+    if let ElementKind::SharedTask { needs, .. } = &mut single.elements[1].kind {
+        needs.truncate(1);
+    }
+    let saved = loaded.opened.save(&single);
+    assert!(saved.is_ok(), "{saved:?}");
+    let Ok(saved) = saved else { return };
+    let back = read(&saved);
+    assert!(back.is_ok(), "{back:?}");
+    let Ok(back) = back else { return };
+    assert_eq!(needs_of(&back.model, "job"), needs_of(&single, "job"));
+}
+
+/// A task with two performers and no selection needs both resources at once: each performer is
+/// a requirement of one unit. (Only the first was read before, so the second was dropped.)
+#[test]
+fn a_task_with_two_performers_and_no_selection_needs_both() {
+    let file = r#"<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="d" targetNamespace="x">
+  <bpmn:resource id="machine" name="Machine"/>
+  <bpmn:resource id="worker" name="Worker"/>
+  <bpmn:process id="p" isExecutable="false">
+    <bpmn:startEvent id="in"><bpmn:outgoing>f1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:task id="job" name="Job">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+      <bpmn:performer><bpmn:resourceRef>machine</bpmn:resourceRef></bpmn:performer>
+      <bpmn:humanPerformer><bpmn:resourceRef>worker</bpmn:resourceRef></bpmn:humanPerformer>
+    </bpmn:task>
+    <bpmn:endEvent id="out"><bpmn:incoming>f2</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="in" targetRef="job"/>
+    <bpmn:sequenceFlow id="f2" sourceRef="job" targetRef="out"/>
+  </bpmn:process>
+</bpmn:definitions>"#;
+    let Ok(l) = read(file.as_bytes()) else {
+        unreachable!()
+    };
+    let one = |id: &str| {
+        stochcraft_model::Requirement::new(vec![Need::Resource {
+            id: stochcraft_model::ElementId::unchecked(id),
+            quantity: 1,
+        }])
+    };
+    assert_eq!(
+        needs_of(&l.model, "job"),
+        vec![one("machine"), one("worker")]
+    );
+    let pools: Vec<&str> = l.model.resources.iter().map(|r| r.id.as_str()).collect();
+    assert_eq!(pools, ["machine", "worker"]);
+    // Written anew, both are kept.
+    let Ok(again) = read(&write_new(&l.model)) else {
+        unreachable!()
+    };
+    assert_eq!(needs_of(&again.model, "job"), needs_of(&l.model, "job"));
+}
+
+/// A task with its own selection keeps reading it as one requirement, whatever its performers
+/// (StochCraft writes a performer for each pool an alternative names), and a selection of a
+/// resource role is read for that role.
+#[test]
+fn a_task_selection_is_one_requirement_and_a_role_selection_is_its_role_s() {
+    let model = able_and_baker();
+    let Ok(l) = read(&write_new(&model)) else {
+        unreachable!()
+    };
+    let needs = needs_of(&l.model, "serve");
+    assert_eq!(needs.len(), 1);
+    assert_eq!(needs[0].alternatives.len(), 2);
+
+    let file = r#"<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpsim="http://www.bpsim.org/schemas/2.0" id="d" targetNamespace="x">
+  <bpmn:resource id="lathe" name="Lathe"/>
+  <bpmn:resource id="mill" name="Mill"/>
+  <bpmn:resource id="worker" name="Worker"/>
+  <bpmn:process id="p" isExecutable="false">
+    <bpmn:startEvent id="in"><bpmn:outgoing>f1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:task id="job" name="Job">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+      <bpmn:performer id="machine_role"/>
+      <bpmn:performer id="worker_role"><bpmn:resourceRef>worker</bpmn:resourceRef></bpmn:performer>
+    </bpmn:task>
+    <bpmn:endEvent id="out"><bpmn:incoming>f2</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="in" targetRef="job"/>
+    <bpmn:sequenceFlow id="f2" sourceRef="job" targetRef="out"/>
+  </bpmn:process>
+  <bpmn:relationship type="BPSimData">
+    <bpmn:extensionElements>
+      <bpsim:BPSimData>
+        <bpsim:Scenario id="s">
+          <bpsim:ElementParameters elementRef="machine_role">
+            <bpsim:ResourceParameters>
+              <bpsim:Selection>
+                <bpsim:ExpressionParameter value="orResource(getResource('lathe', 1), getResource('mill', 1))"/>
+              </bpsim:Selection>
+            </bpsim:ResourceParameters>
+          </bpsim:ElementParameters>
+        </bpsim:Scenario>
+      </bpsim:BPSimData>
+    </bpmn:extensionElements>
+    <bpmn:source>d</bpmn:source>
+    <bpmn:target>d</bpmn:target>
+  </bpmn:relationship>
+</bpmn:definitions>"#;
+    let Ok(l) = read(file.as_bytes()) else {
+        unreachable!()
+    };
+    let needs = needs_of(&l.model, "job");
+    let ids = |r: &stochcraft_model::Requirement| -> Vec<String> {
+        r.alternatives
+            .iter()
+            .map(|n| match n {
+                Need::Resource { id, .. } => id.to_string(),
+                Need::Roles { .. } => String::new(),
+            })
+            .collect()
+    };
+    assert_eq!(
+        needs.iter().map(ids).collect::<Vec<_>>(),
+        [
+            vec!["lathe".to_owned(), "mill".to_owned()],
+            vec!["worker".to_owned()]
+        ]
+    );
 }

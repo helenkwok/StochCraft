@@ -30,13 +30,17 @@ pub mod site;
 
 pub use calendar::{Calendar, DateTime, Timed};
 pub use montecarlo::{
-    Control, McCorrelation, McInput, McOutput, McStop, McTarget, MonteCarlo, Sampling,
+    Control, McCorrelation, McInput, McOutput, McStop, McTarget, MonteCarlo, OutputRole,
+    OutputSummary, Sampling,
 };
 pub use path::{Frame, Outline, Path, Segment};
 pub use site::{Junction, JunctionKind, Place, Point, Scenery, Site, Track};
 
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
+/// How draws use a stream ([`stochcraft_random::Sampling`]), named apart from a Monte Carlo
+/// model's [`Sampling`] of its trials.
+pub use stochcraft_random::Sampling as DrawMethod;
 pub use stochcraft_random::{Dist, Family, FitError, ThreePoint, Upper};
 
 /// The id of a model element or connection. Ids follow the XML `NCName` rule that BPMN and XPDL
@@ -265,15 +269,20 @@ pub enum ElementKind {
         health_check: Option<HealthCheck>,
     },
     /// A task whose units come from shared resource pools ([`Model::resources`]): each entity
-    /// takes what the first of `needs` that can be met right now asks for, all at once, holds it
-    /// for its service (and while blocked after it), then gives it back. Entities wait here in
-    /// one queue per task. At the end of each instant, once every event at it has happened
-    /// (units given back, entities arrived), the free units go to the waiting entities across all
-    /// tasks in order of their task's `priority` (higher first), then of arrival, each taking the
-    /// first of its `needs` the free units can meet: units that come free together go to the
-    /// first alternative, whichever job ended first. An entity that cannot be served now does
-    /// not hold back one behind it that can. BPSim's `selection` with
-    /// `getResource`, `getResourceByRoles` and `orResource`, and `priority`.
+    /// needs every one of `needs` met together (a machine and a worker, say), each by one of its
+    /// alternatives, and takes all those units at once, only when every requirement can be met
+    /// right now (never some of them first, so tasks cannot deadlock); it holds them for its
+    /// service (and while blocked after it), then gives them all back together. Entities wait
+    /// here in one queue per task. At the end of each instant, once every event at it has
+    /// happened (units given back, entities arrived), the free units go to the waiting entities
+    /// across all tasks in order of their task's `priority` (higher first), then of arrival.
+    /// Each takes the first way of meeting its requirements that the free units allow: the
+    /// first alternative of the first requirement that leaves the later ones a way, and so on,
+    /// so units that come free together go to the first alternative, whichever job ended first.
+    /// An entity that cannot be served now does not hold back one behind it that can: one that
+    /// needs only a machine is served while one needing a machine and the busy worker waits.
+    /// BPSim's `selection` with `getResource`, `getResourceByRoles` and `orResource`, one for
+    /// each BPMN resource role of the task, and `priority`.
     SharedTask {
         service: Dist,
         /// Processing times for entities with particular values of a property, `service`
@@ -283,8 +292,10 @@ pub enum ElementKind {
         /// `service` (a StochCraft vendor extension, `stochcraft:processingTimeByResource`);
         /// `None`: the pool does not change the time. See [`ProcessingByResource`].
         processing_by_resource: Option<ProcessingByResource>,
-        /// The alternatives, tried in order (BPSim `orResource`); at least one.
-        needs: Vec<Need>,
+        /// What each entity needs, all together: at least one requirement, each with its
+        /// alternatives (see [`Requirement`]). The pool that meets the first requirement sets
+        /// the time by `processing_by_resource`.
+        needs: Vec<Requirement>,
         /// Who gets freed units first, higher first (BPSim `priority`; default 0).
         priority: f64,
     },
@@ -296,10 +307,13 @@ pub enum ElementKind {
         processing_by: Option<ProcessingBy>,
     },
     /// Removes entities (a BPMN end event). With `scrap`, what reaches it is scrap, for the
-    /// OEE quality results; with `demand`, the customer demand it serves, for takt.
+    /// OEE quality results; with `demand`, the customer demand it serves, for takt; with
+    /// `time_in_system`, the percentiles of each entity's time in system, and the share within a
+    /// target.
     Sink {
         scrap: Option<Scrap>,
         demand: Option<Demand>,
+        time_in_system: Option<TimeInSystem>,
     },
     /// Sends each entity down one outgoing connection, at once (a BPMN exclusive gateway). With
     /// [`Routing::Standard`]: if any outgoing connection has a condition, the first in model
@@ -1032,6 +1046,41 @@ impl Need {
             Need::Resource { quantity, .. } | Need::Roles { quantity, .. } => *quantity,
         }
     }
+
+    /// Whether `pool` could meet it: it is the pool named, or has every role asked for.
+    pub fn met_by(&self, pool: &ResourcePool) -> bool {
+        match self {
+            Need::Resource { id, .. } => *id == pool.id,
+            Need::Roles { roles, .. } => pool.has_roles(roles),
+        }
+    }
+}
+
+/// One thing a [`ElementKind::SharedTask`] needs for each entity, such as a machine: met by the
+/// first of its alternatives the free units can meet (BPSim `orResource`). A task's requirements
+/// are all met together, at once (a machine and a worker). In a BPMN file each is one resource
+/// role of the task (a `performer`) with its own BPSim `selection`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Requirement {
+    /// Tried in order; at least one.
+    pub alternatives: Vec<Need>,
+}
+
+impl Requirement {
+    pub fn new(alternatives: Vec<Need>) -> Self {
+        Self { alternatives }
+    }
+
+    /// Whether `pool` could meet any of its alternatives.
+    pub fn may_use(&self, pool: &ResourcePool) -> bool {
+        self.alternatives.iter().any(|n| n.met_by(pool))
+    }
+}
+
+impl From<Vec<Need>> for Requirement {
+    fn from(alternatives: Vec<Need>) -> Self {
+        Self::new(alternatives)
+    }
 }
 
 /// A pool of identical units that tasks share (a BPMN `resource`, an XPDL `Participant` of type
@@ -1482,6 +1531,20 @@ pub struct Demand {
     pub calendar: Option<ElementId>,
 }
 
+/// The time each entity spends in the system, from its creation to reaching a sink, reported at
+/// that sink by percentile (the median, 90th and 95th) and, with `within`, as the share of the
+/// entities reaching it that took at most that long (a service level: "done within 3 days").
+/// With `calendar`, these count only the time the calendar is active (working time: a part made
+/// on Friday and finished on Monday has not waited the weekend). Entities still inside when the
+/// run ends are left out, so a run should stop once all are done. A StochCraft vendor
+/// extension (`stochcraft:timeInSystem`).
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct TimeInSystem {
+    /// The target time, in the model's time unit (above 0).
+    pub within: Option<f64>,
+    pub calendar: Option<ElementId>,
+}
+
 /// The period a [`Demand`]'s quantity is for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DemandPer {
@@ -1583,6 +1646,34 @@ pub struct Experiment {
     /// Real measurements the results are checked against (black-box validation), at most one
     /// for each result. A StochCraft vendor extension on the scenario (`stochcraft:observed`).
     pub observed: Vec<Observation>,
+    /// The one result the model's question asks for, shown first among the results. A
+    /// StochCraft vendor extension on the scenario (`stochcraft:headline`). `None`: none.
+    pub headline: Option<Headline>,
+    /// How the gamma, beta, truncated normal, Poisson and binomial are drawn
+    /// ([`stochcraft_random::Sampling`]): by inversion, one uniform each (the default), or by the
+    /// faster rejection methods. A StochCraft vendor extension on the scenario
+    /// (`stochcraft:sampling`), written only when it is not the default, or when a saved
+    /// scenario changes it, so that it overrides an inherited scenario's.
+    pub sampling: DrawMethod,
+}
+
+/// The one result a model's question asks for: the sum of its `terms`, each an element's
+/// result (by its name in the results, such as `mean_contents`), added up in each replication
+/// and then summarised across them like any other result, so its interval is that of the sum.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Headline {
+    /// What it is, in the model's own words (such as "Average number of patients fit to leave
+    /// still in hospital").
+    pub label: String,
+    pub terms: Vec<HeadlineTerm>,
+}
+
+/// One result a [`Headline`] adds up.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HeadlineTerm {
+    /// A block of the model.
+    pub element: ElementId,
+    pub metric: String,
 }
 
 /// A measurement of the real system for one result of the model to be checked against: an
@@ -1716,6 +1807,8 @@ impl Default for Experiment {
             result_frequency: None,
             sequential: None,
             observed: Vec::new(),
+            headline: None,
+            sampling: DrawMethod::default(),
         }
     }
 }
@@ -1898,7 +1991,8 @@ pub enum Problem {
     DuplicateTimeByPool {
         id: ElementId,
     },
-    /// A service time by pool for a pool the task does not need.
+    /// A service time by pool for a pool that cannot meet the task's first requirement (the one
+    /// whose pool sets the time).
     TimeForPoolNotNeeded {
         id: ElementId,
     },
@@ -1964,6 +2058,12 @@ pub enum Problem {
     ShiftWithoutCalendar,
     /// A demand's calendar does not exist.
     DemandCalendarUnknown {
+        id: ElementId,
+    },
+    /// A target time in system that is not a time above 0.
+    TimeInSystemWithinNotPositive,
+    /// The calendar a time in system counts working time on does not exist.
+    TimeInSystemCalendarUnknown {
         id: ElementId,
     },
     /// A probability outside 0 to 1.
@@ -2154,6 +2254,25 @@ pub enum Problem {
     /// An observed value ([`Experiment::observed`]) is for a block or pool that the model does
     /// not have, so there is no result to check it against.
     BadObservation,
+    /// A term of the headline ([`Experiment::headline`]) is for a block that the model does not
+    /// have, such as one removed after the headline named it, so the headline cannot be worked
+    /// out. `metric` is the result it names (by its name in the results).
+    HeadlineNoBlock {
+        metric: String,
+    },
+    /// A term of the headline names `metric` of its block, which is no result StochCraft reports
+    /// (found by `stochcraft-blocks`, which knows the results' names).
+    HeadlineUnknownMetric {
+        metric: String,
+    },
+    /// The headline adds up results of different kinds: `metric` of this block and
+    /// `other_metric` of block `other` (a share and a count, a time and a count…), whose sum means
+    /// nothing (found by `stochcraft-blocks`, which knows each result's kind).
+    HeadlineMixedUnits {
+        metric: String,
+        other: ElementId,
+        other_metric: String,
+    },
     /// The starting contents of a block ([`Model::starting`]) cannot be used, and why.
     BadStarting {
         reason: StartingFault,
@@ -2459,6 +2578,8 @@ impl Problem {
             Problem::DemandNotPositive => "demand_not_positive",
             Problem::ShiftWithoutCalendar => "shift_without_calendar",
             Problem::DemandCalendarUnknown { .. } => "demand_calendar_unknown",
+            Problem::TimeInSystemWithinNotPositive => "time_in_system_within_not_positive",
+            Problem::TimeInSystemCalendarUnknown { .. } => "time_in_system_calendar_unknown",
             Problem::BadProbability { .. } => "bad_probability",
             Problem::ProbabilitySum { .. } => "probability_sum",
             Problem::BadCondition { .. } => "bad_condition",
@@ -2503,6 +2624,9 @@ impl Problem {
             Problem::NothingToUnbatch => "nothing_to_unbatch",
             Problem::BadStop { .. } => "bad_stop",
             Problem::BadObservation => "bad_observation",
+            Problem::HeadlineNoBlock { .. } => "headline_no_block",
+            Problem::HeadlineUnknownMetric { .. } => "headline_unknown_metric",
+            Problem::HeadlineMixedUnits { .. } => "headline_mixed_units",
             Problem::BadStarting { .. } => "bad_starting",
             Problem::StopWithWarmup => "stop_with_warmup",
             Problem::EndedInWarmup { .. } => "ended_in_warmup",
@@ -2570,7 +2694,8 @@ fn never_negative(d: &Dist) -> bool {
         Dist::Constant(v) => *v >= 0.0,
         Dist::Uniform { min, .. }
         | Dist::Triangular { min, .. }
-        | Dist::TruncatedNormal { min, .. } => *min >= 0.0,
+        | Dist::TruncatedNormal { min, .. }
+        | Dist::Beta { min, .. } => *min >= 0.0,
         Dist::Normal { .. } => false,
         Dist::User { points, .. } => points.iter().all(|(_, v)| *v >= 0.0),
         Dist::Exponential { .. }
@@ -2578,7 +2703,6 @@ fn never_negative(d: &Dist) -> bool {
         | Dist::Erlang { .. }
         | Dist::LogNormal { .. }
         | Dist::Gamma { .. }
-        | Dist::Beta { .. }
         | Dist::Weibull { .. }
         | Dist::Binomial { .. } => true,
     }
@@ -3093,6 +3217,26 @@ impl Model {
                     _ => {}
                 }
             }
+            if let ElementKind::Sink {
+                time_in_system: Some(x),
+                ..
+            } = &e.kind
+            {
+                if x.within.is_some_and(|w| !(w.is_finite() && w > 0.0)) {
+                    out.push(Diagnostic::error(
+                        Some(&e.id),
+                        Problem::TimeInSystemWithinNotPositive,
+                    ));
+                }
+                if let Some(c) = &x.calendar
+                    && !self.calendars.iter().any(|k| k.id == *c)
+                {
+                    out.push(Diagnostic::error(
+                        Some(&e.id),
+                        Problem::TimeInSystemCalendarUnknown { id: c.clone() },
+                    ));
+                }
+            }
             if let ElementKind::Server {
                 planned_run_time: Some(d),
                 ..
@@ -3211,6 +3355,7 @@ impl Model {
         self.check_experiment(&mut out);
         self.check_stop(&mut out);
         self.check_observations(&mut out);
+        self.check_headline(&mut out);
         self.check_estimates(&mut out);
         self.check_starting(&mut out);
         self.check_properties(&mut out);
@@ -3403,49 +3548,80 @@ impl Model {
                     Problem::BadPriority { value: *priority },
                 ));
             }
-            if needs.is_empty() {
+            if needs.is_empty() || needs.iter().any(|r| r.alternatives.is_empty()) {
                 out.push(Diagnostic::error(Some(&e.id), Problem::NoNeeds));
                 continue;
             }
-            let mut found = Vec::new();
-            for need in needs {
-                match need {
-                    Need::Resource { id, .. } => {
-                        used.insert(id);
+            // Each requirement is checked on its own, as a task with that one requirement.
+            let mut all_met = true;
+            for requirement in needs {
+                let mut found = Vec::new();
+                for need in &requirement.alternatives {
+                    match need {
+                        Need::Resource { id, .. } => {
+                            used.insert(id);
+                        }
+                        Need::Roles { roles, .. } => used.extend(
+                            self.resources
+                                .iter()
+                                .filter(|r| r.has_roles(roles))
+                                .map(|r| &r.id),
+                        ),
                     }
-                    Need::Roles { roles, .. } => used.extend(
-                        self.resources
-                            .iter()
-                            .filter(|r| r.has_roles(roles))
-                            .map(|r| &r.id),
-                    ),
+                    let problem = match (need, self.units_for(need)) {
+                        (Need::Resource { id, .. }, None) => {
+                            Some(Problem::UnknownResource { id: id.clone() })
+                        }
+                        (Need::Roles { roles, .. }, None) => Some(Problem::NoPoolWithRoles {
+                            roles: roles.clone(),
+                        }),
+                        (_, Some(available))
+                            if need.quantity() == 0 || need.quantity() > available =>
+                        {
+                            Some(Problem::NeedNeverMet {
+                                needed: need.quantity(),
+                                available,
+                            })
+                        }
+                        _ => None,
+                    };
+                    found.push(problem);
                 }
-                let problem = match (need, self.units_for(need)) {
-                    (Need::Resource { id, .. }, None) => {
-                        Some(Problem::UnknownResource { id: id.clone() })
-                    }
-                    (Need::Roles { roles, .. }, None) => Some(Problem::NoPoolWithRoles {
-                        roles: roles.clone(),
-                    }),
-                    (_, Some(available)) if need.quantity() == 0 || need.quantity() > available => {
-                        Some(Problem::NeedNeverMet {
-                            needed: need.quantity(),
-                            available,
-                        })
-                    }
-                    _ => None,
-                };
-                found.push(problem);
+                // An alternative that can never be met is an error when it is the only kind
+                // there is, else a warning (the others still serve).
+                let all_fail = found.iter().all(Option::is_some);
+                all_met &= found.iter().all(Option::is_none);
+                for problem in found.into_iter().flatten() {
+                    out.push(if all_fail {
+                        Diagnostic::error(Some(&e.id), problem)
+                    } else {
+                        Diagnostic::warning(Some(&e.id), problem)
+                    });
+                }
             }
-            // An alternative that can never be met is an error when it is the only kind there
-            // is, else a warning (the others still serve).
-            let all_fail = found.iter().all(Option::is_some);
-            for problem in found.into_iter().flatten() {
-                out.push(if all_fail {
-                    Diagnostic::error(Some(&e.id), problem)
-                } else {
-                    Diagnostic::warning(Some(&e.id), problem)
-                });
+            // Requirements that can each be met only by one pool, and together ask more of it
+            // than it ever has, are never met together: the entities would wait for ever.
+            if all_met && needs.len() > 1 {
+                let mut asked: BTreeMap<&ElementId, u32> = BTreeMap::new();
+                for r in needs {
+                    if let [Need::Resource { id, quantity }] = r.alternatives.as_slice() {
+                        let n = asked.entry(id).or_default();
+                        *n = n.saturating_add(*quantity);
+                    }
+                }
+                for (id, needed) in asked {
+                    let available = self
+                        .resources
+                        .iter()
+                        .find(|r| &r.id == id)
+                        .map_or(0, ResourcePool::most_units);
+                    if needed > available {
+                        out.push(Diagnostic::error(
+                            Some(&e.id),
+                            Problem::NeedNeverMet { needed, available },
+                        ));
+                    }
+                }
             }
             // Service times by pool: each names a pool the model has and the task can draw on,
             // once. An entry the task could never use is an error, not a silent fallback.
@@ -3469,10 +3645,8 @@ impl Model {
                         ));
                         continue;
                     };
-                    let needed = needs.iter().any(|n| match n {
-                        Need::Resource { id, .. } => *id == pool.id,
-                        Need::Roles { roles, .. } => pool.has_roles(roles),
-                    });
+                    // Only the pool meeting the first requirement sets the time.
+                    let needed = needs.first().is_some_and(|r| r.may_use(pool));
                     if !needed {
                         out.push(Diagnostic::error(
                             Some(&e.id),
@@ -4448,6 +4622,22 @@ impl Model {
         }
     }
 
+    /// Each term of the headline is for a block the model has. A warning, not an error: the run
+    /// still goes, and the results say why the headline cannot be worked out. Its metrics' names
+    /// and kinds are checked by `stochcraft-blocks`, which knows them.
+    fn check_headline(&self, out: &mut Vec<Diagnostic>) {
+        for term in self.experiment.headline.iter().flat_map(|h| &h.terms) {
+            if self.element(&term.element).is_none() {
+                out.push(Diagnostic::warning(
+                    Some(&term.element),
+                    Problem::HeadlineNoBlock {
+                        metric: term.metric.clone(),
+                    },
+                ));
+            }
+        }
+    }
+
     /// Each estimate is for an element with a time distribution, can be fitted, and is what the
     /// element uses.
     fn check_estimates(&self, out: &mut Vec<Diagnostic>) {
@@ -5018,6 +5208,7 @@ mod tests {
             ElementKind::Sink {
                 scrap: None,
                 demand: None,
+                time_in_system: None,
             },
         ));
         m.elements.push(el("join", ElementKind::ParallelGateway));
@@ -5096,6 +5287,7 @@ mod tests {
             ElementKind::Sink {
                 scrap: None,
                 demand: None,
+                time_in_system: None,
             },
         ));
         let mut a = Connection::new(id("a"), id("pick"), id("machine"));
@@ -5187,6 +5379,7 @@ mod tests {
                     ElementKind::Sink {
                         scrap: None,
                         demand: None,
+                        time_in_system: None,
                     },
                 ),
             ],
@@ -5473,6 +5666,7 @@ mod tests {
             ElementKind::Sink {
                 scrap: None,
                 demand: None,
+                time_in_system: None,
             },
         ));
         m.connections.push(link("f3", "machine", "scrap"));
@@ -5636,6 +5830,7 @@ mod tests {
                 ElementKind::Sink {
                     scrap: None,
                     demand: None,
+                    time_in_system: None,
                 },
             )],
             ..Model::default()

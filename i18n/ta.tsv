@@ -723,8 +723,9 @@ unit	yr	ஆண்டு
 	Could be chance	தற்செயலாக இருக்கலாம்
 	No change	மாற்றம் இல்லை
 	Too few runs to tell	முடிவு சொல்ல மீள் இயக்கங்கள் மிகக் குறைவு
+	Not judged	மதிப்பிடப்படவில்லை
 	{value} points	{value} சதவீதப் புள்ளிகள்
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	ஒப்பீட்டு அடிப்படை சீரற்ற விதை {seed_a} மற்றும் {n_a} மீள் இயக்கங்களைப் பயன்படுத்தியது, இந்த இயக்கம் சீரற்ற விதை {seed_b} மற்றும் {n_b} மீள் இயக்கங்களை, எனவே அவை சார்பற்ற மீள் இயக்கங்களாக ஒப்பிடப்படுகின்றன, இடைவெளிகள் அகலமாக உள்ளன. அதே சீரற்ற விதையும் அதே எண்ணிக்கையிலான மீள் இயக்கங்களும் இணை ஒப்பீட்டைத் தரும்.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	ஒப்பீட்டு அடிப்படை சீரற்ற விதை {seed_a} பயன்படுத்தியது, இந்த இயக்கம் சீரற்ற விதை {seed_b} பயன்படுத்தியது, எனவே அவை சார்பற்ற மீள் இயக்கங்களாக ஒப்பிடப்படுகின்றன, இடைவெளிகள் அகலமாக உள்ளன. அதே சீரற்ற விதை இணை ஒப்பீட்டைத் தரும்.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	ஒப்பீட்டு அடிப்படை நேரத்தை {a} இல் அளந்தது, இந்த இயக்கம் {b} இல், எனவே நேரங்கள் ஒப்பிடப்படுவதில்லை.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) {before} இலிருந்து {after} ஆகக் குறைந்தது, {change} அளவு: தற்செயல் விளக்குவதை விட அதிகம்.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) {before} இலிருந்து {after} ஆக அதிகரித்தது, {change} அளவு: தற்செயல் விளக்குவதை விட அதிகம்.
@@ -733,6 +734,7 @@ unit	yr	ஆண்டு
 	Baseline and now, key measures	ஒப்பீட்டு அடிப்படையும் இப்போதும், முக்கிய அளவீடுகள்
 	Difference (paired, 95%)	வேறுபாடு (இணை, 95%)
 	Difference (95%)	வேறுபாடு (95%)
+	Difference of means	சராசரிகளின் வேறுபாடு
 	Measure	அளவீடு
 	Baseline	ஒப்பீட்டு அடிப்படை
 	Now	இப்போது
@@ -962,7 +964,7 @@ unit	yr	ஆண்டு
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} சிக்கல்: {blocks}|{n} சிக்கல்கள்: {blocks}
 @plural	Use {n} run|Use {n} runs	{n} மீள் இயக்கத்தைப் பயன்படுத்து|{n} மீள் இயக்கங்களைப் பயன்படுத்து
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	{n} மீள் இயக்கத்தைப் பயன்படுத்து (சுமார் ± 5%)|{n} மீள் இயக்கங்களைப் பயன்படுத்து (சுமார் ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	இரண்டும் சீரற்ற விதை {seed} மற்றும் அதே {n} மீள் இயக்கத்தைப் பயன்படுத்தின, எனவே ஒவ்வொரு மீள் இயக்கமும் அதன் இணையைப் போலவே அதே சீரற்ற எண்களைப் பெறுகிறது: வேறுபாடுகள் தற்செயலான எடுப்புகளால் அல்ல, மாற்றத்தால் வருகின்றன.|இரண்டும் சீரற்ற விதை {seed} மற்றும் அதே {n} மீள் இயக்கங்களைப் பயன்படுத்தின, எனவே ஒவ்வொரு மீள் இயக்கமும் அதன் இணையைப் போலவே அதே சீரற்ற எண்களைப் பெறுகிறது: வேறுபாடுகள் தற்செயலான எடுப்புகளால் அல்ல, மாற்றத்தால் வருகின்றன.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	இரண்டும் சீரற்ற விதை {seed} பயன்படுத்தின, எனவே ஒவ்வொரு மீள் இயக்கமும் அதன் இணையைப் போலவே அதே சீரற்ற எண்களைப் பெறுகிறது, மீள் இயக்கங்கள் இணையாக ஒப்பிடப்படுகின்றன: அவற்றுக்கிடையிலான தற்செயல் வேறுபாட்டின் பெரும்பகுதி ஒன்றையொன்று ரத்து செய்கிறது, மீதமுள்ளதை இடைவெளி கணக்கில் கொள்கிறது.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	மேலும் {n} முக்கிய அளவீடு தற்செயல் செய்யக்கூடியதை விட அதிகமாக மாறவில்லை.|மேலும் {n} முக்கிய அளவீடுகள் தற்செயல் செய்யக்கூடியதை விட அதிகமாக மாறவில்லை.
 @plural	and {n} more change|and {n} more changes	மேலும் {n} மாற்றம்|மேலும் {n} மாற்றங்கள்
 	Conveyor	கன்வேயர்
@@ -1049,6 +1051,7 @@ unit	yr	ஆண்டு
 	In “{field}” of {block}, set “{param}” to 1 or more.	{block} இன் “{field}” இல் “{param}” ஐ 1 அல்லது அதற்கு மேல் அமைக்கவும்.
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	{block} இன் “{field}” இல் “{param}” ஐ 0 முதல் 1 வரையிலான எண்ணாக அமைக்கவும்.
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	{block} இன் “{field}” இல் “குறைந்தபட்சம்” ஐ “அதிகபட்சம்” ஐ விடக் குறைவாகவும், “அதிக வாய்ப்புள்ள மதிப்பு” இருந்தால் அவ்விரண்டுக்கும் இடையிலும் அமைக்கவும்.
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	{block} இன் “{field}” இல் “குறைந்தபட்சம்” ஐ “அதிகபட்சம்” ஐ விடக் குறைவாக அமைக்கவும்.
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	{block} இன் “{field}” இல் நிகழ்தகவுகளின் கூட்டுத்தொகை 0 ஐ விட அதிகமாக உள்ள தரவுப் புள்ளிகளைச் சேர்க்கவும்.
 	{block} would never have a unit to work with. Give it at least 1 unit.	{block} இல் வேலை செய்ய ஒரு அலகு கூட இருக்காது. குறைந்தது 1 அலகு கொடுக்கவும்.
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	{block} இன் “வருகைகளுக்கு இடையிலான நேரம்” எப்போதும் 0 என்பதால் அது முடிவில்லாமல் உருப்படிகளை உருவாக்கும். 0 ஐ விட அதிகமான நேரத்தைக் கொடுக்கவும், அல்லது “வருகை வரம்பு” அமைக்கவும்.
@@ -1417,6 +1420,9 @@ unit	yr	ஆண்டு
 	Can't tell yet: more runs would decide	இன்னும் சொல்ல முடியாது: மேலும் இயக்கங்கள் முடிவு செய்யும்
 	No result	முடிவு இல்லை
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	இல்லாத தொகுதிக்கு கவனிக்கப்பட்ட தரவு கொடுக்கப்பட்டுள்ளது, எனவே அதைச் சரிபார்க்க முடிவு எதுவும் இல்லை. அதை அகற்றவும், அல்லது இருக்கும் தொகுதியைத் தேர்ந்தெடுக்கவும்.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	முதன்மை முடிவு {block} இன் {result} ஐக் கூட்டுகிறது, ஆனால் அந்தத் தொகுதி இல்லை. அதை முதன்மை முடிவிலிருந்து அகற்றவும், அல்லது இருக்கும் தொகுதியைத் தேர்ந்தெடுக்கவும்.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	முதன்மை முடிவு {block} இன் {result} ஐக் கூட்டுகிறது, இது StochCraft தரும் முடிவு அல்ல. இயக்கம் காட்டும் முடிவுகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	முதன்மை முடிவு {block} இன் {result} ஐயும் {other} இன் {result2} ஐயும் கூட்டுகிறது, இவை பங்கு, எண்ணிக்கை போன்ற வெவ்வேறு வகை எண்கள். ஒரே வகை முடிவுகளை மட்டும் கூட்டவும்.
 	The estimated chance that {output} is more than {value} is {percent}.	{output} {value}-ஐ விட அதிகமாக இருப்பதற்கான மதிப்பிடப்பட்ட நிகழ்தகவு {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	{output} {value}-ஐ விட குறைவாக இருப்பதற்கான மதிப்பிடப்பட்ட நிகழ்தகவு {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	அவற்றின் இடைவெளிக்கு அகலமே இல்லை, எந்த மதிப்பீட்டுக்கும் அப்படி இருக்காது, எனவே சாதாரண முடிவே நிலைக்கிறது.
@@ -1530,11 +1536,135 @@ connection	Flow	ஓட்டம்
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	பத்து இயந்திரங்கள் இயங்க வேண்டும், நான்கு உதிரி இயந்திரங்கள் தயாராகக் காத்திருக்கின்றன, மூன்று மெக்கானிக்குகள் பழுதானவற்றைச் சரிசெய்கிறார்கள் (Crane மற்றும் Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	பத்து இயந்திரங்களை இயங்க வைக்க எத்தனை உதிரி இயந்திரங்களும் மெக்கானிக்குகளும் தேவை?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	தயாராகக் காத்திருக்கும் உதிரி இயந்திரங்கள் பழுதாக முடியாது: சராசரியாக 3.47 இயந்திரங்கள் பழுதாகவும் 9.29 இயங்கியும் இருக்கும். நான்காவது மெக்கானிக் இன்னும் நான்கு உதிரி இயந்திரங்கள் அளவுக்கு உதவுகிறார்.
+	Locating a sensor	ஒரு உணரியின் இருப்பிடத்தைக் கண்டறிதல்
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	தெரிந்த இடங்களில் உள்ள மூன்று நங்கூரப் புள்ளிகள் ஒரு உணரி வரையிலான தொலைவை அளக்கின்றன, ஒவ்வொன்றிலும் சீரற்ற பிழை உண்டு; இருப்பிடம் கண்டறியப்பட்ட உணரிகள் அடுத்து நங்கூரப் புள்ளிகளாகப் பயன்படுகின்றன (Simeonov மற்றும் Marinov, Environment. Technology. Resources., 2024).
+	How precisely can a sensor be located from three noisy distance readings?	பிழையுள்ள மூன்று தொலைவு அளவீடுகளிலிருந்து ஒரு உணரியின் இருப்பிடத்தை எவ்வளவு துல்லியமாகக் கண்டறிய முடியும்?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	பிழைகள் வடிவியல் வழியாகக் கடத்தப்படுகின்றன: 5 m பிழையுள்ள தொலைவுகள் மீச்சிறு வர்க்க முறையில் உணரியை 6.2 m துல்லியத்தில் கண்டறிகின்றன (சுருக்கச் சூத்திரத்தில் 10.7 m), நங்கூரப் புள்ளிகளே கண்டறியப்பட்ட ஐந்தாம் நிலையில் 10.9 m.
+	Science and engineering	அறிவியல் மற்றும் பொறியியல்
+	Working steps ({n})	இடைநிலைப் படிகள் ({n})
+	Working steps in detail ({n})	இடைநிலைப் படிகள் விரிவாக ({n})
+	The root mean square of {output} is {value} ± {half_width}.	{output} இன் இருமடிச் சராசரி மூலம் {value} ± {half_width}.
+	The root mean square of {output} is {value}.	{output} இன் இருமடிச் சராசரி மூலம் {value}.
+	In the results	முடிவுகளில்
+	Working step	இடைநிலைப் படி
+	Root mean square	இருமடிச் சராசரி மூலம்
+	A step towards an answer: the results list it folded away under the answers.	ஒரு விடையை நோக்கிய படி: முடிவுகள் அதை விடைகளுக்குக் கீழே மடித்துக் காட்டுகின்றன.
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	பிழையின் வர்க்கம் போன்ற வர்க்க அளவுக்கு: முடிவுகள் அதன் சராசரியின் வர்க்கமூலத்தை அந்த அளவின் சொந்த அலகில் தருகின்றன.
+	Stop when	எப்போது நிறுத்துவது
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	நிபந்தனை உண்மையாகும் முதல் படியில் ஓட்டம் முடிகிறது, எ.கா. u10 > 1000 (ஒரு மாறி, > அல்லது <, ஒரு எண்), எப்போது வரம்பு கடக்கப்பட்டது என்று முடிவுகள் சொல்லும். நிறுத்த நேரம் வரை ஓட்ட காலியாக விடுங்கள்.
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	நிபந்தனையை ஒரு மாறி, > அல்லது <, ஒரு எண் என எழுதுங்கள், எ.கா. u10 > 1000.
+	Changed the stop condition	நிறுத்த நிபந்தனை மாற்றப்பட்டது
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	t = {time}-இல் நின்றது, {variable} {value}-ஐக் கடந்தபோது (t = {crossing}-இல் கடந்தது, கடைசி இரண்டு படிகளுக்கு இடையில்).
+	Stopped at t = {time}, when the stop condition held.	t = {time}-இல் நின்றது, நிறுத்த நிபந்தனை உண்மையானபோது.
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	t = {time}-இல் நின்றது, ஒவ்வொரு இருப்பும் ஒவ்வொரு ஓட்டமும் முடிவுள்ள எண்ணாக இருந்த கடைசி படி: {variables} t = {at}-இல் முடிவிலியாக அல்லது எண் அல்லாததாக ஆனது.
+	Runs that ended early: {n} of {total}. This is the first of them.	முன்னதாக முடிந்த ஓட்டங்கள்: {total}-இல் {n}. இது அவற்றில் முதலாவது.
+	Heat in a rod	ஒரு கம்பியில் வெப்பம்
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	இரு முனைகளிலும் 0-இல் வைக்கப்பட்ட ஒரு கம்பி தன் வெப்பநிலையின் வர்க்கத்துக்கு விகிதமாக வெப்பத்தை உண்டாக்குகிறது: கம்பியின் நீளத்தில் 19 இருப்புகள், கோடுகளின் முறையில் (Soheili மற்றும் Stockie, Applied Numerical Mathematics, 2008).
+	When does a rod heated from within run away?	உள்ளிருந்து சூடாக்கப்படும் கம்பி எப்போது கட்டுப்பாட்டை மீறுகிறது?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	கோடுகளின் முறை வெப்பச் சமன்பாட்டை இருப்புகளாகவும் ஓட்டங்களாகவும் மாற்றுகிறது, ஒரு மாதிரி முடிவுள்ள நேரத்தில் வெடிக்கலாம்: நடுப்பகுதி t = 0.0821-இல் 10,000-ஐக் கடக்கிறது, எனவே கம்பி சுமார் 0.0822-இல் கட்டுப்பாட்டை மீறுகிறது, வெளியிடப்பட்ட 0.0824-இன் 0.3%-க்குள்.
+	A job shop short of workers	தொழிலாளர் பற்றாக்குறையுள்ள ஒரு பணிமனை
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	இரண்டு இயந்திரங்கள், ஒரு தொழிலாளர்: ஒவ்வொரு வேலைக்கும் அதன் இயந்திரமும் தொழிலாளரும் ஒரே நேரத்தில் தேவை (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	கட்டுப்பாடு தொழிலாளரா, இயந்திரங்களா?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	ஒரு வேலை தன் இயந்திரத்தையும் தொழிலாளரையும் ஒன்றாகப் பிடித்து வைக்கிறது, எனவே ஒரே தொழிலாளரே கட்டுப்பாடு: வேலைகள் ஒற்றைச் சேவையாளர் வரிசையில் போல் காத்திருக்கின்றன, 75% பணிச்சுமையில் 3 சேவை நேரங்கள், 90%-இல் 9.
+	Delayed discharge	தாமதமான வெளியேற்றம்
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	மருத்துவமனையிலிருந்து வெளியேறத் தயாரான நோயாளிகளுக்கு முதியோர் பராமரிப்பு இல்லம் அல்லது வீட்டில் பராமரிப்பு தேவை; வெளியேற்றத்திற்குப் பிந்தைய மதிப்பீட்டுக்கான இடம் கிடைக்காதவர்கள் மருத்துவமனையில் காத்திருக்கிறார்கள் (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	வெளியேறத் தயாரான எத்தனை நோயாளிகள் இன்னும் பராமரிப்புக்காக மருத்துவமனையில் காத்திருக்கிறார்கள்?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	வெளியேற்றத்திற்குப் பிந்தைய மதிப்பீட்டு இடங்கள் நோயாளிகளை வரிசையில் வைக்காமல் திருப்பி அனுப்புகின்றன: சுமார் 202 பேர் மருத்துவமனையில் காத்திருக்கிறார்கள், சராசரி தங்கும் காலம் மட்டுமே முக்கியம். மேலும் பத்து உள்நோயாளி படுக்கைகள் சுமார் 10 குறைக்கின்றன.
+	Share turned away	திருப்பி அனுப்பப்பட்டவற்றின் விகிதம்
+	Share of arrivals lost or turned away	இழந்த அல்லது திருப்பி அனுப்பப்பட்ட வருகைகளின் விகிதம்
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: கணக்கிட முடியாது, ஏனெனில் இது கூட்டும் முடிவுகளில் ஒன்று இந்த இயக்கத்தில் இல்லை
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: கணக்கிட முடியாது, ஏனெனில் இது கூட்டும் ஒவ்வொரு முடிவுக்கும் மதிப்புள்ள இயக்கம் எதுவும் இல்லை
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	இரண்டும் தங்கள் சீரற்ற எண்களை ஒரே கோப்பிலிருந்து ஒரே இடத்தில் படித்தன, எனவே ஒவ்வொரு மீள் இயக்கமும் அதன் இணையின் அதே எண்களிலிருந்து தொடங்குகிறது, மீள் இயக்கங்கள் இணையாக ஒப்பிடப்படுகின்றன. ஒவ்வொரு எடுப்பும் கோப்பிலுள்ள அடுத்த எண்களை எடுக்கிறது, எனவே எந்த நிகழ்வு எந்த எண்ணைப் படிக்கிறது என்பதை மாற்றம் நகர்த்தக்கூடும், தற்செயல் வேறுபாட்டில் குறைவானதே ரத்தாகக்கூடும்; இடைவெளி அதைக் கணக்கில் கொள்கிறது.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	ஒப்பீட்டு அடிப்படையும் இந்த இயக்கமும் தங்கள் சீரற்ற எண்களை வெவ்வேறு இடங்களிலிருந்து (ஒரு சீரற்ற விதை, வேறொரு கோப்பு, அல்லது ஒரே கோப்பின் மேற்பொருந்தாத பகுதிகள்) எடுத்தன, எனவே அவை சார்பற்ற மீள் இயக்கங்களாகக் கருதப்படுகின்றன, இடைவெளிகள் அகலமாக உள்ளன.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	ஒப்பீட்டு அடிப்படையும் இந்த இயக்கமும் ஒரே சீரற்ற எண் கோப்பின் ஒன்றுடன் ஒன்று மேற்பொருந்தும் பகுதிகளைப் படித்தன, ஆனால் இயக்கத்துக்கு இயக்கம் அல்ல, எனவே அவை சார்பற்றவையும் அல்ல, இணையும் அல்ல, எந்த இடைவெளியும் பொருந்தாது: சராசரிகள் மட்டுமே ஒப்பிடப்படுகின்றன. இரண்டையும் கோப்பில் ஒரே இடத்திலிருந்து, அல்லது மேற்பொருந்தாத பகுதிகளிலிருந்து படியுங்கள்.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	ஒப்பீட்டு அடிப்படையில் {n_a} மீள் இயக்கங்களும் இந்த இயக்கத்தில் {n_b} மீள் இயக்கங்களும் உள்ளன, எனவே ஒவ்வொன்றின் முதல் {n} இணையாக ஒப்பிடப்படுகின்றன; ஒப்பீட்டு அடிப்படை மற்றும் இப்போது என்பவை அந்த மீள் இயக்கங்களின் மீதான அவற்றின் சராசரிகள்.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	கோப்பு {file} இலிருந்து சீரற்ற எண்கள் (SHA-256 {sha}…), ஒவ்வொரு மீள் இயக்கத்திற்கும் பைட் {offset} முதல் {bytes} பைட்டுகள்
+	Seed {seed} taken from {source}	{source} இலிருந்து எடுத்த சீரற்ற விதை {seed}
+	quantum	குவாண்டம்
+	public beacon, for seeds only	பொது பீக்கன், விதைகளுக்கு மட்டும்
+	not quantum (atmospheric noise)	குவாண்டம் அல்ல (வளிமண்டல இரைச்சல்)
+	added by you	நீங்கள் சேர்த்தது
+	Draw a seed first.	முதலில் ஒரு விதையை எடுக்கவும்.
+	Give the file of random bytes.	சீரற்ற பைட்டுகளின் கோப்பைக் கொடுக்கவும்.
+	Random numbers	சீரற்ற எண்கள்
+	Generator	உருவாக்கி
+	Seed from a source	மூலத்திலிருந்து விதை
+	File of random bytes	சீரற்ற பைட்டுகளின் கோப்பு
+	Live from a source	மூலத்திலிருந்து நேரடியாக
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, சோதனையின் விதையிலிருந்து தொடங்கப்பட்டது: திரும்பச் செய்யக்கூடியது, உருவகப்படுத்துதல் வழக்கமாகப் பயன்படுத்துவது.
+	Draw a seed	விதையை எடு
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	ANU-வின் இலவச நிலை (மாதத்திற்கு 100 கோரிக்கைகள்) விதைகளுக்கானது, நேரடி இயக்கங்களுக்கு அல்ல: நேரடி இயக்கத்திற்கு அதன் கட்டண நிலை தேவை. ஒவ்வொரு இயக்கமும் அதன் பைட்டுகளுக்காகக் காத்திருக்கும், ஒவ்வொரு பைட்டும் கோப்பில் பதிவாகும், எனவே இயக்கத்தை அதிலிருந்து மீண்டும் செய்யலாம்.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	இயற்பியல் மூலத்தின் எண்கள் முன்கணிக்க முடியாதவை, அவை எங்கிருந்து வந்தன என்பதைச் சொல்கின்றன. ஒரு நல்ல உருவாக்கியுடன் ஒப்பிடும்போது, இதுவரையிலான ஆய்வுகள் துல்லியத்தில் வேறுபாட்டைக் காணவில்லை; வழிகாட்டி சான்றுகளைத் தொகுத்துத் தருகிறது.
+	Hide the sources	மூலங்களை மறை
+	Sources and keys…	மூலங்களும் திறவுகோல்களும்…
+	No key	திறவுகோல் இல்லை
+	From byte	பைட்டிலிருந்து
+	Bytes per run	ஒரு இயக்கத்திற்கான பைட்டுகள்
+	from a pilot	முன்னோட்ட இயக்கத்திலிருந்து
+	Estimate	மதிப்பீடு
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{runs} இயக்கங்களுக்கு {bytes} பைட்டுகள்: {requests} கோரிக்கைகள், குறைந்தது {time}
+	More than a month of the free tier allows.	இலவச நிலை ஒரு மாதத்தில் அனுமதிப்பதை விட அதிகம்.
+	Key kept	திறவுகோல் வைக்கப்பட்டது
+	Forget key	திறவுகோலை மற
+	Key	திறவுகோல்
+	Save key	திறவுகோலைச் சேமி
+	Add a source	ஒரு மூலத்தைச் சேர்
+	Address, with {n} for the count	முகவரி, {n} என்பது எண்ணிக்கை
+	Key header	திறவுகோல் தலைப்பு
+	JSON path	JSON பாதை
+	Encoding	குறியாக்கம்
+	Add	சேர்
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	உலாவியில், திறவுகோல்கள் இந்தத் தளத்தின் உள்ளூர் சேமிப்பகத்தில் மறைகுறியாக்கம் இல்லாமல் வைக்கப்படுகின்றன: இந்தப் பக்கத்தில் இயங்கும் எதுவும், இந்த உலாவி சுயவிவரத்தைப் பயன்படுத்தும் எவரும் அவற்றைப் படிக்கலாம். நீங்கள் ரத்துசெய்யக்கூடிய திறவுகோலைப் பயன்படுத்துங்கள், அல்லது திறவுகோல்களைக் கணினியின் கீசெயினில் வைக்கும் டெஸ்க்டாப் செயலியைப் பயன்படுத்துங்கள்.
+	Scenario	சூழ்நிலை
+	Scenario: {name}	சூழ்நிலை: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	{scenario} ஐத் திறந்தால் {name} இல் சேமிக்கப்படாத மாற்றங்கள் நீக்கப்படும். முதலில் சேமிக்கவா?
+@plural	{n} scenario to compare|{n} scenarios to compare	ஒப்பிட {n} சூழ்நிலை|ஒப்பிட {n} சூழ்நிலைகள்
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	திறந்துள்ள சூழ்நிலை மட்டும் உள்ள புதிய கோப்பாக இது சேமிக்கப்பட்டது, எனவே {scenario} க்கு மாற்றப்படவில்லை.
+	Median time in system	அமைப்பில் கழித்த நேரத்தின் இடைநிலை
+	Time in system, 90th percentile	அமைப்பில் கழித்த நேரம், 90-ஆம் சதமானம்
+	Time in system, 95th percentile	அமைப்பில் கழித்த நேரம், 95-ஆம் சதமானம்
+	Share done within the target time	இலக்கு நேரத்துக்குள் முடிந்த பங்கு
+	Percentiles of time in system	அமைப்பில் கழித்த நேரத்தின் சதமானங்கள்
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	ஒவ்வொரு உருப்படியும் உருவானதிலிருந்து இந்த வெளியேற்றங்களை அடையும் வரை எடுத்த நேரத்தின் இடைநிலை, 90-ஆம் மற்றும் 95-ஆம் சதமானங்களைக் காட்டும்; இலக்கு நேரம் கொடுத்தால் அதற்குள் முடிந்த பங்கையும் காட்டும்.
+	Target time ({unit})	இலக்கு நேரம் ({unit})
+	The target time is a time above 0	இலக்கு நேரம் 0-ஐ விடப் பெரிய நேரமாக இருக்க வேண்டும்
+	Count only working time on	வேலை நேரத்தை மட்டும் எண்ணும் நாட்காட்டி
+	Entities still inside when the run ends are left out, so stop the run once all are done.	இயக்கம் முடியும்போது இன்னும் உள்ளே உள்ளவை சேர்க்கப்படாது, எனவே அனைத்தும் முடிந்ததும் இயக்கத்தை நிறுத்தவும்.
+	Set the target time in system of {block} to a time above 0.	{block} இன் அமைப்பில் இலக்கு நேரத்தை 0-ஐ விடப் பெரிய நேரமாக அமைக்கவும்.
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	{block} இன் அமைப்பில் கழித்த நேரம் இல்லாத ஒரு நாட்காட்டியின்படி வேலை நேரத்தை எண்ணுகிறது. இருக்கும் ஒரு நாட்காட்டியைத் தேர்ந்தெடுக்கவும்.
 	One machine's availability	ஒரு இயந்திரத்தின் இயக்கத் தயார்நிலை
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	சராசரியாக ஒவ்வொரு 90 மணிநேரத்திற்கும் பழுதாகி, பழுதுபார்க்க 4.5 மணிநேரம் ஆகும் ஒரு இயந்திரம் (Hristova, Denev மற்றும் Tsankov, Environment. Technology. Resources, 2024).
 	How often is one machine down, and how much work does that cost?	ஒரு இயந்திரம் எவ்வளவு அடிக்கடி நின்றுவிடுகிறது, அதனால் எவ்வளவு வேலை இழப்பு?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	90 மணிநேரம் இயக்கம், 4.5 நிறுத்தம்: இயந்திரம் 95.2% நேரம் வேலை செய்கிறது, ஒவ்வொரு 94.5 மணிநேரத்திற்கும் ஒரு பழுது ஏற்படுகிறது. பழுதுபார்க்கும் நேரத்தை பாதியாக்கினால் அது 97.6% ஆகிறது.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} {down} நேரம் நின்றிருக்கிறது (தயார்நிலை {up}); அதற்காக எதுவும் காத்திருக்கவில்லை.
+	Study room seats	படிப்பறை இருக்கைகள்
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	எல்லா இருக்கைகளும் நிரம்பியிருப்பதைக் காணும் மாணவர்கள் திரும்பிச் செல்கின்றனர்; வருகைகளும் தங்கும் நேரமும் ஒரு பல்கலைக்கழகப் படிப்பறையில் 44 வேலை நாட்களில் எடுக்கப்பட்ட உண்மையான எண்ணிக்கைகளிலிருந்து வருகின்றன (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	ஒரு படிப்பறைக்கு எத்தனை இருக்கைகள் தேவை?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	இருக்கைகள் மாணவர்களை வரிசையில் வைக்காமல் திருப்பி அனுப்புகின்றன, சராசரி தங்கும் நேரம் மட்டுமே முக்கியம். சராசரி நாளின்படி 20 இருக்கைகள் 3%-க்கும் குறைவானவர்களைத் திருப்பி அனுப்புகின்றன; உண்மையான அமைதியான, நெரிசலான நாட்களில் இது சுமார் 10-இல் 1 ஆகிறது, 28 இருக்கைகள் இதை 1%-க்குக் கீழே கொண்டுவருகின்றன.
+	Choose a warm-up	தொடக்கச் சீராக்க நேரத்தைத் தேர்ந்தெடு
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	வெல்ச் வரைபடம்: பதிவான ஒவ்வொரு நேரத்திலும் இயக்கங்களின் சராசரி, நகரும் சராசரியால் மென்மையாக்கப்பட்டது. வளைவு சமமாகும் இடத்தில் தொடக்கச் சீராக்க நேரத்தை அமைக்கவும்; MSER-5 இன் வெட்டு ஒரு தொடக்கப் புள்ளி மட்டுமே.
+	Number inside	உள்ளே உள்ள எண்ணிக்கை
+	Busy units	பணியிலுள்ள அலகுகள்
+	Leaving per interval	இடைவெளிக்கு வெளியேறுபவை
+	Entering per interval	இடைவெளிக்கு நுழைபவை
+	The run recorded too few times to plot.	வரைபடத்துக்கு இயக்கம் மிகக் குறைவான நேரங்களைப் பதிவுசெய்தது.
+	Points each side	ஒவ்வொரு பக்கமும் உள்ள புள்ளிகள்
+	1 to {max}	1 முதல் {max} வரை
+	Welch's plot of {measure} at {block}	{block} இல் {measure} இன் வெல்ச் வரைபடம்
+	MSER-5 suggests {value}.	MSER-5 பரிந்துரைப்பது {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 இங்கே எதையும் பரிந்துரைக்கவில்லை: இயக்கத்தின் பாதியிலும் தொடர் இன்னும் நிலைபெறலாம்.
+	The warm-up now is {value}.	இப்போது தொடக்கச் சீராக்க நேரம் {value}.
+	Later times, which fewer runs reached, are left out.	குறைவான இயக்கங்கள் அடைந்த பிந்தைய நேரங்கள் விடப்பட்டுள்ளன.
+	New warm-up	புதிய தொடக்கச் சீராக்க நேரம்
+	By inversion	தலைகீழாக்கம் மூலம்
+	Fast	வேகமாக
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	தலைகீழாக்கம் ஒவ்வொரு உறுப்பின் சீரற்ற எண்களையும் சூழ்நிலைகளுக்கு இடையே ஒத்திசைவாக வைக்கிறது, எனவே ஒப்பீடுகள் நியாயமானவை. வேகமான முறை விரைவானது, 29 நவம்பர் 2026க்கு முந்தைய பதிப்புகளின் எண்களைத் தரும்.
+	A station's lifts	ஒரு நிலையத்தின் மின்தூக்கிகள்
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	ஒரு சுரங்க ரயில் நிலையத்தின் இரண்டு மின்தூக்கிகள்; 2015 முதல் 2026 வரை நியூயார்க் நகர சுரங்க ரயில் மின்தூக்கிகள் பழுதானது போலவே இவையும் பழுதாகி சரிசெய்யப்படுகின்றன (MTA தரவு, data.ny.gov).
+	How many hours a month is a station without a working lift?	மாதத்தில் எத்தனை மணி நேரம் ஒரு நிலையத்தில் இயங்கும் மின்தூக்கி இல்லை?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ஒரு மின்தூக்கி மாதத்துக்கு 26 மணி நேரம் பழுதாக இருக்கிறது. இரண்டு மின்தூக்கிகள் இருந்தால், இரண்டும் ஒரே நேரத்தில் பழுதாக இருப்பது மாதத்துக்கு 1 மணி நேரத்துக்கும் குறைவு. பழுதுநீக்கம் நீண்டதோ குறுகியதோ, விடை ஒன்றுதான்: சராசரி பழுதுநீக்க நேரம் மட்டுமே முக்கியம்.
 	Analyse runs from another tool…	மற்றொரு கருவியிலிருந்து வந்த மீள் இயக்கங்களைப் பகுப்பாய்வு செய்…
 	Runs from another tool	மற்றொரு கருவியிலிருந்து வந்த மீள் இயக்கங்கள்
 	What each column holds	ஒவ்வொரு நெடுவரிசையிலும் என்ன உள்ளது
@@ -1542,7 +1672,6 @@ connection	Flow	ஓட்டம்
 	One row per run	ஒரு மீள் இயக்கத்திற்கு ஒரு வரிசை
 	One row per value	ஒரு மதிப்பிற்கு ஒரு வரிசை
 	A time series	ஒரு நேரத் தொடர்
-	Scenario	சூழ்நிலை
 	Run number	மீள் இயக்க எண்
 	Measure name	அளவீட்டின் பெயர்
 	Not used	பயன்படுத்தப்படவில்லை

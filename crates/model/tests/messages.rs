@@ -142,6 +142,7 @@ fn samples() -> Vec<Diagnostic> {
             },
         ),
         dist("planned_run_time", DistError::BadBounds),
+        dist("service", DistError::BadRange),
         dist("property value", DistError::EmptyUserDistribution),
         found(task, Problem::ZeroCapacity),
         found(task, Problem::NoTimeBetweenArrivals),
@@ -282,6 +283,11 @@ fn samples() -> Vec<Diagnostic> {
         found(task, Problem::DemandNotPositive),
         found(task, Problem::ShiftWithoutCalendar),
         found(task, Problem::DemandCalendarUnknown { id: id("nowhere") }),
+        found(task, Problem::TimeInSystemWithinNotPositive),
+        found(
+            task,
+            Problem::TimeInSystemCalendarUnknown { id: id("nowhere") },
+        ),
         found(flow, Problem::BadProbability { value: 1.5 }),
         found(Some("n3"), Problem::ProbabilitySum { sum: 0.99 }),
         found(
@@ -502,6 +508,26 @@ fn samples() -> Vec<Diagnostic> {
         found(Some("ghost"), Problem::BadObservation),
         found(
             Some("ghost"),
+            Problem::HeadlineNoBlock {
+                metric: "entered".into(),
+            },
+        ),
+        found(
+            task,
+            Problem::HeadlineUnknownMetric {
+                metric: "speed".into(),
+            },
+        ),
+        found(
+            task,
+            Problem::HeadlineMixedUnits {
+                metric: "utilisation".into(),
+                other: id("n3"),
+                other_metric: "entered".into(),
+            },
+        ),
+        found(
+            Some("ghost"),
             Problem::BadStarting {
                 reason: StartingFault::NoSuchBlock,
             },
@@ -636,6 +662,7 @@ const NO_BLOCK_NAME: &[&str] = &[
     "duplicate_id",
     "bad_stop_missing",
     "bad_observation",
+    "headline_no_block",
     "bad_starting_missing",
     "no_source",
     "no_sink",

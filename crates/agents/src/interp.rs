@@ -12,7 +12,7 @@ use std::fmt;
 use std::sync::Arc;
 
 use stochcraft_model::expr::Value;
-use stochcraft_random::{Rng, math};
+use stochcraft_random::{Rng, Sampling, math};
 
 use crate::chart::{Chart, Code, DelayExec, Exec, History, NodeKind, ToExec};
 use crate::data;
@@ -256,6 +256,8 @@ pub struct Agent {
     /// Variables given their first value by the model (a position, a cell) in place of their
     /// expression's.
     presets: Vec<(u32, Value)>,
+    /// How its expressions draw distributions ([`Sampling`]).
+    sampling: Sampling,
 }
 
 impl Agent {
@@ -283,6 +285,7 @@ impl Agent {
             path: VecDeque::new(),
             pending: BTreeMap::new(),
             next_token: 0,
+            sampling: Sampling::default(),
             outbox: Vec::new(),
             trace: None,
             presets: Vec::new(),
@@ -292,6 +295,12 @@ impl Agent {
     /// Sets the most microsteps one macrostep may take ([`DEFAULT_MICROSTEP_LIMIT`]).
     pub fn with_microstep_limit(mut self, limit: u64) -> Self {
         self.limit = limit;
+        self
+    }
+
+    /// Draws its expressions' distributions by `sampling` ([`Sampling`]).
+    pub fn with_sampling(mut self, sampling: Sampling) -> Self {
+        self.sampling = sampling;
         self
     }
 
@@ -1275,7 +1284,7 @@ impl Agent {
     fn take_stream(&mut self, chart: &Chart, site: u32) -> Rng {
         self.streams.remove(&site).unwrap_or_else(|| {
             let purpose = chart.sites.get(site as usize).map_or("", String::as_str);
-            Rng::keyed(self.seed, &stream_key(&self.key, purpose))
+            Rng::keyed(self.seed, &stream_key(&self.key, purpose)).with_sampling(self.sampling)
         })
     }
 

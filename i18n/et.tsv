@@ -723,8 +723,9 @@ unit	yr	a
 	Could be chance	Võib olla juhus
 	No change	Muutust pole
 	Too few runs to tell	Liiga vähe käivitamisi, et otsustada
+	Not judged	Hindamata
 	{value} points	{value} protsendipunkti
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	Võrdlusalus kasutas juhuarvuseemet {seed_a} ja {n_a} käivitamist, see käivitamine juhuarvuseemet {seed_b} ja {n_b} käivitamist, seega võrreldakse neid sõltumatute käivitamistena ja vahemikud on laiemad. Sama juhuarvuseeme ja käivitamiste arv annavad paarisvõrdluse.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	Võrdlusalus kasutas juhuarvuseemet {seed_a} ja see käivitamine juhuarvuseemet {seed_b}, seega võrreldakse neid sõltumatute käivitamistena ja vahemikud on laiemad. Sama juhuarvuseeme annab paarisvõrdluse.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	Võrdlusalus mõõtis aega ühikutes {a} ja see käivitamine ühikutes {b}, seega aegu ei võrrelda.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) langes väärtuselt {before} väärtusele {after}, {change} võrra: rohkem, kui juhus seletaks.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) tõusis väärtuselt {before} väärtusele {after}, {change} võrra: rohkem, kui juhus seletaks.
@@ -733,6 +734,7 @@ unit	yr	a
 	Baseline and now, key measures	Võrdlusalus ja praegu, peamised mõõdikud
 	Difference (paired, 95%)	Erinevus (paaris, 95%)
 	Difference (95%)	Erinevus (95%)
+	Difference of means	Keskmiste erinevus
 	Measure	Mõõdik
 	Baseline	Võrdlusalus
 	Now	Praegu
@@ -962,7 +964,7 @@ unit	yr	a
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} probleem: {blocks}|{n} probleemi: {blocks}
 @plural	Use {n} run|Use {n} runs	Kasuta {n} käivitamine|Kasuta {n} käivitamist
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	Kasuta {n} käivitamine (umbes ± 5%)|Kasuta {n} käivitamist (umbes ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Mõlemad kasutasid juhuarvuseemet {seed} ja sama {n} käivitamist, nii et iga käivitamine saab samad juhuslikud arvud kui tema paariline: erinevused tulevad muudatusest, mitte juhuslikest valikutest.|Mõlemad kasutasid juhuarvuseemet {seed} ja samu {n} käivitamist, nii et iga käivitamine saab samad juhuslikud arvud kui tema paariline: erinevused tulevad muudatusest, mitte juhuslikest valikutest.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Mõlemad kasutasid juhuarvuseemet {seed}, nii et iga käivitamine saab samad juhuslikud arvud kui tema paariline ja käivitamisi võrreldakse paaris: suur osa nendevahelisest juhuslikust erinevusest taandub ära ning vahemik arvestab ülejäänuga.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	Veel {n} peamine mõõdik ei muutunud rohkem, kui juhus võiks.|Veel {n} peamist mõõdikut ei muutunud rohkem, kui juhus võiks.
 @plural	and {n} more change|and {n} more changes	ja veel {n} muudatus|ja veel {n} muudatust
 	Conveyor	Konveier
@@ -1049,6 +1051,7 @@ unit	yr	a
 	In “{field}” of {block}, set “{param}” to 1 or more.	Ploki {block} väljal „{field}” määra „{param}” väärtuseks 1 või rohkem.
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	Ploki {block} väljal „{field}” määra „{param}” arvuks vahemikus 0 kuni 1.
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	Ploki {block} väljal „{field}” määra „Miinimum” väiksemaks kui „Maksimum” ja võimalik „Kõige tõenäolisem” väärtus nende vahele.
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	Ploki {block} väljal „{field}” määra „Miinimum” väiksemaks kui „Maksimum”.
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	Ploki {block} väljal „{field}” lisa andmepunktid, mille tõenäosuste summa on suurem kui 0.
 	{block} would never have a unit to work with. Give it at least 1 unit.	Plokil {block} poleks kunagi ühikut, millega töötada. Anna sellele vähemalt 1 ühik.
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	Plokk {block} looks olemeid lõputult, sest selle „Saabumiste vaheline aeg” on alati 0. Anna aeg, mis on suurem kui 0, või määra „Saabumiste piirang”.
@@ -1417,6 +1420,9 @@ unit	yr	a
 	Can't tell yet: more runs would decide	Veel ei saa öelda: rohkem käivitamisi annaks vastuse
 	No result	Tulemust pole
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Vaadeldud andmed on antud plokile, mida pole olemas, seega pole tulemust, mille vastu neid kontrollida. Eemalda need või vali plokk, mis on olemas.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Põhitulemus liidab ploki {block} tulemuse {result}, kuid seda plokki pole olemas. Eemalda see põhitulemusest või vali plokk, mis on olemas.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Põhitulemus liidab ploki {block} tulemuse {result}, mis ei ole StochCrafti antav tulemus. Vali üks tulemustest, mida käivitamine näitab.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Põhitulemus liidab ploki {block} tulemuse {result} ja ploki {other} tulemuse {result2}, mis on eri liiki arvud, näiteks osakaal ja arv. Liida ainult ühte liiki tulemusi.
 	The estimated chance that {output} is more than {value} is {percent}.	Hinnanguline tõenäosus, et {output} on suurem kui {value}, on {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Hinnanguline tõenäosus, et {output} on väiksem kui {value}, on {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Nende vahemikul pole laiust, mida ühelgi hinnangul ei ole, seega jääb tavatulemus kehtima.
@@ -1530,11 +1536,135 @@ connection	Flow	Voog
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	Kümme masinat peavad töötama, neli varumasinat ootavad valmis ja kolm mehaanikut parandavad rikki läinud masinaid (Crane ja Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	Mitu varumasinat ja mehaanikut hoiavad kümme masinat töös?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	Ootel varumasinad ei saa rikki minna: keskmiselt on rikkis 3.47 masinat ja töötab 9.29. Neljas mehaanik annab umbes sama palju kui neli varumasinat juurde.
+	Locating a sensor	Anduri asukoha määramine
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	Kolm teadaoleva asukohaga ankrut mõõdavad oma kaugust andurini, igaüks juhusliku veaga, ja asukoha saanud andurid on omakorda ankruteks (Simeonov ja Marinov, Environment. Technology. Resources., 2024).
+	How precisely can a sensor be located from three noisy distance readings?	Kui täpselt saab anduri asukoha määrata kolme mürarikka kaugusmõõtmise põhjal?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	Vead kanduvad geomeetria kaudu edasi: 5 m veaga kaugused määravad anduri vähimruutude meetodil 6.2 m täpsusega (lühivalemiga 10.7 m) ja viiendal tasemel, kus ankrute asukohad olid ise määratud, 10.9 m täpsusega.
+	Science and engineering	Teadus ja tehnika
+	Working steps ({n})	Tööetapid ({n})
+	Working steps in detail ({n})	Tööetapid üksikasjalikult ({n})
+	The root mean square of {output} is {value} ± {half_width}.	Suuruse {output} ruutkeskmine on {value} ± {half_width}.
+	The root mean square of {output} is {value}.	Suuruse {output} ruutkeskmine on {value}.
+	In the results	Tulemustes
+	Working step	Tööetapp
+	Root mean square	Ruutkeskmine
+	A step towards an answer: the results list it folded away under the answers.	Samm vastuse poole: tulemused näitavad seda vastuste all kokkuvolditult.
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Ruudus suuruse, näiteks vea ruudu jaoks: tulemused annavad selle keskmise ruutjuure suuruse enda ühikus.
+	Stop when	Peata, kui
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	Käivitus lõpeb esimesel sammul, kus tingimus kehtib, näiteks u10 > 1000 (muutuja, > või < ja arv), ja tulemused ütlevad, millal piir ületati. Jätke tühjaks, et käivitada lõpuajani.
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	Kirjutage tingimus muutuja, märgi > või < ja arvuna, näiteks u10 > 1000.
+	Changed the stop condition	Peatamistingimus muudetud
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	Peatus ajal t = {time}, kui {variable} ületas väärtuse {value} (ületus ajal t = {crossing}, kahe viimase sammu vahel).
+	Stopped at t = {time}, when the stop condition held.	Peatus ajal t = {time}, kui peatamistingimus kehtis.
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	Peatus ajal t = {time}, viimasel sammul, kus iga varu ja iga voog oli lõplik arv: {variables} muutus ajal t = {at} lõpmatuks või mittearvuks.
+	Runs that ended early: {n} of {total}. This is the first of them.	Varem lõppenud käivitused: {n} / {total}. See on neist esimene.
+	Heat in a rod	Soojus vardas
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	Mõlemast otsast väärtusel 0 hoitud varras toodab soojust võrdeliselt oma temperatuuri ruuduga: 19 varu piki varrast, joonte meetodil (Soheili ja Stockie, Applied Numerical Mathematics, 2008).
+	When does a rod heated from within run away?	Millal läheb seestpoolt kuumenev varras kontrolli alt välja?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	Joonte meetod teeb soojusvõrrandist varud ja vood ning mudel võib lõpliku ajaga plahvatada: keskkoht ületab 10 000 ajal t = 0.0821, nii et varras läheb kontrolli alt välja umbes ajal 0.0822, 0.3% piires avaldatud väärtusest 0.0824.
+	A job shop short of workers	Töökoda, kus töötajaid jääb puudu
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Kaks masinat ja üks töötaja: iga töö vajab korraga oma masinat ja töötajat (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	Kas piirab töötaja või masinad?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Töö hoiab oma masinat ja töötajat koos, seega on ainus töötaja kitsaskoht: tööd ootavad nagu ühe teenindajaga järjekorras, 3 teenindusaega 75% hõivatuse juures ja 9 90% juures.
+	Delayed discharge	Hilinenud väljakirjutamine
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Väljakirjutamiseks valmis patsiendid vajavad hooldekodu või koduhooldust; need, kes ei leia kohta hindamisega väljakirjutamiseks, ootavad haiglas (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	Mitu väljakirjutamiseks valmis patsienti on endiselt haiglas ja ootab hooldust?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Hindamisega väljakirjutamise kohad lükkavad patsiendid tagasi, mitte ei pane neid järjekorda: umbes 202 ootab haiglas ja loeb ainult keskmine viibimisaeg. Kümme voodikohta rohkem vähendab seda umbes 10 võrra.
+	Share turned away	Tagasi lükatute osakaal
+	Share of arrivals lost or turned away	Kaotatud või tagasi lükatud saabumiste osakaal
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: ei saa arvutada, sest üks tulemus, mille see liidab, puudub sellest käivitamisest
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: ei saa arvutada, sest ühelgi käivitamisel pole väärtust iga tulemuse kohta, mille see liidab
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Mõlemad lugesid oma juhuslikud arvud samast failist samast kohast, nii et iga käivitamine algab samadest arvudest kui tema paariline ja käivitamisi võrreldakse paaris. Iga valik võtab faili järgmised arvud, mistõttu muudatus võib nihutada, milline sündmus millist arvu loeb, ja juhuslikust erinevusest võib vähem ära taanduda; vahemik arvestab seda.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	Võrdlusalus ja see käivitamine võtsid oma juhuslikud arvud erinevatest kohtadest (juhuarvuseeme, teine fail või ühe faili osad, mis ei kattu), seega käsitletakse neid sõltumatute käivitamistena ja vahemikud on laiemad.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	Võrdlusalus ja see käivitamine lugesid sama juhuslike arvude faili kattuvaid osi, kuid mitte käivitamine käivitamise haaval, seega ei ole nad ei sõltumatud ega paaris ning ükski vahemik ei kehti: võrreldakse ainult keskmisi. Lugege mõlemad samast kohast failis või osadest, mis ei kattu.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	Võrdlusalusel on {n_a} käivitamist ja sellel käivitamisel {n_b}, seega võrreldakse kummagi esimest {n} paaris; võrdlusalus ja praegu on nende keskmised nende käivitamiste põhjal.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Juhuslikud arvud failist {file} (SHA-256 {sha}…), {bytes} baiti iga käivitamise kohta alates baidist {offset}
+	Seed {seed} taken from {source}	Juhuarvuseeme {seed}, võetud allikast {source}
+	quantum	kvant
+	public beacon, for seeds only	avalik majakas, ainult seemnetele
+	not quantum (atmospheric noise)	mitte kvant (atmosfäärimüra)
+	added by you	sinu lisatud
+	Draw a seed first.	Tõmba kõigepealt juhuarvuseeme.
+	Give the file of random bytes.	Anna juhuslike baitide fail.
+	Random numbers	Juhuslikud arvud
+	Generator	Generaator
+	Seed from a source	Juhuarvuseeme allikast
+	File of random bytes	Juhuslike baitide fail
+	Live from a source	Otse allikast
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, algväärtustatud katse juhuarvuseemnest: korratav ja see, mida simulatsioon tavaliselt kasutab.
+	Draw a seed	Tõmba juhuarvuseeme
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	ANU tasuta tase (100 päringut kuus) katab seemned, mitte otsekäivitusi: otsekäivitus vajab tasulist taset. Iga käivitamine ootab oma baite ja iga bait salvestatakse faili, nii et käivitamist saab sellest korrata.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Füüsilise allika arvud on ettearvamatud ja ütlevad, kust nad pärinevad. Hea generaatoriga võrreldes ei leia seni tehtud uuringud täpsuses vahet; juhend võtab tõendid kokku.
+	Hide the sources	Peida allikad
+	Sources and keys…	Allikad ja võtmed…
+	No key	Võtit pole
+	From byte	Baidist alates
+	Bytes per run	Baite käivitamise kohta
+	from a pilot	pilootkäivitusest
+	Estimate	Hinnang
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} baiti {runs} käivitamise jaoks: {requests} päringut, vähemalt {time}
+	More than a month of the free tier allows.	Rohkem, kui tasuta tase kuus lubab.
+	Key kept	Võti salvestatud
+	Forget key	Unusta võti
+	Key	Võti
+	Save key	Salvesta võti
+	Add a source	Lisa allikas
+	Address, with {n} for the count	Aadress, kus {n} on arv
+	Key header	Võtme päis
+	JSON path	JSON-tee
+	Encoding	Kodeering
+	Add	Lisa
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	Brauseris hoitakse võtmeid selle saidi kohalikus salvestuses krüpteerimata: neid saab lugeda kõik, mis sellel lehel töötab, ja igaüks, kes seda brauseriprofiili kasutab. Kasuta võtit, mida saad tühistada, või töölauarakendust, mis hoiab võtmeid süsteemi võtmehoidjas.
+	Scenario	Stsenaarium
+	Scenario: {name}	Stsenaarium: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Stsenaariumi {scenario} avamine kaotab faili {name} salvestamata muudatused. Kas salvestada need enne?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} stsenaarium võrdlemiseks|{n} stsenaariumi võrdlemiseks
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	See salvestati uue failina, milles on ainult avatud stsenaarium, seega stsenaariumile {scenario} ei lülitutud.
+	Median time in system	Süsteemis oleku aja mediaan
+	Time in system, 90th percentile	Aeg süsteemis, 90. protsentiil
+	Time in system, 95th percentile	Aeg süsteemis, 95. protsentiil
+	Share done within the target time	Sihtaja jooksul valmis saanute osa
+	Percentiles of time in system	Süsteemis oleku aja protsentiilid
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	Näitab iga olemi loomisest nende väljumisteni kulunud aja mediaani, 90. ja 95. protsentiili ning sihtaja korral selle jooksul valmis saanute osa.
+	Target time ({unit})	Sihtaeg ({unit})
+	The target time is a time above 0	Sihtaeg peab olema suurem kui 0
+	Count only working time on	Loe ainult tööaega kalendri järgi
+	Entities still inside when the run ends are left out, so stop the run once all are done.	Olemid, mis on käivitamise lõppedes veel sees, jäetakse välja, seega peata käivitamine, kui kõik on valmis.
+	Set the target time in system of {block} to a time above 0.	Määra ploki {block} sihtaeg süsteemis suuremaks kui 0.
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	Ploki {block} aeg süsteemis loeb tööaega kalendri järgi, mida pole olemas. Vali olemasolev kalender.
 	One machine's availability	Ühe masina käideldavus
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	Masin, mis läheb keskmiselt iga 90 tunni järel rikki ja mille parandamine võtab 4.5 tundi (Hristova, Denev ja Tsankov, Environment. Technology. Resources, 2024).
 	How often is one machine down, and how much work does that cost?	Kui tihti seisab üks masin ja kui palju tööd see maksab?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Töötab 90 tundi, seisab 4.5: masin töötab 95.2% ajast ja rike juhtub iga 94.5 tunni järel. Poole lühem remont tõstab selle 97.6%-ni.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} seisab {down} ajast (käideldavus {up}); keegi ei oota seda.
+	Study room seats	Lugemissaali kohad
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Üliõpilased, kes leiavad kõik kohad hõivatuna, lahkuvad; saabumised ja viibimisajad pärinevad tegelikest loendustest ülikooli lugemissaalis 44 tööpäeva jooksul (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Mitu kohta on lugemissaalil vaja?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Kohad lükkavad üliõpilased tagasi, mitte ei pane neid järjekorda, ja loeb ainult keskmine viibimisaeg. Keskmise päeva järgi lükkab 20 kohta tagasi alla 3%; tegelikud vaiksed ja tihedad päevad teevad sellest umbes 1 kümnest ning 28 kohta viib selle alla 1%.
+	Choose a warm-up	Vali soojendus
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Welchi graafik: käivituste keskmine igal salvestatud ajahetkel, silutud libiseva keskmisega. Määra soojendus sinna, kus kõver ühtlustub; MSER-5 lõige on vaid lähtekoht.
+	Number inside	Arv sees
+	Busy units	Hõivatud ühikud
+	Leaving per interval	Väljujad intervalli kohta
+	Entering per interval	Sisenejad intervalli kohta
+	The run recorded too few times to plot.	Käivitus salvestas graafiku jaoks liiga vähe ajahetki.
+	Points each side	Punkte kummalgi pool
+	1 to {max}	1 kuni {max}
+	Welch's plot of {measure} at {block}	Welchi graafik: {measure}, {block}
+	MSER-5 suggests {value}.	MSER-5 soovitab {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 ei soovita siin midagi: rida võib käivituse poole peal alles stabiliseeruda.
+	The warm-up now is {value}.	Soojendus on nüüd {value}.
+	Later times, which fewer runs reached, are left out.	Hilisemad ajahetked, milleni jõudis vähem käivitusi, on välja jäetud.
+	New warm-up	Uus soojendus
+	By inversion	Pööramisega
+	Fast	Kiire
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Pööramine hoiab iga elemendi juhuslikud arvud stsenaariumide vahel kooskõlas, nii et võrdlused on ausad. Kiire on kiirem ja annab 29. novembrile 2026 eelnenud versioonide arvud.
+	A station's lifts	Jaama liftid
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Kaks lifti metroojaamas, mis lähevad rikki ja parandatakse nii, nagu New Yorgi metroo liftid aastatel 2015–2026 (MTA andmed, data.ny.gov).
+	How many hours a month is a station without a working lift?	Mitu tundi kuus on jaam ilma töötava liftita?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Üks lift on rikkis 26 tundi kuus. Kahe liftiga on mõlemad rikkis alla 1 tunni kuus. Pikad või lühikesed remondid annavad sama vastuse: loeb ainult keskmine remondiaeg.
 	Analyse runs from another tool…	Analüüsi teise programmi käivitamisi…
 	Runs from another tool	Teise programmi käivitamised
 	What each column holds	Mida iga veerg sisaldab
@@ -1542,7 +1672,6 @@ connection	Flow	Voog
 	One row per run	Üks rida käivitamise kohta
 	One row per value	Üks rida väärtuse kohta
 	A time series	Aegrida
-	Scenario	Stsenaarium
 	Run number	Käivitamise number
 	Measure name	Mõõdiku nimi
 	Not used	Ei kasutata

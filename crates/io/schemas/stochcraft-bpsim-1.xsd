@@ -175,6 +175,19 @@
       <stochcraft:demand quantity="480" per="shift" calendar="day-shift"/>
     </bpsim:VendorExtension>
 
+  stochcraft:timeInSystem, on an end event's ElementParameters: report the median, 90th and
+  95th percentiles of the time each entity reaching it spent in the system, from its creation,
+  and with stochcraft:within (one BPSim constant or duration: the target) the share of them
+  that took at most that long. With calendar, only the time that calendar is active counts
+  (working time). Entities still inside when the run ends are left out, so a run should stop
+  once all are done.
+
+    <bpsim:VendorExtension name="stochcraft:timeInSystem" xmlns:stochcraft="…">
+      <stochcraft:timeInSystem calendar="weekdays">
+        <stochcraft:within><bpsim:DurationParameter value="P3D"/></stochcraft:within>
+      </stochcraft:timeInSystem>
+    </bpsim:VendorExtension>
+
   stochcraft:plannedRunTime, on a task's ElementParameters: the planned time for the task's
   resource to make one item (ISO 22400-2's planned runtime per item), holding one BPSim
   distribution or constant whose mean is the plan. It is not simulated; results use it for
@@ -325,6 +338,20 @@
       </stochcraft:observed>
     </bpsim:VendorExtension>
 
+  stochcraft:headline, on a Scenario (after its ElementParameters and Calendars): the one result
+  the model's question asks for, shown first among the results. name says what it is, in the
+  model's own words; each term names a result, by element (a block id) and metric (its name in
+  the results). The terms are added up in each replication and the sum summarised across them.
+  A scenario that inherits another inherits it, or replaces it with its own:
+  stochcraft:value="off" removes what the inherited scenario sets.
+
+    <bpsim:VendorExtension name="stochcraft:headline" xmlns:stochcraft="…">
+      <stochcraft:headline name="Average number of patients fit to leave still in hospital">
+        <stochcraft:term element="hospital_nursing_home" metric="mean_contents"/>
+        <stochcraft:term element="hospital_care_at_home" metric="mean_contents"/>
+      </stochcraft:headline>
+    </bpsim:VendorExtension>
+
   stochcraft:monteCarlo, on a Scenario (after its ElementParameters and Calendars): the scenario
   is a Monte Carlo model, a calculation with no process, and the file needs none. Its inputs are
   the scenario's own properties (ScenarioParameters/PropertyParameters/Property, each a BPSim
@@ -332,7 +359,10 @@
   order, and the scenario's replication is the number of trials. sampling is random (the
   default), latinHypercube, antithetic or sobol. input gives an input's unit; output an expression (BPSim's XPath
   subset, reading inputs and earlier outputs as $name or getProperty('name')), an optional unit
-  and an optional target, atMost or atLeast, whose probability is reported; control (inside an output) a control
+  and an optional target, atMost or atLeast, whose probability is reported, an optional role
+  (key, the default, for an answer; working for a step towards one, which results fold away
+  below the answers) and an optional summary (rms: the output is a squared quantity, and its
+  root mean square is reported beside the mean); control (inside an output) a control
   variate: input names an input whose own mean is known, or output names an earlier output with
   its known mean in expected; correlation a rank
   correlation, strictly between -1 and 1, between two inputs (induced by Iman and Conover's
@@ -377,11 +407,27 @@
             condition="In('infected')"/>
       </stochcraft:agents>
     </bpsim:VendorExtension>
+
+  stochcraft:BetaDistribution, a BPSim 2.0 value (in BPSim's ParameterValue substitution group,
+  like BPSim's own distributions), wherever a BPSim value can be: the beta distribution with
+  shape parameters shape and scale (as BPSim's BetaDistribution reads them) stretched from
+  [0, 1] to [min, max], its mean min + (max - min) shape / (shape + scale). min and max are in
+  its timeUnit (by default the scenario's base time unit), and min is below max. BPSim's own
+  BetaDistribution takes no other attributes and lies on [0, 1], so a beta on [0, 1] is written
+  as BPSim's, and one on another range as this.
+
+    <bpsim:ProcessingTime>
+      <stochcraft:BetaDistribution xmlns:stochcraft="…" shape="3" scale="5" min="1" max="4"
+          timeUnit="day"/>
+    </bpsim:ProcessingTime>
 -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
     xmlns:stochcraft="https://helenkwok.github.io/StochCraft/bpsim/1"
+    xmlns:bpsim="http://www.bpsim.org/schemas/2.0"
     targetNamespace="https://helenkwok.github.io/StochCraft/bpsim/1"
     elementFormDefault="qualified">
+  <!-- The BPSim 2.0 schema, which a validator imports next to this one. -->
+  <xs:import namespace="http://www.bpsim.org/schemas/2.0"/>
   <xs:attribute name="value" type="xs:string"/>
   <xs:attribute name="perWorkingServer" type="xs:boolean"/>
   <xs:element name="byShift">
@@ -394,10 +440,22 @@
   </xs:element>
   <xs:complexType name="Value">
     <xs:sequence>
-      <xs:any namespace="http://www.bpsim.org/schemas/2.0 http://www.bpsim.org/schemas/1.0"
+      <xs:any namespace="http://www.bpsim.org/schemas/2.0 http://www.bpsim.org/schemas/1.0 ##targetNamespace"
           processContents="lax"/>
     </xs:sequence>
   </xs:complexType>
+  <xs:element name="BetaDistribution" substitutionGroup="bpsim:ParameterValue">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="bpsim:DistributionParameter">
+          <xs:attribute name="shape" type="xs:double" use="required"/>
+          <xs:attribute name="scale" type="xs:double" use="required"/>
+          <xs:attribute name="min" type="xs:double" default="0"/>
+          <xs:attribute name="max" type="xs:double" default="1"/>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="breakdown">
     <xs:complexType>
       <xs:sequence>
@@ -506,6 +564,14 @@
           </xs:restriction>
         </xs:simpleType>
       </xs:attribute>
+      <xs:attribute name="calendar" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="timeInSystem">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="within" type="stochcraft:Value" minOccurs="0"/>
+      </xs:sequence>
       <xs:attribute name="calendar" type="xs:string"/>
     </xs:complexType>
   </xs:element>
@@ -662,6 +728,21 @@
             <xs:attribute name="unit" type="xs:string"/>
             <xs:attribute name="atMost" type="xs:double"/>
             <xs:attribute name="atLeast" type="xs:double"/>
+            <xs:attribute name="role" default="key">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="key"/>
+                  <xs:enumeration value="working"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="summary">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="rms"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
           </xs:complexType>
         </xs:element>
         <xs:element name="correlation" minOccurs="0" maxOccurs="unbounded">
@@ -705,6 +786,19 @@
           </xs:complexType>
         </xs:element>
       </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="headline">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="term" minOccurs="1" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="element" type="xs:string" use="required"/>
+            <xs:attribute name="metric" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="name" type="xs:string" use="required"/>
     </xs:complexType>
   </xs:element>
   <xs:element name="sequential">

@@ -723,8 +723,9 @@ unit	yr	thn
 	Could be chance	Bisa jadi kebetulan
 	No change	Tidak berubah
 	Too few runs to tell	Terlalu sedikit eksekusi untuk menilai
+	Not judged	Tidak dinilai
 	{value} points	{value} poin persentase
-	The baseline used seed {seed_a} and {n_a} runs, this run seed {seed_b} and {n_b} runs, so they are compared as independent runs and the intervals are wider. The same seed and number of runs gives a paired comparison.	Acuan memakai benih acak {seed_a} dan {n_a} eksekusi, eksekusi ini benih acak {seed_b} dan {n_b} eksekusi, sehingga keduanya dibandingkan sebagai eksekusi independen dan intervalnya lebih lebar. Benih acak dan jumlah eksekusi yang sama menghasilkan perbandingan berpasangan.
+	The baseline used seed {seed_a} and this run seed {seed_b}, so they are compared as independent runs and the intervals are wider. The same seed gives a paired comparison.	Acuan memakai benih acak {seed_a} dan eksekusi ini benih acak {seed_b}, sehingga keduanya dibandingkan sebagai eksekusi independen dan intervalnya lebih lebar. Benih acak yang sama menghasilkan perbandingan berpasangan.
 	The baseline measured time in {a} and this run in {b}, so times are not compared.	Acuan mengukur waktu dalam {a} dan eksekusi ini dalam {b}, sehingga waktu tidak dibandingkan.
 	{measure} ({block}) fell from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) turun dari {before} ke {after}, sebesar {change}: lebih dari yang bisa dijelaskan oleh kebetulan.
 	{measure} ({block}) rose from {before} to {after}, by {change}: more than chance would explain.	{measure} ({block}) naik dari {before} ke {after}, sebesar {change}: lebih dari yang bisa dijelaskan oleh kebetulan.
@@ -733,6 +734,7 @@ unit	yr	thn
 	Baseline and now, key measures	Acuan dan sekarang, metrik utama
 	Difference (paired, 95%)	Selisih (berpasangan, 95%)
 	Difference (95%)	Selisih (95%)
+	Difference of means	Selisih rata-rata
 	Measure	Metrik
 	Baseline	Acuan
 	Now	Sekarang
@@ -962,7 +964,7 @@ unit	yr	thn
 @plural	{n} problem: {blocks}|{n} problems: {blocks}	{n} masalah: {blocks}
 @plural	Use {n} run|Use {n} runs	Gunakan {n} eksekusi
 @plural	Use {n} run (about ± 5%)|Use {n} runs (about ± 5%)	Gunakan {n} eksekusi (sekitar ± 5%)
-@plural	Both used seed {seed} and the same {n} run, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.|Both used seed {seed} and the same {n} runs, so each run meets the same random numbers as its pair: the differences come from the change, not from chance draws.	Keduanya memakai benih acak {seed} dan {n} eksekusi yang sama, sehingga setiap eksekusi mendapat bilangan acak yang sama dengan pasangannya: perbedaan berasal dari perubahan, bukan dari undian kebetulan.
+	Both used seed {seed}, so each run meets the same random numbers as its pair and the runs are compared in pairs: much of the chance difference between them cancels out, and the interval allows for what is left.	Keduanya memakai benih acak {seed}, sehingga setiap eksekusi mendapat bilangan acak yang sama dengan pasangannya dan eksekusi dibandingkan secara berpasangan: sebagian besar selisih kebetulan di antara keduanya saling meniadakan, dan intervalnya memperhitungkan sisanya.
 @plural	{n} other key measure moved no more than chance could.|{n} other key measures moved no more than chance could.	{n} metrik utama lain bergerak tidak lebih dari yang bisa dilakukan kebetulan.
 @plural	and {n} more change|and {n} more changes	dan {n} perubahan lainnya
 	Conveyor	Konveyor
@@ -1049,6 +1051,7 @@ unit	yr	thn
 	In “{field}” of {block}, set “{param}” to 1 or more.	Pada “{field}” di {block}, atur “{param}” ke 1 atau lebih.
 	In “{field}” of {block}, set “{param}” to a number from 0 to 1.	Pada “{field}” di {block}, atur “{param}” ke bilangan dari 0 sampai 1.
 	In “{field}” of {block}, set “Minimum” below “Maximum”, and any “Most likely” value between them.	Pada “{field}” di {block}, atur “Minimum” di bawah “Maksimum”, dan nilai “Paling mungkin” (jika ada) di antara keduanya.
+	In “{field}” of {block}, set “Minimum” below “Maximum”.	Pada “{field}” di {block}, atur “Minimum” di bawah “Maksimum”.
 	In “{field}” of {block}, add data points whose probabilities add up to more than 0.	Pada “{field}” di {block}, tambahkan titik data yang probabilitasnya berjumlah lebih dari 0.
 	{block} would never have a unit to work with. Give it at least 1 unit.	{block} tidak akan pernah punya unit untuk bekerja. Beri setidaknya 1 unit.
 	{block} would make entities without end, because its “Time between arrivals” is always 0. Give it a time above 0, or set an “Arrival limit”.	{block} akan membuat entitas tanpa henti, karena “Waktu antar kedatangan” selalu 0. Beri waktu di atas 0, atau tetapkan “Batas kedatangan”.
@@ -1417,6 +1420,9 @@ unit	yr	thn
 	Can't tell yet: more runs would decide	Belum dapat ditentukan: lebih banyak eksekusi akan menentukan
 	No result	Tidak ada hasil
 	Observed data is given for a block that does not exist, so there is no result to check it against. Remove it, or choose a block that exists.	Data pengamatan diberikan untuk blok yang tidak ada, sehingga tidak ada hasil untuk memeriksanya. Hapus data itu, atau pilih blok yang ada.
+	The headline adds up {result} of {block}, a block that does not exist. Remove it from the headline, or choose a block that exists.	Hasil utama menjumlahkan {result} dari {block}, blok yang tidak ada. Hapus dari hasil utama, atau pilih blok yang ada.
+	The headline adds up {result} of {block}, which is not a result StochCraft reports. Choose one of the results the run shows.	Hasil utama menjumlahkan {result} dari {block}, yang bukan hasil yang dilaporkan StochCraft. Pilih salah satu hasil yang ditampilkan eksekusi.
+	The headline adds up {result} of {block} and {result2} of {other}, which are different kinds of number, such as a share and a count. Add up results of one kind only.	Hasil utama menjumlahkan {result} dari {block} dan {result2} dari {other}, yang merupakan jenis bilangan berbeda, misalnya proporsi dan jumlah. Jumlahkan hanya hasil dari satu jenis.
 	The estimated chance that {output} is more than {value} is {percent}.	Perkiraan peluang {output} lebih dari {value} adalah {percent}.
 	The estimated chance that {output} is less than {value} is {percent}.	Perkiraan peluang {output} kurang dari {value} adalah {percent}.
 	Their interval has no width, which no estimate has, so the plain result stands.	Interval mereka tidak punya lebar, hal yang tidak dimiliki perkiraan mana pun, sehingga hasil biasa tetap dipakai.
@@ -1530,11 +1536,135 @@ connection	Flow	Alur
 	Ten machines must run, four spares stand by and three repairmen fix the ones that break (Crane and Iglehart, Winter Simulation Conference, 1973).	Sepuluh mesin harus berjalan, empat mesin cadangan siap menunggu, dan tiga mekanik memperbaiki mesin yang rusak (Crane dan Iglehart, Winter Simulation Conference, 1973).
 	How many spares and repairmen keep ten machines running?	Berapa mesin cadangan dan mekanik agar sepuluh mesin tetap berjalan?
 	Spares on standby cannot break down: 3.47 machines are broken on average and 9.29 run. A fourth repairman does about as much as four more spares.	Mesin cadangan yang menunggu tidak bisa rusak: rata-rata 3.47 mesin rusak dan 9.29 berjalan. Mekanik keempat memberi hasil kira-kira sama dengan empat mesin cadangan tambahan.
+	Locating a sensor	Menentukan letak sensor
+	Three anchors at known places measure their distance to a sensor, each with a random error, and located sensors serve as anchors in turn (Simeonov and Marinov, Environment. Technology. Resources., 2024).	Tiga jangkar di tempat yang diketahui mengukur jaraknya ke sebuah sensor, masing-masing dengan galat acak, dan sensor yang sudah ditentukan letaknya bergantian menjadi jangkar (Simeonov dan Marinov, Environment. Technology. Resources., 2024).
+	How precisely can a sensor be located from three noisy distance readings?	Seberapa tepat letak sebuah sensor dapat ditentukan dari tiga pembacaan jarak yang tidak akurat?
+	Errors carry through geometry: distances off by 5 m locate the sensor to 6.2 m by least squares (10.7 m by the shortcut formula), and to 10.9 m at the fifth level, where the anchors were located themselves.	Galat menjalar lewat geometri: jarak dengan galat 5 m menentukan letak sensor hingga 6.2 m dengan kuadrat terkecil (10.7 m dengan rumus pintas), dan hingga 10.9 m pada tingkat kelima, tempat jangkarnya sendiri juga ditentukan letaknya.
+	Science and engineering	Sains dan teknik
+	Working steps ({n})	Langkah kerja ({n})
+	Working steps in detail ({n})	Langkah kerja secara rinci ({n})
+	The root mean square of {output} is {value} ± {half_width}.	Akar rata-rata kuadrat {output} adalah {value} ± {half_width}.
+	The root mean square of {output} is {value}.	Akar rata-rata kuadrat {output} adalah {value}.
+	In the results	Dalam hasil
+	Working step	Langkah kerja
+	Root mean square	Akar rata-rata kuadrat
+	A step towards an answer: the results list it folded away under the answers.	Satu langkah menuju jawaban: hasil menampilkannya terlipat di bawah jawaban.
+	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Untuk besaran kuadrat, seperti galat kuadrat: hasil memberikan akar kuadrat dari rata-ratanya, dalam satuan besaran itu sendiri.
+	Stop when	Berhenti saat
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	Proses berakhir pada langkah pertama ketika kondisinya terpenuhi, misalnya u10 > 1000 (sebuah variabel, > atau <, dan sebuah angka), dan hasilnya menyebutkan kapan batas itu dilewati. Biarkan kosong untuk berjalan sampai waktu akhir.
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	Tulis kondisinya sebagai sebuah variabel, > atau <, dan sebuah angka, misalnya u10 > 1000.
+	Changed the stop condition	Kondisi berhenti diubah
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	Berhenti pada t = {time} saat {variable} melewati {value} (dilewati pada t = {crossing}, di antara dua langkah terakhir).
+	Stopped at t = {time}, when the stop condition held.	Berhenti pada t = {time}, saat kondisi berhenti terpenuhi.
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	Berhenti pada t = {time}, langkah terakhir ketika setiap stok dan setiap aliran masih berupa bilangan hingga: {variables} menjadi tak hingga atau bukan bilangan pada t = {at}.
+	Runs that ended early: {n} of {total}. This is the first of them.	Proses yang berakhir lebih awal: {n} dari {total}. Ini yang pertama.
+	Heat in a rod	Panas di sebuah batang
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	Sebuah batang yang ditahan pada 0 di kedua ujungnya menghasilkan panas sebanding dengan kuadrat suhunya: 19 stok di sepanjang batang, dengan metode garis (Soheili dan Stockie, Applied Numerical Mathematics, 2008).
+	When does a rod heated from within run away?	Kapan batang yang dipanaskan dari dalam menjadi tak terkendali?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	Metode garis mengubah persamaan panas menjadi stok dan aliran, dan sebuah model bisa meledak dalam waktu terhingga: bagian tengah melewati 10.000 pada t = 0.0821, sehingga batang tak terkendali sekitar 0.0822, dalam 0.3% dari nilai terbitan 0.0824.
+	A job shop short of workers	Bengkel yang kekurangan pekerja
+	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Dua mesin dan satu pekerja: setiap pekerjaan membutuhkan mesinnya dan pekerja itu pada saat yang sama (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
+	Is the worker or the machines the constraint?	Kendalanya pekerja atau mesin?
+	A job holds its machine and the worker together, so the one worker is the constraint: jobs wait as in a single-server queue, 3 service times at 75% busy and 9 at 90%.	Sebuah pekerjaan menahan mesinnya dan pekerja itu bersamaan, jadi satu-satunya pekerja itulah kendalanya: pekerjaan menunggu seperti dalam antrean satu pelayan, 3 kali waktu layanan pada sibuk 75% dan 9 pada 90%.
+	Delayed discharge	Pemulangan tertunda
+	Patients fit to leave hospital need a nursing home or care at home; those who find no discharge-to-assess place wait in hospital (Boyle et al., OR Society Simulation Workshop, 2023).	Pasien yang siap pulang dari rumah sakit membutuhkan panti wreda atau perawatan di rumah; yang tidak mendapat tempat pemulangan dengan asesmen menunggu di rumah sakit (Boyle et al., OR Society Simulation Workshop, 2023).
+	How many patients who are fit to leave are still in hospital, waiting for care?	Berapa banyak pasien yang siap pulang masih berada di rumah sakit, menunggu perawatan?
+	Discharge-to-assess places turn patients away rather than queue them: about 202 wait in hospital, and only the average stay matters. Ten more inpatient beds take about 10 off.	Tempat pemulangan dengan asesmen menolak pasien alih-alih membuat mereka mengantre: sekitar 202 menunggu di rumah sakit, dan hanya rata-rata lama tinggal yang berpengaruh. Sepuluh tempat tidur rawat inap tambahan mengurangi sekitar 10.
+	Share turned away	Proporsi yang ditolak
+	Share of arrivals lost or turned away	Proporsi kedatangan yang hilang atau ditolak
+	{label}: {value}	{label}: {value}
+	{label}: {value} ({terms})	{label}: {value} ({terms})
+	{label}: cannot be worked out, since a result it adds up is missing from this run	{label}: tidak dapat dihitung, karena salah satu hasil yang dijumlahkannya tidak ada dalam eksekusi ini
+	{label}: cannot be worked out, since no run has a value for every result it adds up	{label}: tidak dapat dihitung, karena tidak ada eksekusi yang memiliki nilai untuk setiap hasil yang dijumlahkannya
+	Both read their random numbers from the same file at the same place, so each run starts from the same numbers as its pair and the runs are compared in pairs. Every draw takes the next numbers in the file, so a change can shift which event reads which number and less of the chance difference may cancel; the interval allows for it.	Keduanya membaca bilangan acaknya dari berkas yang sama di tempat yang sama, sehingga setiap eksekusi mulai dari bilangan yang sama dengan pasangannya dan eksekusi dibandingkan secara berpasangan. Setiap pengundian mengambil bilangan berikutnya di berkas, jadi suatu perubahan dapat menggeser peristiwa mana yang membaca bilangan mana dan lebih sedikit selisih kebetulan yang saling meniadakan; intervalnya memperhitungkan hal itu.
+	The baseline and this run took their random numbers from different places (a seed, another file, or parts of one file that do not overlap), so they are taken as independent runs and the intervals are wider.	Acuan dan eksekusi ini mengambil bilangan acaknya dari tempat yang berbeda (benih acak, berkas lain, atau bagian satu berkas yang tidak tumpang tindih), sehingga keduanya dianggap eksekusi independen dan intervalnya lebih lebar.
+	The baseline and this run read overlapping parts of the same file of random numbers, but not run for run, so they are neither independent nor paired and no interval holds: only the means are compared. Read both from the same place in the file, or from parts that do not overlap.	Acuan dan eksekusi ini membaca bagian yang tumpang tindih dari berkas bilangan acak yang sama, tetapi tidak eksekusi demi eksekusi, sehingga keduanya tidak independen dan tidak berpasangan dan tidak ada interval yang berlaku: hanya rata-rata yang dibandingkan. Bacalah keduanya dari tempat yang sama di berkas, atau dari bagian yang tidak tumpang tindih.
+	The baseline has {n_a} runs and this run {n_b}, so the first {n} of each are compared in pairs; the baseline and now are their means over those runs.	Acuan memiliki {n_a} eksekusi dan eksekusi ini {n_b}, sehingga {n} eksekusi pertama dari masing-masing dibandingkan secara berpasangan; acuan dan sekarang adalah rata-rata keduanya atas eksekusi tersebut.
+	Random numbers from the file {file} (SHA-256 {sha}…), {bytes} bytes for each run from byte {offset}	Bilangan acak dari berkas {file} (SHA-256 {sha}…), {bytes} byte untuk setiap eksekusi mulai dari byte {offset}
+	Seed {seed} taken from {source}	Benih acak {seed} diambil dari {source}
+	quantum	kuantum
+	public beacon, for seeds only	suar publik, hanya untuk benih
+	not quantum (atmospheric noise)	bukan kuantum (derau atmosfer)
+	added by you	ditambahkan oleh Anda
+	Draw a seed first.	Tarik benih dulu.
+	Give the file of random bytes.	Berikan berkas byte acak.
+	Random numbers	Bilangan acak
+	Generator	Generator
+	Seed from a source	Benih dari sumber
+	File of random bytes	Berkas byte acak
+	Live from a source	Langsung dari sumber
+	xoshiro256**, seeded from the experiment's seed: repeatable, and what simulation normally uses.	xoshiro256**, dimulai dari benih eksperimen: dapat diulang, dan yang biasanya dipakai simulasi.
+	Draw a seed	Tarik benih
+	ANU's free tier (100 requests a month) covers seeds, not live runs: a live run needs its paid tier. Each run waits for its bytes, and every byte is recorded in the file, so the run repeats from it.	Tingkat gratis ANU (100 permintaan per bulan) mencakup benih, bukan eksekusi langsung: eksekusi langsung membutuhkan tingkat berbayar. Setiap eksekusi menunggu byte-nya, dan setiap byte dicatat di berkas, sehingga eksekusi dapat diulang darinya.
+	Numbers from a physical source are unpredictable and say where they came from. Against a good generator, studies so far find no difference in accuracy; the guide sums up the evidence.	Angka dari sumber fisik tidak dapat diprediksi dan menyebutkan asalnya. Dibandingkan dengan generator yang baik, studi sejauh ini tidak menemukan perbedaan akurasi; panduan merangkum buktinya.
+	Hide the sources	Sembunyikan sumber
+	Sources and keys…	Sumber dan kunci…
+	No key	Tanpa kunci
+	From byte	Dari byte
+	Bytes per run	Byte per eksekusi
+	from a pilot	dari uji coba
+	Estimate	Perkiraan
+	{bytes} bytes for {runs} runs: {requests} requests, at least {time}	{bytes} byte untuk {runs} eksekusi: {requests} permintaan, minimal {time}
+	More than a month of the free tier allows.	Lebih dari yang diizinkan tingkat gratis dalam sebulan.
+	Key kept	Kunci disimpan
+	Forget key	Lupakan kunci
+	Key	Kunci
+	Save key	Simpan kunci
+	Add a source	Tambah sumber
+	Address, with {n} for the count	Alamat, dengan {n} untuk jumlah
+	Key header	Header kunci
+	JSON path	Jalur JSON
+	Encoding	Pengodean
+	Add	Tambah
+	In the browser, keys are kept in this site's local storage, unencrypted: anything that runs on this page, and anyone who uses this browser profile, can read them. Use a key you can revoke, or the desktop app, which keeps keys in the system's keychain.	Di peramban, kunci disimpan tanpa enkripsi di penyimpanan lokal situs ini: apa pun yang berjalan di halaman ini, dan siapa pun yang memakai profil peramban ini, dapat membacanya. Gunakan kunci yang dapat Anda cabut, atau aplikasi desktop, yang menyimpan kunci di rantai kunci sistem.
+	Scenario	Skenario
+	Scenario: {name}	Skenario: {name}
+	Opening {scenario} drops the unsaved changes to {name}. Save them first?	Membuka {scenario} membuang perubahan {name} yang belum disimpan. Simpan dulu?
+@plural	{n} scenario to compare|{n} scenarios to compare	{n} skenario untuk dibandingkan
+	It was saved as a new file that holds only the open scenario, so the switch to {scenario} was not made.	Model disimpan sebagai file baru yang hanya berisi skenario yang terbuka, jadi peralihan ke {scenario} tidak dilakukan.
+	Median time in system	Median waktu dalam sistem
+	Time in system, 90th percentile	Waktu dalam sistem, persentil ke-90
+	Time in system, 95th percentile	Waktu dalam sistem, persentil ke-95
+	Share done within the target time	Bagian yang selesai dalam waktu target
+	Percentiles of time in system	Persentil waktu dalam sistem
+	Report the median, 90th and 95th percentiles of the time each entity took from its creation to these departures, and with a target time the share done within it.	Menampilkan median, persentil ke-90 dan ke-95 dari waktu yang diperlukan setiap entitas sejak dibuat hingga mencapai keluaran ini, dan dengan waktu target, bagian yang selesai di dalamnya.
+	Target time ({unit})	Waktu target ({unit})
+	The target time is a time above 0	Waktu target harus berupa waktu di atas 0
+	Count only working time on	Hitung hanya waktu kerja menurut
+	Entities still inside when the run ends are left out, so stop the run once all are done.	Entitas yang masih di dalam saat eksekusi berakhir tidak dihitung, jadi hentikan eksekusi setelah semuanya selesai.
+	Set the target time in system of {block} to a time above 0.	Atur waktu target dalam sistem untuk {block} ke waktu di atas 0.
+	The time in system of {block} counts working time on a calendar that does not exist. Choose a calendar that exists.	Waktu dalam sistem untuk {block} menghitung waktu kerja menurut kalender yang tidak ada. Pilih kalender yang ada.
 	One machine's availability	Ketersediaan satu mesin
 	One machine that fails every 90 hours on average and takes 4.5 hours to repair (Hristova, Denev and Tsankov, Environment. Technology. Resources, 2024).	Satu mesin yang rata-rata rusak setiap 90 jam dan butuh 4.5 jam untuk diperbaiki (Hristova, Denev, dan Tsankov, Environment. Technology. Resources, 2024).
 	How often is one machine down, and how much work does that cost?	Seberapa sering satu mesin berhenti, dan berapa banyak pekerjaan yang hilang karenanya?
 	Up 90 hours, down 4.5: the machine works 95.2% of the time and a failure strikes every 94.5 hours. Halving the repair time lifts that to 97.6%.	Hidup 90 jam, mati 4.5 jam: mesin bekerja 95.2% dari waktu dan kerusakan terjadi setiap 94.5 jam. Memangkas waktu perbaikan setengahnya menaikkan angka itu menjadi 97.6%.
 	{block} is down {down} of the time (available {up}); nothing waits for it.	{block} berhenti {down} dari waktu (ketersediaan {up}); tidak ada yang menunggunya.
+	Study room seats	Kursi ruang belajar
+	Students who find every seat taken leave; arrivals and stays come from real counts in a university study room on 44 workdays (Schwee et al., Scientific Data, 2019).	Mahasiswa yang mendapati semua kursi terisi akan pergi; kedatangan dan lama tinggal berasal dari hitungan nyata di ruang belajar sebuah universitas selama 44 hari kerja (Schwee et al., Scientific Data, 2019).
+	How many seats does a study room need?	Berapa kursi yang dibutuhkan ruang belajar?
+	Seats turn students away rather than queue them, and only the average stay matters. The average day says 20 seats turn away under 3%; real quiet and busy days make it about 1 in 10, and 28 seats bring it under 1%.	Kursi menolak mahasiswa alih-alih membuat mereka mengantre, dan hanya rata-rata lama tinggal yang berpengaruh. Menurut hari rata-rata, 20 kursi menolak kurang dari 3%; hari sepi dan ramai yang sebenarnya membuatnya sekitar 1 dari 10, dan 28 kursi menurunkannya di bawah 1%.
+	Choose a warm-up	Pilih pemanasan
+	Welch's plot: the mean across runs at each recorded time, smoothed by a moving average. Set the warm-up where the curve levels off; MSER-5's cut is only a starting point.	Plot Welch: rata-rata eksekusi pada setiap waktu yang dicatat, dihaluskan dengan rata-rata bergerak. Tetapkan pemanasan di tempat kurva mendatar; potongan MSER-5 hanya titik awal.
+	Number inside	Jumlah di dalam
+	Busy units	Unit sibuk
+	Leaving per interval	Keluar per interval
+	Entering per interval	Masuk per interval
+	The run recorded too few times to plot.	Eksekusi mencatat terlalu sedikit waktu untuk diplot.
+	Points each side	Titik di tiap sisi
+	1 to {max}	1 sampai {max}
+	Welch's plot of {measure} at {block}	Plot Welch {measure} di {block}
+	MSER-5 suggests {value}.	MSER-5 menyarankan {value}.
+	MSER-5 suggests nothing here: the series may still be settling halfway through the run.	MSER-5 tidak menyarankan apa pun di sini: deret mungkin masih menstabil di pertengahan eksekusi.
+	The warm-up now is {value}.	Pemanasan sekarang {value}.
+	Later times, which fewer runs reached, are left out.	Waktu yang lebih akhir, yang dicapai lebih sedikit eksekusi, dihilangkan.
+	New warm-up	Pemanasan baru
+	By inversion	Dengan inversi
+	Fast	Cepat
+	By inversion keeps each element's random numbers in step between scenarios, so comparisons are fair. Fast is quicker and gives the numbers of versions before 29 November 2026.	Inversi menjaga bilangan acak setiap elemen tetap selaras antarskenario, sehingga perbandingan adil. Cepat lebih cepat dan memberikan bilangan versi sebelum 29 November 2026.
+	A station's lifts	Lift di sebuah stasiun
+	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dua lift di stasiun kereta bawah tanah yang rusak dan diperbaiki seperti lift kereta bawah tanah Kota New York dari 2015 sampai 2026 (data MTA, data.ny.gov).
+	How many hours a month is a station without a working lift?	Berapa jam sebulan sebuah stasiun tidak punya lift yang berfungsi?
+	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Satu lift rusak 26 jam sebulan. Dengan dua lift, keduanya rusak bersamaan kurang dari 1 jam sebulan. Perbaikan yang lama atau singkat memberi jawaban yang sama: hanya waktu perbaikan rata-rata yang berpengaruh.
 	Analyse runs from another tool…	Analisis eksekusi dari alat lain…
 	Runs from another tool	Eksekusi dari alat lain
 	What each column holds	Isi setiap kolom
@@ -1542,7 +1672,6 @@ connection	Flow	Alur
 	One row per run	Satu baris per eksekusi
 	One row per value	Satu baris per nilai
 	A time series	Deret waktu
-	Scenario	Skenario
 	Run number	Nomor eksekusi
 	Measure name	Nama metrik
 	Not used	Tidak dipakai
