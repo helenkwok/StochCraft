@@ -116,7 +116,14 @@ pub enum FitError {
     NotInOrder,
     /// A log-normal or Weibull estimate given a maximum, which they do not have.
     NoMaximum,
+    /// A Weibull estimate whose upper point is so close to the most likely value (or so far above
+    /// it) that the shape it needs is above 10^9 (or within 10^-12 of 1).
+    NoWeibull,
 }
+
+/// The largest Weibull shape an estimate is fitted to. A shape this large is all but a single
+/// value; past it the equation for the shape is lost to rounding.
+const MAX_WEIBULL_SHAPE: f64 = 1e9;
 
 impl std::fmt::Display for FitError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -127,6 +134,9 @@ impl std::fmt::Display for FitError {
             }
             FitError::NoMaximum => {
                 "log-normal and Weibull distributions have no maximum: give the 95th percentile"
+            }
+            FitError::NoWeibull => {
+                "no Weibull distribution has these points: the upper point is too close to the most likely value, or too far above it"
             }
         })
     }
@@ -202,7 +212,7 @@ impl ThreePoint {
                         false,
                     ))
                 } else {
-                    let (k, lambda) = weibull_params(m, q_value, q);
+                    let (k, lambda) = weibull_params(m, q_value, q).ok_or(FitError::NoWeibull)?;
                     if min == 0.0 {
                         return Ok(Dist::Weibull {
                             shape: k,
@@ -275,14 +285,27 @@ fn lognormal_sigma(m: f64, x: f64, z: f64) -> f64 {
 
 /// Weibull shape and scale with mode `m` and `q` quantile `x` (x > m > 0): the ratio x/m is
 /// (−ln(1 − q))^(1/k) / ((k − 1)/k)^(1/k), which falls from infinity at k = 1 as k grows, so
-/// bisection on k finds it.
-fn weibull_params(m: f64, x: f64, q: f64) -> (f64, f64) {
+/// bisection on k finds it. The search starts on k from just above 1 to 1000, which holds most
+/// estimates; an upper point close to the mode needs a larger shape, so the upper end doubles
+/// until it is past the root, up to [`MAX_WEIBULL_SHAPE`]. `None` when the root is outside what
+/// can be searched: never a shape at an end of the search that does not meet the points.
+fn weibull_params(m: f64, x: f64, q: f64) -> Option<(f64, f64)> {
     let target = ln(x / m);
     // 0.05 itself at the default, so a default estimate is fitted exactly as before.
     let tail = if q == DEFAULT_Q { 0.05 } else { 1.0 - q };
     let c = ln(-ln(tail));
     let ratio = |k: f64| (c - ln((k - 1.0) / k)) / k;
     let (mut lo, mut hi) = (1.0 + 1e-12, 1_000.0);
+    if ratio(lo) <= target {
+        return None;
+    }
+    while ratio(hi) > target {
+        if hi >= MAX_WEIBULL_SHAPE {
+            return None;
+        }
+        lo = hi;
+        hi = (2.0 * hi).min(MAX_WEIBULL_SHAPE);
+    }
     for _ in 0..200 {
         let mid = 0.5 * (lo + hi);
         if ratio(mid) > target {
@@ -292,7 +315,7 @@ fn weibull_params(m: f64, x: f64, q: f64) -> (f64, f64) {
         }
     }
     let k = 0.5 * (lo + hi);
-    (k, m / powf((k - 1.0) / k, 1.0 / k))
+    Some((k, m / powf((k - 1.0) / k, 1.0 / k)))
 }
 
 /// A continuous user distribution through the quantiles `q(p)`: at every 1% from 0 (bounded)
@@ -477,7 +500,7 @@ mod tests {
         let sigma = lognormal_sigma(3.0, 9.0, z_of(0.9));
         assert!((sigma - 0.588).abs() < 5e-4, "{sigma}");
         assert!((ln(3.0) + sigma * sigma - 1.444).abs() < 5e-4);
-        let (k, lambda) = weibull_params(3.0, 9.0, 0.9);
+        let (k, lambda) = weibull_params(3.0, 9.0, 0.9).unwrap_or((f64::NAN, f64::NAN));
         assert!(
             (k - 1.627).abs() < 5e-4 && (lambda - 5.390).abs() < 5e-4,
             "{k} {lambda}"
@@ -621,6 +644,33 @@ mod tests {
             .fit()
             .unwrap_or(Dist::Constant(0.0));
         assert!(close(sampled_quantile(&d, 0.95), 110.0, 5e-3));
+    }
+
+    /// An upper point close to the mode needs a shape above the first search's 1000: the search
+    /// widens to find it, rather than stopping at 1000 with a fit that misses the upper point.
+    /// Beyond what can be searched, the fit is refused.
+    #[test]
+    fn weibull_shapes_past_the_first_search_are_found_or_refused() {
+        let mut t = est(Family::Weibull, 0.0, 4.99, 5.0, Upper::P95);
+        t.q = 0.9999;
+        let d = t.fit();
+        let Ok(Dist::Weibull { shape: k, scale }) = d else {
+            unreachable!("{d:?}")
+        };
+        assert!(k > 1_000.0, "{k}");
+        assert!(close(scale * powf((k - 1.0) / k, 1.0 / k), 4.99, 1e-9));
+        assert!(close(scale * powf(-ln(1.0 - 0.9999), 1.0 / k), 5.0, 1e-9));
+        // Within 10^-12 of the mode, the shape would be about 10^12; and an upper point 10^300
+        // times the mode needs a shape within 10^-12 of 1.
+        for upper in [1.0 + 1e-12, 1e300] {
+            assert_eq!(
+                est(Family::Weibull, 0.0, 1.0, upper, Upper::P95)
+                    .fit()
+                    .err(),
+                Some(FitError::NoWeibull),
+                "{upper}"
+            );
+        }
     }
 
     #[test]

@@ -957,6 +957,7 @@ unit	yr	年
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	{n} 次執行中有 {met} 次達到停止條件，平均歷時 {time} {unit}。
 @plural	{done} of {n} run finished|{done} of {n} runs finished	已完成 {done}/{n} 次執行
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}：{mean}{unit}\n95% 區間：{low} 至 {high}{unit}\n基於 {n} 次執行
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}：{mean}{unit}\n{level}% 區間：{low} 至 {high}{unit}\n基於 {n} 次執行
 @plural	{n} block selected|{n} blocks selected	已選取 {n} 個區塊
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	每步 {n} 次執行 · 種子 {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} 次執行 · 平均值 {mean} · {min} 至 {max}
@@ -1150,6 +1151,7 @@ unit	yr	年
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	無法擬合 {block} 的三點估計：每個點都必須是有限數值。請修正這些點。
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	無法擬合 {block} 的三點估計：各點必須依序為最小值、最可能值，然後是最大值或第 95 百分位數。請修正這些點。
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	無法擬合 {block} 的三點估計：對數常態分布和威布林分布的估計沒有最大值。請改為提供第 95 百分位數。
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	無法擬合 {block} 的三點估計：沒有任何威布林分布具有這些點。請修正這些點。
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	{block} 的時間已不是由其三點估計擬合出的時間。請重新擬合，或移除該估計。
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	在 {block} 的「{field}」中，常態分布每 100 次抽樣有超過 1 次小於 0，而每個這樣的抽樣都算作 0，因此時間平均而言會比其平均值長。請使用最小值為 0 的截斷常態分布，或對數常態分布。
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	{block} 的實體數對不上：進入或一開始就在內部的有 {came} 個，但離開、流失、放棄或仍在內部的有 {went} 個。
@@ -1197,6 +1199,7 @@ unit	yr	年
 	How many entities are in the model over time.	模型中有多少實體隨時間變化。
 	At {time} {unit}: {n} entities	在 {time} {unit}：{n} 個實體
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	從隨機種子 {seed} 開始，對模型進行 {n} 次獨立執行。每個區塊的結果都包含 95% 信賴區間的半寬。
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	從隨機種子 {seed} 開始，對模型進行 {n} 次獨立執行。每個區塊的結果都包含 {level}% 信賴區間的半寬。
 	Fonts	字型
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	第三方授權的完整清單在隨下載附帶的檔案 THIRD-PARTY-LICENSES.html 中。
 	Full list of third-party licences	第三方授權完整清單
@@ -1673,4 +1676,5 @@ connection	Flow	順序流
 	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	當差值的區間不含零時，判斷才是真實的。這 {k} 列一併判斷：它們的所有區間同時成立的信賴度至少為 {level}%（Bonferroni）。
 	Judge the rows together (Bonferroni)	將各列一併判斷（Bonferroni）
 	{q}% quantile {value}	{q}% 分位數 {value}
+	{q}% quantile	{q}% 分位數
 	From how many data sets (0 if not known)	來自多少組資料（未知則填 0）

@@ -957,6 +957,7 @@ unit	yr	år
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	Stopbetingelsen blev nået i {met} af {n} kørsel, efter gennemsnitligt {time} {unit}.|Stopbetingelsen blev nået i {met} af {n} kørsler, efter gennemsnitligt {time} {unit}.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	{done} af {n} kørsel fuldført|{done} af {n} kørsler fuldført
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% interval fra {low} til {high}{unit}\npå tværs af {n} kørsel|{name}: {mean}{unit}\n95% interval fra {low} til {high}{unit}\npå tværs af {n} kørsler
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% interval fra {low} til {high}{unit}\npå tværs af {n} kørsel|{name}: {mean}{unit}\n{level}% interval fra {low} til {high}{unit}\npå tværs af {n} kørsler
 @plural	{n} block selected|{n} blocks selected	{n} blok valgt|{n} blokke valgt
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} kørsel pr. trin · tilfældighedsfrø {seed}|{n} kørsler pr. trin · tilfældighedsfrø {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} kørsel · gennemsnit {mean} · fra {min} til {max}|{n} kørsler · gennemsnit {mean} · fra {min} til {max}
@@ -1150,6 +1151,7 @@ unit	yr	år
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	Trepunktsestimatet for {block} kan ikke tilpasses: hvert punkt skal være et endeligt tal. Ret punkterne.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	Trepunktsestimatet for {block} kan ikke tilpasses: punkterne skal stå i rækkefølge: minimum, mest sandsynlig, derefter maksimum eller 95. percentil. Ret punkterne.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	Trepunktsestimatet for {block} kan ikke tilpasses: lognormale og Weibull-estimater har intet maksimum. Angiv i stedet en 95. percentil.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	Trepunktsestimatet for {block} kan ikke tilpasses: ingen Weibull-fordeling har disse punkter. Ret punkterne.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	Tiden for {block} er ikke længere den, der blev tilpasset ud fra dens trepunktsestimat. Tilpas den igen, eller fjern estimatet.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	I »{field}« for {block} trækker normalfordelingen under 0 oftere end 1 gang ud af 100, og hvert sådant træk tæller som 0, så tiderne er længere i gennemsnit end dens gennemsnit. Brug en afkortet normal med et minimum på 0, eller en lognormal.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	Enhederne i {block} stemmer ikke. Kom ind eller var der ved starten: {came}. Forlod, gik tabt, gav op eller er der stadig: {went}.
@@ -1197,6 +1199,7 @@ unit	yr	år
 	How many entities are in the model over time.	Hvor mange enheder der er i modellen over tid.
 	At {time} {unit}: {n} entities	Ved {time} {unit}: {n} enheder
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Udfører {n} uafhængig kørsel af modellen med frø {seed}. Hver bloks resultater indeholder den halve bredde af et 95% konfidensinterval.|Udfører {n} uafhængige kørsler af modellen med frø {seed}. Hver bloks resultater indeholder den halve bredde af et 95% konfidensinterval.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Udfører {n} uafhængig kørsel af modellen med frø {seed}. Hver bloks resultater indeholder den halve bredde af et {level}% konfidensinterval.|Udfører {n} uafhængige kørsler af modellen med frø {seed}. Hver bloks resultater indeholder den halve bredde af et {level}% konfidensinterval.
 	Fonts	Skrifttyper
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	Den fulde liste over tredjepartslicenser findes i filen THIRD-PARTY-LICENSES.html, som følger med downloaden.
 	Full list of third-party licences	Fuld liste over tredjepartslicenser
@@ -1673,4 +1676,5 @@ connection	Flow	Flow
 	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	En vurdering er reel, når forskellens interval udelukker nul. De {k} rækker bedømmes samlet: alle deres intervaller holder på én gang med mindst {level}% konfidens (Bonferroni).
 	Judge the rows together (Bonferroni)	Bedøm rækkerne samlet (Bonferroni)
 	{q}% quantile {value}	{q}%-fraktil {value}
+	{q}% quantile	{q}%-fraktil
 	From how many data sets (0 if not known)	Fra hvor mange datasæt (0 hvis ukendt)

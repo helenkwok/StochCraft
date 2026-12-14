@@ -1258,6 +1258,15 @@ fields (`“Service time”`) are named in the messages by their own rows.
 - The row "Mean number waiting, with its {level}% band" is each catalog's row for the 95% band
   with the number replaced by `{level}`, so it keeps that row's wording and the catalog's way of
   writing a percentage.
+- The same holds for the bar charts' tooltip "{name}: {mean}{unit}\n{level}% interval …" and the
+  pre-run line "Makes {n} independent run … a {level}% confidence interval." (both plural rows),
+  each from its row for 95%; and "{q}% quantile" is each catalog's row for "{q}% quantile
+  {value}" without the value.
+- The message "The three-point estimate of {block} cannot be fitted: no Weibull distribution has
+  these points. Correct the points." keeps the start and end of each catalog's row for points out
+  of order; its middle clause, with each catalog's name for the Weibull distribution, was
+  machine-drafted. Not reviewed by native speakers; the least certain are lo, th, ta, te, bn, ka
+  and kk.
 
 **Adding or changing a string:** add the English in the code through `i18n::t` (or `tf`, `tn`),
 then add its row to each catalog here, or leave it out to show English until it is translated.

@@ -1024,6 +1024,20 @@ fn model_set(e: &mut Engine, p: Value) -> Result<Value, CommandError> {
             ));
         }
     }
+    // The same number checks `observation.add` makes: a count of data sets below 2, or one
+    // without a half-width, would otherwise reach the run's Welch check.
+    for o in &p.model.experiment.observed {
+        if let Err(why) = crate::observed::check_numbers(o) {
+            return Err(CommandError::new(
+                ErrorCode::InvalidParams,
+                format!(
+                    "the observation of `{}` `{}`: {why}",
+                    o.element(),
+                    o.metric()
+                ),
+            ));
+        }
+    }
     e.edit("model.set", Op::SetModel(Box::new(p.model.into())))?;
     Ok(json!({}))
 }

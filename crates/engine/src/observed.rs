@@ -3,18 +3,20 @@
 //! An experiment carries [`Observation`]s ([`stochcraft_model::Experiment::observed`]), each
 //! naming a result the run reports (a block's or pool's metric, by the names the results use)
 //! and either an observed value or a bound. The rules are
-//! [`stochcraft_stats::observed::judge`]'s: an observed value differs when the 95% interval of
-//! (simulated mean − observed) excludes 0 and otherwise detects no difference (not agreement),
-//! or, with a tolerance, agrees when that interval is wholly inside it; a bound passes or fails
-//! only when the whole simulated 95% interval does, and is otherwise inconclusive.
+//! [`stochcraft_stats::observed::judge`]'s, with the simulated intervals at the run's confidence
+//! level (the observed value's own half-width is that of its 95% interval): an observed value
+//! differs when the interval of (simulated mean − observed) excludes 0 and otherwise detects no
+//! difference (not agreement), or, with a tolerance, agrees when that interval is wholly inside
+//! it; a bound passes or fails only when the whole simulated interval does, and is otherwise
+//! inconclusive.
 //!
 //! The results carry the checks as `observed` (left out when there are none): an array with one
 //! entry for each observation, those that differ or fail first, then those inconclusive or with
 //! no difference detected, then those that agree or pass, each group in the order kept. An entry has the `element` (id) and its `name`, the `metric`, the `check` (`value`,
 //! `at_most` or `at_least`), the `observed` value and its own `half_width` (`null` when not
-//! given) or the `bound`, the `simulated` result (`mean`, 95% `half_width`, `n`; `null` when the
-//! run has no such result), for an observed value the `difference` (simulated minus observed)
-//! with the 95% `difference_half_width`, and the `verdict`: `agrees`, `differs`, `passes`,
+//! given) or the `bound`, the `simulated` result (`mean`, `half_width` at the run's level, `n`;
+//! `null` when the run has no such result), for an observed value the `difference` (simulated
+//! minus observed) with its `difference_half_width`, and the `verdict`: `agrees`, `differs`, `passes`,
 //! `fails`, `no_difference_detected` (an observed value with no tolerance whose difference
 //! interval holds 0: not agreement), `inconclusive` (no interval yet, a bound the interval
 //! straddles, or a difference interval neither inside nor outside the tolerance) or `no_result`
@@ -159,14 +161,22 @@ pub fn from_spec(model: &Model, spec: ObservationSpec) -> Result<Observation, Co
             spec.metric()
         )));
     }
+    check_numbers(&spec).map_err(bad)?;
+    Ok(spec.into())
+}
+
+/// The numbers of `spec` checked: finite, a half-width not below 0, a tolerance above 0, and a
+/// count of data sets of 2 or more that comes with a half-width. Used by [`from_spec`] and by
+/// `model.set`, so an observation one path refuses cannot reach the model by the other.
+pub fn check_numbers(spec: &ObservationSpec) -> Result<(), String> {
     let number = |name: &str, v: f64| {
         if v.is_finite() {
             Ok(())
         } else {
-            Err(bad(format!("`{name}` must be a number, not {v}")))
+            Err(format!("`{name}` must be a number, not {v}"))
         }
     };
-    match &spec {
+    match spec {
         ObservationSpec::Value {
             value,
             half_width,
@@ -177,29 +187,29 @@ pub fn from_spec(model: &Model, spec: ObservationSpec) -> Result<Observation, Co
             number("value", *value)?;
             if let Some(m) = sets {
                 if *m < 2 {
-                    return Err(bad(format!("`sets` must be 2 or more, not {m}")));
+                    return Err(format!("`sets` must be 2 or more, not {m}"));
                 }
                 if half_width.is_none() {
-                    return Err(bad(
+                    return Err(
                         "`sets` needs `half_width`: the count says how many data sets it comes from"
                             .to_owned(),
-                    ));
+                    );
                 }
             }
             if let Some(t) = tolerance
                 && !(t.is_finite() && *t > 0.0)
             {
-                return Err(bad(format!("`tolerance` must be above 0, not {t}")));
+                return Err(format!("`tolerance` must be above 0, not {t}"));
             }
             if let Some(h) = half_width
                 && !(h.is_finite() && *h >= 0.0)
             {
-                return Err(bad(format!("`half_width` must be 0 or more, not {h}")));
+                return Err(format!("`half_width` must be 0 or more, not {h}"));
             }
         }
         ObservationSpec::AtMost { bound, .. } | ObservationSpec::AtLeast { bound, .. } => {
             number("bound", *bound)?;
         }
     }
-    Ok(spec.into())
+    Ok(())
 }

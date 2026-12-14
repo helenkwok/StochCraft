@@ -17,8 +17,8 @@
 //!   - With a tolerance `t`, set in advance by the modeller, the check is an equivalence test: the
 //!     whole interval inside [-t, +t] is `Agrees`, the whole interval outside it (entirely above
 //!     +t or below -t) is `Differs`, anything else `Inconclusive`. This is the two one-sided
-//!     tests rule (Schuirmann 1987) with the 95% interval, which is conservative against the 90%
-//!     interval of the exact test.
+//!     tests rule (Schuirmann 1987) with the interval at the level used, which is conservative
+//!     against the exact test at that level (its interval is at 2·level − 1: 90% for 95%).
 //! - [`judge_welch`]: where the observed value comes from a known number m of independent data
 //!   sets (its half-width is then their 95% Student-t half-width), the difference's interval is
 //!   Welch's (Law, section 5.6.2, by section 10.2.2): each side's variance of the mean recovered
@@ -174,16 +174,23 @@ pub fn welch_half_width(hs: f64, n: u64, level: f64, ho: f64, sets: u64) -> Opti
     }
     let ts = crate::critical::t_two_sided(level, n - 1)?;
     let to = crate::critical::t_two_sided(crate::critical::DEFAULT_LEVEL, sets - 1)?;
-    let (us, uo) = ((hs / ts) * (hs / ts), (ho / to) * (ho / to));
+    // Each side's standard error of the mean, divided by the larger of the two before squaring:
+    // squared as they are, a tiny one (1e-200) would underflow to 0 and a huge one overflow, and
+    // the degrees of freedom only depend on their ratio. The scale is put back in the half-width.
+    let (ss, so) = (hs / ts, ho / to);
+    let scale = ss.max(so);
+    if scale == 0.0 {
+        // Both sides exact: no spread to weigh, so the pooled count of degrees of freedom.
+        let df = n + sets - 2;
+        crate::critical::t_two_sided(level, df)?;
+        return Some((0.0, df));
+    }
+    let (us, uo) = ((ss / scale) * (ss / scale), (so / scale) * (so / scale));
     let se2 = us + uo;
-    let df = if se2 > 0.0 {
-        let f = se2 * se2 / (us * us / (n - 1) as f64 + uo * uo / (sets - 1) as f64);
-        (f.floor() as u64).max(1)
-    } else {
-        n + sets - 2
-    };
+    let f = se2 * se2 / (us * us / (n - 1) as f64 + uo * uo / (sets - 1) as f64);
+    let df = (f.floor() as u64).max(1);
     let t = crate::critical::t_two_sided(level, df)?;
-    Some((t * se2.sqrt(), df))
+    Some((t * scale * se2.sqrt(), df))
 }
 
 /// [`judge`] for an observed value from `sets` independent data sets, its half-width their 95%
@@ -415,6 +422,27 @@ mod tests {
         let v = judge(value(0.0, Some(1e200)), 3e200, 1e200, 10);
         assert_eq!(v.outcome, Outcome::Differs);
         assert!(v.half_width.is_some_and(f64::is_finite));
+    }
+
+    #[test]
+    fn welch_scales_tiny_and_huge_half_widths_too() {
+        // As above, from 10 data sets: the simulated side is exact, so the difference's interval
+        // is the observed one, t₉ times its standard error, which is the observed 2e-200 itself.
+        let check = value(1e-200, Some(2e-200));
+        let (v, df) = judge_welch(check, 0.0, 0.0, 10, 0.95, Some(10));
+        assert_eq!(df, Some(9));
+        assert_eq!(v.outcome, judge(check, 0.0, 0.0, 10).outcome);
+        assert_eq!(v.outcome, Outcome::NoDifferenceDetected);
+        assert!(
+            v.half_width
+                .is_some_and(|h| (h / 2e-200 - 1.0).abs() < 1e-9),
+            "{v:?}"
+        );
+        // Huge widths on both sides: finite, and the difference of 3e200 is still found.
+        let (v, df) = judge_welch(value(0.0, Some(1e200)), 3e200, 1e200, 10, 0.95, Some(10));
+        assert_eq!(v.outcome, Outcome::Differs);
+        assert!(v.half_width.is_some_and(f64::is_finite));
+        assert!(df.is_some_and(|d| d >= 9));
     }
 
     #[test]

@@ -957,6 +957,7 @@ unit	yr	বছর
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	থামার শর্ত {n}টির মধ্যে {met}টি পুনরাবৃত্তিতে, গড়ে {time} {unit} পরে পূরণ হয়েছে।|থামার শর্ত {n}টির মধ্যে {met}টি পুনরাবৃত্তিতে, গড়ে {time} {unit} পরে পূরণ হয়েছে।
 @plural	{done} of {n} run finished|{done} of {n} runs finished	{n}টির মধ্যে {done}টি পুনরাবৃত্তি সম্পন্ন|{n}টির মধ্যে {done}টি পুনরাবৃত্তি সম্পন্ন
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% ব্যবধান {low} থেকে {high}{unit}\n{n}টি পুনরাবৃত্তিতে|{name}: {mean}{unit}\n95% ব্যবধান {low} থেকে {high}{unit}\n{n}টি পুনরাবৃত্তিতে
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% ব্যবধান {low} থেকে {high}{unit}\n{n}টি পুনরাবৃত্তিতে|{name}: {mean}{unit}\n{level}% ব্যবধান {low} থেকে {high}{unit}\n{n}টি পুনরাবৃত্তিতে
 @plural	{n} block selected|{n} blocks selected	{n}টি ব্লক নির্বাচিত|{n}টি ব্লক নির্বাচিত
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	প্রতি ধাপে {n}টি পুনরাবৃত্তি · বীজ {seed}|প্রতি ধাপে {n}টি পুনরাবৃত্তি · বীজ {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n}টি পুনরাবৃত্তি · গড় {mean} · {min} থেকে {max}|{n}টি পুনরাবৃত্তি · গড় {mean} · {min} থেকে {max}
@@ -1150,6 +1151,7 @@ unit	yr	বছর
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	{block}-এর তিন মানের অনুমান মেলানো যাচ্ছে না: প্রতিটি মান একটি সসীম সংখ্যা হতে হবে। মানগুলো ঠিক করুন।
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	{block}-এর তিন মানের অনুমান মেলানো যাচ্ছে না: মানগুলো ক্রমে থাকতে হবে, সর্বনিম্ন, সবচেয়ে সম্ভাব্য, তারপর সর্বাধিক বা ৯৫তম শতাংশক। মানগুলো ঠিক করুন।
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	{block}-এর তিন মানের অনুমান মেলানো যাচ্ছে না: লগ-স্বাভাবিক ও ওয়েইবুল অনুমানের কোনো সর্বাধিক নেই। এর বদলে একটি ৯৫তম শতাংশক দিন।
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	{block}-এর তিন মানের অনুমান মেলানো যাচ্ছে না: কোনো ওয়েইবুল বণ্টনে এই মানগুলো নেই। মানগুলো ঠিক করুন।
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	{block}-এর সময় আর সেটি নয় যা এর তিন মানের অনুমান থেকে মেলানো হয়েছিল। আবার মেলান, অথবা অনুমানটি সরান।
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	{block}-এর “{field}”-এ স্বাভাবিক বণ্টন 100 বারের মধ্যে 1 বারের বেশি 0-এর নিচে মান নেয়, আর এমন প্রতিটি মান 0 ধরা হয়, তাই সময়গুলো গড়ে এর গড়ের চেয়ে বেশি হয়। সর্বনিম্ন 0 সহ একটি ছাঁটা স্বাভাবিক, অথবা একটি লগ-স্বাভাবিক ব্যবহার করুন।
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	{block}-এর সত্তাদের হিসাব মেলে না: শুরুতে {came}টি এসেছে বা ভেতরে ছিল, কিন্তু {went}টি বেরিয়েছে, হারিয়েছে, ছেড়ে দিয়েছে বা এখনো ভেতরে আছে।
@@ -1197,6 +1199,7 @@ unit	yr	বছর
 	How many entities are in the model over time.	সময়ের সঙ্গে মডেলে কতগুলো সত্তা আছে।
 	At {time} {unit}: {n} entities	{time} {unit} সময়ে: {n}টি সত্তা
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	বীজ {seed} থেকে মডেলের {n}টি স্বাধীন পুনরাবৃত্তি চালায়। প্রতিটি ব্লকের ফলে 95% আস্থা ব্যবধানের অর্ধপ্রস্থ দেওয়া হয়।|বীজ {seed} থেকে মডেলের {n}টি স্বাধীন পুনরাবৃত্তি চালায়। প্রতিটি ব্লকের ফলে 95% আস্থা ব্যবধানের অর্ধপ্রস্থ দেওয়া হয়।
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	বীজ {seed} থেকে মডেলের {n}টি স্বাধীন পুনরাবৃত্তি চালায়। প্রতিটি ব্লকের ফলে {level}% আস্থা ব্যবধানের অর্ধপ্রস্থ দেওয়া হয়।|বীজ {seed} থেকে মডেলের {n}টি স্বাধীন পুনরাবৃত্তি চালায়। প্রতিটি ব্লকের ফলে {level}% আস্থা ব্যবধানের অর্ধপ্রস্থ দেওয়া হয়।
 	Fonts	ফন্ট
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	তৃতীয় পক্ষের লাইসেন্সের পূর্ণ তালিকা THIRD-PARTY-LICENSES.html ফাইলে আছে, যা ডাউনলোডের সঙ্গে আসে।
 	Full list of third-party licences	তৃতীয় পক্ষের লাইসেন্সের পূর্ণ তালিকা
@@ -1673,4 +1676,5 @@ connection	Flow	প্রবাহ
 	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	পার্থক্যের ব্যবধান শূন্যকে বাদ দিলে রায়টি বাস্তব। {k}টি সারি একসাথে বিচার করা হয়: তাদের সব ব্যবধান একসাথে অন্তত {level}% আস্থায় সত্য (বনফেরোনি)।
 	Judge the rows together (Bonferroni)	সারিগুলো একসাথে বিচার করুন (বনফেরোনি)
 	{q}% quantile {value}	{q}% কোয়ান্টাইল {value}
+	{q}% quantile	{q}% কোয়ান্টাইল
 	From how many data sets (0 if not known)	কতগুলো ডেটা সেট থেকে (না জানলে 0)

@@ -58,7 +58,7 @@ impl Kind {
 }
 
 /// The engine's parameters for an observation: a value with the half-width of its own interval
-/// (left out when 0, which says the same) and a tolerance (left out when 0: none), or a bound.
+/// (left out when 0 without a count of data sets, which says the same) and a tolerance (left out when 0: none), or a bound.
 fn spec(
     element: &str,
     metric: &str,
@@ -72,17 +72,20 @@ fn spec(
     match kind {
         Kind::Value => {
             s["value"] = json!(value);
-            if half_width > 0.0 {
+            // How many data sets the value comes from: a whole number of 2 or more. The engine
+            // takes a count only with a half-width, so with one the half-width is sent even at
+            // 0 (data sets that all gave the same value); otherwise the count typed before the
+            // half-width would be dropped and the field cleared.
+            let m = sets.round();
+            let counted = m >= 2.0 && half_width >= 0.0;
+            if half_width > 0.0 || counted {
                 s["half_width"] = json!(half_width);
+            }
+            if counted {
+                s["sets"] = json!(m.min(f64::from(u32::MAX)) as u32);
             }
             if tolerance > 0.0 {
                 s["tolerance"] = json!(tolerance);
-            }
-            // How many data sets the value comes from: a whole number of 2 or more, and only
-            // with a half-width it describes.
-            let m = sets.round();
-            if half_width > 0.0 && m >= 2.0 {
-                s["sets"] = json!(m.min(f64::from(u32::MAX)) as u32);
             }
         }
         Kind::AtMost | Kind::AtLeast => s["bound"] = json!(value),
@@ -569,12 +572,18 @@ mod tests {
             spec("desk", "mean_wait", Kind::Value, 3.2, 0.0, 0.0, 0.0),
             json!({ "check": "value", "element": "desk", "metric": "mean_wait", "value": 3.2 })
         );
-        // The number of data sets goes with a half-width, as a whole number of 2 or more.
+        // The number of data sets goes with a half-width, as a whole number of 2 or more; a
+        // count with a half-width of 0 keeps both, so the engine takes the count.
         assert_eq!(
             spec("desk", "mean_wait", Kind::Value, 3.2, 0.4, 0.0, 12.0)["sets"],
             12
         );
-        for (hw, sets) in [(0.0, 12.0), (0.4, 1.0), (0.4, 0.0)] {
+        let zero = spec("desk", "mean_wait", Kind::Value, 3.2, 0.0, 0.0, 12.0);
+        assert_eq!(
+            (&zero["sets"], &zero["half_width"]),
+            (&json!(12), &json!(0.0))
+        );
+        for (hw, sets) in [(0.4, 1.0), (0.4, 0.0)] {
             assert!(
                 spec("desk", "mean_wait", Kind::Value, 3.2, hw, 0.0, sets)
                     .get("sets")

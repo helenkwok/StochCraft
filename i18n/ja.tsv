@@ -957,6 +957,7 @@ unit	yr	年
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	停止条件は {n} 回中 {met} 回の実行で、平均 {time} {unit} 後に達しました。
 @plural	{done} of {n} run finished|{done} of {n} runs finished	{n} 回中 {done} 回の実行が完了
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}：{mean}{unit}\n95% 信頼区間 {low} ～ {high}{unit}\n{n} 回の実行に基づく
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}：{mean}{unit}\n{level}% 信頼区間 {low} ～ {high}{unit}\n{n} 回の実行に基づく
 @plural	{n} block selected|{n} blocks selected	{n} 個のブロックを選択中
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	各ステップ {n} 回の実行 · シード {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} 回の実行 · 平均 {mean} · {min}〜{max}
@@ -1150,6 +1151,7 @@ unit	yr	年
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	{block} の三点見積もりは当てはめられません。すべての点が有限の数でなければなりません。点を修正してください。
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	{block} の三点見積もりは当てはめられません。点は最小値、最頻値、最大値または 95 パーセンタイルの順でなければなりません。点を修正してください。
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	{block} の三点見積もりは当てはめられません。対数正規分布とワイブル分布の見積もりには最大値がありません。代わりに 95 パーセンタイルを指定してください。
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	{block} の三点見積もりは当てはめられません。これらの点を持つワイブル分布はありません。点を修正してください。
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	{block} の時間が、三点見積もりから当てはめたものではなくなっています。もう一度当てはめるか、見積もりを削除してください。
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	{block} の「{field}」で、正規分布が 0 を下回る値を 100 回に 1 回より多く生成し、そのたびに 0 として扱われるため、時間が平均より長くなります。最小値を 0 にした切断正規分布か、対数正規分布を使ってください。
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	{block} のエンティティ数が合いません: {came} 個が入ったか開始時に中にいましたが、{went} 個が出た、失われた、離脱した、または今も中にいます。
@@ -1197,6 +1199,7 @@ unit	yr	年
 	How many entities are in the model over time.	モデル内にあるエンティティ数の推移。
 	At {time} {unit}: {n} entities	{time} {unit} 時点: エンティティ {n} 個
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	シード {seed} からモデルを {n} 回独立に実行します。各ブロックの結果には、95% 信頼区間の半幅が示されます。
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	シード {seed} からモデルを {n} 回独立に実行します。各ブロックの結果には、{level}% 信頼区間の半幅が示されます。
 	Fonts	フォント
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	サードパーティのライセンスの一覧は、ダウンロードに含まれるファイル THIRD-PARTY-LICENSES.html にあります。
 	Full list of third-party licences	サードパーティのライセンス一覧
@@ -1673,4 +1676,5 @@ connection	Flow	フロー
 	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	差の区間がゼロを含まないとき、判定は本物です。{k} 行はまとめて判定されます: すべての区間が同時に少なくとも {level}% の信頼度で成り立ちます (ボンフェローニ)。
 	Judge the rows together (Bonferroni)	行をまとめて判定 (ボンフェローニ)
 	{q}% quantile {value}	{q}% 分位点 {value}
+	{q}% quantile	{q}% 分位点
 	From how many data sets (0 if not known)	データセットの数 (不明なら 0)

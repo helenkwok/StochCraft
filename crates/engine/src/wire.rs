@@ -3146,7 +3146,8 @@ pub fn results(
 
 /// The model's headline result ([`stochcraft_model::Headline`]) as JSON: its `label`; the sum of
 /// its terms in each replication where every term and their sum are finite, summarised across
-/// those replications (`mean`, `half_width`, `std_dev`, `n`), so its interval is that of the sum;
+/// those replications (`mean`, `half_width` at the run's confidence level, `std_dev`, `n`), so its
+/// interval is that of the sum;
 /// and each term (`element`, `name`, `metric`, `mean`, `half_width`) over the same replications.
 /// `None` without a headline. Where it cannot be worked out it has no numbers (never a zero or a
 /// partial sum) but says why, in `missing`: `no_result` where a term names a block or result the
@@ -3154,18 +3155,20 @@ pub fn results(
 /// `no_complete_replication` where no replication has a finite value for every term.
 pub fn headline(model: &Model, summary: &ExperimentSummary) -> Option<Value> {
     let h = model.experiment.headline.as_ref()?;
-    Some(match headline_sum(h, summary) {
-        Ok(v) => v,
-        Err(HeadlineMissing::NoResult(term)) => json!({
-            "label": h.label,
-            "missing": "no_result",
-            "term": { "element": term.element.as_str(), "metric": term.metric },
-        }),
-        Err(HeadlineMissing::NoCompleteReplication) => json!({
-            "label": h.label,
-            "missing": "no_complete_replication",
-        }),
-    })
+    Some(
+        match headline_sum(h, summary, model.experiment.confidence) {
+            Ok(v) => v,
+            Err(HeadlineMissing::NoResult(term)) => json!({
+                "label": h.label,
+                "missing": "no_result",
+                "term": { "element": term.element.as_str(), "metric": term.metric },
+            }),
+            Err(HeadlineMissing::NoCompleteReplication) => json!({
+                "label": h.label,
+                "missing": "no_complete_replication",
+            }),
+        },
+    )
 }
 
 /// Why a headline cannot be worked out: see [`headline`]'s `missing`.
@@ -3174,10 +3177,12 @@ enum HeadlineMissing<'a> {
     NoCompleteReplication,
 }
 
-/// The headline `h` worked out from `summary`, as [`headline`] gives it, or why it cannot be.
+/// The headline `h` worked out from `summary`, as [`headline`] gives it, or why it cannot be. The
+/// sum's and the terms' intervals are at the run's confidence `level`, like every other result.
 fn headline_sum<'a>(
     h: &'a stochcraft_model::Headline,
     summary: &ExperimentSummary,
+    level: f64,
 ) -> Result<Value, HeadlineMissing<'a>> {
     let mut columns: Vec<(&stochcraft_blocks::ElementSummary, &[Option<f64>])> = Vec::new();
     for term in &h.terms {
@@ -3219,12 +3224,12 @@ fn headline_sum<'a>(
         .iter()
         .map(|&i| columns.iter().filter_map(|(_, c)| c[i]).sum())
         .collect();
-    let Some(s) = stochcraft_stats::Summary::of(&sums) else {
+    let Some(s) = stochcraft_stats::Summary::at(&sums, level) else {
         return Err(HeadlineMissing::NoCompleteReplication);
     };
     let mut terms = Vec::new();
     for (term, (e, c)) in h.terms.iter().zip(&columns) {
-        let Some(t) = stochcraft_stats::Summary::of(&of(c)) else {
+        let Some(t) = stochcraft_stats::Summary::at(&of(c), level) else {
             return Err(HeadlineMissing::NoCompleteReplication);
         };
         terms.push(json!({

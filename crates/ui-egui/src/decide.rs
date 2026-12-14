@@ -723,8 +723,14 @@ impl App {
         if open_ended {
             form.p95 = true;
         }
+        // The percentile the estimate was given at: the 95th unless it says another share, which
+        // the form keeps (and sends back) through edits of the other fields.
+        let percentile = match form.q {
+            Some(q) if q != 0.95 => tf("{q}% quantile", &[("q", &grouped(q * 100.0))]),
+            _ => t("95th percentile").to_owned(),
+        };
         let upper = if form.p95 {
-            t("95th percentile")
+            percentile.as_str()
         } else {
             t("Maximum")
         };
@@ -748,10 +754,7 @@ impl App {
                         if ui.selectable_label(!form.p95, t("Maximum")).clicked() {
                             form.p95 = false;
                         }
-                        if ui
-                            .selectable_label(form.p95, t("95th percentile"))
-                            .clicked()
-                        {
+                        if ui.selectable_label(form.p95, percentile.as_str()).clicked() {
                             form.p95 = true;
                         }
                     })

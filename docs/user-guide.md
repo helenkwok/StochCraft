@@ -613,9 +613,11 @@ A model is worth trusting when it gives what the real system gives. With observe
 experiment (see [Set up the experiment](#set-up-the-experiment)), the results have a **Checked
 against observed data** section above the key measures, one line for each, and a **Finding** at
 the very top for each that differs or fails. Each line gives the result, what it was checked
-against, the simulated mean with its 95% half-width, and a verdict in words:
+against, the simulated mean with its half-width at the experiment's confidence level (95% unless
+set otherwise), and a verdict in words. The observed value's own half-width is always that of its
+95% interval.
 
-- **An observed value** is checked by the 95% interval of the difference (simulated mean minus
+- **An observed value** is checked by the interval of the difference (simulated mean minus
   observed value), shown with the line. How that interval is made depends on what you know of the
   observed value:
   - **With its half-width and how many data sets it comes from:** Welch's interval, the method
@@ -623,11 +625,13 @@ against, the simulated mean with its 95% half-width, and a verdict in words:
     5th ed., section 5.6.2. Each side's spread is worked out from its half-width and count (the
     observed value's from its 95% half-width and its number of data sets, the simulated mean's
     from its half-width and the number of runs), and the interval uses Student's t with the
-    Welch–Satterthwaite degrees of freedom, so a value from few data sets gets the wider interval
-    it should. This is the better check: give the count whenever you know it.
+    Welch–Satterthwaite degrees of freedom at the experiment's confidence level, so a value from
+    few data sets gets the wider interval it should. This is the better check: give the count
+    whenever you know it.
   - **With its half-width only:** the difference's half-width is the square root of the sum of
-    the two half-widths squared, the large-sample approximation for two independent estimates.
-    With few data sets behind the observed value, it is narrower than it should be.
+    the two half-widths squared (the simulated mean's at the experiment's level, the observed
+    value's at 95%), the large-sample approximation for two independent estimates. With few data
+    sets behind the observed value, it is narrower than it should be.
   - **Without a half-width:** the observed value is taken as exact and the difference's
     half-width is the simulated mean's.
 
@@ -643,10 +647,11 @@ against, the simulated mean with its 95% half-width, and a verdict in words:
   - **Agrees within ±T:** only with a **Tolerance** T, set in advance as the difference you would
     accept, and only when the whole interval lies inside -T to +T. If it lies wholly outside, the
     result differs; if it straddles an edge, it is **Inconclusive at current precision**. This is
-    an equivalence test, in the manner of two one-sided tests (Schuirmann); using the 95%
-    interval is conservative against the 90% interval of the exact test, so it asks for slightly
-    more runs than it needs.
-- **A bound** is decided by the whole simulated 95% interval, never by the mean alone. It
+    an equivalence test, in the manner of two one-sided tests (Schuirmann); using the interval
+    at the experiment's level is conservative against the exact test at that level, which uses a
+    narrower interval (90% for 95%, 80% for 90%), so it asks for slightly more runs than it needs.
+- **A bound** is decided by the whole simulated interval at the experiment's confidence level,
+  never by the mean alone. It
   **passes** when the whole interval meets the bound, **fails** when the whole interval violates
   it, and otherwise is **Inconclusive at current precision**, because the interval straddles the
   bound; more runs narrow the interval. A mean just under "at most 2" with an interval reaching

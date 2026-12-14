@@ -1,5 +1,5 @@
-//! Charts of a run's results: one measure per chart (one axis), one bar per block with the 95%
-//! confidence interval as a whisker, the value at the bar's tip and a tooltip on hover. The
+//! Charts of a run's results: one measure per chart (one axis), one bar per block with its
+//! confidence interval (at the results' level, 95% unless set otherwise) as a whisker, the value at the bar's tip and a tooltip on hover. The
 //! table below them holds every number, so these charts carry no legend: each has one series,
 //! named by its title.
 //!
@@ -162,6 +162,14 @@ pub(crate) fn axis(max: f64) -> (f64, f64) {
     (step, (max / step).ceil() * step)
 }
 
+/// The results' confidence level as the number of a percentage, such as `95` or `99`, written as
+/// the window writes numbers: 95 when the results record none.
+fn level_of(results: &Value) -> String {
+    crate::results::grouped(
+        (results["record"]["confidence"].as_f64().unwrap_or(0.95) * 1000.0).round() / 10.0,
+    )
+}
+
 /// The two charts chosen for the question, side by side where they fit: where an entity's time
 /// goes (along a straight line of tasks, `line`, in flow order; otherwise the mean wait per
 /// block), and the waiting before the busiest task over the run (from the results over time;
@@ -169,6 +177,7 @@ pub(crate) fn axis(max: f64) -> (f64, f64) {
 /// Returns the area of the two (for exporting them as an image), or `None` when neither applies.
 pub fn show(ui: &mut egui::Ui, results: &Value, line: Option<&[String]>) -> Option<Rect> {
     let unit = unit_label(results["record"]["time_unit"].as_str().unwrap_or(""));
+    let level = level_of(results);
     let width = ui.available_width().min(1100.0);
     let per_row = if width >= 760.0 { 2 } else { 1 };
     let chart_w = (width - 32.0 * (per_row as f32 - 1.0)) / per_row as f32;
@@ -197,7 +206,7 @@ pub fn show(ui: &mut egui::Ui, results: &Value, line: Option<&[String]>) -> Opti
         if b.is_empty() {
             return false;
         }
-        chart(ui, m, &b, unit, chart_w);
+        chart(ui, m, &b, unit, &level, chart_w);
         used.push(m.metric);
         true
     };
@@ -212,7 +221,7 @@ pub fn show(ui: &mut egui::Ui, results: &Value, line: Option<&[String]>) -> Opti
         if b.is_empty() {
             return false;
         }
-        chart(ui, m, &b, unit, chart_w);
+        chart(ui, m, &b, unit, &level, chart_w);
         used.push(m.metric);
         true
     };
@@ -255,7 +264,7 @@ pub fn show(ui: &mut egui::Ui, results: &Value, line: Option<&[String]>) -> Opti
                         for (m, bars) in row {
                             ui.allocate_ui_with_layout(vec2(chart_w, 0.0), column, |ui| {
                                 ui.set_width(chart_w);
-                                chart(ui, m, bars, unit, chart_w);
+                                chart(ui, m, bars, unit, &level, chart_w);
                             });
                         }
                     });
@@ -529,9 +538,7 @@ fn over_run_chart(
         ))
         .size(13.0),
     );
-    let level = crate::results::grouped(
-        (results["record"]["confidence"].as_f64().unwrap_or(0.95) * 1000.0).round() / 10.0,
-    );
+    let level = level_of(results);
     ui.label(
         theme::weak(
             ui,
@@ -692,7 +699,7 @@ fn over_run_chart(
     true
 }
 
-fn chart(ui: &mut egui::Ui, m: &Measure, bars: &[Bar], unit: &str, width: f32) {
+fn chart(ui: &mut egui::Ui, m: &Measure, bars: &[Bar], unit: &str, level: &str, width: f32) {
     let p = theme::palette(ui.ctx());
     let suffix = if m.share {
         " %".to_owned()
@@ -796,7 +803,7 @@ fn chart(ui: &mut egui::Ui, m: &Measure, bars: &[Bar], unit: &str, width: f32) {
             },
             fill,
         );
-        // The 95% confidence interval as a whisker over the bar's end.
+        // The confidence interval, at the results' level, as a whisker over the bar's end.
         if b.half_width > 0.0 {
             let (lo, hi) = (x(b.mean - b.half_width), x(b.mean + b.half_width));
             let ink = Stroke::new(1.5, p.text);
@@ -816,10 +823,11 @@ fn chart(ui: &mut egui::Ui, m: &Measure, bars: &[Bar], unit: &str, width: f32) {
         if hover {
             let tip = tnf(
                 b.n,
-                "{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run",
-                "{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs",
+                "{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run",
+                "{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs",
                 &[
                     ("name", &b.name),
+                    ("level", level),
                     ("mean", &rounded(b.mean, b.half_width).0),
                     ("low", &rounded(b.mean - b.half_width, b.half_width).0),
                     ("high", &rounded(b.mean + b.half_width, b.half_width).0),

@@ -957,6 +957,7 @@ unit	yr	a
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	Peatamistingimus saavutati {met} korral {n} käivitamisest, keskmiselt {time} {unit} järel.|Peatamistingimus saavutati {met} korral {n} käivitamisest, keskmiselt {time} {unit} järel.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	{done} käivitamine {n}-st lõpetatud|{done} käivitamist {n}-st lõpetatud
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% vahemik {low} kuni {high}{unit}\n{n} käivitamise põhjal|{name}: {mean}{unit}\n95% vahemik {low} kuni {high}{unit}\n{n} käivitamise põhjal
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% vahemik {low} kuni {high}{unit}\n{n} käivitamise põhjal|{name}: {mean}{unit}\n{level}% vahemik {low} kuni {high}{unit}\n{n} käivitamise põhjal
 @plural	{n} block selected|{n} blocks selected	{n} plokk valitud|{n} plokki valitud
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} käivitamine igal sammul · juhuarvuseeme {seed}|{n} käivitamist igal sammul · juhuarvuseeme {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} käivitamine · keskmine {mean} · {min} kuni {max}|{n} käivitamist · keskmine {mean} · {min} kuni {max}
@@ -1150,6 +1151,7 @@ unit	yr	a
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	Ploki {block} kolmepunktihinnangut ei saa sobitada: iga punkt peab olema lõplik arv. Paranda punktid.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	Ploki {block} kolmepunktihinnangut ei saa sobitada: punktid peavad olema järjekorras: miinimum, kõige tõenäolisem, seejärel maksimum või 95. protsentiil. Paranda punktid.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	Ploki {block} kolmepunktihinnangut ei saa sobitada: lognormaalsel ja Weibulli hinnangul pole maksimumi. Anna selle asemel 95. protsentiil.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	Ploki {block} kolmepunktihinnangut ei saa sobitada: ühelgi Weibulli jaotusel pole neid punkte. Paranda punktid.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	Ploki {block} aeg ei ole enam see, mis sobitati selle kolmepunktihinnangust. Sobita see uuesti või eemalda hinnang.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	Ploki {block} väljal „{field}” loosib normaaljaotus rohkem kui 1 kord 100-st väärtuse alla 0 ja iga selline loos arvestatakse nulliks, seega on ajad keskmiselt pikemad kui selle keskmine. Kasuta jaotust „Kärbitud normaalne” miinimumiga 0 või lognormaalset jaotust.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	Ploki {block} olemid ei klapi. Olemite arv, kes tulid sisse või olid alguses sees: {came}. Olemite arv, kes lahkusid, kaotsi läksid, loobusid või on endiselt sees: {went}.
@@ -1197,6 +1199,7 @@ unit	yr	a
 	How many entities are in the model over time.	Kui palju olemeid on mudelis ajas.
 	At {time} {unit}: {n} entities	Ajahetkel {time} {unit}: {n} olemit
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Teeb {n} sõltumatu mudeli käivitamise seemnega {seed}. Iga ploki tulemused sisaldavad 95% usaldusvahemiku poollaiust.|Teeb {n} sõltumatut mudeli käivitamist seemnega {seed}. Iga ploki tulemused sisaldavad 95% usaldusvahemiku poollaiust.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Teeb {n} sõltumatu mudeli käivitamise seemnega {seed}. Iga ploki tulemused sisaldavad {level}% usaldusvahemiku poollaiust.|Teeb {n} sõltumatut mudeli käivitamist seemnega {seed}. Iga ploki tulemused sisaldavad {level}% usaldusvahemiku poollaiust.
 	Fonts	Fondid
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	Kolmandate osapoolte litsentside täielik loend on failis THIRD-PARTY-LICENSES.html, mis tuleb allalaadimisega kaasa.
 	Full list of third-party licences	Kolmandate osapoolte litsentside täielik loend
@@ -1673,4 +1676,5 @@ connection	Flow	Voog
 	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Otsus on tõeline, kui erinevuse vahemik ei sisalda nulli. {k} rida hinnatakse koos: kõik nende vahemikud kehtivad korraga vähemalt {level}% usaldusnivool (Bonferroni).
 	Judge the rows together (Bonferroni)	Hinda ridu koos (Bonferroni)
 	{q}% quantile {value}	{q}% kvantiil {value}
+	{q}% quantile	{q}% kvantiil
 	From how many data sets (0 if not known)	Mitmest andmekogumist (0, kui pole teada)

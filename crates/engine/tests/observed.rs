@@ -453,6 +453,32 @@ fn observed_data_round_trip_through_the_model_document() {
         ok(&mut other, "model.get", json!({}))["experiment"]["observed"],
         doc["experiment"]["observed"]
     );
+
+    // `model.set` refuses what `observation.add` refuses: a count of data sets below 2, or one
+    // without a half-width. A count with a half-width of 0 is taken.
+    for (observed, taken) in [
+        (json!({ "half_width": 0.4, "sets": 1 }), false),
+        (json!({ "sets": 8 }), false),
+        (json!({ "half_width": 0.0, "sets": 8 }), true),
+    ] {
+        let mut doc = doc.clone();
+        let mut o = json!({ "check": "value", "element": "serve", "metric": "mean_wait",
+                            "value": 3.2 });
+        for (k, v) in observed.as_object().into_iter().flatten() {
+            o[k] = v.clone();
+        }
+        doc["experiment"]["observed"] = json!([o.clone()]);
+        let mut other = Engine::new();
+        if taken {
+            ok(&mut other, "model.set", json!({ "model": doc }));
+        } else {
+            assert_eq!(
+                fails(&mut other, "model.set", json!({ "model": doc })),
+                ErrorCode::InvalidParams,
+                "{o}"
+            );
+        }
+    }
 }
 
 /// An observed value from a known number of data sets is checked by Welch's interval: each side's
