@@ -1550,6 +1550,18 @@ connection	Flow	Ағын
 	Root mean square	Орташа квадраттық мән
 	A step towards an answer: the results list it folded away under the answers.	Жауапқа апаратын қадам: нәтижелер оны жауаптардың астында жиналған күйде көрсетеді.
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	Квадраттағы шама үшін, мысалы қателік квадраты: нәтижелер оның орташасының квадрат түбірін шаманың өз бірлігінде береді.
+	Stop when	Тоқтату шарты
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	Іске қосу шарт орындалған алғашқы қадамда аяқталады, мысалы u10 > 1000 (айнымалы, > немесе < және сан), ал нәтижелер шектің қашан өткенін айтады. Аяқталу уақытына дейін жүргізу үшін бос қалдырыңыз.
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	Шартты айнымалы, > немесе < және сан түрінде жазыңыз, мысалы u10 > 1000.
+	Changed the stop condition	Тоқтату шарты өзгертілді
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	t = {time} кезінде тоқтады: {variable} {value} мәнінен асты (t = {crossing} кезінде асты, соңғы екі қадам арасында).
+	Stopped at t = {time}, when the stop condition held.	t = {time} кезінде тоқтады: тоқтату шарты орындалды.
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	t = {time} кезінде тоқтады, бұл әр қор мен әр ағын шекті сан болған соңғы қадам: {variables} t = {at} кезінде шексіз немесе сан емес болды.
+	Runs that ended early: {n} of {total}. This is the first of them.	Ерте аяқталған іске қосулар: {total} ішінен {n}. Бұл олардың біріншісі.
+	Heat in a rod	Өзектегі жылу
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	Екі ұшы 0-де ұсталған өзек өз температурасының квадратына пропорционал жылу шығарады: өзек бойында 19 қор, сызықтар әдісімен (Soheili және Stockie, Applied Numerical Mathematics, 2008).
+	When does a rod heated from within run away?	Іштен қызатын өзек қашан бақылаудан шығады?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	Сызықтар әдісі жылу теңдеуін қорлар мен ағындарға айналдырады, ал модель шекті уақытта жарылуы мүмкін: орта нүкте t = 0.0821 кезінде 10 000-нан асады, сондықтан өзек шамамен 0.0822 кезінде бақылаудан шығады, жарияланған 0.0824 мәнінен 0.3% шегінде.
 	A job shop short of workers	Жұмысшысы жетіспейтін цех
 	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	Екі станок және бір жұмысшы: әр жұмысқа бір мезгілде өз станогы мен жұмысшы керек (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).
 	Is the worker or the machines the constraint?	Шектеу жұмысшы ма, әлде станоктар ма?

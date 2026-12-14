@@ -1550,6 +1550,18 @@ connection	Flow	フロー
 	Root mean square	二乗平均平方根
 	A step towards an answer: the results list it folded away under the answers.	答えに至る途中の計算です。結果では答えの下に折りたたんで表示します。
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	誤差の二乗のような二乗量に使います。結果ではその平均の平方根を、元の量の単位で示します。
+	Stop when	停止条件
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	条件が成り立つ最初のステップで実行が終わります。例: u10 > 1000（変数、> または <、数値）。結果には、しきい値を越えた時刻が示されます。空欄にすると終了時刻まで実行します。
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	条件は、変数、> または <、数値の順に書いてください。例: u10 > 1000。
+	Changed the stop condition	停止条件を変更しました
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	t = {time} で停止しました。{variable} が {value} を越えたためです（越えたのは t = {crossing}、最後の 2 ステップの間）。
+	Stopped at t = {time}, when the stop condition held.	t = {time} で停止しました。停止条件が成り立ったためです。
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	t = {time} で停止しました。すべてのストックとフローが有限の数だった最後のステップです。{variables} が t = {at} で無限大または非数になりました。
+	Runs that ended early: {n} of {total}. This is the first of them.	早く終わった実行: {total} 回中 {n} 回。これはその最初のものです。
+	Heat in a rod	棒の中の熱
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	両端を 0 に保った棒が、温度の 2 乗に比例して熱を出す。棒に沿った 19 個のストックで、線の方法（method of lines）を使う（Soheili と Stockie、Applied Numerical Mathematics、2008）。
+	When does a rod heated from within run away?	内部から熱せられる棒は、いつ暴走するか？
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	線の方法で熱方程式をストックとフローに変え、モデルが有限時間で爆発することもある。中央は t = 0.0821 で 10,000 を越えるので、棒は約 0.0822 で暴走する。公表値 0.0824 との差は 0.3% 以内。
 	A job shop short of workers	作業者が足りないジョブショップ
 	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	機械2台と作業者1人：各ジョブは自分の機械と作業者を同時に必要とする (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973)。
 	Is the worker or the machines the constraint?	制約は作業者か、それとも機械か？

@@ -113,6 +113,37 @@ fn a_system_dynamics_document_is_refused_by_the_process_commands() {
 }
 
 #[test]
+fn a_stop_says_when_it_crossed_only_when_there_is_a_line_to_cross() {
+    // `a` is TIME but not a number at t = 1: the run stops at t = 2, with no step before to
+    // interpolate from, which is not the same as holding at the start.
+    let text = "<xmile version=\"1.0\"><sim_specs><start>0</start><stop>3</stop><dt>1</dt></sim_specs><model><variables><stock name=\"s\"><eqn>0</eqn></stock><aux name=\"a\"><eqn>IF TIME &gt; 0.5 AND TIME &lt; 1.5 THEN SQRT(-1) ELSE TIME</eqn></aux></variables></model></xmile>";
+    let mut e = Engine::new();
+    ok(&mut e, "sd.open", json!({ "text": text }));
+    ok(
+        &mut e,
+        "sd.specs.set",
+        json!({ "stop_when": { "variable": "a", "above": 1.5 } }),
+    );
+    let s = ok(&mut e, "sd.run", json!({}))["stopped"].clone();
+    assert_eq!((s["time"].as_f64(), &s["crossing"]), (Some(2.0), &NULL));
+    let message = s["message"].as_str().unwrap_or_default();
+    assert!(
+        message.starts_with("stopped at 2 when a rose above 1.5;"),
+        "{message}"
+    );
+    assert!(message.contains("is not known"), "{message}");
+
+    ok(
+        &mut e,
+        "sd.specs.set",
+        json!({ "stop_when": { "variable": "a", "below": 0.5 } }),
+    );
+    let s = ok(&mut e, "sd.run", json!({}))["stopped"].clone();
+    let message = s["message"].as_str().unwrap_or_default();
+    assert!(message.starts_with("stopped at the start, 0,"), "{message}");
+}
+
+#[test]
 fn sd_open_takes_the_text_and_sd_run_checks_the_step_and_replicates_noise() {
     let mut e = Engine::new();
     let text = std::fs::read_to_string(model_path("sir.xmile")).unwrap_or_default();

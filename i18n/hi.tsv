@@ -1550,6 +1550,18 @@ connection	Flow	प्रवाह
 	Root mean square	वर्ग माध्य मूल
 	A step towards an answer: the results list it folded away under the answers.	उत्तर की ओर एक चरण: परिणाम इसे उत्तरों के नीचे मोड़कर दिखाते हैं।
 	For a squared quantity, such as a squared error: the results give the square root of its mean, in the quantity's own unit.	वर्ग की गई राशि के लिए, जैसे त्रुटि का वर्ग: परिणाम उसके माध्य का वर्गमूल देते हैं, राशि की अपनी इकाई में।
+	Stop when	कब रोकें
+	The run ends at the first step where the condition holds, such as u10 > 1000 (a variable, > or <, and a number), and the results say when it crossed. Leave it empty to run to the stop time.	रन उस पहले चरण पर रुकता है जहाँ शर्त सही हो, जैसे u10 > 1000 (एक चर, > या <, और एक संख्या), और परिणाम बताते हैं कि सीमा कब पार हुई। रोकने के समय तक चलाने के लिए इसे खाली छोड़ें।
+	Write the condition as a variable, > or <, and a number, such as u10 > 1000.	शर्त को एक चर, > या <, और एक संख्या के रूप में लिखें, जैसे u10 > 1000।
+	Changed the stop condition	रोकने की शर्त बदली गई
+	Stopped at t = {time} when {variable} passed {value} (it crossed at t = {crossing}, between the last two steps).	t = {time} पर रुका जब {variable} ने {value} पार किया (t = {crossing} पर पार हुआ, अंतिम दो चरणों के बीच)।
+	Stopped at t = {time}, when the stop condition held.	t = {time} पर रुका, जब रोकने की शर्त सही हुई।
+	Stopped at t = {time}, the last step where every stock and flow was a finite number: {variables} became infinite or not a number at t = {at}.	t = {time} पर रुका, वह अंतिम चरण जहाँ हर स्टॉक और हर प्रवाह एक परिमित संख्या था: {variables} t = {at} पर अनंत या गैर-संख्या हो गया।
+	Runs that ended early: {n} of {total}. This is the first of them.	जल्दी समाप्त हुए रन: {total} में से {n}। यह उनमें पहला है।
+	Heat in a rod	एक छड़ में ऊष्मा
+	A rod held at 0 at both ends makes heat in proportion to the square of its temperature: 19 stocks along it, by the method of lines (Soheili and Stockie, Applied Numerical Mathematics, 2008).	दोनों सिरों पर 0 पर रखी एक छड़ अपने तापमान के वर्ग के अनुपात में ऊष्मा बनाती है: छड़ के साथ 19 स्टॉक, रेखाओं की विधि से (Soheili और Stockie, Applied Numerical Mathematics, 2008)।
+	When does a rod heated from within run away?	भीतर से गरम की गई छड़ कब बेकाबू होती है?
+	The method of lines turns a heat equation into stocks and flows, and a model can blow up in finite time: the middle passes 10,000 at t = 0.0821, so the rod runs away at about 0.0822, within 0.3% of the published 0.0824.	रेखाओं की विधि ऊष्मा समीकरण को स्टॉक और प्रवाह में बदलती है, और एक मॉडल सीमित समय में फट सकता है: बीच का बिंदु t = 0.0821 पर 10,000 पार करता है, इसलिए छड़ लगभग 0.0822 पर बेकाबू होती है, प्रकाशित 0.0824 के 0.3% के भीतर।
 	A job shop short of workers	कामगारों की कमी वाली एक जॉब शॉप
 	Two machines and one worker: each job needs its machine and the worker at the same time (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973).	दो मशीनें और एक कामगार: हर काम को एक ही समय में अपनी मशीन और कामगार दोनों चाहिए (Maggard, Lesso, Hogg and Phillips, Winter Simulation Conference, 1973)।
 	Is the worker or the machines the constraint?	बाधा कामगार है या मशीनें?
