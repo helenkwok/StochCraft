@@ -323,3 +323,24 @@ fn a_wide_table_may_have_columns_named_measure_and_value() {
     assert!(h.query_by_label_contains("no measure").is_none());
     h.get_by_label("Means, rounded to what the interval supports");
 }
+
+/// Paired with a value missing, the comparison's two means are over the pairs and rounded as
+/// their difference is: 10 and 20 against 11 and 21 (the third run's 1,000 has no partner) read
+/// 15 to 16, by +1, not the scenarios' own means rounded at their wide intervals.
+#[test]
+fn paired_means_are_over_the_pairs_and_rounded_as_the_difference() {
+    let mut h = opened(
+        "gap.csv",
+        b"scenario,replication,x\nA,1,10\nA,2,20\nA,3,1000\nB,1,11\nB,2,21\nB,3,\n",
+    );
+    click(
+        &mut h,
+        Role::CheckBox,
+        "These scenarios used common random numbers (paired)",
+    );
+    show_answers(&mut h);
+    assert!(
+        h.query_by_label_contains("rose from 15 to 16").is_some(),
+        "the finding uses the pairs' means"
+    );
+}

@@ -603,20 +603,23 @@ fn mean_text(r: &Value) -> String {
 /// One side of comparison `c` (`"baseline"` or `"scenario"`) as the comparison compares it: the
 /// mean over the pairs when the runs are paired (the paired difference is the mean of the pairs'
 /// differences, so with a value missing the scenarios' own means could disagree with it), else
-/// the scenario's own mean; rounded like the scenario's own result.
+/// the scenario's own mean.
 fn side_mean(a: &Value, c: &Value, which: &str) -> Option<f64> {
     c["pair_means"][which]
         .as_f64()
         .or_else(|| result_of(a, &c[which], &c["measure"])?["mean"].as_f64())
 }
 
-/// [`side_mean`] as text.
+/// [`side_mean`] as text: means over the pairs rounded as their difference is (a scenario's own
+/// interval can be far wider than the difference's, and would round them past it), a scenario's
+/// own mean as its own result is.
 fn side_text(a: &Value, c: &Value, which: &str) -> String {
-    let own = result_of(a, &c[which], &c["measure"]);
-    mean_text(&json!({
-        "mean": side_mean(a, c, which),
-        "half_width": own.map(|r| &r["half_width"]),
-    }))
+    let half_width = if c["pair_means"].is_object() {
+        &c["half_width"]
+    } else {
+        result_of(a, &c[which], &c["measure"]).map_or(&Value::Null, |r| &r["half_width"])
+    };
+    mean_text(&json!({ "mean": side_mean(a, c, which), "half_width": half_width }))
 }
 
 /// The result of `measure` in `scenario`.
