@@ -289,3 +289,37 @@ fn a_table_read_in_the_background_opens_when_it_arrives() {
     settle(&mut h);
     h.get_by_label("Runs from another tool");
 }
+
+/// A file chosen in the runs picker past its filter (a model, here) opens only as a table of
+/// runs: the model and its unsaved changes stay, with nothing asked.
+#[test]
+fn a_model_chosen_in_the_runs_picker_does_not_replace_the_model() {
+    let mut h = window();
+    let e = &EXAMPLES[0];
+    h.state_mut().open_file(e.file, e.bytes);
+    h.state_mut().execute(
+        "block.set",
+        serde_json::json!({"id": "serve", "capacity": 2}),
+    );
+    settle(&mut h);
+    let ticket = h.state_mut().begin_open();
+    h.state_mut()
+        .finish_runs(ticket, "other.bpmn", EXAMPLES[1].bytes);
+    settle(&mut h);
+    assert!(h.query_by_label_contains("Save changes to").is_none());
+    assert!(h.state().has_unsaved_changes(), "the model is still there");
+    assert_eq!(h.state().engine().model().elements.len(), 3);
+}
+
+/// One row per run whatever the headers: columns headed `measure` and `value` are measures then,
+/// not a long table's names and values.
+#[test]
+fn a_wide_table_may_have_columns_named_measure_and_value() {
+    let mut h = opened("mv.csv", b"measure,value\n10,20\n11,21\n12,19\n");
+    click(&mut h, Role::RadioButton, "One row per run");
+    choose(&mut h, "measure", "Measure");
+    choose(&mut h, "value", "Measure");
+    show_answers(&mut h);
+    assert!(h.query_by_label_contains("no measure").is_none());
+    h.get_by_label("Means, rounded to what the interval supports");
+}

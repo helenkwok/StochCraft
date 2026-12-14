@@ -749,6 +749,20 @@ pub fn analyse(p: AnalyseParams) -> Result<Value, CommandError> {
             });
             if p.paired {
                 c["pairs"] = json!(d.map_or(0, |d| d.n_a));
+                // The two means over the pairs, whose difference is `difference`: with a value
+                // missing, each scenario's own mean (in `results`) can disagree with it.
+                let both: Vec<(f64, f64)> = xa
+                    .iter()
+                    .zip(&xb)
+                    .filter_map(|(x, y)| Some(((*x)?, (*y)?)))
+                    .collect();
+                if !both.is_empty() {
+                    let n = both.len() as f64;
+                    c["pair_means"] = json!({
+                        "baseline": both.iter().map(|(x, _)| x).sum::<f64>() / n,
+                        "scenario": both.iter().map(|(_, y)| y).sum::<f64>() / n,
+                    });
+                }
             }
             comparisons.push(c);
         }

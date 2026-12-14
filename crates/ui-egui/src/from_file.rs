@@ -148,8 +148,11 @@ impl FromFile {
             answers: false,
             answer: None,
         };
-        f.guess(engine);
-        f.refresh(engine);
+        // A time series' guess is already its answer: the same columns, now named.
+        match f.guess(engine) {
+            Some(series) => f.answer = Some(Ok(Rc::new(series))),
+            None => f.refresh(engine),
+        }
         f
     }
 
@@ -159,8 +162,9 @@ impl FromFile {
     }
 
     /// The roles as the engine would take them without being told: a time series when
-    /// `data.warmup` finds a time and a replication column, otherwise what `data.analyse` reads.
-    fn guess(&mut self, engine: &mut Engine) {
+    /// `data.warmup` finds a time and a replication column (its answer is returned, as the
+    /// answer to the roles guessed), otherwise what `data.analyse` reads.
+    fn guess(&mut self, engine: &mut Engine) -> Option<Value> {
         if let Ok(w) = engine.execute("data.warmup", json!({ "csv": self.csv })) {
             self.shape = Shape::Series;
             self.roles = vec![Role::Unused; self.header.len()];
@@ -171,7 +175,7 @@ impl FromFile {
             self.set(&c["time"], Role::Time);
             self.set(&c["replication"], Role::Run);
             self.set(&c["scenario"], Role::Scenario);
-            return;
+            return Some(w);
         }
         if let Ok(a) = engine.execute("data.analyse", json!({ "csv": self.csv })) {
             let c = &a["columns"];
@@ -188,6 +192,7 @@ impl FromFile {
             self.set(&c["scenario"], Role::Scenario);
             self.set(&c["replication"], Role::Run);
         }
+        None
     }
 
     fn set(&mut self, name: &Value, role: Role) {
@@ -253,6 +258,9 @@ impl FromFile {
             p["measure"] = json!(self.with(Role::MeasureName));
             p["value"] = json!(self.with(Role::Value));
         } else {
+            // Wide whatever the headers: a column headed `measure` or `value` is a measure here.
+            p["measure"] = json!(false);
+            p["value"] = json!(false);
             p["measures"] = json!(measures);
         }
         ("data.analyse", p)
@@ -592,6 +600,25 @@ fn mean_text(r: &Value) -> String {
     }
 }
 
+/// One side of comparison `c` (`"baseline"` or `"scenario"`) as the comparison compares it: the
+/// mean over the pairs when the runs are paired (the paired difference is the mean of the pairs'
+/// differences, so with a value missing the scenarios' own means could disagree with it), else
+/// the scenario's own mean; rounded like the scenario's own result.
+fn side_mean(a: &Value, c: &Value, which: &str) -> Option<f64> {
+    c["pair_means"][which]
+        .as_f64()
+        .or_else(|| result_of(a, &c[which], &c["measure"])?["mean"].as_f64())
+}
+
+/// [`side_mean`] as text.
+fn side_text(a: &Value, c: &Value, which: &str) -> String {
+    let own = result_of(a, &c[which], &c["measure"]);
+    mean_text(&json!({
+        "mean": side_mean(a, c, which),
+        "half_width": own.map(|r| &r["half_width"]),
+    }))
+}
+
 /// The result of `measure` in `scenario`.
 fn result_of<'a>(a: &'a Value, scenario: &Value, measure: &Value) -> Option<&'a Value> {
     list(&a["results"]).find(|r| r["scenario"] == *scenario && r["measure"] == *measure)
@@ -636,8 +663,8 @@ fn findings(a: &Value, file: &str) -> Vec<String> {
     for c in list(&a["comparisons"]) {
         let measure = c["measure"].as_str().unwrap_or("");
         let block = scenario_name(&c["scenario"], file);
-        let before = result_of(a, &c["baseline"], &c["measure"]).map(mean_text);
-        let after = result_of(a, &c["scenario"], &c["measure"]).map(mean_text);
+        let before = Some(side_text(a, c, "baseline"));
+        let after = Some(side_text(a, c, "scenario"));
         match c["verdict"].as_str() {
             Some("differs") => {
                 let text = if c["difference"].as_f64().is_some_and(|d| d < 0.0) {
@@ -851,7 +878,7 @@ fn comparisons(ui: &mut egui::Ui, p: &theme::Palette, a: &Value, file: &str) {
     let wide = ui.available_width() >= baseline::COLUMNS[5].1;
     // The change as a share of the baseline's mean, for the mark.
     let relative = |c: &Value| {
-        let base = result_of(a, &c["baseline"], &c["measure"])?["mean"].as_f64()?;
+        let base = side_mean(a, c, "baseline")?;
         let d = c["difference"].as_f64()?;
         (base != 0.0).then(|| {
             (
@@ -896,10 +923,8 @@ fn comparisons(ui: &mut egui::Ui, p: &theme::Palette, a: &Value, file: &str) {
                 ("measure", c["measure"].as_str().unwrap_or("")),
             ],
         );
-        let before =
-            result_of(a, &c["baseline"], &c["measure"]).map_or_else(|| "–".into(), mean_text);
-        let after =
-            result_of(a, &c["scenario"], &c["measure"]).map_or_else(|| "–".into(), mean_text);
+        let before = side_text(a, c, "baseline");
+        let after = side_text(a, c, "scenario");
         let change = change_text(c);
         let (words, found) = verdict(c);
         let rect = baseline::row_frame(ui, p, Some(i % 2 == 0), wide, |ui, cell| {

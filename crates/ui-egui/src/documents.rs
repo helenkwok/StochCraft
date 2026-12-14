@@ -286,6 +286,16 @@ impl App {
         }
     }
 
+    /// A file picked after File ▸ Analyse runs from another tool… arrived from a shell that reads
+    /// it in the background: opened as a table of runs whatever its name (the picker's filter can
+    /// be overridden), so it never replaces the model, and only if it is still the newest file
+    /// asked for.
+    pub fn finish_runs(&mut self, ticket: OpenTicket, name: &str, bytes: &[u8]) {
+        if ticket.serial == self.open_serial {
+            self.open_runs(name, bytes);
+        }
+    }
+
     /// Opens a file dropped on the window, first asking about unsaved changes. A table of runs
     /// from another tool (`.csv`, `.tsv`, `.txt`) opens at once: it does not replace the model.
     pub fn drop_file(&mut self, name: &str, bytes: Vec<u8>) {
