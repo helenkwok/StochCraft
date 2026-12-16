@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} – фон «{background}»: {ratio}:1, кемінде {min}:1 керек
 	{title}: now {now}, at most {most}	{title}: қазір {now}, ең көбі {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% сенімділік аралығы
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± — іске қосулар арасындағы орташа мәннің 95% Student-t сенімділік аралығының жарты ені.
+	± {level}% CI	± {level}% сенімділік аралығы
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± — іске қосулар арасындағы орташа мәннің {level}% Student-t сенімділік аралығының жарты ені.
 	· no results yet	· әлі нәтижелер жоқ
 unit	d	күн
 unit	h	сағ
@@ -697,7 +697,7 @@ unit	yr	ж.
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	Модель бос күйден басталады және қыздыру кезеңі орнатылмаған, сондықтан бастапқы кезең орташа мәндерді ұзақ мерзімді мәннен ауытқытады.
 	Set a {value} warm-up	{value} қыздыру кезеңін орнату
 	The run is too short to suggest a warm-up: make it longer, then set one.	Іске қосу қыздыру кезеңін ұсыну үшін тым қысқа: оны ұзартып, содан кейін орнатыңыз.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{m} негізгі көрсеткіштің {k} тұрақты: әрқайсысы ± 5% (үлес үшін ± 1 пайыздық тармақ) немесе одан жақсы дәлдікпен белгілі.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{m} негізгі көрсеткіштің {k} тұрақты: әрқайсысы ± 5% (үлес үшін ± 1 пайыздық тармақ) немесе одан жақсы дәлдікпен белгілі ({level}% сенімділікпен).
 	What the run found	Іске қосу не көрсетті
 	See the numbers	Сандарды көру
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} ағынды шектейді: уақыттың {busy} бөлігінде бос емес, алдында орта есеппен {queue} күтеді.
@@ -711,6 +711,7 @@ unit	yr	ж.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Бөліктердің қосындысы {sum}; {total} уақыттың қалғаны бұғатталған немесе блоктар арасындағы уақыт.
 	Waiting before {block} over the run	Іске қосу бойы {block} алдындағы күту
 	Mean number waiting, with its 95% band	Күтетіндердің орташа саны, 95% жолағымен
+	Mean number waiting, with its {level}% band	Күтетіндердің орташа саны, {level}% жолағымен
 	At {time}: {value} waiting	{time} кезінде: {value} күтуде
 	Still settling at the end of the run: run it longer to see where it levels off.	Іске қосудың соңында әлі тұрақталып жатыр: қай жерде теңесетінін көру үшін ұзартыңыз.
 	More charts	Тағы диаграммалар
@@ -735,13 +736,15 @@ unit	yr	ж.
 	Difference (paired, 95%)	Айырма (жұптық, 95%)
 	Difference (95%)	Айырма (95%)
 	Difference of means	Орташалардың айырмасы
+	Difference (paired, {level}%)	Айырма (жұптық, {level}%)
+	Difference ({level}%)	Айырма ({level}%)
 	Measure	Көрсеткіш
 	Baseline	Базалық нұсқа
 	Now	Қазір
 	Change from baseline	Базалық нұсқадан өзгеріс
 	Verdict	Қорытынды
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	Айырманың 95% аралығы нөлді қамтымаса, қорытынды нақты болады. Әр жол жеке бағаланады.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	Айырманың {level}% аралығы нөлді қамтымаса, қорытынды нақты болады. Әр жол жеке бағаланады.
 	This run is the baseline.	Бұл іске қосу — базалық нұсқа.
 	Change the model and run it again to compare.	Салыстыру үшін модельді өзгертіп, оны қайта іске қосыңыз.
 	Compared with the baseline:	Базалық нұсқамен салыстырғанда:
@@ -954,6 +957,7 @@ unit	yr	ж.
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	Тоқтату шарты {n} іске қосудың {met} ішінде, орта есеппен {time} {unit} кейін орындалды.|Тоқтату шарты {n} іске қосудың {met} ішінде, орта есеппен {time} {unit} кейін орындалды.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	{n} іске қосудың {done} аяқталды|{n} іске қосудың {done} аяқталды
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% аралық {low} пен {high}{unit} арасында\n{n} іске қосу бойынша|{name}: {mean}{unit}\n95% аралық {low} пен {high}{unit} арасында\n{n} іске қосу бойынша
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% аралық {low} пен {high}{unit} арасында\n{n} іске қосу бойынша|{name}: {mean}{unit}\n{level}% аралық {low} пен {high}{unit} арасында\n{n} іске қосу бойынша
 @plural	{n} block selected|{n} blocks selected	{n} блок таңдалды|{n} блок таңдалды
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	Әр қадамда {n} іске қосу · тұқым {seed}|Әр қадамда {n} іске қосу · тұқым {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} іске қосу · орташа {mean} · {min} мен {max} арасы|{n} іске қосу · орташа {mean} · {min} мен {max} арасы
@@ -1147,6 +1151,7 @@ unit	yr	ж.
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	{block} блогының үш нүктелі бағалауын сәйкестендіру мүмкін емес: әрбір нүкте ақырлы сан болуы керек. Нүктелерді түзетіңіз.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	{block} блогының үш нүктелі бағалауын сәйкестендіру мүмкін емес: нүктелер ретімен болуы керек: минимум, ең ықтимал, содан кейін максимум немесе 95-ші процентиль. Нүктелерді түзетіңіз.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	{block} блогының үш нүктелі бағалауын сәйкестендіру мүмкін емес: логнормальды және Вейбулл бағалауларында максимум жоқ. Оның орнына 95-ші процентильді беріңіз.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	{block} блогының үш нүктелі бағалауын сәйкестендіру мүмкін емес: бұл нүктелері бар Вейбулл үлестірімі жоқ. Нүктелерді түзетіңіз.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	{block} блогының уақыты енді үш нүктелі бағалаудан сәйкестендірілген уақыт емес. Қайта сәйкестендіріңіз немесе бағалауды жойыңыз.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	{block} блогының «{field}» өрісінде нормальды үлестірім 100 жағдайда 1-ден жиірек 0-ден төмен мән береді, ал әрбір мұндай мән 0 болып саналады, сондықтан уақыттар орта есеппен оның орташасынан ұзағырақ. 0-ге тең минимумы бар қиылған нормальды үлестірімді немесе логнормальды үлестірімді қолданыңыз.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	{block} блогындағы нысандар сәйкес келмейді: {came} кірді немесе басында ішінде болды, бірақ {went} шықты, жоғалды, бас тартты немесе әлі ішінде.
@@ -1194,6 +1199,7 @@ unit	yr	ж.
 	How many entities are in the model over time.	Модельде уақыт бойынша қанша нысан бар.
 	At {time} {unit}: {n} entities	{time} {unit} сәтінде: {n} нысан
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Модельдің {n} тәуелсіз іске қосуын {seed} тұқымынан орындайды. Әр блок нәтижесінде 95% сенімділік аралығының жарты ені беріледі.|Модельдің {n} тәуелсіз іске қосуын {seed} тұқымынан орындайды. Әр блок нәтижесінде 95% сенімділік аралығының жарты ені беріледі.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Модельдің {n} тәуелсіз іске қосуын {seed} тұқымынан орындайды. Әр блок нәтижесінде {level}% сенімділік аралығының жарты ені беріледі.|Модельдің {n} тәуелсіз іске қосуын {seed} тұқымынан орындайды. Әр блок нәтижесінде {level}% сенімділік аралығының жарты ені беріледі.
 	Fonts	Қаріптер
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	Үшінші тарап лицензияларының толық тізімі жүктеп алумен бірге келетін THIRD-PARTY-LICENSES.html файлында.
 	Full list of third-party licences	Үшінші тарап лицензияларының толық тізімі
@@ -1226,7 +1232,7 @@ unit	yr	ж.
 @plural	Allow up to {n} run|Allow up to {n} runs	Ең көбі {n} іске қосуға рұқсат ету|Ең көбі {n} іске қосуға рұқсат ету
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: барлық {n} іске қосуда бірдей, сондықтан тұрақты деп саналмайды. Ешбір іске қосуда болмаған жағдай да іске қосулардың {rate} дейінгі бөлігінде орын алуы мүмкін.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: орташа нөлге тең немесе нөлге жақын, сондықтан оны өзінің үлесі ретінде дәлдікпен білу мүмкін емес.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± — бағалық дәлдік: іске қосулар арасындағы орташа мәннің 95% Student-t сенімділік аралығының жарты ені. Іске қосулар саны нәтижелерге қарап таңдалды, сондықтан аралық нақты орташаны 95%-дан сирегірек қамтуы мүмкін.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± — бағалық дәлдік: іске қосулар арасындағы орташа мәннің {level}% Student-t сенімділік аралығының жарты ені. Іске қосулар саны нәтижелерге қарап таңдалды, сондықтан аралық нақты орташаны {level}%-дан сирегірек қамтуы мүмкін.
 	Not yet within its target: {results}.	Әлі мақсат шегінде емес: {results}.
 	then more until precise enough, at most {max}	содан кейін жеткілікті дәл болғанша көбірек, ең көбі {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	{n} іске қосудан кейін тоқтатылды: {result} өз мақсатының шегінде.|{n} іске қосудан кейін тоқтатылды: {result} өз мақсатының шегінде.
@@ -1665,3 +1671,10 @@ connection	Flow	Ағын
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Метро станциясындағы екі лифт: олар 2015–2026 жылдардағы Нью-Йорк метросының лифтілері сияқты бұзылып, жөнделеді (MTA деректері, data.ny.gov).
 	How many hours a month is a station without a working lift?	Станция айына неше сағат жұмыс істейтін лифтісіз қалады?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Бір лифт айына 26 сағат істен шыққан. Екі лифт болса, екеуі бірге айына 1 сағаттан аз істен шыққан. Жөндеу ұзақ па, қысқа ма, жауап бірдей: тек жөндеудің орташа уақыты маңызды.
+	Confidence level	Сенімділік деңгейі
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Нәтижелердегі әрбір ± осы деңгейдегі аралық. Жоғары деңгей кеңірек аралықтар береді және сол дәлдік үшін көбірек іске қосуды қажет етеді.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Айырманың аралығы нөлді қамтымаса, шешім шынайы. {k} жол бірге бағаланады: олардың барлық аралықтары бір мезгілде кемінде {level}% сенімділікпен орындалады (Бонферрони).
+	Judge the rows together (Bonferroni)	Жолдарды бірге бағалау (Бонферрони)
+	{q}% quantile {value}	{q}% квантиль {value}
+	{q}% quantile	{q}% квантиль
+	From how many data sets (0 if not known)	Қанша деректер жиынынан (белгісіз болса 0)

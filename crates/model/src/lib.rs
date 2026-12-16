@@ -41,7 +41,7 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 /// How draws use a stream ([`stochcraft_random::Sampling`]), named apart from a Monte Carlo
 /// model's [`Sampling`] of its trials.
 pub use stochcraft_random::Sampling as DrawMethod;
-pub use stochcraft_random::{Dist, Family, FitError, ThreePoint, Upper};
+pub use stochcraft_random::{DEFAULT_Q, Dist, Family, FitError, ThreePoint, Upper};
 
 /// The id of a model element or connection. Ids follow the XML `NCName` rule that BPMN and XPDL
 /// ids obey: a letter or `_` first, then letters, digits, `.`, `-` or `_`.
@@ -1646,6 +1646,10 @@ pub struct Experiment {
     /// Real measurements the results are checked against (black-box validation), at most one
     /// for each result. A StochCraft vendor extension on the scenario (`stochcraft:observed`).
     pub observed: Vec<Observation>,
+    /// The confidence level of the results' intervals: 0.90, 0.95 (the default) or 0.99. A
+    /// StochCraft vendor extension on the scenario (`stochcraft:confidence`), written only when
+    /// not 0.95, since BPSim says nothing of intervals.
+    pub confidence: f64,
     /// The one result the model's question asks for, shown first among the results. A
     /// StochCraft vendor extension on the scenario (`stochcraft:headline`). `None`: none.
     pub headline: Option<Headline>,
@@ -1696,10 +1700,15 @@ pub enum Observed {
     /// differs from it when the 95% interval of the difference excludes 0 (with a tolerance:
     /// lies wholly outside it), agrees when the whole interval is inside the tolerance, and
     /// otherwise no difference is detected or the check is inconclusive.
+    ///
+    /// `sets`, where given, is how many independent data sets of the real system the value and
+    /// its half-width come from (at least 2): the difference's interval is then Welch's, from
+    /// each side's spread and count, rather than the root of the sum of the squared half-widths.
     Value {
         value: f64,
         half_width: Option<f64>,
         tolerance: Option<f64>,
+        sets: Option<u32>,
     },
     /// The result should be at most this; decided by the simulated 95% interval, not by the mean
     /// alone.
@@ -1807,6 +1816,7 @@ impl Default for Experiment {
             result_frequency: None,
             sequential: None,
             observed: Vec::new(),
+            confidence: 0.95,
             headline: None,
             sampling: DrawMethod::default(),
         }
@@ -6280,6 +6290,7 @@ mod tests {
                 value: 0.8,
                 half_width: Some(0.05),
                 tolerance: None,
+                sets: None,
             },
         }];
         assert!(
@@ -6346,6 +6357,7 @@ mod tests {
             mode: 1.0,
             upper: 2.0,
             upper_is: Upper::Max,
+            q: 0.95,
         };
         let mut m = mm1();
         let estimate = Estimate {

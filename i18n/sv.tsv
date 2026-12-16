@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} på {background}: {ratio}:1, kräver {min}:1
 	{title}: now {now}, at most {most}	{title}: nu {now}, högst {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% KI
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± är halva bredden av ett 95% Student-t-konfidensintervall för medelvärdet över körningarna.
+	± {level}% CI	± {level}% KI
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± är halva bredden av ett {level}% Student-t-konfidensintervall för medelvärdet över körningarna.
 	· no results yet	· inga resultat ännu
 unit	d	d
 unit	h	h
@@ -697,7 +697,7 @@ unit	yr	år
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	Modellen startar tom och ingen uppvärmning är angiven, så starten drar bort medelvärdena från det långsiktiga värdet.
 	Set a {value} warm-up	Ange en uppvärmning på {value}
 	The run is too short to suggest a warm-up: make it longer, then set one.	Körningen är för kort för att föreslå en uppvärmning: gör den längre och ange sedan en.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{k} av {m} viktiga mått är stabila: vart och ett är känt med ± 5% (± 1 procentenhet för en andel) eller bättre.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{k} av {m} viktiga mått är stabila: vart och ett är känt med ± 5% (± 1 procentenhet för en andel) eller bättre (med {level}% konfidens).
 	What the run found	Vad körningen fann
 	See the numbers	Se siffrorna
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} begränsar flödet: upptagen {busy} av tiden, med {queue} som väntar framför i genomsnitt.
@@ -711,6 +711,7 @@ unit	yr	år
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Delarna blir sammanlagt {sum}; resten av de {total} är tid blockerad eller mellan block.
 	Waiting before {block} over the run	Väntan framför {block} under körningen
 	Mean number waiting, with its 95% band	Genomsnittligt antal som väntar, med 95 %-band
+	Mean number waiting, with its {level}% band	Genomsnittligt antal som väntar, med {level} %-band
 	At {time}: {value} waiting	Vid {time}: {value} väntar
 	Still settling at the end of the run: run it longer to see where it levels off.	Stabiliseras fortfarande i slutet av körningen: gör den längre för att se var den planar ut.
 	More charts	Fler diagram
@@ -735,13 +736,15 @@ unit	yr	år
 	Difference (paired, 95%)	Skillnad (parvis, 95 %)
 	Difference (95%)	Skillnad (95 %)
 	Difference of means	Skillnad i medelvärden
+	Difference (paired, {level}%)	Skillnad (parvis, {level} %)
+	Difference ({level}%)	Skillnad ({level} %)
 	Measure	Mått
 	Baseline	Referens
 	Now	Nu
 	Change from baseline	Ändring från referens
 	Verdict	Bedömning
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	En bedömning är verklig när skillnadens 95 %-intervall utesluter noll. Varje rad bedöms för sig.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	En bedömning är verklig när skillnadens {level} %-intervall utesluter noll. Varje rad bedöms för sig.
 	This run is the baseline.	Den här körningen är referensen.
 	Change the model and run it again to compare.	Ändra modellen och kör den igen för att jämföra.
 	Compared with the baseline:	Jämfört med referensen:
@@ -954,6 +957,7 @@ unit	yr	år
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	Stoppvillkoret nåddes i {met} av {n} körning, efter i medel {time} {unit}.|Stoppvillkoret nåddes i {met} av {n} körningar, efter i medel {time} {unit}.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	{done} av {n} körning klar|{done} av {n} körningar klara
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% intervall från {low} till {high}{unit}\növer {n} körning|{name}: {mean}{unit}\n95% intervall från {low} till {high}{unit}\növer {n} körningar
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% intervall från {low} till {high}{unit}\növer {n} körning|{name}: {mean}{unit}\n{level}% intervall från {low} till {high}{unit}\növer {n} körningar
 @plural	{n} block selected|{n} blocks selected	{n} block markerat|{n} block markerade
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} körning per steg · slumpfrö {seed}|{n} körningar per steg · slumpfrö {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} körning · medelvärde {mean} · från {min} till {max}|{n} körningar · medelvärde {mean} · från {min} till {max}
@@ -1147,6 +1151,7 @@ unit	yr	år
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	Trepunktsuppskattningen för {block} kan inte anpassas: varje punkt måste vara ett ändligt tal. Rätta punkterna.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	Trepunktsuppskattningen för {block} kan inte anpassas: punkterna måste vara i ordning: minimum, mest sannolikt, sedan maximum eller 95:e percentil. Rätta punkterna.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	Trepunktsuppskattningen för {block} kan inte anpassas: lognormala och Weibull-uppskattningar har inget maximum. Ange i stället en 95:e percentil.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	Trepunktsuppskattningen för {block} kan inte anpassas: ingen Weibullfördelning har dessa punkter. Rätta punkterna.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	Tiden för {block} är inte längre den som anpassats från dess trepunktsuppskattning. Anpassa den igen eller ta bort uppskattningen.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	I ”{field}” för {block} drar normalfördelningen under 0 oftare än 1 gång av 100, och varje sådant drag räknas som 0, så tiderna blir längre i genomsnitt än dess medelvärde. Använd en trunkerad normal med ett minimum på 0, eller en lognormal.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	Entiteterna i {block} stämmer inte. Kom in eller fanns vid start: {came}. Lämnade, förlorades, gav upp eller finns kvar: {went}.
@@ -1194,6 +1199,7 @@ unit	yr	år
 	How many entities are in the model over time.	Hur många entiteter som finns i modellen över tid.
 	At {time} {unit}: {n} entities	Vid {time} {unit}: {n} entiteter
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Gör {n} oberoende körning av modellen från slumpfrö {seed}. Resultaten för varje block visar halva bredden på ett 95% konfidensintervall.|Gör {n} oberoende körningar av modellen från slumpfrö {seed}. Resultaten för varje block visar halva bredden på ett 95% konfidensintervall.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Gör {n} oberoende körning av modellen från slumpfrö {seed}. Resultaten för varje block visar halva bredden på ett {level}% konfidensintervall.|Gör {n} oberoende körningar av modellen från slumpfrö {seed}. Resultaten för varje block visar halva bredden på ett {level}% konfidensintervall.
 	Fonts	Typsnitt
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	Den fullständiga listan över tredjepartslicenser finns i filen THIRD-PARTY-LICENSES.html, som följer med nedladdningen.
 	Full list of third-party licences	Fullständig lista över tredjepartslicenser
@@ -1226,7 +1232,7 @@ unit	yr	år
 @plural	Allow up to {n} run|Allow up to {n} runs	Tillåt upp till {n} körning|Tillåt upp till {n} körningar
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: lika i alla {n} körningar, så det räknas inte som stabilt. Något som ingen körning har stött på kan ändå hända i upp till {rate} av körningarna.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: medelvärdet är noll eller nära noll, så det kan inte kännas med en precision uttryckt som en andel av sig självt.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± är den uppskattade precisionen: halva bredden av ett 95% Student-t-konfidensintervall för medelvärdet över körningarna. Antalet körningar valdes utifrån resultaten, så intervallet kan täcka det sanna medelvärdet mer sällan än 95%.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± är den uppskattade precisionen: halva bredden av ett {level}% Student-t-konfidensintervall för medelvärdet över körningarna. Antalet körningar valdes utifrån resultaten, så intervallet kan täcka det sanna medelvärdet mer sällan än {level}%.
 	Not yet within its target: {results}.	Ännu inte inom målet: {results}.
 	then more until precise enough, at most {max}	sedan fler tills de är tillräckligt precisa, högst {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	Stoppad efter {n} körning: {result} ligger inom sitt mål.|Stoppad efter {n} körningar: {result} ligger inom sitt mål.
@@ -1665,3 +1671,10 @@ connection	Flow	Flöde
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Två hissar på en tunnelbanestation som går sönder och repareras som tunnelbanehissarna i New York gjorde 2015–2026 (data från MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Hur många timmar i månaden saknar en station en fungerande hiss?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	En hiss är ur funktion 26 timmar i månaden. Med två hissar är båda ur funktion mindre än 1 timme i månaden. Långa eller korta reparationer ger samma svar: bara den genomsnittliga reparationstiden räknas.
+	Confidence level	Konfidensnivå
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Varje ± i resultaten är ett intervall på den här nivån. En högre nivå ger bredare intervall och kräver fler körningar för samma precision.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Ett utlåtande är verkligt när skillnadens intervall utesluter noll. De {k} raderna bedöms tillsammans: alla deras intervall gäller samtidigt med minst {level}% konfidens (Bonferroni).
+	Judge the rows together (Bonferroni)	Bedöm raderna tillsammans (Bonferroni)
+	{q}% quantile {value}	{q}%-kvantil {value}
+	{q}% quantile	{q}%-kvantil
+	From how many data sets (0 if not known)	Från hur många datamängder (0 om okänt)

@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} – фон „{background}“: {ratio}:1, нужно е {min}:1
 	{title}: now {now}, at most {most}	{title}: сега {now}, най-много {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% ДИ
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± означава половината от ширината на 95% доверителен интервал по Student-t за средната стойност от изпълненията.
+	± {level}% CI	± {level}% ДИ
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± означава половината от ширината на {level}% доверителен интервал по Student-t за средната стойност от изпълненията.
 	· no results yet	· все още няма резултати
 unit	d	д
 unit	h	ч
@@ -697,7 +697,7 @@ unit	yr	г.
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	Моделът започва празен и няма зададено загряване, така че началото отклонява средните стойности от дългосрочните.
 	Set a {value} warm-up	Задаване на загряване {value}
 	The run is too short to suggest a warm-up: make it longer, then set one.	Изпълнението е твърде кратко, за да се предложи загряване: удължете го и след това задайте загряване.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{k} от {m} основни показатели са установени: всеки е известен с точност ± 5% (± 1 процентен пункт за дял) или по-добре.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{k} от {m} основни показатели са установени: всеки е известен с точност ± 5% (± 1 процентен пункт за дял) или по-добре (при {level}% доверителност).
 	What the run found	Какво установи изпълнението
 	See the numbers	Вижте числата
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} ограничава потока: зает {busy} от времето, като пред него чакат средно {queue}.
@@ -711,6 +711,7 @@ unit	yr	г.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Частите са общо {sum}; останалото от {total} е време в блокиране или между блоковете.
 	Waiting before {block} over the run	Чакане пред {block} по време на изпълнението
 	Mean number waiting, with its 95% band	Среден брой чакащи с 95% интервал
+	Mean number waiting, with its {level}% band	Среден брой чакащи с {level}% интервал
 	At {time}: {value} waiting	При {time}: чакат {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	Още се установява в края на изпълнението: удължете го, за да видите къде се изравнява.
 	More charts	Още диаграми
@@ -735,13 +736,15 @@ unit	yr	г.
 	Difference (paired, 95%)	Разлика (сдвоена, 95%)
 	Difference (95%)	Разлика (95%)
 	Difference of means	Разлика на средните
+	Difference (paired, {level}%)	Разлика (сдвоена, {level}%)
+	Difference ({level}%)	Разлика ({level}%)
 	Measure	Показател
 	Baseline	Базов вариант
 	Now	Сега
 	Change from baseline	Промяна спрямо базовия вариант
 	Verdict	Извод
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	Изводът е реален, когато 95% интервал на разликата изключва нулата. Всеки ред се оценява самостоятелно.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	Изводът е реален, когато {level}% интервал на разликата изключва нулата. Всеки ред се оценява самостоятелно.
 	This run is the baseline.	Това изпълнение е базовият вариант.
 	Change the model and run it again to compare.	Променете модела и го изпълнете отново, за да сравните.
 	Compared with the baseline:	Спрямо базовия вариант:
@@ -954,6 +957,7 @@ unit	yr	г.
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	Условието за спиране е достигнато в {met} от {n} изпълнение, средно след {time} {unit}.|Условието за спиране е достигнато в {met} от {n} изпълнения, средно след {time} {unit}.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	Завършено е {done} от {n} изпълнение|Завършени са {done} от {n} изпълнения
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% интервал от {low} до {high}{unit}\nза {n} изпълнение|{name}: {mean}{unit}\n95% интервал от {low} до {high}{unit}\nза {n} изпълнения
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% интервал от {low} до {high}{unit}\nза {n} изпълнение|{name}: {mean}{unit}\n{level}% интервал от {low} до {high}{unit}\nза {n} изпълнения
 @plural	{n} block selected|{n} blocks selected	Избран е {n} блок|Избрани са {n} блока
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} изпълнение на стъпка · начална стойност {seed}|{n} изпълнения на стъпка · начална стойност {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} изпълнение · средна {mean} · от {min} до {max}|{n} изпълнения · средна {mean} · от {min} до {max}
@@ -1147,6 +1151,7 @@ unit	yr	г.
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	Оценката в три точки на блок {block} не може да се напасне: всяка точка трябва да е крайно число. Поправете точките.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	Оценката в три точки на блок {block} не може да се напасне: точките трябва да са в ред: минимум, най-вероятна стойност, после максимум или 95-и персентил. Поправете точките.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	Оценката в три точки на блок {block} не може да се напасне: логнормалните оценки и оценките на Вайбул нямат максимум. Посочете вместо него 95-и персентил.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	Оценката в три точки на блок {block} не може да се напасне: никое разпределение на Вайбул няма тези точки. Поправете точките.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	Времето на блок {block} вече не е онова, напасналото се по оценката му в три точки. Напасете го отново или премахнете оценката.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	В „{field}“ на блок {block} нормалното разпределение дава стойности под 0 повече от 1 път на 100, а всяка такава стойност се брои за 0, затова времената са средно по-дълги от средната му стойност. Използвайте отсечено нормално с минимум 0 или логнормално.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	Същностите на блок {block} не се събират: в началото са влезли или били вътре {came}, а излезли, загубени, отказали се или още вътре са {went}.
@@ -1194,6 +1199,7 @@ unit	yr	г.
 	How many entities are in the model over time.	Колко същности има в модела във времето.
 	At {time} {unit}: {n} entities	В {time} {unit}: {n} същности
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Прави {n} независимо изпълнение на модела с начална стойност {seed}. Резултатите за всеки блок включват половината ширина на 95% доверителен интервал.|Прави {n} независими изпълнения на модела с начална стойност {seed}. Резултатите за всеки блок включват половината ширина на 95% доверителен интервал.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Прави {n} независимо изпълнение на модела с начална стойност {seed}. Резултатите за всеки блок включват половината ширина на {level}% доверителен интервал.|Прави {n} независими изпълнения на модела с начална стойност {seed}. Резултатите за всеки блок включват половината ширина на {level}% доверителен интервал.
 	Fonts	Шрифтове
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	Пълният списък с лицензите на външните компоненти е във файла THIRD-PARTY-LICENSES.html, който е в изтеглената програма.
 	Full list of third-party licences	Пълен списък с лицензите на външните компоненти
@@ -1226,7 +1232,7 @@ unit	yr	г.
 @plural	Allow up to {n} run|Allow up to {n} runs	Позволи до {n} изпълнение|Позволи до {n} изпълнения
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: еднакви във всичките {n} изпълнения, затова не се броят за установени. Нещо, което никое от изпълненията не е срещнало, пак може да се случи при до {rate} от изпълненията.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: средната стойност е нула или близо до нула, затова не може да се определи с точност, изразена като дял от нея самата.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± е приблизителната точност: половината от ширината на 95% доверителен интервал по Student-t за средната стойност от изпълненията. Броят на изпълненията е избран според резултатите, затова интервалът може да покрива истинската средна стойност по-рядко от 95%.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± е приблизителната точност: половината от ширината на {level}% доверителен интервал по Student-t за средната стойност от изпълненията. Броят на изпълненията е избран според резултатите, затова интервалът може да покрива истинската средна стойност по-рядко от {level}%.
 	Not yet within its target: {results}.	Още не е в рамките на целта си: {results}.
 	then more until precise enough, at most {max}	след това още, докато станат достатъчно точни, най-много {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	Спряно след {n} изпълнение: {result} е в рамките на целта си.|Спряно след {n} изпълнения: {result} е в рамките на целта си.
@@ -1665,3 +1671,10 @@ connection	Flow	Поток
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Два асансьора в метростанция, които се повреждат и се ремонтират така, както асансьорите на метрото в Ню Йорк от 2015 до 2026 г. (данни на MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Колко часа на месец една станция е без работещ асансьор?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Един асансьор е повреден 26 часа на месец. С два асансьора и двата са повредени по-малко от 1 час на месец. Дълги или кратки ремонти дават същия отговор: важи само средното време за ремонт.
+	Confidence level	Ниво на доверие
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Всяко ± в резултатите е интервал на това ниво. По-високо ниво дава по-широки интервали и изисква повече пускания за същата точност.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Изводът е реален, когато интервалът на разликата не включва нула. {k} реда се оценяват заедно: всичките им интервали са верни едновременно с поне {level}% доверителност (Бонферони).
+	Judge the rows together (Bonferroni)	Оценявай редовете заедно (Бонферони)
+	{q}% quantile {value}	{q}% квантил {value}
+	{q}% quantile	{q}% квантил
+	From how many data sets (0 if not known)	От колко набора данни (0, ако не е известно)

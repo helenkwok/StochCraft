@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} – sfondi „{background}“: {ratio}:1, nevojitet {min}:1
 	{title}: now {now}, at most {most}	{title}: tani {now}, më së shumti {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% interval besimi
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± është gjysma e gjerësisë së një intervali besimi Student-t prej 95% për mesataren e ekzekutimeve.
+	± {level}% CI	± {level}% interval besimi
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± është gjysma e gjerësisë së një intervali besimi Student-t prej {level}% për mesataren e ekzekutimeve.
 	· no results yet	· ende nuk ka rezultate
 unit	d	d
 unit	h	h
@@ -697,7 +697,7 @@ unit	yr	v
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	Modeli nis bosh dhe nuk është caktuar ngrohje, prandaj fillimi i largon mesataret nga vlera afatgjatë.
 	Set a {value} warm-up	Cakto një ngrohje prej {value}
 	The run is too short to suggest a warm-up: make it longer, then set one.	Ekzekutimi është shumë i shkurtër për të sugjeruar një ngrohje: zgjateni dhe pastaj caktoni një.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{k} nga {m} tregues kryesorë janë të qëndrueshëm: secili njihet me ± 5% (± 1 pikë përqindjeje për një pjesë) ose më mirë.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{k} nga {m} tregues kryesorë janë të qëndrueshëm: secili njihet me ± 5% (± 1 pikë përqindjeje për një pjesë) ose më mirë (me besueshmëri {level}%).
 	What the run found	Çfarë gjeti ekzekutimi
 	See the numbers	Shih numrat
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} kufizon rrjedhën: i zënë {busy} të kohës, me {queue} në pritje përpara tij mesatarisht.
@@ -711,6 +711,7 @@ unit	yr	v
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Pjesët mblidhen në {sum}; pjesa tjetër e {total} është kohë e bllokuar ose mes blloqeve.
 	Waiting before {block} over the run	Pritja përpara {block} gjatë ekzekutimit
 	Mean number waiting, with its 95% band	Numri mesatar në pritje, me brezin e tij 95%
+	Mean number waiting, with its {level}% band	Numri mesatar në pritje, me brezin e tij {level}%
 	At {time}: {value} waiting	Në {time}: {value} në pritje
 	Still settling at the end of the run: run it longer to see where it levels off.	Ende po stabilizohet në fund të ekzekutimit: zgjateni për të parë ku niveluhet.
 	More charts	Më shumë grafikë
@@ -735,13 +736,15 @@ unit	yr	v
 	Difference (paired, 95%)	Dallimi (në çifte, 95%)
 	Difference (95%)	Dallimi (95%)
 	Difference of means	Dallimi i mesatareve
+	Difference (paired, {level}%)	Dallimi (në çifte, {level}%)
+	Difference ({level}%)	Dallimi ({level}%)
 	Measure	Treguesi
 	Baseline	Referenca
 	Now	Tani
 	Change from baseline	Ndryshimi nga referenca
 	Verdict	Vendimi
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	Një vendim është real kur intervali 95% i dallimit e përjashton zeron. Çdo rresht gjykohet më vete.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	Një vendim është real kur intervali {level}% i dallimit e përjashton zeron. Çdo rresht gjykohet më vete.
 	This run is the baseline.	Ky ekzekutim është referenca.
 	Change the model and run it again to compare.	Ndryshoni modelin dhe ekzekutojeni përsëri për të krahasuar.
 	Compared with the baseline:	Krahasuar me referencën:
@@ -954,6 +957,7 @@ unit	yr	v
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	Kushti i ndalimit u arrit në {met} nga {n} ekzekutim, pas {time} {unit} mesatarisht.|Kushti i ndalimit u arrit në {met} nga {n} ekzekutime, pas {time} {unit} mesatarisht.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	U përfundua {done} nga {n} ekzekutim|U përfunduan {done} nga {n} ekzekutime
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\nIntervali 95% nga {low} në {high}{unit}\nmbi {n} ekzekutim|{name}: {mean}{unit}\nIntervali 95% nga {low} në {high}{unit}\nmbi {n} ekzekutime
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\nIntervali {level}% nga {low} në {high}{unit}\nmbi {n} ekzekutim|{name}: {mean}{unit}\nIntervali {level}% nga {low} në {high}{unit}\nmbi {n} ekzekutime
 @plural	{n} block selected|{n} blocks selected	{n} bllok i përzgjedhur|{n} blloqe të përzgjedhura
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} ekzekutim për çdo hap · fara {seed}|{n} ekzekutime për çdo hap · fara {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} ekzekutim · mesatarja {mean} · nga {min} në {max}|{n} ekzekutime · mesatarja {mean} · nga {min} në {max}
@@ -1147,6 +1151,7 @@ unit	yr	v
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	Vlerësimi me tri pika i bllokut {block} nuk mund të përshtatet: çdo pikë duhet të jetë numër i fundëm. Korrigjoni pikat.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	Vlerësimi me tri pika i bllokut {block} nuk mund të përshtatet: pikat duhet të jenë në rend, minimum, më e mundshmja, pastaj maksimum ose përqindëshi i 95-të. Korrigjoni pikat.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	Vlerësimi me tri pika i bllokut {block} nuk mund të përshtatet: vlerësimet Log-normale dhe Weibull nuk kanë maksimum. Jepni në vend të tij një përqindësh të 95-të.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	Vlerësimi me tri pika i bllokut {block} nuk mund të përshtatet: asnjë shpërndarje Weibull nuk i ka këto pika. Korrigjoni pikat.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	Koha e bllokut {block} nuk është më ajo e përshtatur nga vlerësimi me tri pika. Përshtatni sërish ose hiqeni vlerësimin.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	Te „{field}” i bllokut {block}, shpërndarja normale nxjerr vlera nën 0 më shumë se 1 herë në 100, dhe çdo nxjerrje e tillë numërohet si 0, ndaj kohët janë mesatarisht më të gjata se mesatarja e saj. Përdorni një normale të prerë me minimum 0 ose një log-normale.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	Entitetet e bllokut {block} nuk bëjnë bilanc: {came} hynë ose ishin brenda në fillim, por {went} u larguan, humbën, hoqën dorë ose janë ende brenda.
@@ -1194,6 +1199,7 @@ unit	yr	v
 	How many entities are in the model over time.	Sa entitete ka në model me kalimin e kohës.
 	At {time} {unit}: {n} entities	Në {time} {unit}: {n} entitete
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Bën {n} ekzekutim të pavarur të modelit nga fara {seed}. Rezultatet e çdo blloku përfshijnë gjysmën e gjerësisë së intervalit të besimit 95%.|Bën {n} ekzekutime të pavarura të modelit nga fara {seed}. Rezultatet e çdo blloku përfshijnë gjysmën e gjerësisë së intervalit të besimit 95%.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Bën {n} ekzekutim të pavarur të modelit nga fara {seed}. Rezultatet e çdo blloku përfshijnë gjysmën e gjerësisë së intervalit të besimit {level}%.|Bën {n} ekzekutime të pavarura të modelit nga fara {seed}. Rezultatet e çdo blloku përfshijnë gjysmën e gjerësisë së intervalit të besimit {level}%.
 	Fonts	Shkronjat
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	Lista e plotë e licencave të palëve të treta është në skedarin THIRD-PARTY-LICENSES.html, që vjen me shkarkimin.
 	Full list of third-party licences	Lista e plotë e licencave të palëve të treta
@@ -1226,7 +1232,7 @@ unit	yr	v
 @plural	Allow up to {n} run|Allow up to {n} runs	Lejo deri në {n} ekzekutim|Lejo deri në {n} ekzekutime
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: njësoj në të gjitha {n} ekzekutimet, prandaj nuk llogaritet si i qëndrueshëm. Diçka që asnjë ekzekutim nuk e ka hasur mund të ndodhë prapë në deri në {rate} të ekzekutimeve.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: mesatarja është zero ose afër zeros, prandaj nuk mund të njihet me një saktësi të shprehur si pjesë e vetvetes.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± është saktësia e vlerësuar: gjysma e gjerësisë së një intervali besimi Student-t prej 95% për mesataren e ekzekutimeve. Numri i ekzekutimeve u zgjodh nga rezultatet, ndaj intervali mund ta mbulojë mesataren e vërtetë më rrallë se 95%.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± është saktësia e vlerësuar: gjysma e gjerësisë së një intervali besimi Student-t prej {level}% për mesataren e ekzekutimeve. Numri i ekzekutimeve u zgjodh nga rezultatet, ndaj intervali mund ta mbulojë mesataren e vërtetë më rrallë se {level}%.
 	Not yet within its target: {results}.	Ende jo brenda objektivit: {results}.
 	then more until precise enough, at most {max}	pastaj më shumë, derisa të jenë mjaftueshëm të sakta, më së shumti {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	Ndaloi pas {n} ekzekutimi: {result} është brenda objektivit të vet.|Ndaloi pas {n} ekzekutimeve: {result} është brenda objektivit të vet.
@@ -1665,3 +1671,10 @@ connection	Flow	Rrjedhë
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dy ashensorë në një stacion metroje që prishen dhe riparohen ashtu si ashensorët e metrosë së Nju Jorkut nga 2015 deri në 2026 (të dhëna të MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Sa orë në muaj mbetet një stacion pa asnjë ashensor që punon?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Një ashensor është i prishur 26 orë në muaj. Me dy ashensorë, të dy janë të prishur më pak se 1 orë në muaj. Riparimet e gjata apo të shkurtra japin të njëjtën përgjigje: ka rëndësi vetëm koha mesatare e riparimit.
+	Confidence level	Niveli i besueshmërisë
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Çdo ± në rezultate është një interval në këtë nivel. Një nivel më i lartë jep intervale më të gjera dhe kërkon më shumë ekzekutime për të njëjtën saktësi.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Një vendim është real kur intervali i diferencës e lë jashtë zeron. {k} rreshtat gjykohen së bashku: të gjitha intervalet e tyre vlejnë njëkohësisht me besueshmëri të paktën {level}% (Bonferroni).
+	Judge the rows together (Bonferroni)	Gjyko rreshtat së bashku (Bonferroni)
+	{q}% quantile {value}	kuantili {q}% {value}
+	{q}% quantile	kuantili {q}%
+	From how many data sets (0 if not known)	Nga sa grupe të dhënash (0 nëse nuk dihet)

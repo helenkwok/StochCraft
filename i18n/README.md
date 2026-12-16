@@ -1239,6 +1239,34 @@ fields (`“Service time”`) are named in the messages by their own rows.
   numbers are written as each catalog writes them in the one-machine-availability rows. Not
   checked against any other source and not reviewed by native speakers; the least certain are
   lo, th, ta, te, bn, ka, kk, hi and sq.
+- The rows for the confidence level (Confidence level, its hint, the baseline's "Judge the rows
+  together (Bonferroni)" and the note for rows judged together) were machine-drafted from the
+  plain meaning of the English, using each catalog's existing words for interval, row, verdict
+  and run. The rows that named 95% ("± 95% CI", "Difference (95%)", the notes under the results
+  and the baseline table) keep each catalog's wording with `{level}` in place of 95; the
+  settled-measures row keeps its wording with the level added in parentheses. Not checked against
+  any other source and not reviewed by native speakers; the least certain are lo, th, ta, te, bn,
+  ka, kk, hi and sq.
+- The row for a three-point estimate's upper point at another quantile ("{q}% quantile
+  {value}") was machine-drafted with each language's usual word for a quantile (from Wikipedia's
+  interlanguage links for "Quantile" where there was one), and `{q}` and `{value}` kept. Not
+  reviewed by native speakers; the least certain are lo, th, ta, te, bn, ka and kk.
+- The row for the observed-data field "From how many data sets (0 if not known)" was
+  machine-drafted from the plain meaning of the English, with each language's everyday word for
+  a data set. Not reviewed by native speakers; the least certain are lo, th, ta, te, bn, ka
+  and kk.
+- The row "Mean number waiting, with its {level}% band" is each catalog's row for the 95% band
+  with the number replaced by `{level}`, so it keeps that row's wording and the catalog's way of
+  writing a percentage.
+- The same holds for the bar charts' tooltip "{name}: {mean}{unit}\n{level}% interval …" and the
+  pre-run line "Makes {n} independent run … a {level}% confidence interval." (both plural rows),
+  each from its row for 95%; and "{q}% quantile" is each catalog's row for "{q}% quantile
+  {value}" without the value.
+- The message "The three-point estimate of {block} cannot be fitted: no Weibull distribution has
+  these points. Correct the points." keeps the start and end of each catalog's row for points out
+  of order; its middle clause, with each catalog's name for the Weibull distribution, was
+  machine-drafted. Not reviewed by native speakers; the least certain are lo, th, ta, te, bn, ka
+  and kk.
 
 **Adding or changing a string:** add the English in the code through `i18n::t` (or `tf`, `tn`),
 then add its row to each catalog here, or leave it out to show English until it is translated.

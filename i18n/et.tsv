@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} – taust „{background}“: {ratio}:1, vaja {min}:1
 	{title}: now {now}, at most {most}	{title}: praegu {now}, kõige rohkem {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% usaldusvahemik
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± on käivitamiste keskmise 95% Student-t usaldusvahemiku poollaius.
+	± {level}% CI	± {level}% usaldusvahemik
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± on käivitamiste keskmise {level}% Student-t usaldusvahemiku poollaius.
 	· no results yet	· tulemusi veel pole
 unit	d	p
 unit	h	h
@@ -697,7 +697,7 @@ unit	yr	a
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	Mudel alustab tühjana ja soojendust pole määratud, seega nihutab algus keskmisi pikaajalisest väärtusest eemale.
 	Set a {value} warm-up	Määra soojendus {value}
 	The run is too short to suggest a warm-up: make it longer, then set one.	Käivitamine on soojenduse soovitamiseks liiga lühike: pikenda seda ja määra siis soojendus.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{k} peamist mõõdikut {m}-st on stabiilsed: igaüks on teada ± 5% (osakaalu puhul ± 1 protsendipunkti) või parema täpsusega.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{k} peamist mõõdikut {m}-st on stabiilsed: igaüks on teada ± 5% (osakaalu puhul ± 1 protsendipunkti) või parema täpsusega ({level}% usaldusnivool).
 	What the run found	Mida käivitamine leidis
 	See the numbers	Vaata arve
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} piirab voogu: hõivatud {busy} ajast, selle ees ootab keskmiselt {queue}.
@@ -711,6 +711,7 @@ unit	yr	a
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Osad annavad kokku {sum}; ülejäänu {total}-st on blokeeritud aeg või aeg plokkide vahel.
 	Waiting before {block} over the run	Ootamine ploki {block} ees käivitamise jooksul
 	Mean number waiting, with its 95% band	Keskmine ootajate arv koos 95% vahemikuga
+	Mean number waiting, with its {level}% band	Keskmine ootajate arv koos {level}% vahemikuga
 	At {time}: {value} waiting	Ajal {time}: ootel {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	Käivitamise lõpus alles stabiliseerub: pikenda seda, et näha, kus see ühtlustub.
 	More charts	Rohkem diagramme
@@ -735,13 +736,15 @@ unit	yr	a
 	Difference (paired, 95%)	Erinevus (paaris, 95%)
 	Difference (95%)	Erinevus (95%)
 	Difference of means	Keskmiste erinevus
+	Difference (paired, {level}%)	Erinevus (paaris, {level}%)
+	Difference ({level}%)	Erinevus ({level}%)
 	Measure	Mõõdik
 	Baseline	Võrdlusalus
 	Now	Praegu
 	Change from baseline	Muutus võrdlusalusest
 	Verdict	Hinnang
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	Hinnang on tegelik, kui erinevuse 95% vahemik ei hõlma nulli. Iga rida hinnatakse eraldi.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	Hinnang on tegelik, kui erinevuse {level}% vahemik ei hõlma nulli. Iga rida hinnatakse eraldi.
 	This run is the baseline.	See käivitamine on võrdlusalus.
 	Change the model and run it again to compare.	Muuda mudelit ja käivita see uuesti, et võrrelda.
 	Compared with the baseline:	Võrreldes võrdlusalusega:
@@ -954,6 +957,7 @@ unit	yr	a
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	Peatamistingimus saavutati {met} korral {n} käivitamisest, keskmiselt {time} {unit} järel.|Peatamistingimus saavutati {met} korral {n} käivitamisest, keskmiselt {time} {unit} järel.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	{done} käivitamine {n}-st lõpetatud|{done} käivitamist {n}-st lõpetatud
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% vahemik {low} kuni {high}{unit}\n{n} käivitamise põhjal|{name}: {mean}{unit}\n95% vahemik {low} kuni {high}{unit}\n{n} käivitamise põhjal
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% vahemik {low} kuni {high}{unit}\n{n} käivitamise põhjal|{name}: {mean}{unit}\n{level}% vahemik {low} kuni {high}{unit}\n{n} käivitamise põhjal
 @plural	{n} block selected|{n} blocks selected	{n} plokk valitud|{n} plokki valitud
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} käivitamine igal sammul · juhuarvuseeme {seed}|{n} käivitamist igal sammul · juhuarvuseeme {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} käivitamine · keskmine {mean} · {min} kuni {max}|{n} käivitamist · keskmine {mean} · {min} kuni {max}
@@ -1147,6 +1151,7 @@ unit	yr	a
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	Ploki {block} kolmepunktihinnangut ei saa sobitada: iga punkt peab olema lõplik arv. Paranda punktid.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	Ploki {block} kolmepunktihinnangut ei saa sobitada: punktid peavad olema järjekorras: miinimum, kõige tõenäolisem, seejärel maksimum või 95. protsentiil. Paranda punktid.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	Ploki {block} kolmepunktihinnangut ei saa sobitada: lognormaalsel ja Weibulli hinnangul pole maksimumi. Anna selle asemel 95. protsentiil.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	Ploki {block} kolmepunktihinnangut ei saa sobitada: ühelgi Weibulli jaotusel pole neid punkte. Paranda punktid.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	Ploki {block} aeg ei ole enam see, mis sobitati selle kolmepunktihinnangust. Sobita see uuesti või eemalda hinnang.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	Ploki {block} väljal „{field}” loosib normaaljaotus rohkem kui 1 kord 100-st väärtuse alla 0 ja iga selline loos arvestatakse nulliks, seega on ajad keskmiselt pikemad kui selle keskmine. Kasuta jaotust „Kärbitud normaalne” miinimumiga 0 või lognormaalset jaotust.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	Ploki {block} olemid ei klapi. Olemite arv, kes tulid sisse või olid alguses sees: {came}. Olemite arv, kes lahkusid, kaotsi läksid, loobusid või on endiselt sees: {went}.
@@ -1194,6 +1199,7 @@ unit	yr	a
 	How many entities are in the model over time.	Kui palju olemeid on mudelis ajas.
 	At {time} {unit}: {n} entities	Ajahetkel {time} {unit}: {n} olemit
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Teeb {n} sõltumatu mudeli käivitamise seemnega {seed}. Iga ploki tulemused sisaldavad 95% usaldusvahemiku poollaiust.|Teeb {n} sõltumatut mudeli käivitamist seemnega {seed}. Iga ploki tulemused sisaldavad 95% usaldusvahemiku poollaiust.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Teeb {n} sõltumatu mudeli käivitamise seemnega {seed}. Iga ploki tulemused sisaldavad {level}% usaldusvahemiku poollaiust.|Teeb {n} sõltumatut mudeli käivitamist seemnega {seed}. Iga ploki tulemused sisaldavad {level}% usaldusvahemiku poollaiust.
 	Fonts	Fondid
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	Kolmandate osapoolte litsentside täielik loend on failis THIRD-PARTY-LICENSES.html, mis tuleb allalaadimisega kaasa.
 	Full list of third-party licences	Kolmandate osapoolte litsentside täielik loend
@@ -1226,7 +1232,7 @@ unit	yr	a
 @plural	Allow up to {n} run|Allow up to {n} runs	Luba kuni {n} käivitamist|Luba kuni {n} käivitamist
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: kõigis {n} käivitamises sama, seega ei loeta stabiilseks. Midagi, mida ükski käivitamine ei kohanud, võib siiski juhtuda kuni {rate} käivitamises.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: keskmine on null või nulli lähedal, seega seda ei saa teada enda osakaalu täpsusega.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± on hinnanguline täpsus: käivitamiste keskmise 95% Student-t usaldusvahemiku poollaius. Käivitamiste arv valiti tulemuste põhjal, mistõttu võib vahemik katta tegelikku keskmist harvem kui 95%.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± on hinnanguline täpsus: käivitamiste keskmise {level}% Student-t usaldusvahemiku poollaius. Käivitamiste arv valiti tulemuste põhjal, mistõttu võib vahemik katta tegelikku keskmist harvem kui {level}%.
 	Not yet within its target: {results}.	Pole veel sihi piires: {results}.
 	then more until precise enough, at most {max}	seejärel rohkem, kuni piisavalt täpsed, kuni {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	Peatatud pärast {n} käivitamist: {result} on oma sihi piires.|Peatatud pärast {n} käivitamist: {result} on oma sihi piires.
@@ -1665,3 +1671,10 @@ connection	Flow	Voog
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Kaks lifti metroojaamas, mis lähevad rikki ja parandatakse nii, nagu New Yorgi metroo liftid aastatel 2015–2026 (MTA andmed, data.ny.gov).
 	How many hours a month is a station without a working lift?	Mitu tundi kuus on jaam ilma töötava liftita?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Üks lift on rikkis 26 tundi kuus. Kahe liftiga on mõlemad rikkis alla 1 tunni kuus. Pikad või lühikesed remondid annavad sama vastuse: loeb ainult keskmine remondiaeg.
+	Confidence level	Usaldusnivoo
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Iga ± tulemustes on sellel nivool usaldusvahemik. Kõrgem nivoo annab laiemad vahemikud ja vajab sama täpsuse jaoks rohkem käivitusi.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Otsus on tõeline, kui erinevuse vahemik ei sisalda nulli. {k} rida hinnatakse koos: kõik nende vahemikud kehtivad korraga vähemalt {level}% usaldusnivool (Bonferroni).
+	Judge the rows together (Bonferroni)	Hinda ridu koos (Bonferroni)
+	{q}% quantile {value}	{q}% kvantiil {value}
+	{q}% quantile	{q}% kvantiil
+	From how many data sets (0 if not known)	Mitmest andmekogumist (0, kui pole teada)

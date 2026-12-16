@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} — тло «{background}»: {ratio}:1, потрібно {min}:1
 	{title}: now {now}, at most {most}	{title}: зараз {now}, щонайбільше {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% ДІ
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± — половина ширини 95% довірчого інтервалу Student-t для середнього значення за запусками.
+	± {level}% CI	± {level}% ДІ
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± — половина ширини {level}% довірчого інтервалу Student-t для середнього значення за запусками.
 	· no results yet	· результатів поки немає
 unit	d	д
 unit	h	год
@@ -697,7 +697,7 @@ unit	yr	р.
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	Модель починає роботу порожньою, і розігрів не задано, тому початок зміщує середні від довгострокового значення.
 	Set a {value} warm-up	Задати розігрів {value}
 	The run is too short to suggest a warm-up: make it longer, then set one.	Запуск надто короткий, щоб запропонувати розігрів: подовжте його, потім задайте розігрів.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{k} з {m} основних показників усталилися: кожен відомий з точністю ± 5% (± 1 відсотковий пункт для частки) або краще.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{k} з {m} основних показників усталилися: кожен відомий з точністю ± 5% (± 1 відсотковий пункт для частки) або краще (за довірчої ймовірності {level}%).
 	What the run found	Що показав запуск
 	See the numbers	Переглянути числа
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} обмежує потік: зайнятий {busy} часу, перед ним у середньому чекають {queue}.
@@ -711,6 +711,7 @@ unit	yr	р.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Частини разом дають {sum}; решта з {total} — час блокування або між блоками.
 	Waiting before {block} over the run	Очікування перед {block} упродовж запуску
 	Mean number waiting, with its 95% band	Середня кількість тих, що чекають, зі смугою 95%
+	Mean number waiting, with its {level}% band	Середня кількість тих, що чекають, зі смугою {level}%
 	At {time}: {value} waiting	У {time}: чекають {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	Наприкінці запуску ще встановлюється: подовжте його, щоб побачити, де воно вирівнюється.
 	More charts	Більше діаграм
@@ -735,13 +736,15 @@ unit	yr	р.
 	Difference (paired, 95%)	Різниця (парна, 95%)
 	Difference (95%)	Різниця (95%)
 	Difference of means	Різниця середніх
+	Difference (paired, {level}%)	Різниця (парна, {level}%)
+	Difference ({level}%)	Різниця ({level}%)
 	Measure	Показник
 	Baseline	Базовий варіант
 	Now	Зараз
 	Change from baseline	Зміна від базового варіанта
 	Verdict	Висновок
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	Висновок реальний, коли 95% інтервал різниці не містить нуля. Кожен рядок оцінюється окремо.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	Висновок реальний, коли {level}% інтервал різниці не містить нуля. Кожен рядок оцінюється окремо.
 	This run is the baseline.	Цей запуск — базовий варіант.
 	Change the model and run it again to compare.	Змініть модель і запустіть її знову, щоб порівняти.
 	Compared with the baseline:	Порівняно з базовим варіантом:
@@ -954,6 +957,7 @@ unit	yr	р.
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	Умову зупинки досягнуто в {met} з {n} запуску, у середньому через {time} {unit}.|Умову зупинки досягнуто в {met} з {n} запусків, у середньому через {time} {unit}.|Умову зупинки досягнуто в {met} з {n} запусків, у середньому через {time} {unit}.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	Завершено {done} із {n} запуску|Завершено {done} із {n} запусків|Завершено {done} із {n} запусків
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% інтервал від {low} до {high}{unit}\nза {n} запуском|{name}: {mean}{unit}\n95% інтервал від {low} до {high}{unit}\nза {n} запусками|{name}: {mean}{unit}\n95% інтервал від {low} до {high}{unit}\nза {n} запусками
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% інтервал від {low} до {high}{unit}\nза {n} запуском|{name}: {mean}{unit}\n{level}% інтервал від {low} до {high}{unit}\nза {n} запусками|{name}: {mean}{unit}\n{level}% інтервал від {low} до {high}{unit}\nза {n} запусками
 @plural	{n} block selected|{n} blocks selected	Вибрано {n} блок|Вибрано {n} блоки|Вибрано {n} блоків
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} запуск на крок · початкове значення {seed}|{n} запуски на крок · початкове значення {seed}|{n} запусків на крок · початкове значення {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} запуск · середнє {mean} · від {min} до {max}|{n} запуски · середнє {mean} · від {min} до {max}|{n} запусків · середнє {mean} · від {min} до {max}
@@ -1147,6 +1151,7 @@ unit	yr	р.
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	Триточкову оцінку блока {block} не можна підібрати: кожна точка має бути скінченним числом. Виправте точки.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	Триточкову оцінку блока {block} не можна підібрати: точки мають іти по порядку: мінімум, найімовірніше значення, потім максимум або 95-й процентиль. Виправте точки.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	Триточкову оцінку блока {block} не можна підібрати: у логнормальної оцінки та оцінки Вейбулла немає максимуму. Вкажіть замість нього 95-й процентиль.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	Триточкову оцінку блока {block} не можна підібрати: жоден розподіл Вейбулла не має таких точок. Виправте точки.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	Час блока {block} більше не той, що був підібраний за його триточковою оцінкою. Підберіть його знову або видаліть оцінку.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	У полі «{field}» блока {block} нормальний розподіл дає значення нижче за 0 частіше ніж в 1 випадку зі 100, і кожне таке значення вважається за 0, тож часи в середньому більші за його середнє. Використайте усічений нормальний розподіл із мінімумом 0 або логнормальний.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	Сутності блока {block} не сходяться: на початку надійшли або були всередині {came}, а вийшли, втрачені, пішли або залишилися всередині {went}.
@@ -1194,6 +1199,7 @@ unit	yr	р.
 	How many entities are in the model over time.	Скільки сутностей у моделі в часі.
 	At {time} {unit}: {n} entities	У момент {time} {unit}: {n} сутностей
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Виконує {n} незалежний запуск моделі з початковим значенням {seed}. Результати кожного блока містять півширину 95% довірчого інтервалу.|Виконує {n} незалежні запуски моделі з початковим значенням {seed}. Результати кожного блока містять півширину 95% довірчого інтервалу.|Виконує {n} незалежних запусків моделі з початковим значенням {seed}. Результати кожного блока містять півширину 95% довірчого інтервалу.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Виконує {n} незалежний запуск моделі з початковим значенням {seed}. Результати кожного блока містять півширину {level}% довірчого інтервалу.|Виконує {n} незалежні запуски моделі з початковим значенням {seed}. Результати кожного блока містять півширину {level}% довірчого інтервалу.|Виконує {n} незалежних запусків моделі з початковим значенням {seed}. Результати кожного блока містять півширину {level}% довірчого інтервалу.
 	Fonts	Шрифти
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	Повний список ліцензій сторонніх компонентів міститься у файлі THIRD-PARTY-LICENSES.html, що входить до завантаження.
 	Full list of third-party licences	Повний список ліцензій сторонніх компонентів
@@ -1226,7 +1232,7 @@ unit	yr	р.
 @plural	Allow up to {n} run|Allow up to {n} runs	Дозволити до {n} запуску|Дозволити до {n} запусків|Дозволити до {n} запусків
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: однаково в усіх {n} запусках, тому не вважається усталеним. Те, чого не зустрів жоден запуск, усе ж може статися максимум у {rate} запусків.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: середнє дорівнює нулю або близьке до нуля, тому його точність не можна виразити як частку від нього самого.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± — оцінна точність: половина ширини 95% довірчого інтервалу Student-t для середнього значення за запусками. Кількість запусків обрано за результатами, тому інтервал може накривати істинне середнє рідше, ніж у 95% випадків.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± — оцінна точність: половина ширини {level}% довірчого інтервалу Student-t для середнього значення за запусками. Кількість запусків обрано за результатами, тому інтервал може накривати істинне середнє рідше, ніж у {level}% випадків.
 	Not yet within its target: {results}.	Ще не в межах цілі: {results}.
 	then more until precise enough, at most {max}	потім більше, поки не стануть достатньо точними, не більше {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	Зупинено після {n} запуску: {result} у межах своєї цілі.|Зупинено після {n} запусків: {result} у межах своєї цілі.|Зупинено після {n} запусків: {result} у межах своєї цілі.
@@ -1665,3 +1671,10 @@ connection	Flow	Потік
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Два ліфти на станції метро, які ламаються й ремонтуються так, як ліфти нью-йоркського метро у 2015–2026 роках (дані MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Скільки годин на місяць на станції немає жодного справного ліфта?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Один ліфт не працює 26 годин на місяць. З двома ліфтами обидва не працюють менше ніж 1 годину на місяць. Довгі чи короткі ремонти дають ту саму відповідь: важить лише середній час ремонту.
+	Confidence level	Довірча ймовірність
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Кожне ± у результатах — інтервал на цьому рівні. Вищий рівень дає ширші інтервали й потребує більше прогонів для тієї ж точності.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Висновок справжній, коли інтервал різниці не містить нуля. {k} рядків оцінюються разом: усі їхні інтервали виконуються одночасно з довірчою ймовірністю щонайменше {level}% (Бонферроні).
+	Judge the rows together (Bonferroni)	Оцінювати рядки разом (Бонферроні)
+	{q}% quantile {value}	{q}%-квантиль {value}
+	{q}% quantile	{q}%-квантиль
+	From how many data sets (0 if not known)	Зі скількох наборів даних (0, якщо невідомо)

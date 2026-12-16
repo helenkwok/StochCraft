@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{background} 위 {text}: {ratio}:1, 최소 {min}:1 필요
 	{title}: now {now}, at most {most}	{title}: 현재 {now}, 최대 {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% 신뢰 구간
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	±는 실행 간 평균에 대한 95% Student-t 신뢰 구간 너비의 절반입니다.
+	± {level}% CI	± {level}% 신뢰 구간
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	±는 실행 간 평균에 대한 {level}% Student-t 신뢰 구간 너비의 절반입니다.
 	· no results yet	· 아직 결과가 없습니다
 unit	d	일
 unit	h	시간
@@ -697,7 +697,7 @@ unit	yr	년
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	모델이 빈 상태에서 시작하고 준비 기간이 설정되지 않아, 시작 부분이 평균을 장기적인 값에서 멀어지게 합니다.
 	Set a {value} warm-up	준비 기간 {value} 설정
 	The run is too short to suggest a warm-up: make it longer, then set one.	실행이 너무 짧아 준비 기간을 제안할 수 없습니다: 실행을 늘린 다음 설정하세요.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	주요 지표 {m}개 중 {k}개가 안정적입니다: 각각 ± 5%(비율은 ± 1%p) 이내로 알려져 있습니다.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	주요 지표 {m}개 중 {k}개가 안정적입니다: 각각 ± 5%(비율은 ± 1%p) 이내로 알려져 있습니다 (신뢰 수준 {level}%).
 	What the run found	실행 결과에서 찾은 것
 	See the numbers	숫자 보기
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block}이(가) 흐름을 제한합니다: 시간의 {busy} 동안 가동 중이며, 그 앞에 평균 {queue}이(가) 대기합니다.
@@ -711,6 +711,7 @@ unit	yr	년
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	각 부분의 합은 {sum}입니다. {total}의 나머지는 막힌 시간이나 블록 사이의 시간입니다.
 	Waiting before {block} over the run	실행 동안 {block} 앞의 대기
 	Mean number waiting, with its 95% band	평균 대기 수와 95% 띠
+	Mean number waiting, with its {level}% band	평균 대기 수와 {level}% 띠
 	At {time}: {value} waiting	{time}: {value} 대기
 	Still settling at the end of the run: run it longer to see where it levels off.	실행이 끝날 때도 아직 안정되는 중입니다: 어디서 평탄해지는지 보려면 실행을 늘리세요.
 	More charts	차트 더 보기
@@ -735,13 +736,15 @@ unit	yr	년
 	Difference (paired, 95%)	차이 (대응, 95%)
 	Difference (95%)	차이 (95%)
 	Difference of means	평균 차이
+	Difference (paired, {level}%)	차이 (대응, {level}%)
+	Difference ({level}%)	차이 ({level}%)
 	Measure	지표
 	Baseline	기준선
 	Now	현재
 	Change from baseline	기준선 대비 변화
 	Verdict	판정
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	차이의 95% 구간이 0을 포함하지 않으면 판정은 실제입니다. 각 행은 따로 판정됩니다.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	차이의 {level}% 구간이 0을 포함하지 않으면 판정은 실제입니다. 각 행은 따로 판정됩니다.
 	This run is the baseline.	이 실행이 기준선입니다.
 	Change the model and run it again to compare.	모델을 변경하고 다시 실행하면 비교할 수 있습니다.
 	Compared with the baseline:	기준선과 비교:
@@ -954,6 +957,7 @@ unit	yr	년
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	중지 조건은 {n}회 중 {met}회의 실행에서 평균 {time} {unit} 후에 도달했습니다.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	{n}회 중 {done}회 실행 완료
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% 구간 {low}~{high}{unit}\n{n}회 실행 기준
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% 구간 {low}~{high}{unit}\n{n}회 실행 기준
 @plural	{n} block selected|{n} blocks selected	블록 {n}개 선택됨
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	단계마다 실행 {n}회 · 시드 {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	실행 {n}회 · 평균 {mean} · {min}~{max}
@@ -1147,6 +1151,7 @@ unit	yr	년
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	{block}의 3점 추정을 맞출 수 없습니다. 모든 점이 유한한 숫자여야 합니다. 점을 수정하세요.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	{block}의 3점 추정을 맞출 수 없습니다. 점은 최솟값, 최빈값, 그다음 최댓값 또는 95번째 백분위수의 순서여야 합니다. 점을 수정하세요.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	{block}의 3점 추정을 맞출 수 없습니다. 로그 정규 분포와 와이블 분포의 추정에는 최댓값이 없습니다. 대신 95번째 백분위수를 지정하세요.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	{block}의 3점 추정을 맞출 수 없습니다. 이 점들을 갖는 와이블 분포가 없습니다. 점을 수정하세요.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	{block}의 시간이 더 이상 3점 추정에서 맞춘 값이 아닙니다. 다시 맞추거나 추정을 제거하세요.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	{block}의 “{field}”에서 정규 분포가 100번에 한 번보다 자주 0 아래의 값을 뽑고, 그런 값은 모두 0으로 계산되므로 시간이 평균보다 길어집니다. 최솟값이 0인 절단 정규 분포나 로그 정규 분포를 사용하세요.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	{block}의 엔터티 수가 맞지 않습니다: {came}개가 들어왔거나 시작할 때 안에 있었지만, {went}개가 나갔거나 손실되었거나 포기했거나 아직 안에 있습니다.
@@ -1194,6 +1199,7 @@ unit	yr	년
 	How many entities are in the model over time.	모델 안에 있는 엔터티 수의 시간 변화.
 	At {time} {unit}: {n} entities	{time} {unit} 시점: 엔터티 {n}개
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	시드 {seed}부터 모델을 독립적으로 {n}회 실행합니다. 각 블록의 결과에는 95% 신뢰 구간의 반폭이 포함됩니다.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	시드 {seed}부터 모델을 독립적으로 {n}회 실행합니다. 각 블록의 결과에는 {level}% 신뢰 구간의 반폭이 포함됩니다.
 	Fonts	글꼴
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	서드파티 라이선스 전체 목록은 다운로드에 포함된 THIRD-PARTY-LICENSES.html 파일에 있습니다.
 	Full list of third-party licences	서드파티 라이선스 전체 목록
@@ -1226,7 +1232,7 @@ unit	yr	년
 @plural	Allow up to {n} run|Allow up to {n} runs	최대 {n}회까지 허용
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: 실행 {n}회 모두에서 같으므로 안정으로 세지 않습니다. 어느 실행에서도 일어나지 않은 일도 실행의 최대 {rate}에서는 여전히 일어날 수 있습니다.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: 평균이 0이거나 0에 가까워서 평균 자체에 대한 비율로는 정밀도를 알 수 없습니다.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	±는 추정 정밀도로, 실행 간 평균에 대한 95% Student-t 신뢰 구간 너비의 절반입니다. 실행 횟수를 결과를 보고 정했으므로, 구간이 실제 평균을 포함하는 빈도는 95%보다 낮을 수 있습니다.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	±는 추정 정밀도로, 실행 간 평균에 대한 {level}% Student-t 신뢰 구간 너비의 절반입니다. 실행 횟수를 결과를 보고 정했으므로, 구간이 실제 평균을 포함하는 빈도는 {level}%보다 낮을 수 있습니다.
 	Not yet within its target: {results}.	아직 목표 이내에 들지 않음: {results}.
 	then more until precise enough, at most {max}	이후 충분히 정밀해질 때까지 추가, 최대 {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	실행 {n}회 후 중단됨: {result}이(가) 목표 이내입니다.
@@ -1665,3 +1671,10 @@ connection	Flow	흐름
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	지하철역의 엘리베이터 두 대. 2015년부터 2026년까지 뉴욕시 지하철 엘리베이터처럼 고장 나고 수리된다 (MTA 자료, data.ny.gov).
 	How many hours a month is a station without a working lift?	역에 작동하는 엘리베이터가 한 대도 없는 시간은 한 달에 몇 시간인가?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	엘리베이터 한 대는 한 달에 26시간 멈춰 있다. 두 대이면 둘 다 멈춰 있는 시간은 한 달에 1시간도 안 된다. 수리가 길든 짧든 답은 같다. 중요한 것은 평균 수리 시간뿐이다.
+	Confidence level	신뢰 수준
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	결과의 모든 ±는 이 수준의 구간입니다. 수준이 높을수록 구간이 넓어지고 같은 정밀도에 더 많은 실행이 필요합니다.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	차이의 구간이 0을 포함하지 않으면 판정이 실제입니다. {k}개 행을 함께 판정합니다: 모든 구간이 동시에 최소 {level}% 신뢰도로 성립합니다 (본페로니).
+	Judge the rows together (Bonferroni)	행을 함께 판정 (본페로니)
+	{q}% quantile {value}	{q}% 분위수 {value}
+	{q}% quantile	{q}% 분위수
+	From how many data sets (0 if not known)	데이터 세트 수 (모르면 0)
