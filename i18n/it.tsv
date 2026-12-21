@@ -1032,10 +1032,9 @@ unit	yr	a
 	No resource reports how it spends its time	Nessuna risorsa riporta come trascorre il tempo
 	Time on conveyors	Tempo sui trasportatori
 	No conveyors in this model	Nessun trasportatore in questo modello
-	Fills in when the run ends	Si riempie al termine dell'esecuzione
 	Nothing was recorded over time in these results	In questi risultati non è stato registrato nulla nel tempo
 	Run the model to fill the dashboard	Esegui il modello per riempire il dashboard
-	The time on conveyors chart shows the last run until this one ends	Il grafico del tempo sui trasportatori mostra l'ultima esecuzione finché questa non termina
+	The time on conveyors chart is from the last full run, not the run being watched	Il grafico del tempo sui trasportatori proviene dall'ultima esecuzione completa, non dall'esecuzione osservata
 	t = {time} of {end} {unit}	t = {time} di {end} {unit}
 	{n} in the system	{n} nel sistema
 # Validation messages, new labels and word changes (issue #145)

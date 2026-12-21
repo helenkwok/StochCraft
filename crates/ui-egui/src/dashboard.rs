@@ -87,11 +87,11 @@ impl App {
         if results.is_none() && glimpse.is_none() {
             ui.label(theme::weak(ui, t("Run the model to fill the dashboard")));
         } else if glimpse.is_some() && results.is_some() && conveyors {
-            // Only the histogram needs items to have finished their time on a belt; the other
-            // tiles follow the run being watched.
+            // The other tiles follow the run being watched; the histogram is only ever made
+            // from a full run's results, so it says so rather than look live.
             ui.label(theme::weak(
                 ui,
-                t("The time on conveyors chart shows the last run until this one ends"),
+                t("The time on conveyors chart is from the last full run, not the run being watched"),
             ));
         }
         ui.add_space(8.0);
@@ -534,7 +534,8 @@ fn time_on(
         ui.label(theme::weak(
             ui,
             if watching {
-                t("Fills in when the run ends")
+                // Watching never fills it, whenever the watched run ends: Run does.
+                t("Run the model to fill the dashboard")
             } else {
                 t("How long each entity spends on the conveyors.")
             },

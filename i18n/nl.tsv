@@ -1032,10 +1032,9 @@ unit	yr	j
 	No resource reports how it spends its time	Geen enkel middel meldt hoe het zijn tijd besteedt
 	Time on conveyors	Tijd op transportbanden
 	No conveyors in this model	Geen transportbanden in dit model
-	Fills in when the run ends	Wordt gevuld als de run eindigt
 	Nothing was recorded over time in these results	In deze resultaten is niets in de tijd vastgelegd
 	Run the model to fill the dashboard	Voer het model uit om het dashboard te vullen
-	The time on conveyors chart shows the last run until this one ends	De grafiek van de tijd op transportbanden toont de laatste run totdat deze eindigt
+	The time on conveyors chart is from the last full run, not the run being watched	De grafiek van de tijd op transportbanden komt van de laatste volledige run, niet van de gevolgde run
 	t = {time} of {end} {unit}	t = {time} van {end} {unit}
 	{n} in the system	{n} in het systeem
 # Validation messages, new labels and word changes (issue #145)

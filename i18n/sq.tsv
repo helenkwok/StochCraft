@@ -1032,10 +1032,9 @@ unit	yr	v
 	No resource reports how it spends its time	Asnjë burim nuk raporton si e kalon kohën
 	Time on conveyors	Koha në rripat transportues
 	No conveyors in this model	Nuk ka rripa transportues në këtë model
-	Fills in when the run ends	Plotësohet kur përfundon ekzekutimi
 	Nothing was recorded over time in these results	Në këto rezultate nuk u regjistrua asgjë me kalimin e kohës
 	Run the model to fill the dashboard	Ekzekutoni modelin për të plotësuar panelin
-	The time on conveyors chart shows the last run until this one ends	Grafiku i kohës në rripa tregon ekzekutimin e fundit derisa ky të përfundojë
+	The time on conveyors chart is from the last full run, not the run being watched	Grafiku i kohës në rripa është nga ekzekutimi i fundit i plotë, jo nga ekzekutimi i ndjekur
 	t = {time} of {end} {unit}	t = {time} nga {end} {unit}
 	{n} in the system	{n} në sistem
 # Validation messages, new labels and word changes (issue #145)

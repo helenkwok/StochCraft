@@ -863,7 +863,7 @@ This is one run of many: its numbers differ from the others and from the average
   for throughput, utilisation by resource, time on conveyors, and entities on the conveyors (or
   in the model) over time. Run the model, or watch a run, to fill it. While a run is watched, the
   throughput, utilisation and entities over time are that run's so far; the time on conveyors
-  chart shows the last full run until the watched one ends.
+  chart is always the last full run's (**Run** fills it; watching does not).
 
 ## Ask what-if questions: the Analysis view
 

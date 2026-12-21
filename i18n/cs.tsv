@@ -1032,10 +1032,9 @@ unit	yr	r.
 	No resource reports how it spends its time	Žádný zdroj nehlásí, jak tráví čas
 	Time on conveyors	Čas na dopravnících
 	No conveyors in this model	V tomto modelu nejsou žádné dopravníky
-	Fills in when the run ends	Naplní se po skončení běhu
 	Nothing was recorded over time in these results	V těchto výsledcích se v čase nic nezaznamenalo
 	Run the model to fill the dashboard	Spusťte model, aby se přehled naplnil
-	The time on conveyors chart shows the last run until this one ends	Graf času na dopravnících ukazuje poslední běh, dokud tento neskončí
+	The time on conveyors chart is from the last full run, not the run being watched	Graf času na dopravnících je z posledního úplného běhu, ne ze sledovaného běhu
 	t = {time} of {end} {unit}	t = {time} z {end} {unit}
 	{n} in the system	{n} v systému
 # Validation messages, new labels and word changes (issue #145)

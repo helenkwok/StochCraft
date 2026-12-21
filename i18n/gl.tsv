@@ -1032,10 +1032,9 @@ unit	yr	a
 	No resource reports how it spends its time	Ningún recurso informa de como pasa o tempo
 	Time on conveyors	Tempo nas cintas transportadoras
 	No conveyors in this model	Non hai cintas transportadoras neste modelo
-	Fills in when the run ends	Énchese cando remata a execución
 	Nothing was recorded over time in these results	Nestes resultados non se rexistrou nada ao longo do tempo
 	Run the model to fill the dashboard	Executa o modelo para encher o panel
-	The time on conveyors chart shows the last run until this one ends	O gráfico do tempo nas cintas amosa a última execución ata que esta remate
+	The time on conveyors chart is from the last full run, not the run being watched	O gráfico do tempo nas cintas é da última execución completa, non da execución observada
 	t = {time} of {end} {unit}	t = {time} de {end} {unit}
 	{n} in the system	{n} no sistema
 # Validation messages, new labels and word changes (issue #145)

@@ -963,8 +963,10 @@ pub struct LiveState {
     pub lost: u64,
     /// Entities that left the model here without reaching a sink, each counted once.
     pub gone: u64,
-    /// Entities here now, however held: on their way in, waiting, being served or inside, and
-    /// blocked after service (one in transfer is counted where it is going, not twice).
+    /// Entities here now, as the behaviour checks count them: on their way in, waiting, being
+    /// served or inside, blocked after service, and leaving by a way out while they wait for
+    /// room on it; less those that gave up during their job while the unit carries on with it
+    /// (they have left). One in transfer is counted where it is going, not twice.
     pub inside: f64,
     /// Entities waiting in the block's input now (tasks with a resource or shared resources).
     pub waiting: f64,
@@ -1259,7 +1261,7 @@ impl Live<'_> {
                     left: s.left,
                     lost: s.lost,
                     gone: s.gone,
-                    inside: s.inside() as f64,
+                    inside: (s.inside() + s.leaving).saturating_sub(s.given_up_inside) as f64,
                     waiting: s.waiting.value(),
                     busy: s.busy.value(),
                     units: match &e.kind {

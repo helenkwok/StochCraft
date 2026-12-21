@@ -1032,10 +1032,9 @@ unit	yr	l.
 	No resource reports how it spends its time	Noben vir ne poroča, kako porablja čas
 	Time on conveyors	Čas na tekočih trakovih
 	No conveyors in this model	V tem modelu ni tekočih trakov
-	Fills in when the run ends	Zapolni se, ko se tek konča
 	Nothing was recorded over time in these results	V teh rezultatih ni bilo nič zabeleženo skozi čas
 	Run the model to fill the dashboard	Zaženite model, da se nadzorna plošča zapolni
-	The time on conveyors chart shows the last run until this one ends	Graf časa na tekočih trakovih kaže zadnji tek, dokler se ta ne konča
+	The time on conveyors chart is from the last full run, not the run being watched	Graf časa na tekočih trakovih je iz zadnjega celotnega teka, ne iz spremljanega teka
 	t = {time} of {end} {unit}	t = {time} od {end} {unit}
 	{n} in the system	{n} v sistemu
 # Validation messages, new labels and word changes (issue #145)

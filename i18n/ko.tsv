@@ -1032,10 +1032,9 @@ unit	yr	년
 	No resource reports how it spends its time	시간을 보내는 방식을 보고하는 자원이 없습니다
 	Time on conveyors	컨베이어 위의 시간
 	No conveyors in this model	이 모델에는 컨베이어가 없습니다
-	Fills in when the run ends	실행이 끝나면 채워집니다
 	Nothing was recorded over time in these results	이 결과에는 시간에 따른 기록이 없습니다
 	Run the model to fill the dashboard	대시보드를 채우려면 모델을 실행하세요
-	The time on conveyors chart shows the last run until this one ends	컨베이어 위의 시간 차트는 이 실행이 끝날 때까지 지난 실행을 보여 줍니다
+	The time on conveyors chart is from the last full run, not the run being watched	컨베이어 위의 시간 차트는 지켜보는 실행이 아니라 지난 전체 실행의 결과입니다
 	t = {time} of {end} {unit}	t = {time} / {end} {unit}
 	{n} in the system	시스템 내 {n}
 # Validation messages, new labels and word changes (issue #145)

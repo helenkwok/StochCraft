@@ -1032,10 +1032,9 @@ unit	yr	thn
 	No resource reports how it spends its time	Tidak ada sumber daya yang melaporkan penggunaan waktunya
 	Time on conveyors	Waktu di konveyor
 	No conveyors in this model	Tidak ada konveyor pada model ini
-	Fills in when the run ends	Terisi saat proses selesai
 	Nothing was recorded over time in these results	Tidak ada yang dicatat dari waktu ke waktu dalam hasil ini
 	Run the model to fill the dashboard	Jalankan model untuk mengisi dasbor
-	The time on conveyors chart shows the last run until this one ends	Grafik waktu di konveyor menampilkan proses terakhir sampai proses ini selesai
+	The time on conveyors chart is from the last full run, not the run being watched	Grafik waktu di konveyor berasal dari proses penuh terakhir, bukan dari proses yang diamati
 	t = {time} of {end} {unit}	t = {time} dari {end} {unit}
 	{n} in the system	{n} dalam sistem
 # Validation messages, new labels and word changes (issue #145)

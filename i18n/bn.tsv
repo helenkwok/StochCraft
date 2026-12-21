@@ -1032,10 +1032,9 @@ unit	yr	বছর
 	No resource reports how it spends its time	কোনো রিসোর্স জানায় না সে কীভাবে সময় কাটায়
 	Time on conveyors	কনভেয়ারে সময়
 	No conveyors in this model	এই মডেলে কোনো কনভেয়ার নেই
-	Fills in when the run ends	রান শেষ হলে ভরে উঠবে
 	Nothing was recorded over time in these results	এই ফলাফলে সময়ের সঙ্গে কিছুই রেকর্ড করা হয়নি
 	Run the model to fill the dashboard	ড্যাশবোর্ড ভরতে মডেল চালান
-	The time on conveyors chart shows the last run until this one ends	কনভেয়ারে সময়ের চার্ট এই রান শেষ না হওয়া পর্যন্ত আগের রান দেখায়
+	The time on conveyors chart is from the last full run, not the run being watched	কনভেয়ারে সময়ের চার্ট শেষ পূর্ণ রান থেকে, পর্যবেক্ষণ করা রান থেকে নয়
 	t = {time} of {end} {unit}	t = {end} {unit}-এর মধ্যে {time}
 	{n} in the system	সিস্টেমে {n}
 # Validation messages, new labels and word changes (issue #145)

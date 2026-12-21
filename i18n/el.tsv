@@ -1032,10 +1032,9 @@ unit	yr	έτ
 	No resource reports how it spends its time	Κανένας πόρος δεν αναφέρει πώς περνά τον χρόνο του
 	Time on conveyors	Χρόνος στους μεταφορικούς ιμάντες
 	No conveyors in this model	Δεν υπάρχουν μεταφορικοί ιμάντες σε αυτό το μοντέλο
-	Fills in when the run ends	Γεμίζει όταν τελειώσει η εκτέλεση
 	Nothing was recorded over time in these results	Σε αυτά τα αποτελέσματα δεν καταγράφηκε τίποτα στον χρόνο
 	Run the model to fill the dashboard	Εκτελέστε το μοντέλο για να γεμίσει ο πίνακας ελέγχου
-	The time on conveyors chart shows the last run until this one ends	Το γράφημα του χρόνου στους ιμάντες δείχνει την τελευταία εκτέλεση μέχρι να τελειώσει αυτή
+	The time on conveyors chart is from the last full run, not the run being watched	Το γράφημα του χρόνου στους ιμάντες προέρχεται από την τελευταία πλήρη εκτέλεση, όχι από την εκτέλεση που παρακολουθείται
 	t = {time} of {end} {unit}	t = {time} από {end} {unit}
 	{n} in the system	{n} στο σύστημα
 # Validation messages, new labels and word changes (issue #145)

@@ -1032,10 +1032,9 @@ unit	yr	god.
 	No resource reports how it spends its time	Nijedan resurs ne izvještava kako troši vrijeme
 	Time on conveyors	Vrijeme na transportnim trakama
 	No conveyors in this model	U ovom modelu nema transportnih traka
-	Fills in when the run ends	Popunit će se kad izvođenje završi
 	Nothing was recorded over time in these results	U ovim rezultatima ništa nije zabilježeno kroz vrijeme
 	Run the model to fill the dashboard	Pokrenite model da se nadzorna ploča popuni
-	The time on conveyors chart shows the last run until this one ends	Grafikon vremena na transportnim trakama prikazuje zadnje izvođenje dok ovo ne završi
+	The time on conveyors chart is from the last full run, not the run being watched	Grafikon vremena na transportnim trakama je iz zadnjeg cijelog izvođenja, a ne iz praćenog izvođenja
 	t = {time} of {end} {unit}	t = {time} od {end} {unit}
 	{n} in the system	{n} u sustavu
 # Validation messages, new labels and word changes (issue #145)

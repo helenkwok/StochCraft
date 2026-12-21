@@ -1032,10 +1032,9 @@ unit	yr	năm
 	No resource reports how it spends its time	Không tài nguyên nào báo cách nó dùng thời gian
 	Time on conveyors	Thời gian trên băng tải
 	No conveyors in this model	Mô hình này không có băng tải
-	Fills in when the run ends	Sẽ được điền khi lần chạy kết thúc
 	Nothing was recorded over time in these results	Không có gì được ghi theo thời gian trong các kết quả này
 	Run the model to fill the dashboard	Chạy mô hình để điền vào bảng điều khiển
-	The time on conveyors chart shows the last run until this one ends	Biểu đồ thời gian trên băng tải hiển thị lần chạy gần nhất cho đến khi lần này kết thúc
+	The time on conveyors chart is from the last full run, not the run being watched	Biểu đồ thời gian trên băng tải lấy từ lần chạy đầy đủ gần nhất, không phải lần chạy đang theo dõi
 	t = {time} of {end} {unit}	t = {time} / {end} {unit}
 	{n} in the system	{n} trong hệ thống
 # Validation messages, new labels and word changes (issue #145)

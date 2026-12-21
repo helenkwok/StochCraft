@@ -1032,10 +1032,9 @@ unit	yr	m.
 	No resource reports how it spends its time	Joks išteklius nepraneša, kaip leidžia laiką
 	Time on conveyors	Laikas ant konvejerių
 	No conveyors in this model	Šiame modelyje nėra konvejerių
-	Fills in when the run ends	Užsipildys vykdymui pasibaigus
 	Nothing was recorded over time in these results	Šiuose rezultatuose nieko neįrašyta laikui bėgant
 	Run the model to fill the dashboard	Paleiskite modelį, kad užsipildytų skydelis
-	The time on conveyors chart shows the last run until this one ends	Laiko ant konvejerių diagrama rodo paskutinį vykdymą, kol šis baigsis
+	The time on conveyors chart is from the last full run, not the run being watched	Laiko ant konvejerių diagrama yra iš paskutinio pilno vykdymo, o ne iš stebimo vykdymo
 	t = {time} of {end} {unit}	t = {time} iš {end} {unit}
 	{n} in the system	{n} sistemoje
 # Validation messages, new labels and word changes (issue #145)

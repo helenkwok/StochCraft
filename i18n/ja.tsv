@@ -1032,10 +1032,9 @@ unit	yr	年
 	No resource reports how it spends its time	時間の使い方を報告しているリソースはありません
 	Time on conveyors	コンベヤ上の時間
 	No conveyors in this model	このモデルにはコンベヤがありません
-	Fills in when the run ends	実行が終わると表示されます
 	Nothing was recorded over time in these results	この結果には時間ごとの記録がありません
 	Run the model to fill the dashboard	ダッシュボードを表示するにはモデルを実行してください
-	The time on conveyors chart shows the last run until this one ends	コンベヤ上の時間のグラフは、この実行が終わるまで前回の実行を表示します
+	The time on conveyors chart is from the last full run, not the run being watched	コンベヤ上の時間のグラフは、観察中の実行ではなく、前回の完了した実行のものです
 	t = {time} of {end} {unit}	t = {time} / {end} {unit}
 	{n} in the system	システム内 {n}
 # Validation messages, new labels and word changes (issue #145)

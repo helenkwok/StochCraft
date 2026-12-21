@@ -1032,10 +1032,9 @@ unit	yr	年
 	No resource reports how it spends its time	沒有資源回報其時間的使用情況
 	Time on conveyors	在輸送帶上的時間
 	No conveyors in this model	此模型中沒有輸送帶
-	Fills in when the run ends	執行結束後填入
 	Nothing was recorded over time in these results	這些結果中沒有記錄隨時間變化的資料
 	Run the model to fill the dashboard	執行模型以填入儀表板
-	The time on conveyors chart shows the last run until this one ends	輸送帶上時間圖表顯示上一次執行，直到本次結束
+	The time on conveyors chart is from the last full run, not the run being watched	輸送帶上時間圖表來自上一次完整執行，而不是正在觀察的執行
 	t = {time} of {end} {unit}	t = {time} / {end} {unit}
 	{n} in the system	系統內 {n}
 # Validation messages, new labels and word changes (issue #145)
