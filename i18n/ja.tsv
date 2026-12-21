@@ -1035,7 +1035,9 @@ unit	yr	年
 	Fills in when the run ends	実行が終わると表示されます
 	Nothing was recorded over time in these results	この結果には時間ごとの記録がありません
 	Run the model to fill the dashboard	ダッシュボードを表示するにはモデルを実行してください
-	The resource and conveyor charts show the last run until this one ends	リソースとコンベヤのグラフは、この実行が終わるまで前回の実行を表示します
+	The time on conveyors chart shows the last run until this one ends	コンベヤ上の時間のグラフは、この実行が終わるまで前回の実行を表示します
+	t = {time} of {end} {unit}	t = {time} / {end} {unit}
+	{n} in the system	システム内 {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	ID「{id}」は無効です。ID は英字またはアンダースコアで始め、使える文字は英字、数字、ドット、ハイフン、アンダースコアだけにしてください。
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	ID「{id}」を持つブロック、フロー、プール、カレンダーが複数あります。それぞれに別の ID を付けてください。

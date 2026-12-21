@@ -1035,7 +1035,9 @@ unit	yr	a
 	Fills in when the run ends	Se completează la sfârșitul rulării
 	Nothing was recorded over time in these results	În aceste rezultate nu s-a înregistrat nimic în timp
 	Run the model to fill the dashboard	Rulați modelul pentru a completa tabloul de bord
-	The resource and conveyor charts show the last run until this one ends	Graficele resurselor și benzilor arată ultima rulare până se încheie aceasta
+	The time on conveyors chart shows the last run until this one ends	Graficul timpului pe benzi arată ultima rulare până se încheie aceasta
+	t = {time} of {end} {unit}	t = {time} din {end} {unit}
+	{n} in the system	{n} în sistem
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Id-ul „{id}” nu este valid. Începeți id-ul cu o literă sau cu o liniuță de subliniere, apoi folosiți doar litere, cifre, puncte, cratime și liniuțe de subliniere.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Mai mult de un bloc, flux, grup sau calendar are id-ul „{id}”. Dați fiecăruia propriul id.

@@ -1035,7 +1035,9 @@ unit	yr	ж.
 	Fills in when the run ends	Жүгіру аяқталғанда толады
 	Nothing was recorded over time in these results	Бұл нәтижелерде уақыт бойынша ештеңе жазылмаған
 	Run the model to fill the dashboard	Бақылау тақтасын толтыру үшін модельді жүгіртіңіз
-	The resource and conveyor charts show the last run until this one ends	Ресурстар мен конвейерлер диаграммалары бұл аяқталғанша соңғы жүгіруді көрсетеді
+	The time on conveyors chart shows the last run until this one ends	Конвейерлердегі уақыт диаграммасы бұл аяқталғанша соңғы жүгіруді көрсетеді
+	t = {time} of {end} {unit}	t = {time} / {end} {unit}
+	{n} in the system	Жүйеде {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	«{id}» идентификаторы жарамсыз. Идентификаторды әріппен немесе астын сызумен бастаңыз, сосын тек әріптерді, цифрларды, нүктелерді, дефистер мен астын сызуларды қолданыңыз.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Бірнеше блок, ағын, қор немесе күнтізбе «{id}» идентификаторын пайдаланады. Әрқайсысына жеке идентификатор беріңіз.

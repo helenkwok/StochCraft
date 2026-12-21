@@ -1035,7 +1035,9 @@ unit	yr	år
 	Fills in when the run ends	Fylles når kjøringen er ferdig
 	Nothing was recorded over time in these results	Ingenting ble registrert over tid i disse resultatene
 	Run the model to fill the dashboard	Kjør modellen for å fylle dashbordet
-	The resource and conveyor charts show the last run until this one ends	Diagrammene for ressurser og transportbånd viser den siste kjøringen til denne er ferdig
+	The time on conveyors chart shows the last run until this one ends	Diagrammet for tid på transportbånd viser den siste kjøringen til denne er ferdig
+	t = {time} of {end} {unit}	t = {time} av {end} {unit}
+	{n} in the system	{n} i systemet
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Id-en «{id}» er ikke gyldig. Begynn en id med en bokstav eller en understrek, og bruk deretter bare bokstaver, sifre, punktum, bindestreker og understreker.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Mer enn én blokk, flyt, pulje eller kalender har id-en «{id}». Gi hver sin egen id.

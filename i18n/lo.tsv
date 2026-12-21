@@ -1035,7 +1035,9 @@ unit	yr	ປີ
 	Fills in when the run ends	ຈະສະແດງເມື່ອການແລ່ນສຳເລັດ
 	Nothing was recorded over time in these results	ໃນຜົນນີ້ບໍ່ໄດ້ບັນທຶກຫຍັງຕາມເວລາ
 	Run the model to fill the dashboard	ແລ່ນແບບຈຳລອງເພື່ອເຕີມແດຊບອດ
-	The resource and conveyor charts show the last run until this one ends	ແຜນພາບຊັບພະຍາກອນ ແລະ ສາຍພານສະແດງການແລ່ນຄັ້ງຫຼ້າສຸດຈົນກວ່າຄັ້ງນີ້ຈະສຳເລັດ
+	The time on conveyors chart shows the last run until this one ends	ແຜນພາບເວລາເທິງສາຍພານສະແດງການແລ່ນຄັ້ງຫຼ້າສຸດຈົນກວ່າຄັ້ງນີ້ຈະສຳເລັດ
+	t = {time} of {end} {unit}	t = {time} ຈາກ {end} {unit}
+	{n} in the system	ໃນລະບົບ {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	“{id}” ເປັນໄອດີທີ່ບໍ່ຖືກຕ້ອງ ໃຫ້ເລີ່ມໄອດີດ້ວຍຕົວອັກສອນ ຫຼື ຂີດກ້ອງ ແລ້ວໃຊ້ສະເພາະຕົວອັກສອນ, ຕົວເລກ, ຈຸດ, ຂີດກາງ ແລະ ຂີດກ້ອງ
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	ມີບລັອກ, ເສັ້ນທາງ, ກຸ່ມຊັບພະຍາກອນ ຫຼື ປະຕິທິນຫຼາຍກວ່າໜຶ່ງອັນທີ່ມີໄອດີ “{id}” ໃຫ້ແຕ່ລະອັນມີໄອດີຂອງຕົນເອງ

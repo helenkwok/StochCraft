@@ -1035,7 +1035,9 @@ unit	yr	a
 	Fills in when the run ends	S'omple quan acaba l'execució
 	Nothing was recorded over time in these results	En aquests resultats no s'ha enregistrat res al llarg del temps
 	Run the model to fill the dashboard	Executeu el model per omplir el tauler
-	The resource and conveyor charts show the last run until this one ends	Els gràfics de recursos i cintes mostren l'última execució fins que aquesta acabi
+	The time on conveyors chart shows the last run until this one ends	El gràfic del temps a les cintes mostra l'última execució fins que aquesta acabi
+	t = {time} of {end} {unit}	t = {time} de {end} {unit}
+	{n} in the system	{n} al sistema
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	L'identificador «{id}» no és vàlid. Comenceu un identificador amb una lletra o un guió baix i useu després només lletres, dígits, punts, guionets i guions baixos.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Més d'un bloc, flux, grup o calendari té l'identificador «{id}». Doneu a cadascun el seu propi identificador.

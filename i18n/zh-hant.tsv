@@ -1035,7 +1035,9 @@ unit	yr	年
 	Fills in when the run ends	執行結束後填入
 	Nothing was recorded over time in these results	這些結果中沒有記錄隨時間變化的資料
 	Run the model to fill the dashboard	執行模型以填入儀表板
-	The resource and conveyor charts show the last run until this one ends	資源和輸送帶圖表顯示上一次執行，直到本次結束
+	The time on conveyors chart shows the last run until this one ends	輸送帶上時間圖表顯示上一次執行，直到本次結束
+	t = {time} of {end} {unit}	t = {time} / {end} {unit}
+	{n} in the system	系統內 {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	ID「{id}」無效。ID 須以字母或底線開頭，其餘只能用字母、數字、點、連字號和底線。
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	有不止一個區塊、順序流、資源池或行事曆使用 ID「{id}」。請讓每個都有自己的 ID。

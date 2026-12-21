@@ -1035,7 +1035,9 @@ unit	yr	j
 	Fills in when the run ends	Wordt gevuld als de run eindigt
 	Nothing was recorded over time in these results	In deze resultaten is niets in de tijd vastgelegd
 	Run the model to fill the dashboard	Voer het model uit om het dashboard te vullen
-	The resource and conveyor charts show the last run until this one ends	De grafieken van middelen en transportbanden tonen de laatste run totdat deze eindigt
+	The time on conveyors chart shows the last run until this one ends	De grafiek van de tijd op transportbanden toont de laatste run totdat deze eindigt
+	t = {time} of {end} {unit}	t = {time} van {end} {unit}
+	{n} in the system	{n} in het systeem
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	De id ‘{id}’ is niet geldig. Begin een id met een letter of een underscore en gebruik daarna alleen letters, cijfers, punten, koppeltekens en underscores.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Meer dan één blok, stroom, pool of kalender heeft de id ‘{id}’. Geef elk een eigen id.

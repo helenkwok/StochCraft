@@ -122,3 +122,31 @@ fn a_resource_pool_gets_a_busy_bar_from_its_utilisation() {
         0
     );
 }
+
+#[test]
+fn while_a_run_is_watched_the_utilisation_tile_follows_it() {
+    let mut h = mm1();
+    menu(&mut h, &["View", "Dashboard"]);
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "Watch a run")
+        .click();
+    // Played for a while, then paused: the tile is the run so far, not a description.
+    h.run_steps(20);
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "Pause")
+        .click();
+    settle(&mut h);
+    assert!(h.state().results().is_none());
+    let bars: Vec<String> = h
+        .query_all_by_label_contains("Serve customer: ")
+        .filter_map(|n| n.accesskit_node().label())
+        .collect();
+    assert!(
+        bars.iter().any(|l| l.ends_with("% busy")),
+        "no busy share for the server: {bars:?}"
+    );
+    // Said to be so far, as the Throughput tile's rate is.
+    assert!(
+        h.query_all_by_label_contains("Utilisation by resource: So far in the run being watched")
+            .count()
+            >= 1
+    );
+}

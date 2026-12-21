@@ -1035,7 +1035,9 @@ unit	yr	a
 	Fills in when the run ends	Se rellena cuando termina la ejecución
 	Nothing was recorded over time in these results	No se registró nada a lo largo del tiempo en estos resultados
 	Run the model to fill the dashboard	Ejecute el modelo para rellenar el panel
-	The resource and conveyor charts show the last run until this one ends	Los gráficos de recursos y cintas muestran la última ejecución hasta que termine esta
+	The time on conveyors chart shows the last run until this one ends	El gráfico del tiempo en las cintas muestra la última ejecución hasta que termine esta
+	t = {time} of {end} {unit}	t = {time} de {end} {unit}
+	{n} in the system	{n} en el sistema
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	El identificador «{id}» no es válido. Empiece un identificador con una letra o un guion bajo y use después solo letras, dígitos, puntos, guiones y guiones bajos.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Más de un bloque, flujo, grupo o calendario tiene el identificador «{id}». Dé a cada uno su propio identificador.

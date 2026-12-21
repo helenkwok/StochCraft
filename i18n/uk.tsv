@@ -1035,7 +1035,9 @@ unit	yr	р.
 	Fills in when the run ends	Заповниться по завершенні прогону
 	Nothing was recorded over time in these results	У цих результатах нічого не записано в часі
 	Run the model to fill the dashboard	Запустіть модель, щоб заповнити панель
-	The resource and conveyor charts show the last run until this one ends	Графіки ресурсів і конвеєрів показують останній прогін, доки цей не завершиться
+	The time on conveyors chart shows the last run until this one ends	Графік часу на конвеєрах показує останній прогін, доки цей не завершиться
+	t = {time} of {end} {unit}	t = {time} з {end} {unit}
+	{n} in the system	{n} у системі
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Ідентифікатор «{id}» недопустимий. Починайте ідентифікатор з літери або підкреслення, а далі використовуйте лише літери, цифри, крапки, дефіси та підкреслення.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	У кількох блоків, потоків, пулів або календарів один і той самий ідентифікатор «{id}». Задайте кожному свій ідентифікатор.

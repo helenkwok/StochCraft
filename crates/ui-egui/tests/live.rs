@@ -391,3 +391,42 @@ fn the_clock_says_warm_up_while_it_lasts() {
     assert!(time(&h) > 40.0, "{}", clock(&h));
     assert!(!clock(&h).contains("warm-up"), "{}", clock(&h));
 }
+
+/// The status bar's counts while a run is watched: "t = 12.3 of 540 min · 93 in, 51 out, 0 lost ·
+/// 42 in the system · 717 per hour".
+fn counters(h: &Harness<'static, App>) -> Option<String> {
+    h.query_all(By::new())
+        .filter_map(|n| n.accesskit_node().value().or(n.accesskit_node().label()))
+        .find(|l| l.starts_with("t = "))
+}
+
+#[test]
+fn the_status_bar_counts_what_came_in_went_out_and_is_inside_while_watching() {
+    let mut h = watching();
+    h.run_steps(20);
+    h.get_by_role_and_label(Role::Button, "Pause").click();
+    settle(&mut h);
+    let c = counters(&h).expect("the counts in the status bar");
+    for part in [
+        " of ",
+        " in, ",
+        " out, ",
+        " lost",
+        " in the system",
+        " per hour",
+    ] {
+        assert!(c.contains(part), "{part:?} missing from {c:?}");
+    }
+    // The clock in the counts is the run bar's.
+    let at = c
+        .trim_start_matches("t = ")
+        .split(' ')
+        .next()
+        .and_then(|t| t.replace(',', "").parse::<f64>().ok());
+    assert_eq!(at, Some(time(&h)), "{c}");
+    // Not watching, the status bar is as before.
+    h.state_mut()
+        .run_command(&CommandRef::new(commands::STOP_WATCHING));
+    settle(&mut h);
+    assert_eq!(counters(&h), None);
+}

@@ -1035,7 +1035,9 @@ unit	yr	বছর
 	Fills in when the run ends	রান শেষ হলে ভরে উঠবে
 	Nothing was recorded over time in these results	এই ফলাফলে সময়ের সঙ্গে কিছুই রেকর্ড করা হয়নি
 	Run the model to fill the dashboard	ড্যাশবোর্ড ভরতে মডেল চালান
-	The resource and conveyor charts show the last run until this one ends	রিসোর্স ও কনভেয়ারের চার্ট এই রান শেষ না হওয়া পর্যন্ত আগের রান দেখায়
+	The time on conveyors chart shows the last run until this one ends	কনভেয়ারে সময়ের চার্ট এই রান শেষ না হওয়া পর্যন্ত আগের রান দেখায়
+	t = {time} of {end} {unit}	t = {end} {unit}-এর মধ্যে {time}
+	{n} in the system	সিস্টেমে {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	“{id}” আইডিটি বৈধ নয়। আইডি একটি অক্ষর বা আন্ডারস্কোর দিয়ে শুরু করুন, তারপর কেবল অক্ষর, অঙ্ক, বিন্দু, হাইফেন ও আন্ডারস্কোর ব্যবহার করুন।
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	একাধিক ব্লক, প্রবাহ, পুল বা ক্যালেন্ডারের আইডি “{id}”। প্রতিটিকে নিজস্ব আইডি দিন।
