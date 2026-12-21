@@ -430,3 +430,48 @@ fn the_status_bar_counts_what_came_in_went_out_and_is_inside_while_watching() {
     settle(&mut h);
     assert_eq!(counters(&h), None);
 }
+
+/// The numbers in the counts, in order: time, end, in, out, lost, in the system, per hour.
+fn numbers(c: &str) -> Vec<f64> {
+    c.split(|ch: char| !(ch.is_ascii_digit() || ch == '.' || ch == ','))
+        .filter_map(|w| w.replace(',', "").parse::<f64>().ok())
+        .collect()
+}
+
+/// In the parcel sorter a parcel finding its lane full goes round the loop: the lane counts it
+/// as turned away each time, but it is not lost. Lost is only what left the model without
+/// reaching a sink, so during the warm-up (counts from the start) what came in is at least what
+/// went out and was lost.
+#[test]
+fn parcels_sent_round_the_loop_are_not_counted_as_lost() {
+    let mut app = App::new(Platform::DESKTOP);
+    app.set_number_region("en");
+    app.set_lang(craft_i18n::Lang::EN);
+    let mut h = Harness::builder()
+        .with_size(egui::vec2(1400.0, 900.0))
+        .build_ui_state(|ui, app: &mut App| app.ui(ui), app);
+    settle(&mut h);
+    let e = EXAMPLES
+        .iter()
+        .find(|e| e.file.contains("sorter"))
+        .expect("the parcel sorter example");
+    h.state_mut().open_file(e.file, e.bytes);
+    settle(&mut h);
+    h.get_by_role_and_label(Role::Button, "Watch a run").click();
+    h.run_steps(3);
+    // Pause at 500 s, inside the 600 s warm-up, then as fast as possible up to it.
+    pause_at(&mut h, "500");
+    h.get_by_label("As fast as possible").click();
+    for _ in 0..10_000 {
+        if time(&h) >= 500.0 {
+            break;
+        }
+        h.run_steps(1);
+    }
+    settle(&mut h);
+    assert_eq!(time(&h), 500.0, "{}", clock(&h));
+    let c = counters(&h).expect("the counts in the status bar");
+    let n = numbers(&c);
+    let (came, went, lost) = (n[2], n[3], n[4]);
+    assert!(went + lost <= came, "{c}");
+}

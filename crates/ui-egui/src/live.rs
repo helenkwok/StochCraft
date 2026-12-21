@@ -406,7 +406,16 @@ impl Watching {
             let Some(s) = self.states.get(e.id.as_str()) else {
                 continue;
             };
-            lost += s.lost as f64;
+            // Gone from the model without reaching a sink: arrivals turned away (counted at
+            // their source) and entities with no way out of a decision. A buffer's own count is
+            // not added: it counts the same arrivals again, or, with a way out for those turned
+            // away, each time one is sent round (a sorter's loop), which is not a loss.
+            if matches!(
+                e.kind,
+                ElementKind::Source { .. } | ElementKind::ExclusiveGateway { .. }
+            ) {
+                lost += s.lost as f64;
+            }
             match shows(&e.kind) {
                 Some(Shows::Created) => entered += s.entered as f64,
                 Some(Shows::Done) => left += s.left as f64,
