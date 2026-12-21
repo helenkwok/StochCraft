@@ -1008,7 +1008,8 @@ fn mean_and_half_width(m: &Value, scale: f64) -> (String, String) {
 /// mean as [`grouped`] writes it.
 pub fn rounded(mean: f64, half_width: f64) -> (String, String) {
     // The places come from the one rule every table uses (`stochcraft_stats::round`); only the
-    // writing, in the user's region, is the window's.
+    // writing, in the user's region, is the window's. A half-width of rounding only is zero.
+    let half_width = round::half_width_of(mean, half_width);
     match round::places(half_width).filter(|_| mean.is_finite()) {
         Some(places) => (
             fixed(round_to(mean, places), places),
@@ -1594,6 +1595,16 @@ fn group(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::number;
+
+    /// A fixed 60 s on a loop in every run: the interval's half-width is rounding only, so the
+    /// mean reads 60, not "60.000000000000 ± 0.000000000".
+    #[test]
+    fn a_half_width_of_rounding_only_reads_as_none() {
+        assert_eq!(
+            super::rounded(60.000_000_000_000_01, 1.4e-13),
+            ("60".to_owned(), "0".to_owned())
+        );
+    }
 
     /// A model's headline result is the first answer, with what it adds up.
     #[test]
