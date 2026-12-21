@@ -374,14 +374,15 @@ impl Watching {
     }
 
     /// Works out how each resource has spent its time so far again, unless it is already for
-    /// the time now; while the run plays, at most every [`USES_EVERY`] unless `now` says to.
-    pub(crate) fn refresh_uses(&mut self, now: bool) {
+    /// the time now; while the run plays, at most every [`USES_EVERY`]. Called only while the
+    /// Dashboard is drawn: it makes a report of the run, too much to make for nothing. Paused,
+    /// it is for the time now at once.
+    pub(crate) fn refresh_uses(&mut self) {
         let at = self.run.now();
         if self.uses_for == Some(at) {
             return;
         }
-        let due = now
-            || !self.playing
+        let due = !self.playing
             || self.run.is_done()
             || self.uses_at.is_none_or(|last| last.elapsed() >= USES_EVERY);
         if due {
@@ -406,22 +407,16 @@ impl Watching {
             let Some(s) = self.states.get(e.id.as_str()) else {
                 continue;
             };
-            // Gone from the model without reaching a sink: arrivals turned away (counted at
-            // their source) and entities with no way out of a decision. A buffer's own count is
-            // not added: it counts the same arrivals again, or, with a way out for those turned
-            // away, each time one is sent round (a sorter's loop), which is not a loss.
-            if matches!(
-                e.kind,
-                ElementKind::Source { .. } | ElementKind::ExclusiveGateway { .. }
-            ) {
-                lost += s.lost as f64;
-            }
+            // Lost is what left the model without reaching a sink, each counted once where it
+            // left (the blocks' own loss counts can count one arrival twice, or a parcel sent
+            // round a sorter's loop each time). Inside is the engine's own count, so items in
+            // transfer or blocked after service are in the system too.
+            lost += s.gone as f64;
+            inside += s.inside;
             match shows(&e.kind) {
                 Some(Shows::Created) => entered += s.entered as f64,
                 Some(Shows::Done) => left += s.left as f64,
-                Some(Shows::Queue) => inside += s.waiting + s.busy,
-                Some(Shows::Inside) => inside += s.busy,
-                None => {}
+                _ => {}
             }
         }
         Counts {
@@ -675,7 +670,6 @@ impl App {
             w.pause_at = None;
             if !w.run.is_done() {
                 w.playing = false;
-                w.refresh_uses(true);
             }
         }
         self.after_advance(r);
@@ -715,9 +709,6 @@ impl App {
                 w.heading = None;
             } else {
                 w.pause_at = None;
-                // Paused, the Dashboard shows the run as it is now, not as it was up to
-                // `USES_EVERY` ago.
-                w.refresh_uses(true);
             }
         }
     }
@@ -779,7 +770,6 @@ impl App {
             if to <= w.run.now() {
                 w.playing = false;
                 w.pause_at = None;
-                w.refresh_uses(true);
             } else {
                 w.playing = true;
                 w.pause_at = Some(to);
@@ -1224,6 +1214,8 @@ mod tests {
             entered,
             left,
             lost: 0,
+            gone: 0,
+            inside: waiting + busy,
             waiting,
             busy,
             units: Some(2.0),

@@ -51,7 +51,7 @@ impl App {
         // The utilisation so far is worked out only while the Dashboard is drawn: it means a
         // report of the run, too much to make on every frame for nothing.
         if let Some(w) = self.watching.as_mut() {
-            w.refresh_uses(false);
+            w.refresh_uses();
         }
         egui::Panel::right("dashboard")
             .resizable(true)
