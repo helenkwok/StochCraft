@@ -1746,6 +1746,8 @@ mod tests {
             (v * f).round() / f
         }
         fn before(mean: f64, half_width: f64) -> (String, String) {
+            // Since: a half-width at the resolution of the numbers is no spread (#367).
+            let half_width = stochcraft_stats::round::half_width_of(mean, half_width);
             if !(mean.is_finite() && half_width.is_finite() && half_width > 0.0) {
                 return (super::grouped(mean), super::grouped(half_width));
             }

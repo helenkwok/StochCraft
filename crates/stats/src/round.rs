@@ -46,16 +46,18 @@ pub fn round_sig(v: f64, figures: i32) -> f64 {
     round_to(v, figures - 1 - magnitude(v))
 }
 
-/// A half-width this small against its mean is the rounding left in sums of equal values, not
-/// spread: every replication gave the same value (a fixed time on a belt at a fixed speed, say),
-/// but the sums behind the interval leave about 1e-13 of it. Rounded to that, the mean would be
-/// written with a dozen decimals ("60.000000000000 ± 0.000000000").
-const ROUNDING_ONLY: f64 = 1e-9;
+/// A half-width this small against its mean is at the resolution of the numbers themselves (a
+/// few hundred units in the last place of a double): what the sums behind the interval leave when
+/// every replication gave the same value (a fixed time on a belt at a fixed speed, say, leaves
+/// about 1e-13 on 60). Rounded to it, the mean would be written with a dozen or more decimals
+/// ("60.000000000000 ± 0.000000000"), none of them meaningful.
+const ROUNDING_ONLY: f64 = 1e-13;
 
 /// `half_width`, or 0 where against `mean` it is only rounding ([`ROUNDING_ONLY`] of it or
 /// less): the replications all gave the same value.
 pub fn half_width_of(mean: f64, half_width: f64) -> f64 {
-    if mean.is_finite() && half_width.is_finite() && half_width <= mean.abs() * ROUNDING_ONLY {
+    // Only a positive half-width can be rounding; a negative one is left for [`places`] to refuse.
+    if mean.is_finite() && half_width > 0.0 && half_width <= mean.abs() * ROUNDING_ONLY {
         0.0
     } else {
         half_width
@@ -124,6 +126,7 @@ mod tests {
         assert_eq!(r(60.0, 0.0), "none");
         // A real, if small, spread is kept.
         assert_eq!(half_width_of(60.0, 1e-6), 1e-6);
+        assert_eq!(half_width_of(60.0, 1e-10), 1e-10);
         assert_eq!(r(60.0, 0.003), "60.000 ± 0.003");
         // Against a mean of 0 nothing is rounding only.
         assert_eq!(half_width_of(0.0, 1e-13), 1e-13);
