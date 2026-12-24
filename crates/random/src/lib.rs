@@ -505,6 +505,28 @@ mod proofs {
         assert!(u > 0.0 && u < 1.0);
         assert!(1.0 - u > 0.0 && 1.0 - u < 1.0);
     }
+
+    /// The mapping over bytes keeps order (more of the top 52 bits, a larger draw; the same
+    /// top bits, the same draw), and one minus a draw is exactly the draw of the complemented
+    /// bits, so mirrored draws are draws of the same kind (being in (0, 1) alone allows a
+    /// constant).
+    #[kani::proof]
+    fn a_draw_over_bytes_keeps_order_and_mirrors_exactly() {
+        let (x, y): (u64, u64) = (kani::any(), kani::any());
+        let (u, v) = (open_unit(x), open_unit(y));
+        assert_eq!(x >> 12 < y >> 12, u < v);
+        assert_eq!(x >> 12 == y >> 12, u == v);
+        assert!(1.0 - u == open_unit(!x));
+    }
+
+    /// Over xoshiro256**, the two uniforms read the same step: `uniform_open0` is `uniform` moved
+    /// up by exactly 2^-53, so (0, 1] is [0, 1) shifted, not a different draw.
+    #[kani::proof]
+    fn the_open_uniform_is_the_uniform_shifted_by_one_step() {
+        let state: [u64; 4] = kani::any();
+        let (mut r, mut s) = (Rng::from_state(state), Rng::from_state(state));
+        assert!(s.uniform_open0() == r.uniform() + EPS53);
+    }
 }
 
 #[cfg(test)]

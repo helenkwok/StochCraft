@@ -249,30 +249,44 @@ impl std::fmt::Display for Summary {
 mod proofs {
     use super::*;
 
-    /// The critical value is defined and is at least the normal limit for 1 to 30 degrees of
-    /// freedom (the table range), and undefined for none.
+    /// For every number of degrees of freedom from 1, the critical value is defined, lies
+    /// between the normal limit 1.960 and t(1) = 12.706, and never rises as the degrees of
+    /// freedom grow: through the table, between its rows and past the last one. Undefined for
+    /// none. (The values themselves are checked against independently computed quantiles in the
+    /// tests; this is the shape every value must have, which a wrong row or a wrong
+    /// interpolation breaks.)
     #[kani::proof]
-    fn the_critical_value_is_defined_from_one_degree_of_freedom() {
+    #[kani::unwind(6)]
+    fn the_critical_value_is_defined_bounded_and_never_rises() {
         let df: u64 = kani::any();
-        kani::assume((1..=30).contains(&df));
-        let t = t_critical_95(df);
-        assert!(t.is_some_and(|t| t.is_finite() && t >= 1.96));
+        kani::assume(df >= 1 && df < u64::MAX);
+        let (Some(t), Some(next)) = (t_critical_95(df), t_critical_95(df + 1)) else {
+            panic!("defined from one degree of freedom");
+        };
+        assert!((1.960..=12.706).contains(&t));
+        assert!(next <= t);
         assert!(t_critical_95(0).is_none());
     }
 
-    /// The half-width of two replications' 95% interval is finite and not negative, and the mean
-    /// is finite, for any finite results of moderate size (two replications, the smallest case
-    /// with an interval).
+    /// Two replications (the smallest case with an interval), finite and of moderate size: the
+    /// mean lies between them, both results lie inside their own 95% interval (its half-width is
+    /// 12.706 times half their distance), and the half-width is zero exactly when they are
+    /// equal. (Finite and non-negative alone is true of a constant.) Results that differ by less
+    /// than 1e-9, a few units in the last place at 1e6, are left out: there the rounded mean can
+    /// land on one of them and the interval collapses to rounding.
     #[kani::proof]
     #[kani::unwind(4)]
-    fn two_replications_give_a_finite_non_negative_half_width() {
+    fn two_replications_give_an_interval_holding_both() {
         let (a, b): (f64, f64) = (kani::any(), kani::any());
         kani::assume(a.abs() <= 1.0e6 && b.abs() <= 1.0e6);
-        let summary = Summary::of(&[a, b]);
-        assert!(summary.is_some_and(|s| s.n == 2
-            && s.mean.is_finite()
-            && s.half_width.is_finite()
-            && s.half_width >= 0.0));
+        kani::assume(a == b || (a - b).abs() >= 1.0e-9);
+        let Some(s) = Summary::of(&[a, b]) else {
+            panic!("two finite results always have a summary");
+        };
+        assert!(s.n == 2 && s.half_width.is_finite());
+        assert!(s.mean >= a.min(b) && s.mean <= a.max(b));
+        assert!(s.contains(a) && s.contains(b));
+        assert_eq!(s.half_width == 0.0, a == b);
     }
 }
 

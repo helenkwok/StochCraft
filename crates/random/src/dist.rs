@@ -2332,11 +2332,108 @@ mod proofs {
         }
     }
 
-    /// A constant never samples NaN, infinite or negative, whatever the value.
+    /// The converse of the three proofs above: every parameter set in the documented ranges is
+    /// accepted, so together they show `check` accepts exactly those ranges, no fewer (a check
+    /// that refused everything would pass the three above).
     #[kani::proof]
-    fn a_constant_samples_finite_and_non_negative() {
+    fn every_parameter_set_in_range_is_accepted() {
+        let (a, b, c, d) = (any_f64(), any_f64(), any_f64(), any_f64());
+        let finite = a.is_finite() && b.is_finite() && c.is_finite() && d.is_finite();
+        kani::assume(finite);
+        if a < c {
+            assert!((Dist::Uniform { min: a, max: c }).check().is_ok());
+            if b > 0.0 {
+                let (mean, std_dev, min, max) = (d, b, a, c);
+                assert!(
+                    (Dist::TruncatedNormal {
+                        mean,
+                        std_dev,
+                        min,
+                        max
+                    })
+                    .check()
+                    .is_ok()
+                );
+            }
+        }
+        if a < c && a <= b && b <= c {
+            let (min, mode, max) = (a, b, c);
+            assert!((Dist::Triangular { min, mode, max }).check().is_ok());
+        }
+        if a >= 0.0 {
+            assert!((Dist::Exponential { mean: a }).check().is_ok());
+            assert!((Dist::Poisson { mean: a }).check().is_ok());
+            assert!(
+                (Dist::Erlang {
+                    mean: a,
+                    k: 1 + u64::from(kani::any::<u32>())
+                })
+                .check()
+                .is_ok()
+            );
+        }
+        if b >= 0.0 {
+            assert!(
+                (Dist::Normal {
+                    mean: a,
+                    std_dev: b
+                })
+                .check()
+                .is_ok()
+            );
+            if a > 0.0 {
+                assert!(
+                    (Dist::LogNormal {
+                        mean: a,
+                        std_dev: b
+                    })
+                    .check()
+                    .is_ok()
+                );
+            }
+        }
+        if a > 0.0 && b > 0.0 {
+            let (shape, scale) = (a, b);
+            assert!((Dist::Gamma { shape, scale }).check().is_ok());
+            assert!((Dist::Weibull { shape, scale }).check().is_ok());
+            if c < d {
+                let (min, max) = (c, d);
+                assert!(
+                    (Dist::Beta {
+                        shape,
+                        scale,
+                        min,
+                        max
+                    })
+                    .check()
+                    .is_ok()
+                );
+            }
+        }
+        if (0.0..=1.0).contains(&a) {
+            let trials: u64 = kani::any();
+            assert!(
+                (Dist::Binomial {
+                    probability: a,
+                    trials
+                })
+                .check()
+                .is_ok()
+            );
+        }
+    }
+
+    /// A constant samples its own value when that is finite and not negative, 0 when it is
+    /// negative, and 0 (the fallback) when it is NaN or infinite: never anything else.
+    #[kani::proof]
+    fn a_constant_samples_its_value_clamped_at_zero() {
         let mut rng = Rng::from_state([1, 2, 3, 4]);
-        let x = Dist::Constant(any_f64()).sample(&mut rng);
-        assert!(x.is_finite() && x >= 0.0);
+        let v = any_f64();
+        let x = Dist::Constant(v).sample(&mut rng);
+        if v.is_finite() && v >= 0.0 {
+            assert!(x == v);
+        } else {
+            assert!(x == 0.0);
+        }
     }
 }
