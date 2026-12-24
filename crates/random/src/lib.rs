@@ -519,8 +519,9 @@ mod proofs {
         assert!(1.0 - u == open_unit(!x));
     }
 
-    /// Over xoshiro256**, the two uniforms read the same step: `uniform_open0` is `uniform` moved
-    /// up by exactly 2^-53, so (0, 1] is [0, 1) shifted, not a different draw.
+    /// From the same xoshiro256** state (two streams, not one stream called twice), the two
+    /// uniforms read the same step: `uniform_open0` is `uniform` moved up by exactly 2^-53, so
+    /// (0, 1] is [0, 1) shifted, not a different draw. (Over a file both give the same draw.)
     #[kani::proof]
     fn the_open_uniform_is_the_uniform_shifted_by_one_step() {
         let state: [u64; 4] = kani::any();

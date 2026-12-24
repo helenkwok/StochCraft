@@ -1340,7 +1340,8 @@ Proved, for every input the harness allows:
 
 - Random streams (`crates/random/src/lib.rs`): seeding never gives the all-zero state and a
   xoshiro256** step keeps a non-zero state non-zero; `uniform` is in [0, 1) and `uniform_open0`
-  in (0, 1] from any state, and `uniform_open0` is exactly `uniform` moved up by 2^-53; a draw
+  in (0, 1] from any state, and from the same xoshiro256** state `uniform_open0` is exactly
+  `uniform` moved up by 2^-53 (over a file both give the same draw); a draw
   over any eight bytes of a file is strictly inside (0, 1), keeps the order of the bytes' top 52
   bits, and one minus it is exactly the draw of the complemented bits.
 - Distribution parameters (`crates/random/src/dist.rs`): when `Dist::check` accepts a Uniform,

@@ -2363,14 +2363,9 @@ mod proofs {
         if a >= 0.0 {
             assert!((Dist::Exponential { mean: a }).check().is_ok());
             assert!((Dist::Poisson { mean: a }).check().is_ok());
-            assert!(
-                (Dist::Erlang {
-                    mean: a,
-                    k: 1 + u64::from(kani::any::<u32>())
-                })
-                .check()
-                .is_ok()
-            );
+            let k: u64 = kani::any();
+            kani::assume(k >= 1);
+            assert!((Dist::Erlang { mean: a, k }).check().is_ok());
         }
         if b >= 0.0 {
             assert!(
