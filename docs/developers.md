@@ -1352,12 +1352,13 @@ Proved, for every input the harness allows:
 - Output analysis (`crates/stats`): an observed value agrees only inside its tolerance and
   differs only outside it, and never agrees without a usable tolerance; a bound passes only when
   the mean meets it and fails only when the mean violates it; fewer than two replications are
-  always inconclusive; the 95% critical value exists for every number of degrees of freedom from
-  1, lies between 1.960 and 12.706, and never rises as the degrees of freedom grow (its values
-  are tested against independently computed quantiles); for two replications of moderate size
-  (up to 1e6) the mean lies between them, both lie inside their 95% interval, and its
-  half-width is zero exactly when they are equal (results closer than 1e-9 are left out, where
-  the rounded mean can land on one of them).
+  always inconclusive; over the table (1 to 30 degrees of freedom) the 95% critical value is
+  defined, lies between 1.960 and 12.706 and never rises as the degrees of freedom grow (past the
+  table that shape is tested for every df up to a million, and the values against independently
+  computed quantiles); for two replications of moderate size (up to 1e6) the half-width is finite
+  and not negative, their running mean lies between them, and their spread is zero exactly when
+  they are equal (results closer than 1e-9 are left out, where the rounded mean can land on one
+  of them; that both lie inside their interval is tested).
 
 Not proved: that different seeds, bases or keys give different streams (the 64-bit multiplications
 of SplitMix64 are too slow for the checker; key strings also hash to 64 bits, so collisions exist; see [Random numbers](#random-numbers) for their odds), the statistical quality of the generator (tested empirically, see the same section), the shape of any distribution's

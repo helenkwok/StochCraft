@@ -249,44 +249,54 @@ impl std::fmt::Display for Summary {
 mod proofs {
     use super::*;
 
-    /// For every number of degrees of freedom from 1, the critical value is defined, lies
-    /// between the normal limit 1.960 and t(1) = 12.706, and never rises as the degrees of
-    /// freedom grow: through the table, between its rows and past the last one. Undefined for
-    /// none. (The values themselves are checked against independently computed quantiles in the
-    /// tests; this is the shape every value must have, which a wrong row or a wrong
-    /// interpolation breaks.)
+    /// Over the table (1 to 30 degrees of freedom), the critical value is defined, lies between
+    /// the normal limit 1.960 and t(1) = 12.706, and never rises as the degrees of freedom grow;
+    /// undefined for none. (Past the table the same shape is tested for every df up to a million
+    /// and at the largest values: the interpolation's floating-point division on a symbolic df is
+    /// beyond the checker in CI time.)
     #[kani::proof]
-    #[kani::unwind(6)]
-    fn the_critical_value_is_defined_bounded_and_never_rises() {
+    fn the_table_is_defined_bounded_and_never_rises() {
         let df: u64 = kani::any();
-        kani::assume(df >= 1 && df < u64::MAX);
+        kani::assume((1..30).contains(&df));
         let (Some(t), Some(next)) = (t_critical_95(df), t_critical_95(df + 1)) else {
-            panic!("defined from one degree of freedom");
+            panic!("defined over the table");
         };
-        assert!((1.960..=12.706).contains(&t));
+        assert!((1.960..=12.706).contains(&t) && (1.960..=12.706).contains(&next));
         assert!(next <= t);
         assert!(t_critical_95(0).is_none());
     }
 
-    /// Two replications (the smallest case with an interval), finite and of moderate size: the
-    /// mean lies between them, both results lie inside their own 95% interval (its half-width is
-    /// 12.706 times half their distance), and the half-width is zero exactly when they are
-    /// equal. (Finite and non-negative alone is true of a constant.) Results that differ by less
-    /// than 1e-9, a few units in the last place at 1e6, are left out: there the rounded mean can
-    /// land on one of them and the interval collapses to rounding.
+    /// The half-width of two replications' 95% interval is finite and not negative, and the mean
+    /// is finite, for any finite results of moderate size (two replications, the smallest case
+    /// with an interval).
     #[kani::proof]
     #[kani::unwind(4)]
-    fn two_replications_give_an_interval_holding_both() {
+    fn two_replications_give_a_finite_non_negative_half_width() {
+        let (a, b): (f64, f64) = (kani::any(), kani::any());
+        kani::assume(a.abs() <= 1.0e6 && b.abs() <= 1.0e6);
+        let summary = Summary::of(&[a, b]);
+        assert!(summary.is_some_and(|s| s.n == 2
+            && s.mean.is_finite()
+            && s.half_width.is_finite()
+            && s.half_width >= 0.0));
+    }
+
+    /// What the interval of two replications is built from: their running mean lies between
+    /// them, and the spread (sum of squared deviations) is zero exactly when they are equal, for
+    /// finite results of moderate size. (Finite and non-negative alone is true of a constant.)
+    /// Results that differ by less than 1e-9, a few units in the last place at 1e6, are left
+    /// out: there the rounded mean can land on one of them, and the spread is rounding.
+    #[kani::proof]
+    fn two_results_give_a_mean_between_them_and_spread_only_if_they_differ() {
         let (a, b): (f64, f64) = (kani::any(), kani::any());
         kani::assume(a.abs() <= 1.0e6 && b.abs() <= 1.0e6);
         kani::assume(a == b || (a - b).abs() >= 1.0e-9);
-        let Some(s) = Summary::of(&[a, b]) else {
-            panic!("two finite results always have a summary");
-        };
-        assert!(s.n == 2 && s.half_width.is_finite());
-        assert!(s.mean >= a.min(b) && s.mean <= a.max(b));
-        assert!(s.contains(a) && s.contains(b));
-        assert_eq!(s.half_width == 0.0, a == b);
+        let mut tally = Tally::new();
+        tally.add(a);
+        tally.add(b);
+        assert!(tally.mean >= a.min(b) && tally.mean <= a.max(b));
+        assert_eq!(tally.m2 == 0.0, a == b);
+        assert!(tally.m2 >= 0.0);
     }
 }
 
@@ -419,6 +429,48 @@ mod tests {
                 got.is_some_and(|t| (t - want).abs() < 5e-4),
                 "df {df}: {got:?} vs {want}"
             );
+        }
+    }
+
+    /// The critical value's shape past the table, where the checker cannot reach: defined,
+    /// between 1.960 and 12.706, and never rising, for every df up to a million and at the
+    /// largest values.
+    #[test]
+    fn the_critical_value_never_rises_for_any_df_up_to_a_million() {
+        let mut last = f64::INFINITY;
+        let large = (1..=1_000_000u64).chain([10_000_000, 1 << 40, u64::MAX - 1, u64::MAX]);
+        for df in large {
+            let t = t_critical_95(df).unwrap_or(f64::NAN);
+            assert!((1.960..=12.706).contains(&t), "df {df}: {t}");
+            assert!(t <= last, "df {df}: {t} rose above {last}");
+            last = t;
+        }
+    }
+
+    /// Two replications lie inside their own 95% interval (half-width 12.706 times half their
+    /// distance), whichever order they come in, and a single value gives no width.
+    #[test]
+    fn two_replications_lie_inside_their_interval() {
+        let pairs = [
+            (0.0, 1.0),
+            (-3.5, 2.25),
+            (1.0e6, -1.0e6),
+            (5.0, 5.0 + 1e-9),
+            (7.0, 7.0),
+        ];
+        for (a, b) in pairs {
+            for (x, y) in [(a, b), (b, a)] {
+                let s = Summary::of(&[x, y]).unwrap_or(Summary {
+                    n: 0,
+                    mean: f64::NAN,
+                    std_dev: 0.0,
+                    half_width: 0.0,
+                });
+                assert!(s.contains(x) && s.contains(y), "{x}, {y}: {s:?}");
+                let want = 12.706 * (x - y).abs() / 2.0;
+                assert!((s.half_width - want).abs() <= 1e-9 * want.max(1.0), "{s:?}");
+                assert_eq!(s.half_width == 0.0, x == y);
+            }
         }
     }
 
