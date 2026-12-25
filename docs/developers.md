@@ -1340,17 +1340,26 @@ Proved, for every input the harness allows:
 
 - Random streams (`crates/random/src/lib.rs`): seeding never gives the all-zero state and a
   xoshiro256** step keeps a non-zero state non-zero; `uniform` is in [0, 1) and `uniform_open0`
-  in (0, 1] from any state; a draw over any eight bytes of a file is strictly inside (0, 1), and
-  so is one minus it.
+  in (0, 1] from any state, and from the same xoshiro256** state `uniform_open0` is exactly
+  `uniform` moved up by 2^-53 (over a file both give the same draw); a draw
+  over any eight bytes of a file is strictly inside (0, 1), keeps the order of the bytes' top 52
+  bits, and one minus it is exactly the draw of the complemented bits.
 - Distribution parameters (`crates/random/src/dist.rs`): when `Dist::check` accepts a Uniform,
   Triangular, Truncated normal, Exponential, Poisson, Normal, Log-normal, Erlang, Gamma, Beta,
   Weibull or Binomial, its parameters are finite and in the documented ranges, for any `f64`
-  including NaN and infinities; a constant never samples NaN, infinite or negative.
+  including NaN and infinities, and every parameter set in those ranges is accepted, so `check`
+  accepts exactly the documented ranges; a constant samples its own value when that is finite
+  and not negative, and 0 otherwise.
 - Output analysis (`crates/stats`): an observed value agrees only inside its tolerance and
   differs only outside it, and never agrees without a usable tolerance; a bound passes only when
   the mean meets it and fails only when the mean violates it; fewer than two replications are
-  always inconclusive; the 95% critical value exists for 1 to 30 degrees of freedom; the
-  half-width of two replications of moderate size (up to 1e6) is finite and not negative.
+  always inconclusive; over the table (1 to 30 degrees of freedom) the 95% critical value is
+  defined, lies between 1.960 and 12.706 and never rises as the degrees of freedom grow (past the
+  table that shape is tested for every df up to a million, and the values against independently
+  computed quantiles); for two replications of moderate size (up to 1e6) the half-width is finite
+  and not negative, their running mean lies between them, and their spread is zero exactly when
+  they are equal (results closer than 1e-9 are left out, where the rounded mean can land on one
+  of them; that both lie inside their interval is tested).
 
 Not proved: that different seeds, bases or keys give different streams (the 64-bit multiplications
 of SplitMix64 are too slow for the checker; key strings also hash to 64 bits, so collisions exist; see [Random numbers](#random-numbers) for their odds), the statistical quality of the generator (tested empirically, see the same section), the shape of any distribution's
