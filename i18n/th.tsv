@@ -1032,10 +1032,11 @@ unit	yr	ปี
 	No resource reports how it spends its time	ไม่มีทรัพยากรใดรายงานว่าใช้เวลาอย่างไร
 	Time on conveyors	เวลาบนสายพาน
 	No conveyors in this model	โมเดลนี้ไม่มีสายพาน
-	Fills in when the run ends	จะแสดงเมื่อการรันสิ้นสุด
 	Nothing was recorded over time in these results	ผลลัพธ์นี้ไม่ได้บันทึกอะไรตามเวลา
 	Run the model to fill the dashboard	รันโมเดลเพื่อเติมแดชบอร์ด
-	The resource and conveyor charts show the last run until this one ends	แผนภูมิทรัพยากรและสายพานแสดงการรันครั้งล่าสุดจนกว่าครั้งนี้จะสิ้นสุด
+	The time on conveyors chart is from the last full run, not the run being watched	แผนภูมิเวลาบนสายพานมาจากการรันเต็มครั้งล่าสุด ไม่ใช่การรันที่กำลังดู
+	t = {time} of {end} {unit}	t = {time} จาก {end} {unit}
+	{n} in the system	ในระบบ {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	รหัส “{id}” ไม่ถูกต้อง ให้รหัสขึ้นต้นด้วยตัวอักษรหรือขีดล่าง แล้วใช้เฉพาะตัวอักษร ตัวเลข จุด ยัติภังค์ และขีดล่าง
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	มีบล็อก โฟลว์ กลุ่มทรัพยากร หรือปฏิทินมากกว่าหนึ่งรายการที่ใช้รหัส “{id}” ให้แต่ละรายการมีรหัสของตัวเอง

@@ -961,6 +961,13 @@ pub struct LiveState {
     pub entered: u64,
     pub left: u64,
     pub lost: u64,
+    /// Entities that left the model here without reaching a sink, each counted once.
+    pub gone: u64,
+    /// Entities here now, as the behaviour checks count them: on their way in, waiting, being
+    /// served or inside, blocked after service, and leaving by a way out while they wait for
+    /// room on it; less those that gave up during their job while the unit carries on with it
+    /// (they have left). One in transfer is counted where it is going, not twice.
+    pub inside: f64,
     /// Entities waiting in the block's input now (tasks with a resource or shared resources).
     pub waiting: f64,
     /// Units busy (a task with a resource), entities inside (other tasks), or a pool's units
@@ -1253,6 +1260,8 @@ impl Live<'_> {
                     entered: s.entered,
                     left: s.left,
                     lost: s.lost,
+                    gone: s.gone,
+                    inside: (s.inside() + s.leaving).saturating_sub(s.given_up_inside) as f64,
                     waiting: s.waiting.value(),
                     busy: s.busy.value(),
                     units: match &e.kind {
@@ -1481,6 +1490,11 @@ pub(crate) struct BlockStats {
     /// no default), which leave the model there; or, routing to the shortest queue, arrivals
     /// from a source finding no way with room.
     lost: u64,
+    /// Entities that left the model here without reaching a sink, each counted once, where it
+    /// left: turned away, balking or giving up with no way out for those, or with no way out of
+    /// a decision. `lost` can count one arrival at two elements, or an entity sent round by a
+    /// way out each time; this counts what is gone.
+    gone: u64,
     /// Units failed or under repair (servers with breakdowns).
     down: TimeWeighted,
     /// Entities on their way here, in transfer (servers with a transfer time). They have
@@ -1746,6 +1760,7 @@ impl BlockStats {
             time_on: Tally::new(),
             time_on_samples: Vec::new(),
             lost: 0,
+            gone: 0,
             down: TimeWeighted::new(t, 0.0),
             transit: TimeWeighted::new(t, 0.0),
             transferring: TimeWeighted::new(t, 0.0),
@@ -1812,6 +1827,7 @@ impl BlockStats {
         self.time_on = Tally::new();
         self.time_on_samples.clear();
         self.lost = 0;
+        self.gone = 0;
         self.down.reset(t);
         self.transit.reset(t);
         self.transferring.reset(t);
@@ -2354,6 +2370,9 @@ impl Balk {
             s.borrow_mut().balked += 1;
         }
         let Some(way) = self.way.borrow().clone() else {
+            if let Some(s) = self.stats.get(self.index) {
+                s.borrow_mut().gone += 1;
+            }
             return;
         };
         leave_by(&self.ctx, &self.stats, self.index, way, e);
@@ -2816,6 +2835,9 @@ impl Patient {
             s.abandoned_wait.add(waited);
         }
         let Some(way) = self.way.borrow().clone() else {
+            if let Some(s) = self.stats.get(self.index) {
+                s.borrow_mut().gone += 1;
+            }
             return;
         };
         if way.needs_room() {
@@ -3128,6 +3150,7 @@ impl Port {
             let mut s = s.borrow_mut();
             if lost {
                 s.lost += 1;
+                s.gone += 1;
             } else {
                 s.left += 1;
             }
@@ -3189,8 +3212,13 @@ impl Port {
         if let Some(s) = self.stats.get(self.index) {
             s.borrow_mut().lost += 1;
         }
-        if let Some(away) = self.places.as_ref().and_then(|p| p.away()) {
-            away.take(e);
+        match self.places.as_ref().and_then(|p| p.away()) {
+            Some(away) => away.take(e),
+            None => {
+                if let Some(s) = self.stats.get(self.index) {
+                    s.borrow_mut().gone += 1;
+                }
+            }
         }
     }
 
@@ -5434,6 +5462,10 @@ impl Pools {
                     entered: n,
                     left: n,
                     lost: 0,
+                    gone: 0,
+                    // A pool's units are not entities: those using them are counted where
+                    // they are.
+                    inside: 0.0,
                     waiting: 0.0,
                     busy: busy.get(i).map_or(0.0, TimeWeighted::value),
                     units: units.get(i).map(|u| f64::from(*u)),
@@ -6224,7 +6256,10 @@ fn spawn_exclusive(sim: &mut Sim, mut env: BlockEnv, outs: Vec<Out>, router: Opt
             // A full finite buffer holds the gateway, and everything behind it, up.
             match to.and_then(|i| outs.get(i)) {
                 Some(out) => send_on(&env, &out.port, entity, 1.0).await,
-                None => env.with_stats(|s| s.lost += 1),
+                None => env.with_stats(|s| {
+                    s.lost += 1;
+                    s.gone += 1;
+                }),
             }
         }
     });

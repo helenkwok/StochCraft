@@ -1032,10 +1032,11 @@ unit	yr	év
 	No resource reports how it spends its time	Egy erőforrás sem jelzi, hogyan tölti az idejét
 	Time on conveyors	Idő a szállítószalagokon
 	No conveyors in this model	Nincs szállítószalag ebben a modellben
-	Fills in when the run ends	Kitöltődik, amikor a futtatás véget ér
 	Nothing was recorded over time in these results	Ezekben az eredményekben nem rögzítettek semmit az idő függvényében
 	Run the model to fill the dashboard	Futtassa a modellt az irányítópult kitöltéséhez
-	The resource and conveyor charts show the last run until this one ends	Az erőforrás- és szalagdiagramok az utolsó futtatást mutatják, amíg ez véget nem ér
+	The time on conveyors chart is from the last full run, not the run being watched	A szállítószalagokon töltött idő diagramja az utolsó teljes futtatásból származik, nem a követett futtatásból
+	t = {time} of {end} {unit}	t = {time} / {end} {unit}
+	{n} in the system	{n} a rendszerben
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	A(z) „{id}” azonosító nem érvényes. Az azonosító betűvel vagy aláhúzással kezdődjön, utána csak betűk, számjegyek, pontok, kötőjelek és aláhúzások szerepeljenek benne.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Egynél több blokknak, folyamatnak, készletnek vagy naptárnak van „{id}” azonosítója. Adjon mindegyiknek saját azonosítót.

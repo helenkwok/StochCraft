@@ -1032,10 +1032,11 @@ unit	yr	r.
 	No resource reports how it spends its time	Žiadny zdroj nehlási, ako trávi čas
 	Time on conveyors	Čas na dopravníkoch
 	No conveyors in this model	V tomto modeli nie sú žiadne dopravníky
-	Fills in when the run ends	Naplní sa po skončení behu
 	Nothing was recorded over time in these results	V týchto výsledkoch sa v čase nič nezaznamenalo
 	Run the model to fill the dashboard	Spustite model, aby sa prehľad naplnil
-	The resource and conveyor charts show the last run until this one ends	Grafy zdrojov a dopravníkov ukazujú posledný beh, kým tento neskončí
+	The time on conveyors chart is from the last full run, not the run being watched	Graf času na dopravníkoch je z posledného úplného behu, nie zo sledovaného behu
+	t = {time} of {end} {unit}	t = {time} z {end} {unit}
+	{n} in the system	{n} v systéme
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Id „{id}“ nie je platné. Id musí začínať písmenom alebo podčiarkovníkom, ďalej používajte iba písmená, číslice, bodky, spojovníky a podčiarkovníky.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Viac ako jeden blok, tok, skupina alebo kalendár má id „{id}“. Každému dajte vlastné id.

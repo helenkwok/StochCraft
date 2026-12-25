@@ -189,3 +189,42 @@ fn the_next_event_time_is_where_a_step_goes() {
     assert!(live.advance_to(live.end()).is_ok());
     assert_eq!(live.next_event_time(), None);
 }
+
+/// An arrival turned away by a full buffer is counted as lost twice, by its source and by the
+/// buffer, but it left the model once: `gone` counts it once, where it left. What came in is
+/// then what went out, is gone, or is still inside.
+#[test]
+fn an_arrival_turned_away_is_gone_once() {
+    let mut b = Builder::new();
+    let arrivals = b.source("arrivals", Dist::exponential_rate(2.0), None);
+    let desk = b.buffered_server("desk", 1, Dist::exponential_rate(1.0), 1);
+    let exit = b.sink("exit");
+    b.connect(arrivals, desk);
+    b.connect(desk, exit);
+    let c = compile(&b.build(Experiment {
+        warmup: 0.0,
+        duration: 500.0,
+        replications: 1,
+        ..Experiment::default()
+    }));
+    let Ok(c) = c else { panic!("{c:?}") };
+    let mut live = c.live(Rng::new(3));
+    let r = live.advance_to(250.0);
+    assert!(r.is_ok(), "{r:?}");
+    let states = live.states();
+    let at = |id: &str| {
+        states
+            .iter()
+            .find(|s| s.id.as_str() == id)
+            .unwrap_or_else(|| panic!("{id}"))
+    };
+    let (source, desk, exit) = (at("arrivals"), at("desk"), at("exit"));
+    // Some were turned away, counted at both, and gone once, at the desk.
+    assert!(source.lost > 0);
+    assert_eq!(desk.lost, source.lost);
+    assert_eq!(desk.gone, source.lost);
+    assert_eq!(source.gone, 0);
+    let created = (source.entered) as f64;
+    let accounted = exit.left as f64 + desk.gone as f64 + desk.inside;
+    assert_eq!(created, accounted, "{states:?}");
+}

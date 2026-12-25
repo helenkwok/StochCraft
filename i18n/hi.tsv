@@ -1032,10 +1032,11 @@ unit	yr	वर्ष
 	No resource reports how it spends its time	कोई संसाधन नहीं बताता कि वह अपना समय कैसे बिताता है
 	Time on conveyors	कन्वेयर पर समय
 	No conveyors in this model	इस मॉडल में कोई कन्वेयर नहीं है
-	Fills in when the run ends	रन पूरा होने पर भरेगा
 	Nothing was recorded over time in these results	इन परिणामों में समय के साथ कुछ भी दर्ज नहीं हुआ
 	Run the model to fill the dashboard	डैशबोर्ड भरने के लिए मॉडल चलाएँ
-	The resource and conveyor charts show the last run until this one ends	संसाधन और कन्वेयर के चार्ट इस रन के खत्म होने तक पिछला रन दिखाते हैं
+	The time on conveyors chart is from the last full run, not the run being watched	कन्वेयर पर समय का चार्ट पिछले पूरे रन का है, देखे जा रहे रन का नहीं
+	t = {time} of {end} {unit}	t = {end} {unit} में से {time}
+	{n} in the system	सिस्टम में {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	ID “{id}” मान्य नहीं है। ID की शुरुआत अक्षर या अंडरस्कोर से करें, फिर केवल अक्षर, अंक, बिंदु, हाइफ़न और अंडरस्कोर का उपयोग करें।
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	एक से अधिक ब्लॉक, प्रवाह, पूल या कैलेंडर की ID “{id}” है। हर एक को अपनी अलग ID दें।

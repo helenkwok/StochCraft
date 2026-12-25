@@ -14,7 +14,7 @@ use stochcraft_model::{ElementKind, TimeUnit};
 use crate::chart_palette::series_color;
 use crate::charts::{axis, truncate};
 use crate::i18n::{t, tf};
-use crate::live::Glimpse;
+use crate::live::{Glimpse, LiveUse};
 use crate::results::{Unit, grouped, metric_label, round_sig, rounded, said};
 use crate::{App, theme};
 
@@ -48,6 +48,11 @@ struct Row {
 impl App {
     /// The Dashboard panel, on the right of the work area.
     pub(crate) fn dashboard_panel(&mut self, ui: &mut egui::Ui, p: &theme::Palette) {
+        // The utilisation so far is worked out only while the Dashboard is drawn: it means a
+        // report of the run, too much to make on every frame for nothing.
+        if let Some(w) = self.watching.as_mut() {
+            w.refresh_uses();
+        }
         egui::Panel::right("dashboard")
             .resizable(true)
             .default_size(400.0)
@@ -81,10 +86,12 @@ impl App {
         ui.label(theme::strong(t("Dashboard")).size(16.0));
         if results.is_none() && glimpse.is_none() {
             ui.label(theme::weak(ui, t("Run the model to fill the dashboard")));
-        } else if glimpse.is_some() && results.is_some() {
+        } else if glimpse.is_some() && results.is_some() && conveyors {
+            // The other tiles follow the run being watched; the histogram is only ever made
+            // from a full run's results, so it says so rather than look live.
             ui.label(theme::weak(
                 ui,
-                t("The resource and conveyor charts show the last run until this one ends"),
+                t("The time on conveyors chart is from the last full run, not the run being watched"),
             ));
         }
         ui.add_space(8.0);
@@ -93,10 +100,10 @@ impl App {
         tile(ui, p, t("Throughput"), |ui| {
             throughput(ui, results, glimpse.as_ref(), per_hour, model)
         });
-        // 2. Utilisation by resource.
+        // 2. Utilisation by resource: the run being watched so far, else the last run's.
+        let live = self.watching.as_ref().map(|w| live_rows(w.uses()));
         tile(ui, p, t("Utilisation by resource"), |ui| {
-            utilisation(ui, p, results, width);
-            String::new()
+            utilisation(ui, p, results, live, width)
         });
         // 3. Time on conveyors.
         tile(ui, p, t("Time on conveyors"), |ui| {
@@ -132,7 +139,7 @@ impl App {
 }
 
 /// How many of the model's time units make an hour, inverted: units per hour.
-fn per_hour(unit: TimeUnit) -> f64 {
+pub(crate) fn per_hour(unit: TimeUnit) -> f64 {
     match unit {
         TimeUnit::Milliseconds => 3_600_000.0,
         TimeUnit::Seconds => 3_600.0,
@@ -319,18 +326,51 @@ fn rows(results: &Value) -> Vec<Row> {
         .collect()
 }
 
-fn utilisation(ui: &mut egui::Ui, p: &theme::Palette, results: Option<&Value>, width: f32) {
-    let Some(r) = results else {
-        ui.label(theme::weak(
-            ui,
-            t("How each resource spends its time, and its busy share."),
-        ));
-        return;
+/// The bars of the run being watched, from how each resource has spent its time so far.
+fn live_rows(uses: &[LiveUse]) -> Vec<Row> {
+    uses.iter()
+        .map(|u| Row {
+            name: u.name.clone(),
+            shares: u.shares,
+            busy: format!("{}%", three(u.busy * 100.0)),
+            busy_value: u.busy,
+        })
+        .collect()
+}
+
+/// The utilisation tile: the bars of the run being watched (`live`), so far, or else of the
+/// last run's results. Returns what the tile's title is heard with: that the bars are so far,
+/// while a run is watched.
+fn utilisation(
+    ui: &mut egui::Ui,
+    p: &theme::Palette,
+    results: Option<&Value>,
+    live: Option<Vec<Row>>,
+    width: f32,
+) -> String {
+    let watching = live.is_some();
+    let mut all = match (live, results) {
+        (Some(bars), _) => bars,
+        (None, Some(r)) => rows(r),
+        (None, None) => {
+            ui.label(theme::weak(
+                ui,
+                t("How each resource spends its time, and its busy share."),
+            ));
+            return String::new();
+        }
     };
-    let mut all = rows(r);
     if all.is_empty() {
-        ui.label(t("No resource reports how it spends its time"));
-        return;
+        // A watched run at its start (or its warm-up's end) has no time yet to share out.
+        if watching {
+            ui.label(theme::weak(
+                ui,
+                t("How each resource spends its time, and its busy share."),
+            ));
+        } else {
+            ui.label(t("No resource reports how it spends its time"));
+        }
+        return String::new();
     }
     let more = all.len().saturating_sub(MOST_BARS);
     if more > 0 {
@@ -433,6 +473,12 @@ fn utilisation(ui: &mut egui::Ui, p: &theme::Palette, results: Option<&Value>, w
             ui.add_space(6.0);
         }
     });
+    if watching {
+        let note = t("So far in the run being watched");
+        ui.label(theme::weak(ui, note));
+        return note.to_owned();
+    }
+    String::new()
 }
 
 // ---- 3. Time on conveyors ----
@@ -488,7 +534,8 @@ fn time_on(
         ui.label(theme::weak(
             ui,
             if watching {
-                t("Fills in when the run ends")
+                // Watching never fills it, whenever the watched run ends: Run does.
+                t("Run the model to fill the dashboard")
             } else {
                 t("How long each entity spends on the conveyors.")
             },

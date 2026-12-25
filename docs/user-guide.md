@@ -804,6 +804,14 @@ without animation.
 - The clock shows the model time, how much of the run is done, and **warm-up** while it lasts.
 - Type a time and click **Pause at** to play on and pause when the clock gets there.
 - Select a block to see its waiting room over time in the inspector, under **This run**.
+- The status bar counts the whole run as it goes: the clock, the entities that came in, went out
+  and were lost, how many are in the system now, and the rate per hour so far. Counts start again
+  when the warm-up ends, as the results' do.
+- Each block's badge is coloured by its state: amber while entities wait, the accent colour while
+  it is busy or has entities inside. On the 3D view each placed block and conveyor carries the
+  same badge above it (where badges would overlap, zoom in to see them all).
+- On the **Dashboard**, **Utilisation by resource** shows how each resource has spent its time so
+  far in the run being watched.
 - **Stop watching** returns to editing.
 
 This is one run of many: its numbers differ from the others and from the averages in
@@ -854,8 +862,8 @@ This is one run of many: its numbers differ from the others and from the average
 - **Dashboard** (beside the tabs, or **View ▸ Dashboard**): a panel beside the model with tiles
   for throughput, utilisation by resource, time on conveyors, and entities on the conveyors (or
   in the model) over time. Run the model, or watch a run, to fill it. While a run is watched, the
-  throughput is that run's so far; the resource and conveyor charts show the last full run until
-  the watched one ends.
+  throughput, utilisation and entities over time are that run's so far; the time on conveyors
+  chart is always the last full run's (**Run** fills it; watching does not).
 
 ## Ask what-if questions: the Analysis view
 

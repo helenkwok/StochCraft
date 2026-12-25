@@ -453,6 +453,14 @@ impl App {
             } else {
                 ui.label(theme::weak(ui, &self.status));
             }
+            // While a run is watched, its counts as it goes: the clock, what came in, went out
+            // and is inside, and the rate so far.
+            if !self.status_error
+                && let Some(counts) = self.live_counters()
+            {
+                ui.separator();
+                ui.label(theme::strong(counts));
+            }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 // Laid out from the right: the scenario shows after the file's path.
                 if let Some(scenario) = self.open_scenario_label() {
