@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} – ozadje »{background}«: {ratio}:1, potrebno {min}:1
 	{title}: now {now}, at most {most}	{title}: zdaj {now}, največ {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% interval zaupanja
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± je polovica širine 95% Student-t intervala zaupanja za povprečje med zagoni.
+	± {level}% CI	± {level}% interval zaupanja
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± je polovica širine {level}% Student-t intervala zaupanja za povprečje med zagoni.
 	· no results yet	· rezultatov še ni
 unit	d	d
 unit	h	h
@@ -697,7 +697,7 @@ unit	yr	l.
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	Model se začne prazen in ogrevanje ni nastavljeno, zato začetek odmakne povprečja od dolgoročne vrednosti.
 	Set a {value} warm-up	Nastavi ogrevanje {value}
 	The run is too short to suggest a warm-up: make it longer, then set one.	Zagon je prekratek, da bi predlagali ogrevanje: podaljšajte ga in nato nastavite ogrevanje.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{k} od {m} ključnih kazalnikov je ustaljenih: vsak je znan na ± 5% (± 1 odstotna točka za delež) ali bolje.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{k} od {m} ključnih kazalnikov je ustaljenih: vsak je znan na ± 5% (± 1 odstotna točka za delež) ali bolje (pri zaupanju {level}%).
 	What the run found	Kaj je pokazal zagon
 	See the numbers	Poglej številke
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} omejuje tok: zaseden {busy} časa, pred njim pa v povprečju čaka {queue}.
@@ -711,6 +711,7 @@ unit	yr	l.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Deli skupaj dajo {sum}; ostanek od {total} je čas blokiranja ali med bloki.
 	Waiting before {block} over the run	Čakanje pred blokom {block} med zagonom
 	Mean number waiting, with its 95% band	Povprečno število čakajočih s 95-odstotnim pasom
+	Mean number waiting, with its {level}% band	Povprečno število čakajočih s {level}-odstotnim pasom
 	At {time}: {value} waiting	Ob {time}: čaka {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	Ob koncu zagona se še ustaljuje: podaljšajte ga, da vidite, kje se izravna.
 	More charts	Več grafikonov
@@ -735,13 +736,15 @@ unit	yr	l.
 	Difference (paired, 95%)	Razlika (v parih, 95 %)
 	Difference (95%)	Razlika (95 %)
 	Difference of means	Razlika povprečij
+	Difference (paired, {level}%)	Razlika (v parih, {level} %)
+	Difference ({level}%)	Razlika ({level} %)
 	Measure	Kazalnik
 	Baseline	Referenca
 	Now	Zdaj
 	Change from baseline	Sprememba glede na referenco
 	Verdict	Ocena
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	Ocena je resnična, ko 95-odstotni interval razlike ne vsebuje ničle. Vsaka vrstica se ocenjuje posebej.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	Ocena je resnična, ko {level}-odstotni interval razlike ne vsebuje ničle. Vsaka vrstica se ocenjuje posebej.
 	This run is the baseline.	Ta zagon je referenca.
 	Change the model and run it again to compare.	Spremenite model in ga znova zaženite za primerjavo.
 	Compared with the baseline:	V primerjavi z referenco:
@@ -954,6 +957,7 @@ unit	yr	l.
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	Pogoj za ustavitev je bil dosežen v {met} od {n} zagona, v povprečju po {time} {unit}.|Pogoj za ustavitev je bil dosežen v {met} od {n} zagonov, v povprečju po {time} {unit}.|Pogoj za ustavitev je bil dosežen v {met} od {n} zagonov, v povprečju po {time} {unit}.|Pogoj za ustavitev je bil dosežen v {met} od {n} zagonov, v povprečju po {time} {unit}.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	Končan {done} od {n} zagona|Končana {done} od {n} zagonov|Končani {done} od {n} zagonov|Končanih {done} od {n} zagonov
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% interval od {low} do {high}{unit}\nv {n} zagonu|{name}: {mean}{unit}\n95% interval od {low} do {high}{unit}\nv {n} zagonih|{name}: {mean}{unit}\n95% interval od {low} do {high}{unit}\nv {n} zagonih|{name}: {mean}{unit}\n95% interval od {low} do {high}{unit}\nv {n} zagonih
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% interval od {low} do {high}{unit}\nv {n} zagonu|{name}: {mean}{unit}\n{level}% interval od {low} do {high}{unit}\nv {n} zagonih|{name}: {mean}{unit}\n{level}% interval od {low} do {high}{unit}\nv {n} zagonih|{name}: {mean}{unit}\n{level}% interval od {low} do {high}{unit}\nv {n} zagonih
 @plural	{n} block selected|{n} blocks selected	Izbran je {n} blok|Izbrana sta {n} bloka|Izbrani so {n} bloki|Izbranih je {n} blokov
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} zagon na korak · seme {seed}|{n} zagona na korak · seme {seed}|{n} zagoni na korak · seme {seed}|{n} zagonov na korak · seme {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} zagon · povprečje {mean} · od {min} do {max}|{n} zagona · povprečje {mean} · od {min} do {max}|{n} zagoni · povprečje {mean} · od {min} do {max}|{n} zagonov · povprečje {mean} · od {min} do {max}
@@ -1147,6 +1151,7 @@ unit	yr	l.
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	Tritočkovne ocene bloka {block} ni mogoče prilagoditi: vsaka točka mora biti končno število. Popravite točke.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	Tritočkovne ocene bloka {block} ni mogoče prilagoditi: točke morajo biti po vrstnem redu, najmanjša vrednost, najverjetnejša vrednost, nato največja vrednost ali 95. percentil. Popravite točke.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	Tritočkovne ocene bloka {block} ni mogoče prilagoditi: lognormalne in Weibullove ocene nimajo največje vrednosti. Namesto tega podajte 95. percentil.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	Tritočkovne ocene bloka {block} ni mogoče prilagoditi: nobena Weibullova porazdelitev nima teh točk. Popravite točke.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	Čas bloka {block} ni več tisti, prilagojen iz njegove tritočkovne ocene. Prilagodite ga znova ali odstranite oceno.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	V polju »{field}« bloka {block} normalna porazdelitev izžreba vrednosti pod 0 pogosteje kot v enem od 100 izžrebov, vsak tak izžreb pa se šteje za 0, zato so časi v povprečju daljši od njenega povprečja. Uporabite odrezano normalno z najmanjšo vrednostjo 0 ali lognormalno.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	Entitete bloka {block} se ne ujemajo: na začetku notri ali vstopilo: {came}; odšlo, izgubljeno, odnehalo ali še notri: {went}.
@@ -1194,6 +1199,7 @@ unit	yr	l.
 	How many entities are in the model over time.	Koliko entitet je v modelu skozi čas.
 	At {time} {unit}: {n} entities	Ob {time} {unit}: {n} entitet
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Izvede {n} neodvisen zagon modela s semenom {seed}. Rezultati vsakega bloka vključujejo polovično širino 95% intervala zaupanja.|Izvede {n} neodvisna zagona modela s semenom {seed}. Rezultati vsakega bloka vključujejo polovično širino 95% intervala zaupanja.|Izvede {n} neodvisne zagone modela s semenom {seed}. Rezultati vsakega bloka vključujejo polovično širino 95% intervala zaupanja.|Izvede {n} neodvisnih zagonov modela s semenom {seed}. Rezultati vsakega bloka vključujejo polovično širino 95% intervala zaupanja.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Izvede {n} neodvisen zagon modela s semenom {seed}. Rezultati vsakega bloka vključujejo polovično širino {level}% intervala zaupanja.|Izvede {n} neodvisna zagona modela s semenom {seed}. Rezultati vsakega bloka vključujejo polovično širino {level}% intervala zaupanja.|Izvede {n} neodvisne zagone modela s semenom {seed}. Rezultati vsakega bloka vključujejo polovično širino {level}% intervala zaupanja.|Izvede {n} neodvisnih zagonov modela s semenom {seed}. Rezultati vsakega bloka vključujejo polovično širino {level}% intervala zaupanja.
 	Fonts	Pisave
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	Celoten seznam licenc tretjih oseb je v datoteki THIRD-PARTY-LICENSES.html, ki je priložena prenosu.
 	Full list of third-party licences	Celoten seznam licenc tretjih oseb
@@ -1226,7 +1232,7 @@ unit	yr	l.
 @plural	Allow up to {n} run|Allow up to {n} runs	Dovoli do {n} zagona|Dovoli do {n} zagonov|Dovoli do {n} zagonov|Dovoli do {n} zagonov
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: enako v vseh {n} zagonih, zato ni štet za ustaljeno. Nekaj, česar ni doživel noben zagon, se lahko še vedno zgodi v do {rate} zagonov.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: povprečje je nič ali blizu nič, zato ga ni mogoče poznati z natančnostjo, izraženo kot delež njega samega.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± je ocenjena natančnost: polovica širine 95% Student-t intervala zaupanja za povprečje med zagoni. Število zagonov je bilo izbrano glede na rezultate, zato interval pravo povprečje morda pokrije redkeje kot v 95%.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± je ocenjena natančnost: polovica širine {level}% Student-t intervala zaupanja za povprečje med zagoni. Število zagonov je bilo izbrano glede na rezultate, zato interval pravo povprečje morda pokrije redkeje kot v {level}%.
 	Not yet within its target: {results}.	Še ni znotraj cilja: {results}.
 	then more until precise enough, at most {max}	nato več, dokler niso dovolj natančni, največ {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	Ustavljeno po {n} zagonu: {result} je znotraj svojega cilja.|Ustavljeno po {n} zagonih: {result} je znotraj svojega cilja.|Ustavljeno po {n} zagonih: {result} je znotraj svojega cilja.|Ustavljeno po {n} zagonih: {result} je znotraj svojega cilja.
@@ -1665,3 +1671,10 @@ connection	Flow	Tok
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dve dvigali na postaji podzemne železnice, ki se kvarita in ju popravljajo tako kot dvigala newyorške podzemne železnice od leta 2015 do 2026 (podatki MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Koliko ur na mesec je postaja brez delujočega dvigala?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Eno dvigalo ne deluje 26 ur na mesec. Z dvema dvigaloma ne delujeta obe manj kot 1 uro na mesec. Dolga ali kratka popravila dajo enak odgovor: šteje le povprečni čas popravila.
+	Confidence level	Stopnja zaupanja
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Vsak ± v rezultatih je interval na tej stopnji. Višja stopnja da širše intervale in za enako natančnost potrebuje več zagonov.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Razsodba je resnična, ko interval razlike ne vsebuje ničle. {k} vrstic se presoja skupaj: vsi njihovi intervali veljajo hkrati z zaupanjem vsaj {level}% (Bonferroni).
+	Judge the rows together (Bonferroni)	Presojaj vrstice skupaj (Bonferroni)
+	{q}% quantile {value}	{q}% kvantil {value}
+	{q}% quantile	{q}% kvantil
+	From how many data sets (0 if not known)	Iz koliko naborov podatkov (0, če ni znano)

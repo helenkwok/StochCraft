@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} – ფონი „{background}“: {ratio}:1, საჭიროა {min}:1
 	{title}: now {now}, at most {most}	{title}: ახლა {now}, მაქსიმუმ {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% ნდობის ინტერვალი
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± არის გაშვებებს შორის საშუალო მნიშვნელობის 95% Student-t ნდობის ინტერვალის ნახევარსიგანე.
+	± {level}% CI	± {level}% ნდობის ინტერვალი
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± არის გაშვებებს შორის საშუალო მნიშვნელობის {level}% Student-t ნდობის ინტერვალის ნახევარსიგანე.
 	· no results yet	· შედეგები ჯერ არ არის
 unit	d	დღე
 unit	h	სთ
@@ -697,7 +697,7 @@ unit	yr	წელი
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	მოდელი ცარიელი იწყება და გახურების პერიოდი არ არის დაყენებული, ამიტომ დასაწყისი საშუალოებს გრძელვადიანი მნიშვნელობისგან აშორებს.
 	Set a {value} warm-up	{value} გახურების პერიოდის დაყენება
 	The run is too short to suggest a warm-up: make it longer, then set one.	გაშვება ძალიან მოკლეა გახურების პერიოდის შესათავაზებლად: გაახანგრძლივეთ და შემდეგ დააყენეთ.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{m} ძირითადი მაჩვენებლიდან {k} სტაბილურია: თითოეული ცნობილია ± 5% (წილისთვის ± 1 პროცენტული პუნქტი) ან უკეთესი სიზუსტით.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{m} ძირითადი მაჩვენებლიდან {k} სტაბილურია: თითოეული ცნობილია ± 5% (წილისთვის ± 1 პროცენტული პუნქტი) ან უკეთესი სიზუსტით ({level}% სანდოობით).
 	What the run found	რა აჩვენა გაშვებამ
 	See the numbers	რიცხვების ნახვა
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} ზღუდავს ნაკადს: დაკავებულია დროის {busy}, მის წინ საშუალოდ {queue} ელოდება.
@@ -711,6 +711,7 @@ unit	yr	წელი
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	ნაწილების ჯამია {sum}; {total}-ის დანარჩენი ბლოკირების ან ბლოკებს შორის დროა.
 	Waiting before {block} over the run	ლოდინი {block}-ის წინ გაშვების განმავლობაში
 	Mean number waiting, with its 95% band	ლოდინში მყოფთა საშუალო რაოდენობა, 95% ზოლით
+	Mean number waiting, with its {level}% band	ლოდინში მყოფთა საშუალო რაოდენობა, {level}% ზოლით
 	At {time}: {value} waiting	{time}-ზე: ლოდინში {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	გაშვების ბოლოსაც ჯერ კიდევ სტაბილიზდება: გაახანგრძლივეთ, რომ ნახოთ, სად სწორდება.
 	More charts	მეტი დიაგრამა
@@ -735,13 +736,15 @@ unit	yr	წელი
 	Difference (paired, 95%)	სხვაობა (წყვილური, 95%)
 	Difference (95%)	სხვაობა (95%)
 	Difference of means	საშუალოთა სხვაობა
+	Difference (paired, {level}%)	სხვაობა (წყვილური, {level}%)
+	Difference ({level}%)	სხვაობა ({level}%)
 	Measure	მაჩვენებელი
 	Baseline	საბაზისო ვარიანტი
 	Now	ახლა
 	Change from baseline	ცვლილება საბაზისო ვარიანტთან შედარებით
 	Verdict	დასკვნა
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	დასკვნა რეალურია, როცა სხვაობის 95%-იანი ინტერვალი ნულს არ მოიცავს. თითოეული სტრიქონი ცალკე ფასდება.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	დასკვნა რეალურია, როცა სხვაობის {level}%-იანი ინტერვალი ნულს არ მოიცავს. თითოეული სტრიქონი ცალკე ფასდება.
 	This run is the baseline.	ეს გაშვება საბაზისო ვარიანტია.
 	Change the model and run it again to compare.	შეცვალეთ მოდელი და ხელახლა გაუშვით შესადარებლად.
 	Compared with the baseline:	საბაზისო ვარიანტთან შედარებით:
@@ -954,6 +957,7 @@ unit	yr	წელი
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	გაჩერების პირობა მიღწეულ იქნა {n} გაშვებიდან {met}-ში, საშუალოდ {time} {unit}-ის შემდეგ.|გაჩერების პირობა მიღწეულ იქნა {n} გაშვებიდან {met}-ში, საშუალოდ {time} {unit}-ის შემდეგ.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	{n}-დან {done} გაშვება დასრულდა|{n}-დან {done} გაშვება დასრულდა
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% ინტერვალი {low}-დან {high}{unit}-მდე\n{n} გაშვების მიხედვით|{name}: {mean}{unit}\n95% ინტერვალი {low}-დან {high}{unit}-მდე\n{n} გაშვების მიხედვით
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% ინტერვალი {low}-დან {high}{unit}-მდე\n{n} გაშვების მიხედვით|{name}: {mean}{unit}\n{level}% ინტერვალი {low}-დან {high}{unit}-მდე\n{n} გაშვების მიხედვით
 @plural	{n} block selected|{n} blocks selected	მონიშნულია {n} ბლოკი|მონიშნულია {n} ბლოკი
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} გაშვება თითო ნაბიჯზე · საწყისი მნიშვნელობა {seed}|{n} გაშვება თითო ნაბიჯზე · საწყისი მნიშვნელობა {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} გაშვება · საშუალო {mean} · {min}-დან {max}-მდე|{n} გაშვება · საშუალო {mean} · {min}-დან {max}-მდე
@@ -1147,6 +1151,7 @@ unit	yr	წელი
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	{block}-ის სამწერტილიანი შეფასების მორგება შეუძლებელია: ყველა წერტილი სასრული რიცხვი უნდა იყოს. შეასწორეთ წერტილები.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	{block}-ის სამწერტილიანი შეფასების მორგება შეუძლებელია: წერტილები თანმიმდევრობით უნდა იყოს: მინიმუმი, ყველაზე სავარაუდო, შემდეგ მაქსიმუმი ან 95-ე პროცენტილი. შეასწორეთ წერტილები.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	{block}-ის სამწერტილიანი შეფასების მორგება შეუძლებელია: ლოგნორმალურ და ვეიბულის შეფასებებს მაქსიმუმი არ აქვს. ამის ნაცვლად მიუთითეთ 95-ე პროცენტილი.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	{block}-ის სამწერტილიანი შეფასების მორგება შეუძლებელია: არცერთ ვეიბულის განაწილებას არ აქვს ეს წერტილები. შეასწორეთ წერტილები.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	{block}-ის დრო აღარ არის ის, რაც მისი სამწერტილიანი შეფასებიდან მოერგო. მოარგეთ ხელახლა ან წაშალეთ შეფასება.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	{block}-ის ველში „{field}“ ნორმალური განაწილება 100-ში ერთზე მეტჯერ იძლევა 0-ზე ნაკლებს, და თითოეული ასეთი მნიშვნელობა 0-ად ითვლება, ამიტომ დროები საშუალოდ მის საშუალოზე გრძელია. გამოიყენეთ შეკვეცილი ნორმალური მინიმუმით 0 ან ლოგნორმალური.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	{block}-ის ერთეულები არ ჯდება: {came} შემოვიდა ან თავიდანვე შიგნით იყო, მაგრამ {went} გავიდა, დაიკარგა, უარი თქვა ან ჯერ კიდევ შიგნითაა.
@@ -1194,6 +1199,7 @@ unit	yr	წელი
 	How many entities are in the model over time.	რამდენი ერთეულია მოდელში დროის განმავლობაში.
 	At {time} {unit}: {n} entities	{time} {unit}-ზე: {n} ერთეული
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	მოდელის {n} დამოუკიდებელ გაშვებას ასრულებს საწყისი მნიშვნელობით {seed}. თითოეული ბლოკის შედეგები შეიცავს 95% ნდობის ინტერვალის ნახევარსიგანეს.|მოდელის {n} დამოუკიდებელ გაშვებას ასრულებს საწყისი მნიშვნელობით {seed}. თითოეული ბლოკის შედეგები შეიცავს 95% ნდობის ინტერვალის ნახევარსიგანეს.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	მოდელის {n} დამოუკიდებელ გაშვებას ასრულებს საწყისი მნიშვნელობით {seed}. თითოეული ბლოკის შედეგები შეიცავს {level}% ნდობის ინტერვალის ნახევარსიგანეს.|მოდელის {n} დამოუკიდებელ გაშვებას ასრულებს საწყისი მნიშვნელობით {seed}. თითოეული ბლოკის შედეგები შეიცავს {level}% ნდობის ინტერვალის ნახევარსიგანეს.
 	Fonts	შრიფტები
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	მესამე მხარის ლიცენზიების სრული სია არის ფაილში THIRD-PARTY-LICENSES.html, რომელიც ჩამოტვირთვას თან ახლავს.
 	Full list of third-party licences	მესამე მხარის ლიცენზიების სრული სია
@@ -1226,7 +1232,7 @@ unit	yr	წელი
 @plural	Allow up to {n} run|Allow up to {n} runs	დაშვებული იყოს არაუმეტეს {n} გაშვებისა|დაშვებული იყოს არაუმეტეს {n} გაშვებისა
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: ყველა {n} გაშვებაში ერთნაირია, ამიტომ სტაბილურად არ ითვლება. რაც არც ერთ გაშვებაში არ მომხდარა, მაინც შეიძლება მოხდეს გაშვებების არაუმეტეს {rate}-ში.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: საშუალო ნულია ან ნულთან ახლოსაა, ამიტომ მისი სიზუსტე საკუთარი წილის სახით ვერ განისაზღვრება.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± არის სავარაუდო სიზუსტე: გაშვებებს შორის საშუალო მნიშვნელობის 95% Student-t ნდობის ინტერვალის ნახევარსიგანე. გაშვებების რაოდენობა შედეგების მიხედვით შეირჩა, ამიტომ ინტერვალმა ჭეშმარიტი საშუალო შეიძლება 95%-ზე იშვიათად მოიცვას.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± არის სავარაუდო სიზუსტე: გაშვებებს შორის საშუალო მნიშვნელობის {level}% Student-t ნდობის ინტერვალის ნახევარსიგანე. გაშვებების რაოდენობა შედეგების მიხედვით შეირჩა, ამიტომ ინტერვალმა ჭეშმარიტი საშუალო შეიძლება {level}%-ზე იშვიათად მოიცვას.
 	Not yet within its target: {results}.	ჯერ არ არის სამიზნეში: {results}.
 	then more until precise enough, at most {max}	შემდეგ მეტი, სანამ საკმარისად ზუსტი არ გახდება, მაქსიმუმ {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	შეჩერდა {n} გაშვების შემდეგ: {result} თავის სამიზნეშია.|შეჩერდა {n} გაშვების შემდეგ: {result} თავის სამიზნეშია.
@@ -1665,3 +1671,10 @@ connection	Flow	ნაკადი
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	მეტროს სადგურის ორი ლიფტი, რომლებიც ისე ფუჭდება და ისე რემონტდება, როგორც ნიუ-იორკის მეტროს ლიფტები 2015–2026 წლებში (MTA-ს მონაცემები, data.ny.gov).
 	How many hours a month is a station without a working lift?	თვეში რამდენი საათი რჩება სადგური მომუშავე ლიფტის გარეშე?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ერთი ლიფტი თვეში 26 საათი გაუმართავია. ორი ლიფტით ორივე ერთად გაუმართავია თვეში 1 საათზე ნაკლები. ხანგრძლივი თუ მოკლე რემონტი ერთსა და იმავე პასუხს იძლევა: მნიშვნელობა მხოლოდ რემონტის საშუალო დროს აქვს.
+	Confidence level	სანდოობის დონე
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	შედეგებში ყოველი ± ამ დონის ინტერვალია. უფრო მაღალი დონე უფრო ფართო ინტერვალებს იძლევა და იმავე სიზუსტისთვის მეტ გაშვებას საჭიროებს.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	ვერდიქტი რეალურია, როცა სხვაობის ინტერვალი ნულს არ მოიცავს. {k} მწკრივი ერთად ფასდება: მათი ყველა ინტერვალი ერთდროულად სრულდება არანაკლებ {level}% სანდოობით (ბონფერონი).
+	Judge the rows together (Bonferroni)	მწკრივების ერთად შეფასება (ბონფერონი)
+	{q}% quantile {value}	{q}% კვანტილი {value}
+	{q}% quantile	{q}% კვანტილი
+	From how many data sets (0 if not known)	რამდენი მონაცემთა ნაკრებიდან (0, თუ უცნობია)

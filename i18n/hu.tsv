@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} – {background} háttér: {ratio}:1, legalább {min}:1 kell
 	{title}: now {now}, at most {most}	{title}: most {now}, legfeljebb {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95%-os konfidenciaintervallum
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	A ± a futások átlagára számított 95%-os Student-t-konfidenciaintervallum fél szélessége.
+	± {level}% CI	± {level}%-os konfidenciaintervallum
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	A ± a futások átlagára számított {level}%-os Student-t-konfidenciaintervallum fél szélessége.
 	· no results yet	· még nincsenek eredmények
 unit	d	nap
 unit	h	h
@@ -697,7 +697,7 @@ unit	yr	év
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	A modell üresen indul, és nincs bemelegítés beállítva, így az indulás eltolja az átlagokat a hosszú távú értéktől.
 	Set a {value} warm-up	{value} bemelegítés beállítása
 	The run is too short to suggest a warm-up: make it longer, then set one.	A futás túl rövid ahhoz, hogy bemelegítést javasoljunk: hosszabbítsa meg, majd állítson be egyet.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{m} fő mérőszámból {k} stabil: mindegyik ± 5% (aránynál ± 1 százalékpont) vagy jobb pontossággal ismert.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{m} fő mérőszámból {k} stabil: mindegyik ± 5% (aránynál ± 1 százalékpont) vagy jobb pontossággal ismert ({level}%-os megbízhatósággal).
 	What the run found	Mit talált a futás
 	See the numbers	Számok megtekintése
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} korlátozza az áramlást: az idő {busy} részében foglalt, előtte átlagosan {queue} várakozik.
@@ -711,6 +711,7 @@ unit	yr	év
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	A részek összesen {sum}; a {total} többi része blokkolt idő vagy a blokkok közötti idő.
 	Waiting before {block} over the run	Várakozás a(z) {block} előtt a futás során
 	Mean number waiting, with its 95% band	A várakozók átlagos száma 95%-os sávval
+	Mean number waiting, with its {level}% band	A várakozók átlagos száma {level}%-os sávval
 	At {time}: {value} waiting	{time} időpontban: {value} várakozik
 	Still settling at the end of the run: run it longer to see where it levels off.	A futás végén még nem állt be: hosszabbítsa meg, hogy lássa, hol egyenlítődik ki.
 	More charts	További diagramok
@@ -735,13 +736,15 @@ unit	yr	év
 	Difference (paired, 95%)	Különbség (páros, 95%)
 	Difference (95%)	Különbség (95%)
 	Difference of means	Átlagok különbsége
+	Difference (paired, {level}%)	Különbség (páros, {level}%)
+	Difference ({level}%)	Különbség ({level}%)
 	Measure	Mérőszám
 	Baseline	Viszonyítási alap
 	Now	Most
 	Change from baseline	Változás a viszonyítási alaphoz képest
 	Verdict	Ítélet
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	Az ítélet valós, ha a különbség 95%-os intervalluma nem tartalmazza a nullát. Minden sort külön ítélünk meg.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	Az ítélet valós, ha a különbség {level}%-os intervalluma nem tartalmazza a nullát. Minden sort külön ítélünk meg.
 	This run is the baseline.	Ez a futás a viszonyítási alap.
 	Change the model and run it again to compare.	Módosítsd a modellt, és futtasd újra az összehasonlításhoz.
 	Compared with the baseline:	A viszonyítási alaphoz képest:
@@ -954,6 +957,7 @@ unit	yr	év
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	A leállási feltétel {n} futásból {met} esetben teljesült, átlagosan {time} {unit} után.|A leállási feltétel {n} futásból {met} esetben teljesült, átlagosan {time} {unit} után.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	{done}/{n} futás befejezve|{done}/{n} futás befejezve
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95%-os intervallum {low} és {high}{unit} között\n{n} futás alapján|{name}: {mean}{unit}\n95%-os intervallum {low} és {high}{unit} között\n{n} futás alapján
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}%-os intervallum {low} és {high}{unit} között\n{n} futás alapján|{name}: {mean}{unit}\n{level}%-os intervallum {low} és {high}{unit} között\n{n} futás alapján
 @plural	{n} block selected|{n} blocks selected	{n} blokk kijelölve|{n} blokk kijelölve
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} futás lépésenként · mag {seed}|{n} futás lépésenként · mag {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} futás · átlag {mean} · {min} és {max} között|{n} futás · átlag {mean} · {min} és {max} között
@@ -1147,6 +1151,7 @@ unit	yr	év
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	A(z) {block} blokk hárompontos becslése nem illeszthető: minden pontnak véges számnak kell lennie. Javítsa ki a pontokat.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	A(z) {block} blokk hárompontos becslése nem illeszthető: a pontoknak sorrendben kell állniuk: minimum, legvalószínűbb, majd maximum vagy 95. percentilis. Javítsa ki a pontokat.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	A(z) {block} blokk hárompontos becslése nem illeszthető: a lognormális és a Weibull becslésnek nincs maximuma. Adjon meg helyette 95. percentilist.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	A(z) {block} blokk hárompontos becslése nem illeszthető: egyetlen Weibull-eloszlásnak sincsenek ilyen pontjai. Javítsa ki a pontokat.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	A(z) {block} blokk ideje már nem az, amelyet a hárompontos becsléséből illesztettek. Illessze újra, vagy törölje a becslést.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	A(z) {block} blokk „{field}” mezőjében a normális eloszlás 100 húzásból több mint egyszer ad 0 alatti értéket, és minden ilyen húzás 0-nak számít, ezért az idők átlagosan hosszabbak az átlagánál. Használjon 0 minimumú csonkolt normálist, vagy lognormálist.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	A(z) {block} blokk entitásai nem jönnek ki: bejött vagy az elején bent volt: {came}, de távozott, elveszett, lemondott vagy még bent van: {went}.
@@ -1194,6 +1199,7 @@ unit	yr	év
 	How many entities are in the model over time.	Hány entitás van a modellben az idő függvényében.
 	At {time} {unit}: {n} entities	{time} {unit} időpontban: {n} entitás
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	A modellt {n} független futásban futtatja a(z) {seed} véletlenszám-maggal. A blokkok eredményei tartalmazzák a 95%-os konfidenciaintervallum fél szélességét.|A modellt {n} független futásban futtatja a(z) {seed} véletlenszám-maggal. A blokkok eredményei tartalmazzák a 95%-os konfidenciaintervallum fél szélességét.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	A modellt {n} független futásban futtatja a(z) {seed} véletlenszám-maggal. A blokkok eredményei tartalmazzák a {level}%-os konfidenciaintervallum fél szélességét.|A modellt {n} független futásban futtatja a(z) {seed} véletlenszám-maggal. A blokkok eredményei tartalmazzák a {level}%-os konfidenciaintervallum fél szélességét.
 	Fonts	Betűtípusok
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	A harmadik felek licenceinek teljes listája az THIRD-PARTY-LICENSES.html fájlban található, amely a letöltéssel érkezik.
 	Full list of third-party licences	A harmadik felek licenceinek teljes listája
@@ -1226,7 +1232,7 @@ unit	yr	év
 @plural	Allow up to {n} run|Allow up to {n} runs	Legfeljebb {n} futás engedélyezése|Legfeljebb {n} futás engedélyezése
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: {n} futásból mindegyikben azonos, ezért nem számít stabilnak. Ami egyik futásban sem fordult elő, az még megtörténhet a futások legfeljebb {rate} részében.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: az átlag nulla vagy közel nulla, ezért nem ismerhető önmaga hányadában kifejezett pontossággal.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	A ± a becsült pontosság: a futások átlagára számított 95%-os Student-t-konfidenciaintervallum fél szélessége. A futások számát az eredmények alapján választottuk, ezért az intervallum ritkábban fedheti le a valódi átlagot, mint 95%-ban.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	A ± a becsült pontosság: a futások átlagára számított {level}%-os Student-t-konfidenciaintervallum fél szélessége. A futások számát az eredmények alapján választottuk, ezért az intervallum ritkábban fedheti le a valódi átlagot, mint {level}%-ban.
 	Not yet within its target: {results}.	Még nincs a célján belül: {results}.
 	then more until precise enough, at most {max}	utána több, amíg elég pontosak nem lesznek, legfeljebb {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	{n} futás után leállt: {result} a célján belül van.|{n} futás után leállt: {result} a célján belül van.
@@ -1665,3 +1671,10 @@ connection	Flow	Folyamat
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Két lift egy metróállomáson, amelyek úgy romlanak el és úgy javítják őket, ahogy a New York-i metró liftjeivel történt 2015 és 2026 között (az MTA adatai, data.ny.gov).
 	How many hours a month is a station without a working lift?	Havonta hány órán át nincs egy állomáson működő lift?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Egy lift havonta 26 órán át nem működik. Két lifttel havonta kevesebb mint 1 órán át nem működik egyik sem. Hosszú vagy rövid javítások ugyanazt a választ adják: csak az átlagos javítási idő számít.
+	Confidence level	Megbízhatósági szint
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Az eredményekben minden ± ezen a szinten vett intervallum. Magasabb szint szélesebb intervallumokat ad, és ugyanahhoz a pontossághoz több futás kell.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Az ítélet valós, ha a különbség intervalluma kizárja a nullát. A(z) {k} sort együtt ítéljük meg: minden intervallumuk egyszerre teljesül legalább {level}%-os megbízhatósággal (Bonferroni).
+	Judge the rows together (Bonferroni)	A sorok együttes megítélése (Bonferroni)
+	{q}% quantile {value}	{q}%-os kvantilis {value}
+	{q}% quantile	{q}%-os kvantilis
+	From how many data sets (0 if not known)	Hány adatsorból (0, ha nem ismert)

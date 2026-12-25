@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} – tło „{background}”: {ratio}:1, wymagane {min}:1
 	{title}: now {now}, at most {most}	{title}: teraz {now}, najwyżej {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% PU
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± oznacza połowę szerokości 95% przedziału ufności Student-t dla średniej z uruchomień.
+	± {level}% CI	± {level}% PU
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± oznacza połowę szerokości {level}% przedziału ufności Student-t dla średniej z uruchomień.
 	· no results yet	· brak wyników
 unit	d	d
 unit	h	h
@@ -697,7 +697,7 @@ unit	yr	r.
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	Model startuje pusty i nie ustawiono rozgrzewki, więc początek odciąga średnie od wartości długoterminowej.
 	Set a {value} warm-up	Ustaw rozgrzewkę {value}
 	The run is too short to suggest a warm-up: make it longer, then set one.	Uruchomienie jest za krótkie, by zaproponować rozgrzewkę: wydłuż je, a następnie ustaw rozgrzewkę.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{k} z {m} najważniejszych miar jest ustalonych: każda jest znana z dokładnością ± 5% (± 1 punkt procentowy dla udziału) lub lepszą.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{k} z {m} najważniejszych miar jest ustalonych: każda jest znana z dokładnością ± 5% (± 1 punkt procentowy dla udziału) lub lepszą (przy ufności {level}%).
 	What the run found	Co wykazało uruchomienie
 	See the numbers	Zobacz liczby
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} ogranicza przepływ: zajęty przez {busy} czasu, a przed nim czeka średnio {queue}.
@@ -711,6 +711,7 @@ unit	yr	r.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Części sumują się do {sum}; reszta z {total} to czas zablokowania lub między blokami.
 	Waiting before {block} over the run	Oczekiwanie przed {block} w trakcie uruchomienia
 	Mean number waiting, with its 95% band	Średnia liczba oczekujących z pasmem 95%
+	Mean number waiting, with its {level}% band	Średnia liczba oczekujących z pasmem {level}%
 	At {time}: {value} waiting	W chwili {time}: czeka {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	Na końcu uruchomienia wciąż się stabilizuje: wydłuż je, aby zobaczyć, gdzie się wyrównuje.
 	More charts	Więcej wykresów
@@ -735,13 +736,15 @@ unit	yr	r.
 	Difference (paired, 95%)	Różnica (parami, 95%)
 	Difference (95%)	Różnica (95%)
 	Difference of means	Różnica średnich
+	Difference (paired, {level}%)	Różnica (parami, {level}%)
+	Difference ({level}%)	Różnica ({level}%)
 	Measure	Miara
 	Baseline	Punkt odniesienia
 	Now	Teraz
 	Change from baseline	Zmiana względem punktu odniesienia
 	Verdict	Werdykt
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	Werdykt jest rzeczywisty, gdy 95% przedział różnicy nie obejmuje zera. Każdy wiersz jest oceniany osobno.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	Werdykt jest rzeczywisty, gdy {level}% przedział różnicy nie obejmuje zera. Każdy wiersz jest oceniany osobno.
 	This run is the baseline.	To uruchomienie jest punktem odniesienia.
 	Change the model and run it again to compare.	Zmień model i uruchom go ponownie, aby porównać.
 	Compared with the baseline:	W porównaniu z punktem odniesienia:
@@ -954,6 +957,7 @@ unit	yr	r.
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	Warunek zatrzymania spełniono w {met} z {n} uruchomienia, średnio po {time} {unit}.|Warunek zatrzymania spełniono w {met} z {n} uruchomień, średnio po {time} {unit}.|Warunek zatrzymania spełniono w {met} z {n} uruchomień, średnio po {time} {unit}.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	Ukończono {done} z {n} uruchomienia|Ukończono {done} z {n} uruchomień|Ukończono {done} z {n} uruchomień
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% przedział od {low} do {high}{unit}\nna podstawie {n} uruchomienia|{name}: {mean}{unit}\n95% przedział od {low} do {high}{unit}\nna podstawie {n} uruchomień|{name}: {mean}{unit}\n95% przedział od {low} do {high}{unit}\nna podstawie {n} uruchomień
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% przedział od {low} do {high}{unit}\nna podstawie {n} uruchomienia|{name}: {mean}{unit}\n{level}% przedział od {low} do {high}{unit}\nna podstawie {n} uruchomień|{name}: {mean}{unit}\n{level}% przedział od {low} do {high}{unit}\nna podstawie {n} uruchomień
 @plural	{n} block selected|{n} blocks selected	Zaznaczono {n} blok|Zaznaczono {n} bloki|Zaznaczono {n} bloków
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} uruchomienie na krok · ziarno {seed}|{n} uruchomienia na krok · ziarno {seed}|{n} uruchomień na krok · ziarno {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} uruchomienie · średnia {mean} · od {min} do {max}|{n} uruchomienia · średnia {mean} · od {min} do {max}|{n} uruchomień · średnia {mean} · od {min} do {max}
@@ -1147,6 +1151,7 @@ unit	yr	r.
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	Szacunku trzypunktowego bloku {block} nie można dopasować: każdy punkt musi być liczbą skończoną. Popraw punkty.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	Szacunku trzypunktowego bloku {block} nie można dopasować: punkty muszą być w kolejności: minimum, najbardziej prawdopodobna, potem maksimum lub 95. percentyl. Popraw punkty.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	Szacunku trzypunktowego bloku {block} nie można dopasować: szacunki logarytmiczno-normalne i Weibulla nie mają maksimum. Podaj zamiast tego 95. percentyl.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	Szacunku trzypunktowego bloku {block} nie można dopasować: żaden rozkład Weibulla nie ma tych punktów. Popraw punkty.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	Czas bloku {block} nie jest już tym, który dopasowano z jego szacunku trzypunktowego. Dopasuj go ponownie albo usuń szacunek.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	W polu „{field}” bloku {block} rozkład normalny losuje wartości poniżej 0 częściej niż raz na 100 razy, a każde takie losowanie liczy się jako 0, więc czasy są średnio dłuższe niż jego średnia. Użyj rozkładu „Normalny ucięty” z minimum 0 albo logarytmiczno-normalnego.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	Jednostki bloku {block} nie sumują się. Liczba jednostek, które weszły lub były w środku na początku: {came}. Liczba tych, które wyszły, zostały utracone, zrezygnowały lub nadal są w środku: {went}.
@@ -1194,6 +1199,7 @@ unit	yr	r.
 	How many entities are in the model over time.	Ile jednostek jest w modelu w czasie.
 	At {time} {unit}: {n} entities	W chwili {time} {unit}: {n} jednostek
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Wykonuje {n} niezależne uruchomienie modelu od ziarna {seed}. Wyniki każdego bloku zawierają połowę szerokości 95% przedziału ufności.|Wykonuje {n} niezależne uruchomienia modelu od ziarna {seed}. Wyniki każdego bloku zawierają połowę szerokości 95% przedziału ufności.|Wykonuje {n} niezależnych uruchomień modelu od ziarna {seed}. Wyniki każdego bloku zawierają połowę szerokości 95% przedziału ufności.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Wykonuje {n} niezależne uruchomienie modelu od ziarna {seed}. Wyniki każdego bloku zawierają połowę szerokości {level}% przedziału ufności.|Wykonuje {n} niezależne uruchomienia modelu od ziarna {seed}. Wyniki każdego bloku zawierają połowę szerokości {level}% przedziału ufności.|Wykonuje {n} niezależnych uruchomień modelu od ziarna {seed}. Wyniki każdego bloku zawierają połowę szerokości {level}% przedziału ufności.
 	Fonts	Czcionki
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	Pełna lista licencji podmiotów trzecich znajduje się w pliku THIRD-PARTY-LICENSES.html, dołączonym do pobranej wersji.
 	Full list of third-party licences	Pełna lista licencji podmiotów trzecich
@@ -1226,7 +1232,7 @@ unit	yr	r.
 @plural	Allow up to {n} run|Allow up to {n} runs	Dopuść do {n} uruchomienia|Dopuść do {n} uruchomień|Dopuść do {n} uruchomień
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: takie samo we wszystkich {n} uruchomieniach, więc nie liczy się jako ustalone. Coś, czego nie napotkało żadne uruchomienie, może nadal wystąpić w nawet {rate} uruchomień.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: średnia wynosi zero lub prawie zero, więc nie da się jej poznać z dokładnością wyrażoną jako ułamek niej samej.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± to szacowana dokładność: połowa szerokości 95% przedziału ufności Student-t dla średniej z uruchomień. Liczbę uruchomień wybrano na podstawie wyników, więc przedział może pokrywać prawdziwą średnią rzadziej niż w 95%.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± to szacowana dokładność: połowa szerokości {level}% przedziału ufności Student-t dla średniej z uruchomień. Liczbę uruchomień wybrano na podstawie wyników, więc przedział może pokrywać prawdziwą średnią rzadziej niż w {level}%.
 	Not yet within its target: {results}.	Jeszcze nie w celu: {results}.
 	then more until precise enough, at most {max}	potem więcej, aż będą dość dokładne, najwyżej {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	Zatrzymano po {n} uruchomieniu: {result} mieści się w swoim celu.|Zatrzymano po {n} uruchomieniach: {result} mieści się w swoim celu.|Zatrzymano po {n} uruchomieniach: {result} mieści się w swoim celu.
@@ -1665,3 +1671,10 @@ connection	Flow	Przepływ
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dwie windy na stacji metra, które psują się i są naprawiane tak jak windy nowojorskiego metra w latach 2015–2026 (dane MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Ile godzin w miesiącu stacja nie ma działającej windy?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Jedna winda nie działa 26 godzin w miesiącu. Przy dwóch windach obie nie działają krócej niż 1 godzinę w miesiącu. Długie czy krótkie naprawy dają tę samą odpowiedź: liczy się tylko średni czas naprawy.
+	Confidence level	Poziom ufności
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Każde ± w wynikach to przedział na tym poziomie. Wyższy poziom daje szersze przedziały i wymaga więcej przebiegów dla tej samej dokładności.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Werdykt jest rzeczywisty, gdy przedział różnicy nie obejmuje zera. {k} wierszy ocenia się łącznie: wszystkie ich przedziały zachodzą jednocześnie z ufnością co najmniej {level}% (Bonferroni).
+	Judge the rows together (Bonferroni)	Oceniaj wiersze łącznie (Bonferroni)
+	{q}% quantile {value}	kwantyl {q}% {value}
+	{q}% quantile	kwantyl {q}%
+	From how many data sets (0 if not known)	Z ilu zbiorów danych (0, jeśli nieznane)

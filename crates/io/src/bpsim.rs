@@ -188,6 +188,10 @@ pub const MOBILITY: &str = "stochcraft:mobility";
 /// scenario's `ScenarioParameters`, a number.
 pub const LAYOUT_SCALE: &str = "stochcraft:layoutScale";
 
+/// The confidence level of the results' intervals (`0.9`, `0.95` or `0.99`; 0.95 without
+/// it): `stochcraft:confidence` on the scenario.
+pub const CONFIDENCE: &str = "stochcraft:confidence";
+
 /// The unit lengths are in (`mm`, `cm`, `m`, `km`, `in` or `ft`; metres without it):
 /// `stochcraft:lengthUnit` on the scenario's `ScenarioParameters`.
 pub const LENGTH_UNIT: &str = "stochcraft:lengthUnit";
@@ -343,6 +347,8 @@ pub struct ScenarioSettings {
     pub length_unit: LengthUnit,
     /// Length units per drawing unit ([`LAYOUT_SCALE`]); 1 unless given.
     pub layout_scale: Option<f64>,
+    /// The confidence level of the results ([`CONFIDENCE`]); 0.95 unless given.
+    pub confidence: Option<f64>,
     /// How distributions are drawn ([`SAMPLING`]); by inversion unless given.
     pub sampling: DrawMethod,
     /// Sequential replications ([`SEQUENTIAL`]); `None` without them or where turned off.
@@ -646,6 +652,20 @@ fn read_observed_target(o: &Element) -> Result<Observed, String> {
     let at_least = observation_number(o, "atLeast")?;
     let half_width = observation_number(o, "halfWidth")?;
     let tolerance = observation_number(o, "tolerance")?;
+    let sets = match o.attr("n") {
+        None => None,
+        Some(raw) => match raw.trim().parse::<u32>() {
+            Ok(m) if m >= 2 => Some(m),
+            _ => {
+                return Err(format!(
+                    "has an `n` `{raw}` that is not a whole number of 2 or more"
+                ));
+            }
+        },
+    };
+    if sets.is_some() && half_width.is_none() {
+        return Err("has an `n` without a `halfWidth`".to_owned());
+    }
     if half_width.is_some_and(|h| h < 0.0) {
         return Err("has a `halfWidth` below 0".to_owned());
     }
@@ -657,6 +677,7 @@ fn read_observed_target(o: &Element) -> Result<Observed, String> {
             value,
             half_width,
             tolerance,
+            sets,
         }),
         (None, Some(_) | None, Some(_) | None) if tolerance.is_some() => {
             Err("has a `tolerance` without a `value`".to_owned())
@@ -786,6 +807,16 @@ fn read_extensions(exts: &[&Element], s: &mut ScenarioSettings, notes: &mut Vec<
                     Err(_) => notes.push(Note::warning(
                         None,
                         format!("layout scale `{raw}` is not a number and is ignored"),
+                    )),
+                }
+            }
+            Some(CONFIDENCE) => {
+                let raw = raw();
+                match raw.trim().parse::<f64>() {
+                    Ok(x) if [0.9, 0.95, 0.99].contains(&x) => s.confidence = Some(x),
+                    _ => notes.push(Note::warning(
+                        None,
+                        format!("confidence level `{raw}` is not 0.9, 0.95 or 0.99 and is ignored"),
                     )),
                 }
             }

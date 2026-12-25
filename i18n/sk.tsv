@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} – pozadie „{background}“: {ratio}:1, treba {min}:1
 	{title}: now {now}, at most {most}	{title}: teraz {now}, najviac {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% interval spoľahlivosti
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± predstavuje polovicu šírky 95% Student-t intervalu spoľahlivosti priemeru naprieč behmi.
+	± {level}% CI	± {level}% interval spoľahlivosti
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± predstavuje polovicu šírky {level}% Student-t intervalu spoľahlivosti priemeru naprieč behmi.
 	· no results yet	· zatiaľ žiadne výsledky
 unit	d	d
 unit	h	h
@@ -697,7 +697,7 @@ unit	yr	r.
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	Model začína prázdny a zahrievanie nie je nastavené, takže začiatok posúva priemery od dlhodobých hodnôt.
 	Set a {value} warm-up	Nastaviť zahrievanie {value}
 	The run is too short to suggest a warm-up: make it longer, then set one.	Beh je príliš krátky na návrh zahrievania: predĺžte ho a potom zahrievanie nastavte.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{k} z {m} kľúčových metrík je ustálených: každá je známa s presnosťou ± 5% (± 1 percentuálny bod pri podiele) alebo lepšou.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{k} z {m} kľúčových metrík je ustálených: každá je známa s presnosťou ± 5% (± 1 percentuálny bod pri podiele) alebo lepšou (pri spoľahlivosti {level}%).
 	What the run found	Čo beh zistil
 	See the numbers	Zobraziť čísla
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} obmedzuje tok: obsadený {busy} času a pred ním čaká v priemere {queue}.
@@ -711,6 +711,7 @@ unit	yr	r.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Časti spolu dávajú {sum}; zvyšok z {total} je čas blokovania alebo medzi blokmi.
 	Waiting before {block} over the run	Čakanie pred blokom {block} počas behu
 	Mean number waiting, with its 95% band	Priemerný počet čakajúcich s 95 % pásmom
+	Mean number waiting, with its {level}% band	Priemerný počet čakajúcich s {level} % pásmom
 	At {time}: {value} waiting	V čase {time}: čaká {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	Na konci behu sa stále ustaľuje: predĺžte ho, aby ste videli, kde sa vyrovná.
 	More charts	Ďalšie grafy
@@ -735,13 +736,15 @@ unit	yr	r.
 	Difference (paired, 95%)	Rozdiel (párový, 95 %)
 	Difference (95%)	Rozdiel (95 %)
 	Difference of means	Rozdiel priemerov
+	Difference (paired, {level}%)	Rozdiel (párový, {level} %)
+	Difference ({level}%)	Rozdiel ({level} %)
 	Measure	Metrika
 	Baseline	Referencia
 	Now	Teraz
 	Change from baseline	Zmena oproti referencii
 	Verdict	Verdikt
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	Verdikt je skutočný, keď 95 % interval rozdielu nezahŕňa nulu. Každý riadok sa posudzuje samostatne.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	Verdikt je skutočný, keď {level} % interval rozdielu nezahŕňa nulu. Každý riadok sa posudzuje samostatne.
 	This run is the baseline.	Tento beh je referenciou.
 	Change the model and run it again to compare.	Zmeňte model a spustite ho znova na porovnanie.
 	Compared with the baseline:	V porovnaní s referenciou:
@@ -954,6 +957,7 @@ unit	yr	r.
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	Podmienka zastavenia bola splnená v {met} z {n} behu, v priemere po {time} {unit}.|Podmienka zastavenia bola splnená v {met} z {n} behov, v priemere po {time} {unit}.|Podmienka zastavenia bola splnená v {met} z {n} behov, v priemere po {time} {unit}.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	Dokončený {done} z {n} behu|Dokončených {done} z {n} behov|Dokončených {done} z {n} behov
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% interval od {low} do {high}{unit}\nz {n} behu|{name}: {mean}{unit}\n95% interval od {low} do {high}{unit}\nz {n} behov|{name}: {mean}{unit}\n95% interval od {low} do {high}{unit}\nz {n} behov
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% interval od {low} do {high}{unit}\nz {n} behu|{name}: {mean}{unit}\n{level}% interval od {low} do {high}{unit}\nz {n} behov|{name}: {mean}{unit}\n{level}% interval od {low} do {high}{unit}\nz {n} behov
 @plural	{n} block selected|{n} blocks selected	Vybraný {n} blok|Vybrané {n} bloky|Vybraných {n} blokov
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} beh na krok · počiatočná hodnota {seed}|{n} behy na krok · počiatočná hodnota {seed}|{n} behov na krok · počiatočná hodnota {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} beh · priemer {mean} · od {min} do {max}|{n} behy · priemer {mean} · od {min} do {max}|{n} behov · priemer {mean} · od {min} do {max}
@@ -1147,6 +1151,7 @@ unit	yr	r.
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	Trojbodový odhad bloku {block} nemožno prispôsobiť: každý bod musí byť konečné číslo. Opravte body.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	Trojbodový odhad bloku {block} nemožno prispôsobiť: body musia byť zoradené, minimum, najpravdepodobnejšia hodnota, potom maximum alebo 95. percentil. Opravte body.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	Trojbodový odhad bloku {block} nemožno prispôsobiť: lognormálne a Weibullove odhady nemajú maximum. Zadajte namiesto toho 95. percentil.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	Trojbodový odhad bloku {block} nemožno prispôsobiť: žiadne Weibullovo rozdelenie nemá tieto body. Opravte body.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	Čas bloku {block} už nie je ten, ktorý bol prispôsobený z jeho trojbodového odhadu. Prispôsobte ho znova, alebo odhad odstráňte.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	V poli „{field}“ bloku {block} normálne rozdelenie losuje hodnoty pod 0 častejšie než v 1 prípade zo 100, každé takéto losovanie sa počíta ako 0, takže časy sú v priemere dlhšie než jeho priemer. Použite orezané normálne rozdelenie s minimom 0, alebo lognormálne.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	Entity bloku {block} nesedia: na začiatku vnútri alebo prišlo: {came}; odišlo, stratené, vzdalo to alebo je stále vnútri: {went}.
@@ -1194,6 +1199,7 @@ unit	yr	r.
 	How many entities are in the model over time.	Koľko entít je v modeli v čase.
 	At {time} {unit}: {n} entities	V čase {time} {unit}: {n} entít
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Spustí {n} nezávislý beh modelu od počiatočnej hodnoty {seed}. Výsledky každého bloku obsahujú polovičnú šírku 95% intervalu spoľahlivosti.|Spustí {n} nezávislé behy modelu od počiatočnej hodnoty {seed}. Výsledky každého bloku obsahujú polovičnú šírku 95% intervalu spoľahlivosti.|Spustí {n} nezávislých behov modelu od počiatočnej hodnoty {seed}. Výsledky každého bloku obsahujú polovičnú šírku 95% intervalu spoľahlivosti.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Spustí {n} nezávislý beh modelu od počiatočnej hodnoty {seed}. Výsledky každého bloku obsahujú polovičnú šírku {level}% intervalu spoľahlivosti.|Spustí {n} nezávislé behy modelu od počiatočnej hodnoty {seed}. Výsledky každého bloku obsahujú polovičnú šírku {level}% intervalu spoľahlivosti.|Spustí {n} nezávislých behov modelu od počiatočnej hodnoty {seed}. Výsledky každého bloku obsahujú polovičnú šírku {level}% intervalu spoľahlivosti.
 	Fonts	Písma
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	Úplný zoznam licencií tretích strán je v súbore THIRD-PARTY-LICENSES.html, ktorý je súčasťou stiahnutej verzie.
 	Full list of third-party licences	Úplný zoznam licencií tretích strán
@@ -1226,7 +1232,7 @@ unit	yr	r.
 @plural	Allow up to {n} run|Allow up to {n} runs	Povoliť až {n} beh|Povoliť až {n} behy|Povoliť až {n} behov
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: rovnaké vo všetkých {n} behoch, preto sa nepočíta ako ustálené. Niečo, čo nenastalo v žiadnom behu, sa môže stať až v {rate} behov.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: priemer je nulový alebo blízky nule, takže ho nemožno poznať s presnosťou vyjadrenou ako podiel jeho samého.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± je odhadovaná presnosť: polovica šírky 95% Student-t intervalu spoľahlivosti priemeru naprieč behmi. Počet behov sa zvolil podľa výsledkov, takže interval môže pokryť skutočný priemer menej často než 95%.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± je odhadovaná presnosť: polovica šírky {level}% Student-t intervalu spoľahlivosti priemeru naprieč behmi. Počet behov sa zvolil podľa výsledkov, takže interval môže pokryť skutočný priemer menej často než {level}%.
 	Not yet within its target: {results}.	Zatiaľ nie je v rámci cieľa: {results}.
 	then more until precise enough, at most {max}	potom ďalšie, kým nie sú dostatočne presné, najviac {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	Zastavené po {n} behu: {result} je v rámci svojho cieľa.|Zastavené po {n} behoch: {result} je v rámci svojho cieľa.|Zastavené po {n} behoch: {result} je v rámci svojho cieľa.
@@ -1665,3 +1671,10 @@ connection	Flow	Tok
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dva výťahy v stanici metra, ktoré sa pokazia a opravujú tak ako výťahy newyorského metra v rokoch 2015 až 2026 (údaje MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Koľko hodín mesačne je stanica bez funkčného výťahu?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Jeden výťah je mimo prevádzky 26 hodín mesačne. S dvoma výťahmi sú oba mimo prevádzky menej ako 1 hodinu mesačne. Dlhé aj krátke opravy dávajú rovnakú odpoveď: počíta sa len priemerný čas opravy.
+	Confidence level	Hladina spoľahlivosti
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Každé ± vo výsledkoch je interval na tejto hladine. Vyššia hladina dáva širšie intervaly a pre rovnakú presnosť potrebuje viac behov.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Verdikt je skutočný, keď interval rozdielu nezahŕňa nulu. {k} riadkov sa posudzuje spoločne: všetky ich intervaly platia súčasne so spoľahlivosťou aspoň {level}% (Bonferroni).
+	Judge the rows together (Bonferroni)	Posudzovať riadky spoločne (Bonferroni)
+	{q}% quantile {value}	{q}% kvantil {value}
+	{q}% quantile	{q}% kvantil
+	From how many data sets (0 if not known)	Z koľkých súborov údajov (0, ak nie je známe)

@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} sobre {background}: {ratio}:1, precisa de {min}:1
 	{title}: now {now}, at most {most}	{title}: agora {now}, no máximo {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± IC de 95%
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± é a metade da largura de um intervalo de confiança Student-t de 95% para a média entre as execuções.
+	± {level}% CI	± IC de {level}%
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± é a metade da largura de um intervalo de confiança Student-t de {level}% para a média entre as execuções.
 	· no results yet	· ainda não há resultados
 unit	d	d
 unit	h	h
@@ -697,7 +697,7 @@ unit	yr	a
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	O modelo começa vazio e não há aquecimento definido, então o início afasta as médias do valor de longo prazo.
 	Set a {value} warm-up	Definir aquecimento de {value}
 	The run is too short to suggest a warm-up: make it longer, then set one.	A execução é curta demais para sugerir um aquecimento: aumente-a e depois defina um.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{k} de {m} métricas principais estão estáveis: cada uma é conhecida com ± 5% (± 1 ponto percentual para uma proporção) ou melhor.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{k} de {m} métricas principais estão estáveis: cada uma é conhecida com ± 5% (± 1 ponto percentual para uma proporção) ou melhor (com {level}% de confiança).
 	What the run found	O que a execução encontrou
 	See the numbers	Ver os números
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} limita o fluxo: ocupado {busy} do tempo, com {queue} esperando à frente em média.
@@ -711,6 +711,7 @@ unit	yr	a
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	As partes somam {sum}; o resto dos {total} é tempo bloqueado ou entre blocos.
 	Waiting before {block} over the run	Espera diante de {block} ao longo da execução
 	Mean number waiting, with its 95% band	Número médio em espera, com sua faixa de 95%
+	Mean number waiting, with its {level}% band	Número médio em espera, com sua faixa de {level}%
 	At {time}: {value} waiting	Em {time}: {value} esperando
 	Still settling at the end of the run: run it longer to see where it levels off.	Ainda se estabilizando ao final da execução: aumente-a para ver onde se nivela.
 	More charts	Mais gráficos
@@ -735,13 +736,15 @@ unit	yr	a
 	Difference (paired, 95%)	Diferença (pareada, 95%)
 	Difference (95%)	Diferença (95%)
 	Difference of means	Diferença das médias
+	Difference (paired, {level}%)	Diferença (pareada, {level}%)
+	Difference ({level}%)	Diferença ({level}%)
 	Measure	Métrica
 	Baseline	Referência
 	Now	Agora
 	Change from baseline	Mudança em relação à referência
 	Verdict	Veredito
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	Um veredito é real quando o intervalo de 95% da diferença exclui o zero. Cada linha é julgada por si só.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	Um veredito é real quando o intervalo de {level}% da diferença exclui o zero. Cada linha é julgada por si só.
 	This run is the baseline.	Esta execução é a referência.
 	Change the model and run it again to compare.	Altere o modelo e execute-o de novo para comparar.
 	Compared with the baseline:	Comparado com a referência:
@@ -954,6 +957,7 @@ unit	yr	a
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	A condição de parada foi atingida em {met} de {n} execução, após {time} {unit} em média.|A condição de parada foi atingida em {met} de {n} execuções, após {time} {unit} em média.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	{done} de {n} execução concluída|{done} de {n} execuções concluídas
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\nIntervalo de 95% de {low} a {high}{unit}\nem {n} execução|{name}: {mean}{unit}\nIntervalo de 95% de {low} a {high}{unit}\nem {n} execuções
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\nIntervalo de {level}% de {low} a {high}{unit}\nem {n} execução|{name}: {mean}{unit}\nIntervalo de {level}% de {low} a {high}{unit}\nem {n} execuções
 @plural	{n} block selected|{n} blocks selected	{n} bloco selecionado|{n} blocos selecionados
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} execução por etapa · semente {seed}|{n} execuções por etapa · semente {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} execução · média {mean} · de {min} a {max}|{n} execuções · média {mean} · de {min} a {max}
@@ -1147,6 +1151,7 @@ unit	yr	a
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	A estimativa de três pontos de {block} não pode ser ajustada: todos os pontos devem ser números finitos. Corrija os pontos.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	A estimativa de três pontos de {block} não pode ser ajustada: os pontos devem estar em ordem, mínimo, mais provável e depois máximo ou percentil 95. Corrija os pontos.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	A estimativa de três pontos de {block} não pode ser ajustada: estimativas log-normal e Weibull não têm máximo. Informe um percentil 95 no lugar.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	A estimativa de três pontos de {block} não pode ser ajustada: nenhuma distribuição de Weibull tem esses pontos. Corrija os pontos.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	O tempo de {block} não é mais o ajustado a partir da sua estimativa de três pontos. Ajuste-o de novo ou remova a estimativa.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	Em “{field}” de {block}, a distribuição normal sorteia valores abaixo de 0 mais de 1 vez em 100, e cada um conta como 0, então os tempos ficam em média mais longos que a sua média. Use uma normal truncada com mínimo de 0 ou uma log-normal.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	As entidades de {block} não fecham: {came} entraram ou estavam dentro no início, mas {went} saíram, foram perdidas, desistiram ou ainda estão dentro.
@@ -1194,6 +1199,7 @@ unit	yr	a
 	How many entities are in the model over time.	Quantas entidades estão no modelo ao longo do tempo.
 	At {time} {unit}: {n} entities	Em {time} {unit}: {n} entidades
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Realiza {n} execução independente do modelo a partir da semente {seed}. Os resultados de cada bloco incluem a semilargura de um intervalo de confiança de 95%.|Realiza {n} execuções independentes do modelo a partir da semente {seed}. Os resultados de cada bloco incluem a semilargura de um intervalo de confiança de 95%.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Realiza {n} execução independente do modelo a partir da semente {seed}. Os resultados de cada bloco incluem a semilargura de um intervalo de confiança de {level}%.|Realiza {n} execuções independentes do modelo a partir da semente {seed}. Os resultados de cada bloco incluem a semilargura de um intervalo de confiança de {level}%.
 	Fonts	Fontes
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	A lista completa de licenças de terceiros está no arquivo THIRD-PARTY-LICENSES.html, que acompanha o download.
 	Full list of third-party licences	Lista completa de licenças de terceiros
@@ -1226,7 +1232,7 @@ unit	yr	a
 @plural	Allow up to {n} run|Allow up to {n} runs	Permitir até {n} execução|Permitir até {n} execuções
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: igual nas {n} execuções, então não conta como estável. Algo que nenhuma execução encontrou ainda pode ocorrer em até {rate} das execuções.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: a média é zero ou quase zero, então não pode ser conhecida com uma precisão expressa como parcela de si mesma.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± é a precisão estimada: a metade da largura de um intervalo de confiança Student-t de 95% para a média entre as execuções. O número de execuções foi escolhido a partir dos resultados, então o intervalo pode cobrir a média verdadeira menos vezes que 95%.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± é a precisão estimada: a metade da largura de um intervalo de confiança Student-t de {level}% para a média entre as execuções. O número de execuções foi escolhido a partir dos resultados, então o intervalo pode cobrir a média verdadeira menos vezes que {level}%.
 	Not yet within its target: {results}.	Ainda não está dentro da meta: {results}.
 	then more until precise enough, at most {max}	depois mais, até ficarem precisos o bastante, no máximo {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	Parado após {n} execução: {result} está dentro da sua meta.|Parado após {n} execuções: {result} está dentro da sua meta.
@@ -1665,3 +1671,10 @@ connection	Flow	Fluxo
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dois elevadores em uma estação de metrô que quebram e são consertados como os elevadores do metrô de Nova York de 2015 a 2026 (dados da MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Quantas horas por mês uma estação fica sem nenhum elevador funcionando?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Um elevador fica parado 26 horas por mês. Com dois elevadores, os dois ficam parados menos de 1 hora por mês. Consertos longos ou curtos dão a mesma resposta: só conta o tempo médio de conserto.
+	Confidence level	Nível de confiança
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Cada ± nos resultados é um intervalo neste nível. Um nível mais alto dá intervalos mais largos e exige mais execuções para a mesma precisão.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Um veredito é real quando o intervalo da diferença deixa o zero de fora. As {k} linhas são julgadas em conjunto: todos os seus intervalos valem ao mesmo tempo com pelo menos {level}% de confiança (Bonferroni).
+	Judge the rows together (Bonferroni)	Julgar as linhas em conjunto (Bonferroni)
+	{q}% quantile {value}	quantil de {q}% {value}
+	{q}% quantile	quantil de {q}%
+	From how many data sets (0 if not known)	De quantos conjuntos de dados (0 se não souber)

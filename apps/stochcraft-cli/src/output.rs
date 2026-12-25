@@ -88,17 +88,20 @@ fn record_lines(name: &str, results: &Value, out: &mut String) {
         s(&r["stochcraft"]),
         s(&r["model_digest"])
     );
+    // The results' confidence level: 95% unless the experiment set another.
+    let level = r["confidence"].as_f64().unwrap_or(0.95);
+    let level = format!("{}%", (level * 1000.0).round() / 10.0);
     if results["sequential"].is_object() {
         let _ = writeln!(
             out,
-            "± is estimated precision after adaptive stopping: the half-width of a 95% Student-t \
-             interval across replications whose number was chosen from the results, so its \
-             coverage is not guaranteed to be 95%"
+            "± is estimated precision after adaptive stopping: the half-width of a {level} \
+             Student-t interval across replications whose number was chosen from the results, so \
+             its coverage is not guaranteed to be {level}"
         );
     } else {
         let _ = writeln!(
             out,
-            "± is the half-width of a 95% Student-t confidence interval across replications"
+            "± is the half-width of a {level} Student-t confidence interval across replications"
         );
     }
 }
@@ -789,7 +792,8 @@ fn observed_interval(v: &Value, half: &Value, metric: &str, time_unit: &str) -> 
 }
 
 /// The results checked against observed data (`observed`): for each, the observed value or bound,
-/// the simulated mean with its 95% half-width, the difference of the two (with its own interval)
+/// the simulated mean with its half-width at the results' confidence level, the difference of the
+/// two (with its own interval)
 /// for an observed value, and whether they agree. Those that differ or fail come first.
 fn observed_lines(results: &Value, out: &mut String) {
     let Some(checks) = results["observed"].as_array().filter(|c| !c.is_empty()) else {
@@ -876,14 +880,19 @@ fn observed_lines(results: &Value, out: &mut String) {
     }
     out.push_str("\nchecked against observed data:\n");
     aligned(&rows, &[true, true, false, false, false], out);
+    // The intervals are at the results' confidence level: 95% unless the experiment set another.
+    let level = results["record"]["confidence"].as_f64().unwrap_or(0.95);
+    let level = format!("{}%", (level * 1000.0).round() / 10.0);
     if no_difference {
-        out.push_str(
-            "no difference detected: the 95% interval of the difference holds 0. This is not evidence of agreement unless a tolerance is set: a wide interval holds 0 whatever the truth\n",
+        let _ = writeln!(
+            out,
+            "no difference detected: the {level} interval of the difference holds 0. This is not evidence of agreement unless a tolerance is set: a wide interval holds 0 whatever the truth",
         );
     }
     if undecided {
-        out.push_str(
-            "inconclusive at current precision: the 95% interval is too wide to decide (a bound it straddles, a difference neither inside nor outside the tolerance), or there are fewer than 2 replications; more replications would narrow it\n",
+        let _ = writeln!(
+            out,
+            "inconclusive at current precision: the {level} interval is too wide to decide (a bound it straddles, a difference neither inside nor outside the tolerance), or there are fewer than 2 replications; more replications would narrow it",
         );
     }
     if checks.iter().any(|c| s(&c["verdict"]) == "no_result") {

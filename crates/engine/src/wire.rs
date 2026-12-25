@@ -503,6 +503,26 @@ fn is_one(x: &f64) -> bool {
     *x == 1.0
 }
 
+fn default_confidence() -> f64 {
+    stochcraft_stats::critical::DEFAULT_LEVEL
+}
+
+fn is_default_confidence(x: &f64) -> bool {
+    *x == stochcraft_stats::critical::DEFAULT_LEVEL
+}
+
+/// A confidence level, refused unless it is one an experiment offers (0.9, 0.95 or 0.99).
+pub(crate) fn offered_confidence<'de, D: serde::Deserializer<'de>>(d: D) -> Result<f64, D::Error> {
+    let x = f64::deserialize(d)?;
+    if stochcraft_stats::critical::is_offered(x) {
+        Ok(x)
+    } else {
+        Err(serde::de::Error::custom(format!(
+            "confidence {x} is not 0.9, 0.95 or 0.99"
+        )))
+    }
+}
+
 /// What a task with shared resources needs for each entity: units of one pool (BPSim
 /// `getResource`), or units from the pools that have all of `roles`, in model order
 /// (`getResourceByRoles`).
@@ -1550,9 +1570,14 @@ pub struct EstimateDoc {
     pub mode: f64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub max: Option<f64>,
-    /// The value exceeded one time in twenty.
+    /// The value exceeded one time in twenty, or, with `q`, the value with a share `q` at or
+    /// below it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub p95: Option<f64>,
+    /// The share of values at or below `p95`'s value, strictly between 0 and 1: 0.95 (the 95th
+    /// percentile) unless given; left out when 0.95.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub q: Option<f64>,
     /// Who gave it or where it comes from.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub source: String,
@@ -1567,6 +1592,14 @@ impl EstimateDoc {
             (Some(_), Some(_)) => return Err("give `max` or `p95`, not both"),
             (None, None) => return Err("give `max` or `p95`"),
         };
+        if let Some(q) = self.q {
+            if self.p95.is_none() {
+                return Err("`q` goes with `p95`, not with `max`");
+            }
+            if !(q > 0.0 && q < 1.0) {
+                return Err("`q` must be between 0 and 1");
+            }
+        }
         Ok(Estimate {
             three_point: ThreePoint {
                 family: self.family.into(),
@@ -1574,6 +1607,7 @@ impl EstimateDoc {
                 mode: self.mode,
                 upper,
                 upper_is,
+                q: self.q.unwrap_or(stochcraft_random::DEFAULT_Q),
             },
             source: self.source.clone(),
         })
@@ -1593,6 +1627,7 @@ impl From<&Estimate> for EstimateDoc {
             mode: t.mode,
             max,
             p95,
+            q: (t.upper_is == Upper::P95 && t.q != stochcraft_random::DEFAULT_Q).then_some(t.q),
             source: e.source.clone(),
         }
     }
@@ -2372,6 +2407,13 @@ pub struct ExperimentDoc {
     /// `observation.add`, `observation.set` and `observation.remove`.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub observed: Vec<ObservationSpec>,
+    /// The confidence level of the results' intervals: 0.9, 0.95 or 0.99; left out when 0.95.
+    #[serde(
+        default = "default_confidence",
+        skip_serializing_if = "is_default_confidence",
+        deserialize_with = "offered_confidence"
+    )]
+    pub confidence: f64,
     /// The one result the model's question asks for, shown first: the sum of its terms in each
     /// replication, summarised across them; left out when the model names none.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -2457,6 +2499,12 @@ pub enum ObservationSpec {
         /// and otherwise detects no difference, which is not agreement.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         tolerance: Option<f64>,
+        /// How many independent data sets of the real system the value and its half-width come
+        /// from, 2 or more, where known. The difference's interval is then Welch's (A. M. Law,
+        /// *Simulation Modeling and Analysis*, 5th ed., section 5.6.2) rather than the root of
+        /// the sum of the squared half-widths. Needs `half_width`.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        sets: Option<u32>,
     },
     /// The result should be at most `bound`.
     AtMost {
@@ -2500,12 +2548,14 @@ impl From<&Observation> for ObservationSpec {
                 value,
                 half_width,
                 tolerance,
+                sets,
             } => ObservationSpec::Value {
                 element,
                 metric,
                 value,
                 half_width,
                 tolerance,
+                sets,
             },
             Observed::AtMost(bound) => ObservationSpec::AtMost {
                 element,
@@ -2530,6 +2580,7 @@ impl From<ObservationSpec> for Observation {
                 value,
                 half_width,
                 tolerance,
+                sets,
             } => Observation {
                 element: ElementId::unchecked(&element),
                 metric,
@@ -2537,6 +2588,7 @@ impl From<ObservationSpec> for Observation {
                     value,
                     half_width,
                     tolerance,
+                    sets,
                 },
             },
             ObservationSpec::AtMost {
@@ -2659,6 +2711,7 @@ impl From<&Experiment> for ExperimentDoc {
             result_frequency: x.result_frequency,
             sequential: x.sequential.as_ref().map(Into::into),
             observed: x.observed.iter().map(Into::into).collect(),
+            confidence: x.confidence,
             headline: x.headline.as_ref().map(Into::into),
             sampling: x.sampling.into(),
         }
@@ -2680,6 +2733,7 @@ impl From<ExperimentDoc> for Experiment {
             result_frequency: x.result_frequency,
             sequential: x.sequential.map(Into::into),
             observed: x.observed.into_iter().map(Into::into).collect(),
+            confidence: x.confidence,
             headline: x.headline.map(Into::into),
             sampling: x.sampling.into(),
         }
@@ -3092,7 +3146,8 @@ pub fn results(
 
 /// The model's headline result ([`stochcraft_model::Headline`]) as JSON: its `label`; the sum of
 /// its terms in each replication where every term and their sum are finite, summarised across
-/// those replications (`mean`, `half_width`, `std_dev`, `n`), so its interval is that of the sum;
+/// those replications (`mean`, `half_width` at the run's confidence level, `std_dev`, `n`), so its
+/// interval is that of the sum;
 /// and each term (`element`, `name`, `metric`, `mean`, `half_width`) over the same replications.
 /// `None` without a headline. Where it cannot be worked out it has no numbers (never a zero or a
 /// partial sum) but says why, in `missing`: `no_result` where a term names a block or result the
@@ -3100,18 +3155,20 @@ pub fn results(
 /// `no_complete_replication` where no replication has a finite value for every term.
 pub fn headline(model: &Model, summary: &ExperimentSummary) -> Option<Value> {
     let h = model.experiment.headline.as_ref()?;
-    Some(match headline_sum(h, summary) {
-        Ok(v) => v,
-        Err(HeadlineMissing::NoResult(term)) => json!({
-            "label": h.label,
-            "missing": "no_result",
-            "term": { "element": term.element.as_str(), "metric": term.metric },
-        }),
-        Err(HeadlineMissing::NoCompleteReplication) => json!({
-            "label": h.label,
-            "missing": "no_complete_replication",
-        }),
-    })
+    Some(
+        match headline_sum(h, summary, model.experiment.confidence) {
+            Ok(v) => v,
+            Err(HeadlineMissing::NoResult(term)) => json!({
+                "label": h.label,
+                "missing": "no_result",
+                "term": { "element": term.element.as_str(), "metric": term.metric },
+            }),
+            Err(HeadlineMissing::NoCompleteReplication) => json!({
+                "label": h.label,
+                "missing": "no_complete_replication",
+            }),
+        },
+    )
 }
 
 /// Why a headline cannot be worked out: see [`headline`]'s `missing`.
@@ -3120,10 +3177,12 @@ enum HeadlineMissing<'a> {
     NoCompleteReplication,
 }
 
-/// The headline `h` worked out from `summary`, as [`headline`] gives it, or why it cannot be.
+/// The headline `h` worked out from `summary`, as [`headline`] gives it, or why it cannot be. The
+/// sum's and the terms' intervals are at the run's confidence `level`, like every other result.
 fn headline_sum<'a>(
     h: &'a stochcraft_model::Headline,
     summary: &ExperimentSummary,
+    level: f64,
 ) -> Result<Value, HeadlineMissing<'a>> {
     let mut columns: Vec<(&stochcraft_blocks::ElementSummary, &[Option<f64>])> = Vec::new();
     for term in &h.terms {
@@ -3165,12 +3224,12 @@ fn headline_sum<'a>(
         .iter()
         .map(|&i| columns.iter().filter_map(|(_, c)| c[i]).sum())
         .collect();
-    let Some(s) = stochcraft_stats::Summary::of(&sums) else {
+    let Some(s) = stochcraft_stats::Summary::at(&sums, level) else {
         return Err(HeadlineMissing::NoCompleteReplication);
     };
     let mut terms = Vec::new();
     for (term, (e, c)) in h.terms.iter().zip(&columns) {
-        let Some(t) = stochcraft_stats::Summary::of(&of(c)) else {
+        let Some(t) = stochcraft_stats::Summary::at(&of(c), level) else {
             return Err(HeadlineMissing::NoCompleteReplication);
         };
         terms.push(json!({

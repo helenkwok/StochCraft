@@ -454,14 +454,21 @@ With nothing selected, the **Experiment** section of the inspector sets how the 
 - **How many runs:** **Exactly that many**, or **More until precise enough**: the runs set above
   come first, then more follow in batches until every key measure that varies is within its
   target (± 5% of its mean, ± 1 point for a share such as utilisation, by default), or the most
-  runs (200 by default) is reached. A result that is the same in every run, such as a count the
-  model fixes, is never counted as settled, but it does not hold back the others. A run that
-  stops at 40 gives exactly the results of 40 runs set by hand.
+  runs (200 by default) is reached. A target of ± 5% means ± 5% of the true mean, so a result
+  is settled when its half-width is within 5/1.05 = 4.76% of its estimated mean (Law,
+  *Simulation Modeling and Analysis*, 5th ed., section 9.4.1). The runs never stop on precision
+  before 10, since fewer give too unsure an estimate of the spread. A result that is the same
+  in every run, such as a count the model fixes, is never counted as settled, but it does not
+  hold back the others. A run that stops at 40 gives exactly the results of 40 runs set by hand.
+- **Confidence level:** 90%, 95% (the default) or 99%. Every ± in the results is an interval at
+  this level, and the sequential rule and the checks against observed data use it too. A higher
+  level gives wider intervals and needs more runs for the same precision.
 - **Observed data:** real measurements to check the results against, from the system the model
   stands for. Choose a result under **Add an observed value** (a block or a pool, and a result
   such as **Mean wait** or **Utilisation**), then say what you know of it: an **Observed value**,
-  with the half-width of its own 95% interval if its data give one (**Its 95% half-width**) and
-  a **Tolerance** (the difference you accept as agreement, in the same unit; 0 for none), or
+  with the half-width of its own 95% interval if its data give one (**Its 95% half-width**), the
+  number of independent data sets that value and half-width come from if you know it (**From how
+  many data sets**; 0 if not known), and a **Tolerance** (the difference you accept as agreement, in the same unit; 0 for none), or
   **At most** or **At least** a bound the result must meet, such as "the mean wait is under
   2 min". Times are in the model's time unit and a share such as utilisation is a percentage.
   **Remove** takes one out. The results then say whether the run agrees: see
@@ -523,15 +530,16 @@ The **Results** tab shows, from the top:
    the run's targets (it judges them by its own targets, not the ± 5% above), and any result that was the
    same in every run, with how often something none of the runs met could still happen (about
    3 in N runs at most). The ± is then called the estimated precision: the number of runs was
-   chosen from the results, so the interval may cover the true mean less often than 95%.
+   chosen from the results, so the interval may cover the true mean less often than its
+  confidence level says.
 4. **Key measures:** up to four per block (for a task: utilisation, mean wait, mean queue length,
    and time failed when it fails). Every mean is rounded to what its interval supports: "38 ± 12"
    rather than "38.42 ± 12.31".
 5. **Two charts:** where an entity's time in the system goes (time worked on and waiting at each
    task, for a model that is one straight line; the mean wait per block otherwise), and the
-   waiting before the busiest block over the run, with its 95% band and the warm-up shaded.
-   Hover for the numbers. The other charts (utilisation, queue length, time in system, blocked and
-   lost) are under **More charts**.
+   waiting before the busiest block over the run, with its band at the results' confidence level
+   and the warm-up shaded. Hover for the numbers. The other charts (utilisation, queue length,
+   time in system, blocked and lost) are under **More charts**.
 6. **All measures:** every other result in a table per block, folded. Tasks with a resource also
    report the time spent processing, starved, blocked, failed, off shift and setting up, and OEE
    when a planned run time is set. Departures with a demand report takt time, demand met and
@@ -586,11 +594,15 @@ To see what a change does, click **Keep as baseline** under the run record, chan
 - **What the change did:** the largest real changes in sentences, for example "Mean wait (Paint)
   fell from 38 min to 17 min, by −21 ± 6 min: more than chance would explain".
 - **Baseline and now, key measures:** each block's key measures in both runs, the difference with
-  its 95% interval (shares in percentage points), a mark of the change against a zero line, and a
-  verdict: **Real: lower**, **Real: higher**, **Could be chance**, **No change** (every run gave
-  the same value), **Too few runs to tell**, or **Not judged** (runs that shared some random
-  numbers but not run for run, as above: the column then gives the difference of means alone).
-  A verdict is real when the difference's interval leaves out zero. Each row is judged on its own, so with many rows one may look real by chance.
+  its interval at the results' confidence level (shares in percentage points), a mark of the
+  change against a zero line, and a verdict: **Real: lower**, **Real: higher**, **Could be
+  chance**, **No change** (every run gave the same value), **Too few runs to tell**, or **Not
+  judged** (runs that shared some random numbers but not run for run, as above: the column then
+  gives the difference of means alone). A verdict is real when the difference's interval leaves
+  out zero. Each row is judged on its own, so with many rows one may look real by chance.
+  **Judge the rows together (Bonferroni)** widens each of the k rows' intervals to
+  1 − (1 − level)/k, so all of them hold at once with at least the confidence level (Law, 5th
+  ed., section 10.3): with 4 rows at 90%, each is at 97.5%.
 
 **Keep this as the baseline** makes the new run the baseline; **Clear baseline** removes it.
 Opening another model or file clears it too.
@@ -601,14 +613,32 @@ A model is worth trusting when it gives what the real system gives. With observe
 experiment (see [Set up the experiment](#set-up-the-experiment)), the results have a **Checked
 against observed data** section above the key measures, one line for each, and a **Finding** at
 the very top for each that differs or fails. Each line gives the result, what it was checked
-against, the simulated mean with its 95% half-width, and a verdict in words:
+against, the simulated mean with its half-width at the experiment's confidence level (95% unless
+set otherwise), and a verdict in words. The observed value's own half-width is always that of its
+95% interval.
 
-- **An observed value** is checked by the 95% interval of the difference (simulated mean minus
-  observed value), shown with the line. With a half-width of its own for the observed value, the
-  difference's half-width is the square root of the sum of the two half-widths squared (the usual
-  large-sample approximation for two independent estimates); without one, the observed value is
-  taken as exact and the difference's half-width is the simulated mean's. There are three
-  outcomes:
+- **An observed value** is checked by the interval of the difference (simulated mean minus
+  observed value), shown with the line. How that interval is made depends on what you know of the
+  observed value:
+  - **With its half-width and how many data sets it comes from:** Welch's interval, the method
+    for comparing a model with its system in A. M. Law, *Simulation Modeling and Analysis*,
+    5th ed., section 5.6.2. Each side's spread is worked out from its half-width and count (the
+    observed value's from its 95% half-width and its number of data sets, the simulated mean's
+    from its half-width and the number of runs), and the interval uses Student's t with the
+    Welch–Satterthwaite degrees of freedom at the experiment's confidence level, so a value from
+    few data sets gets the wider interval it should. This is the better check: give the count
+    whenever you know it.
+  - **With its half-width only:** the difference's half-width is the square root of the sum of
+    the two half-widths squared (the simulated mean's at the experiment's level, the observed
+    value's at 95%), the large-sample approximation for two independent estimates. With few data
+    sets behind the observed value, it is narrower than it should be.
+  - **Without a half-width:** the observed value is taken as exact and the difference's
+    half-width is the simulated mean's.
+
+  The results say which was used (`method` in the engine's answer). The runs are never paired
+  with the real system's data: they share no random numbers.
+
+  There are three outcomes:
   - **Differs:** the interval excludes 0 (with a tolerance: it lies wholly outside it). The model
     and the real system are not the same on this result.
   - **No difference detected:** the interval holds 0, and no tolerance is set. This is **not**
@@ -617,10 +647,11 @@ against, the simulated mean with its 95% half-width, and a verdict in words:
   - **Agrees within ±T:** only with a **Tolerance** T, set in advance as the difference you would
     accept, and only when the whole interval lies inside -T to +T. If it lies wholly outside, the
     result differs; if it straddles an edge, it is **Inconclusive at current precision**. This is
-    an equivalence test, in the manner of two one-sided tests (Schuirmann); using the 95%
-    interval is conservative against the 90% interval of the exact test, so it asks for slightly
-    more runs than it needs.
-- **A bound** is decided by the whole simulated 95% interval, never by the mean alone. It
+    an equivalence test, in the manner of two one-sided tests (Schuirmann); using the interval
+    at the experiment's level is conservative against the exact test at that level, which uses a
+    narrower interval (90% for 95%, 80% for 90%), so it asks for slightly more runs than it needs.
+- **A bound** is decided by the whole simulated interval at the experiment's confidence level,
+  never by the mean alone. It
   **passes** when the whole interval meets the bound, **fails** when the whole interval violates
   it, and otherwise is **Inconclusive at current precision**, because the interval straddles the
   bound; more runs narrow the interval. A mean just under "at most 2" with an interval reaching

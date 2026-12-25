@@ -351,6 +351,9 @@ pub(crate) fn scenario_extensions(x: &Experiment) -> Vec<Element> {
     if let Some(u) = layout_scale_element(x.layout_scale) {
         out.push(u);
     }
+    if let Some(c) = confidence_element(x.confidence) {
+        out.push(c);
+    }
     if let Some(m) = sampling_element(x.sampling) {
         out.push(m);
     }
@@ -487,6 +490,12 @@ pub(crate) fn layout_scale_element(scale: f64) -> Option<Element> {
         .then(|| vendor_value_element(crate::bpsim::LAYOUT_SCALE, &num(scale)))
 }
 
+/// The scenario's confidence level as StochCraft's vendor extension
+/// ([`crate::bpsim::CONFIDENCE`]), unless it is the default, 0.95.
+pub(crate) fn confidence_element(level: f64) -> Option<Element> {
+    (level != 0.95).then(|| vendor_value_element(crate::bpsim::CONFIDENCE, &num(level)))
+}
+
 /// How distributions are drawn, as StochCraft's vendor extension ([`crate::bpsim::SAMPLING`]),
 /// unless it is the default, by inversion.
 pub(crate) fn sampling_element(sampling: stochcraft_model::DrawMethod) -> Option<Element> {
@@ -531,10 +540,14 @@ pub(crate) fn observed_element(list: &[Observation]) -> Element {
                 value,
                 half_width,
                 tolerance,
+                sets,
             } => {
                 let mut e = e.with_attr("value", &num(value));
                 if let Some(h) = half_width {
                     e = e.with_attr("halfWidth", &num(h));
+                }
+                if let Some(m) = sets {
+                    e = e.with_attr("n", &m.to_string());
                 }
                 if let Some(t) = tolerance {
                     e = e.with_attr("tolerance", &num(t));
@@ -905,6 +918,9 @@ pub(crate) fn estimate_element(e: &Estimate) -> Element {
         .with_attr("min", &num(t.min))
         .with_attr("mode", &num(t.mode))
         .with_attr(t.upper_is.name(), &num(t.upper));
+    if t.upper_is == stochcraft_model::Upper::P95 && t.q != stochcraft_model::DEFAULT_Q {
+        body = body.with_attr("q", &num(t.q));
+    }
     if !e.source.is_empty() {
         body = body.with_attr("source", &e.source);
     }

@@ -669,8 +669,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} – பின்னணி {background}: {ratio}:1, தேவை {min}:1
 	{title}: now {now}, at most {most}	{title}: இப்போது {now}, அதிகபட்சம் {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% CI
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± என்பது மீள்சோதனைகளின் சராசரிக்கான 95% Student-t நம்பிக்கை இடைவெளியின் அகலத்தில் பாதியாகும்.
+	± {level}% CI	± {level}% CI
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± என்பது மீள்சோதனைகளின் சராசரிக்கான {level}% Student-t நம்பிக்கை இடைவெளியின் அகலத்தில் பாதியாகும்.
 	· no results yet	· இன்னும் முடிவுகள் இல்லை
 unit	d	நாள்
 unit	h	மணி
@@ -697,7 +697,7 @@ unit	yr	ஆண்டு
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	மாதிரி காலியாகத் தொடங்குகிறது, தொடக்கச் சீராக்க நேரம் அமைக்கப்படவில்லை, எனவே தொடக்கம் சராசரிகளை நீண்டகால மதிப்பிலிருந்து விலக்குகிறது.
 	Set a {value} warm-up	{value} தொடக்கச் சீராக்க நேரத்தை அமை
 	The run is too short to suggest a warm-up: make it longer, then set one.	தொடக்கச் சீராக்க நேரத்தைப் பரிந்துரைக்க இயக்கம் மிகக் குறுகியது: அதை நீட்டி, பின்னர் தொடக்கச் சீராக்க நேரத்தை அமைக்கவும்.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{m} முக்கிய அளவீடுகளில் {k} நிலைபெற்றுள்ளன: ஒவ்வொன்றும் ± 5% (விகிதத்திற்கு ± 1 சதவீதப் புள்ளி) அல்லது அதைவிடச் சிறந்த துல்லியத்துடன் தெரியும்.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{m} முக்கிய அளவீடுகளில் {k} நிலைபெற்றுள்ளன: ஒவ்வொன்றும் ± 5% (விகிதத்திற்கு ± 1 சதவீதப் புள்ளி) அல்லது அதைவிடச் சிறந்த துல்லியத்துடன் தெரியும் ({level}% நம்பிக்கையில்).
 	What the run found	இயக்கம் கண்டறிந்தவை
 	See the numbers	எண்களைப் பார்
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} ஓட்டத்தைக் கட்டுப்படுத்துகிறது: {busy} நேரம் பணியில், அதன் முன் சராசரியாக {queue} காத்திருக்கின்றன.
@@ -711,6 +711,7 @@ unit	yr	ஆண்டு
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	பகுதிகளின் கூட்டுத்தொகை {sum}; {total}-இல் மீதி தடுக்கப்பட்ட அல்லது தொகுதிகளுக்கு இடையிலான நேரம்.
 	Waiting before {block} over the run	இயக்கம் முழுவதும் {block} முன் காத்திருப்பு
 	Mean number waiting, with its 95% band	சராசரி காத்திருப்போர் எண்ணிக்கை, 95% பட்டையுடன்
+	Mean number waiting, with its {level}% band	சராசரி காத்திருப்போர் எண்ணிக்கை, {level}% பட்டையுடன்
 	At {time}: {value} waiting	{time}-இல்: {value} காத்திருப்பு
 	Still settling at the end of the run: run it longer to see where it levels off.	இயக்கத்தின் முடிவிலும் இன்னும் நிலைபெறுகிறது: எங்கே சமமாகிறது என்று பார்க்க அதை நீட்டவும்.
 	More charts	மேலும் வரைபடங்கள்
@@ -735,13 +736,15 @@ unit	yr	ஆண்டு
 	Difference (paired, 95%)	வேறுபாடு (இணை, 95%)
 	Difference (95%)	வேறுபாடு (95%)
 	Difference of means	சராசரிகளின் வேறுபாடு
+	Difference (paired, {level}%)	வேறுபாடு (இணை, {level}%)
+	Difference ({level}%)	வேறுபாடு ({level}%)
 	Measure	அளவீடு
 	Baseline	ஒப்பீட்டு அடிப்படை
 	Now	இப்போது
 	Change from baseline	ஒப்பீட்டு அடிப்படையிலிருந்து மாற்றம்
 	Verdict	தீர்ப்பு
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	வேறுபாட்டின் 95% இடைவெளி பூஜ்ஜியத்தை விலக்கும்போது தீர்ப்பு உண்மையானது. ஒவ்வொரு வரிசையும் தனித்தனியாக மதிப்பிடப்படுகிறது.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	வேறுபாட்டின் {level}% இடைவெளி பூஜ்ஜியத்தை விலக்கும்போது தீர்ப்பு உண்மையானது. ஒவ்வொரு வரிசையும் தனித்தனியாக மதிப்பிடப்படுகிறது.
 	This run is the baseline.	இந்த இயக்கமே ஒப்பீட்டு அடிப்படை.
 	Change the model and run it again to compare.	ஒப்பிட, மாதிரியை மாற்றி மீண்டும் இயக்கவும்.
 	Compared with the baseline:	ஒப்பீட்டு அடிப்படையுடன் ஒப்பிடும்போது:
@@ -954,6 +957,7 @@ unit	yr	ஆண்டு
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	நிறுத்த நிபந்தனை {n} மீள் இயக்கத்தில் {met} இல், சராசரியாக {time} {unit} பிறகு அடையப்பட்டது.|நிறுத்த நிபந்தனை {n} மீள் இயக்கங்களில் {met} இல், சராசரியாக {time} {unit} பிறகு அடையப்பட்டது.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	{n} இல் {done} மீள் இயக்கம் முடிந்தது|{n} இல் {done} மீள் இயக்கங்கள் முடிந்தன
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% இடைவெளி {low} முதல் {high}{unit} வரை\n{n} மீள் இயக்கத்தில்|{name}: {mean}{unit}\n95% இடைவெளி {low} முதல் {high}{unit} வரை\n{n} மீள் இயக்கங்களில்
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% இடைவெளி {low} முதல் {high}{unit} வரை\n{n} மீள் இயக்கத்தில்|{name}: {mean}{unit}\n{level}% இடைவெளி {low} முதல் {high}{unit} வரை\n{n} மீள் இயக்கங்களில்
 @plural	{n} block selected|{n} blocks selected	{n} தொகுதி தேர்ந்தெடுக்கப்பட்டது|{n} தொகுதிகள் தேர்ந்தெடுக்கப்பட்டன
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	ஒவ்வொரு படியிலும் {n} மீள் இயக்கம் · விதை {seed}|ஒவ்வொரு படியிலும் {n} மீள் இயக்கங்கள் · விதை {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} மீள் இயக்கம் · சராசரி {mean} · {min} முதல் {max}|{n} மீள் இயக்கங்கள் · சராசரி {mean} · {min} முதல் {max}
@@ -1147,6 +1151,7 @@ unit	yr	ஆண்டு
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	{block} இன் மூன்று மதிப்பு மதிப்பீட்டைப் பொருத்த முடியாது: ஒவ்வொரு மதிப்பும் முடிவுள்ள எண்ணாக இருக்க வேண்டும். மதிப்புகளைத் திருத்தவும்.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	{block} இன் மூன்று மதிப்பு மதிப்பீட்டைப் பொருத்த முடியாது: மதிப்புகள் குறைந்தபட்சம், அதிக வாய்ப்புள்ள மதிப்பு, பின்னர் அதிகபட்சம் அல்லது 95-ஆம் சதமானம் என்ற வரிசையில் இருக்க வேண்டும். மதிப்புகளைத் திருத்தவும்.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	{block} இன் மூன்று மதிப்பு மதிப்பீட்டைப் பொருத்த முடியாது: மடக்கை-இயல்புப் பரவல், வைபுல் மதிப்பீடுகளுக்கு அதிகபட்சம் இல்லை. அதற்குப் பதிலாக 95-ஆம் சதமானத்தைக் கொடுக்கவும்.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	{block} இன் மூன்று மதிப்பு மதிப்பீட்டைப் பொருத்த முடியாது: இந்த மதிப்புகளைக் கொண்ட வைபுல் பரவல் எதுவும் இல்லை. மதிப்புகளைத் திருத்தவும்.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	{block} இன் நேரம் இனி அதன் மூன்று மதிப்பு மதிப்பீட்டிலிருந்து பொருத்தியது அல்ல. மீண்டும் பொருத்தவும், அல்லது மதிப்பீட்டை நீக்கவும்.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	{block} இன் “{field}” இல் இயல்புப் பரவல் 100 முறையில் 1 முறைக்கு மேல் 0 க்குக் கீழே மதிப்பை எடுக்கிறது, அத்தகைய ஒவ்வொன்றும் 0 ஆகக் கணக்கிடப்படுகிறது, எனவே நேரங்கள் சராசரியாக அதன் சராசரியை விட நீளமாகும். குறைந்தபட்சம் 0 உள்ள வரம்பிட்ட இயல்புப் பரவலை அல்லது மடக்கை-இயல்புப் பரவலைப் பயன்படுத்தவும்.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	{block} இன் உருப்படிகள் கணக்கில் பொருந்தவில்லை: தொடக்கத்தில் {came} உள்ளே வந்தன அல்லது உள்ளே இருந்தன, ஆனால் {went} வெளியேறின, இழக்கப்பட்டன, கைவிட்டன அல்லது இன்னும் உள்ளே உள்ளன.
@@ -1194,6 +1199,7 @@ unit	yr	ஆண்டு
 	How many entities are in the model over time.	காலப்போக்கில் மாதிரியில் எத்தனை உருப்படிகள் உள்ளன.
 	At {time} {unit}: {n} entities	{time} {unit} நேரத்தில்: {n} உருப்படிகள்
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	{seed} என்ற சீரற்ற விதையிலிருந்து மாதிரியின் {n} தனித்த மீள் இயக்கத்தை நடத்துகிறது. ஒவ்வொரு தொகுதியின் முடிவும் 95% நம்பிக்கை இடைவெளியின் அரை அகலத்துடன் வழங்கப்படுகிறது.|{seed} என்ற சீரற்ற விதையிலிருந்து மாதிரியின் {n} தனித்த மீள் இயக்கங்களை நடத்துகிறது. ஒவ்வொரு தொகுதியின் முடிவும் அவற்றின் 95% நம்பிக்கை இடைவெளியின் அரை அகலத்துடன் வழங்கப்படுகிறது.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	{seed} என்ற சீரற்ற விதையிலிருந்து மாதிரியின் {n} தனித்த மீள் இயக்கத்தை நடத்துகிறது. ஒவ்வொரு தொகுதியின் முடிவும் {level}% நம்பிக்கை இடைவெளியின் அரை அகலத்துடன் வழங்கப்படுகிறது.|{seed} என்ற சீரற்ற விதையிலிருந்து மாதிரியின் {n} தனித்த மீள் இயக்கங்களை நடத்துகிறது. ஒவ்வொரு தொகுதியின் முடிவும் அவற்றின் {level}% நம்பிக்கை இடைவெளியின் அரை அகலத்துடன் வழங்கப்படுகிறது.
 	Fonts	எழுத்துருக்கள்
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	மூன்றாம் தரப்பு உரிமங்களின் முழுப் பட்டியல் THIRD-PARTY-LICENSES.html கோப்பில் உள்ளது; அது பதிவிறக்கத்துடன் வருகிறது.
 	Full list of third-party licences	மூன்றாம் தரப்பு உரிமங்களின் முழுப் பட்டியல்
@@ -1226,7 +1232,7 @@ unit	yr	ஆண்டு
 @plural	Allow up to {n} run|Allow up to {n} runs	அதிகபட்சம் {n} மீள் இயக்கத்தை அனுமதி|அதிகபட்சம் {n} மீள் இயக்கங்களை அனுமதி
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: {n} மீள் இயக்கங்கள் அனைத்திலும் ஒரே மாதிரி, எனவே நிலைபெற்றதாகக் கணக்கிடப்படவில்லை. எந்த மீள் இயக்கமும் சந்திக்காத ஒன்று, மீள் இயக்கங்களில் அதிகபட்சம் {rate} இல் இன்னும் நிகழலாம்.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: சராசரி பூஜ்யம் அல்லது பூஜ்யத்திற்கு அருகில் உள்ளது, எனவே அதைத் தன்னுடைய ஒரு பங்காகத் துல்லியமாக அறிய முடியாது.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± என்பது மதிப்பிடப்பட்ட துல்லியம்: மீள் இயக்கங்களின் சராசரிக்கான 95% Student-t நம்பிக்கை இடைவெளியின் அகலத்தில் பாதி. மீள் இயக்கங்களின் எண்ணிக்கை முடிவுகளைப் பார்த்துத் தேர்ந்தெடுக்கப்பட்டதால், இடைவெளி உண்மையான சராசரியை 95%-ஐ விடக் குறைவாகவே உள்ளடக்கக்கூடும்.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± என்பது மதிப்பிடப்பட்ட துல்லியம்: மீள் இயக்கங்களின் சராசரிக்கான {level}% Student-t நம்பிக்கை இடைவெளியின் அகலத்தில் பாதி. மீள் இயக்கங்களின் எண்ணிக்கை முடிவுகளைப் பார்த்துத் தேர்ந்தெடுக்கப்பட்டதால், இடைவெளி உண்மையான சராசரியை {level}%-ஐ விடக் குறைவாகவே உள்ளடக்கக்கூடும்.
 	Not yet within its target: {results}.	இன்னும் இலக்குக்குள் வரவில்லை: {results}.
 	then more until precise enough, at most {max}	பிறகு போதுமான துல்லியம் வரும் வரை மேலும், அதிகபட்சம் {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	{n} மீள் இயக்கத்திற்குப் பிறகு நிறுத்தப்பட்டது: {result} தன் இலக்குக்குள் உள்ளது.|{n} மீள் இயக்கங்களுக்குப் பிறகு நிறுத்தப்பட்டது: {result} தன் இலக்குக்குள் உள்ளது.
@@ -1665,3 +1671,10 @@ connection	Flow	ஓட்டம்
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	ஒரு சுரங்க ரயில் நிலையத்தின் இரண்டு மின்தூக்கிகள்; 2015 முதல் 2026 வரை நியூயார்க் நகர சுரங்க ரயில் மின்தூக்கிகள் பழுதானது போலவே இவையும் பழுதாகி சரிசெய்யப்படுகின்றன (MTA தரவு, data.ny.gov).
 	How many hours a month is a station without a working lift?	மாதத்தில் எத்தனை மணி நேரம் ஒரு நிலையத்தில் இயங்கும் மின்தூக்கி இல்லை?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ஒரு மின்தூக்கி மாதத்துக்கு 26 மணி நேரம் பழுதாக இருக்கிறது. இரண்டு மின்தூக்கிகள் இருந்தால், இரண்டும் ஒரே நேரத்தில் பழுதாக இருப்பது மாதத்துக்கு 1 மணி நேரத்துக்கும் குறைவு. பழுதுநீக்கம் நீண்டதோ குறுகியதோ, விடை ஒன்றுதான்: சராசரி பழுதுநீக்க நேரம் மட்டுமே முக்கியம்.
+	Confidence level	நம்பிக்கை நிலை
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	முடிவுகளில் உள்ள ஒவ்வொரு ±-உம் இந்த நிலையில் ஒரு இடைவெளி. உயர்ந்த நிலை அகலமான இடைவெளிகளைத் தரும், அதே துல்லியத்துக்கு அதிக ஓட்டங்கள் தேவை.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	வேறுபாட்டின் இடைவெளி பூஜ்ஜியத்தை விலக்கும்போது தீர்ப்பு உண்மையானது. {k} வரிசைகள் ஒன்றாக மதிப்பிடப்படுகின்றன: அவற்றின் எல்லா இடைவெளிகளும் ஒரே நேரத்தில் குறைந்தது {level}% நம்பிக்கையுடன் பொருந்தும் (போன்ஃபெரோனி).
+	Judge the rows together (Bonferroni)	வரிசைகளை ஒன்றாக மதிப்பிடு (போன்ஃபெரோனி)
+	{q}% quantile {value}	{q}% பகுவெண் {value}
+	{q}% quantile	{q}% பகுவெண்
+	From how many data sets (0 if not known)	எத்தனை தரவுத் தொகுப்புகளிலிருந்து (தெரியாவிட்டால் 0)

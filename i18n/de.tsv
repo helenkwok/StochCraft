@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} auf {background}: {ratio}:1, nötig {min}:1
 	{title}: now {now}, at most {most}	{title}: jetzt {now}, höchstens {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% KI
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± ist die halbe Breite eines 95-%-Konfidenzintervalls (Student-t) für den Mittelwert über die Läufe.
+	± {level}% CI	± {level}% KI
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± ist die halbe Breite eines {level}-%-Konfidenzintervalls (Student-t) für den Mittelwert über die Läufe.
 	· no results yet	· noch keine Ergebnisse
 unit	d	d
 unit	h	h
@@ -697,7 +697,7 @@ unit	yr	J.
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	Das Modell startet leer und es ist keine Einschwingphase festgelegt, daher zieht der Anfang die Mittelwerte vom langfristigen Wert weg.
 	Set a {value} warm-up	Einschwingphase von {value} festlegen
 	The run is too short to suggest a warm-up: make it longer, then set one.	Der Lauf ist zu kurz, um eine Einschwingphase vorzuschlagen: Verlängern Sie ihn und legen Sie dann eine fest.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{k} von {m} wichtigsten Kennzahlen sind stabil: Jede ist auf ± 5% (± 1 Prozentpunkt bei Anteilen) oder besser bekannt.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{k} von {m} wichtigsten Kennzahlen sind stabil: Jede ist auf ± 5% (± 1 Prozentpunkt bei Anteilen) oder besser bekannt (bei {level}% Konfidenz).
 	What the run found	Was der Lauf ergeben hat
 	See the numbers	Zu den Zahlen
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} begrenzt den Fluss: {busy} der Zeit belegt, davor warten im Mittel {queue}.
@@ -711,6 +711,7 @@ unit	yr	J.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Die Teile ergeben zusammen {sum}; der Rest der {total} ist Blockierzeit oder Zeit zwischen Blöcken.
 	Waiting before {block} over the run	Warten vor {block} im Verlauf des Laufs
 	Mean number waiting, with its 95% band	Mittlere Anzahl Wartender mit 95-%-Band
+	Mean number waiting, with its {level}% band	Mittlere Anzahl Wartender mit {level}-%-Band
 	At {time}: {value} waiting	Bei {time}: {value} wartend
 	Still settling at the end of the run: run it longer to see where it levels off.	Am Ende des Laufs noch nicht eingeschwungen: verlängern Sie ihn, um zu sehen, wo es sich einpendelt.
 	More charts	Weitere Diagramme
@@ -735,13 +736,15 @@ unit	yr	J.
 	Difference (paired, 95%)	Differenz (gepaart, 95%)
 	Difference (95%)	Differenz (95%)
 	Difference of means	Differenz der Mittelwerte
+	Difference (paired, {level}%)	Differenz (gepaart, {level}%)
+	Difference ({level}%)	Differenz ({level}%)
 	Measure	Kennzahl
 	Baseline	Referenz
 	Now	Jetzt
 	Change from baseline	Änderung zur Referenz
 	Verdict	Urteil
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	Ein Urteil ist echt, wenn das 95-%-Intervall der Differenz die Null ausschließt. Jede Zeile wird für sich beurteilt.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	Ein Urteil ist echt, wenn das {level}-%-Intervall der Differenz die Null ausschließt. Jede Zeile wird für sich beurteilt.
 	This run is the baseline.	Dieser Lauf ist die Referenz.
 	Change the model and run it again to compare.	Ändern Sie das Modell und führen Sie es erneut aus, um zu vergleichen.
 	Compared with the baseline:	Verglichen mit der Referenz:
@@ -954,6 +957,7 @@ unit	yr	J.
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	Die Abbruchbedingung wurde in {met} von {n} Lauf erreicht, im Mittel nach {time} {unit}.|Die Abbruchbedingung wurde in {met} von {n} Läufen erreicht, im Mittel nach {time} {unit}.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	{done} von {n} Lauf abgeschlossen|{done} von {n} Läufen abgeschlossen
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95%-Intervall {low} bis {high}{unit}\nüber {n} Lauf|{name}: {mean}{unit}\n95%-Intervall {low} bis {high}{unit}\nüber {n} Läufe
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}%-Intervall {low} bis {high}{unit}\nüber {n} Lauf|{name}: {mean}{unit}\n{level}%-Intervall {low} bis {high}{unit}\nüber {n} Läufe
 @plural	{n} block selected|{n} blocks selected	{n} Block ausgewählt|{n} Blöcke ausgewählt
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} Lauf je Schritt · Startwert {seed}|{n} Läufe je Schritt · Startwert {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} Lauf · Mittelwert {mean} · von {min} bis {max}|{n} Läufe · Mittelwert {mean} · von {min} bis {max}
@@ -1147,6 +1151,7 @@ unit	yr	J.
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	Die Dreipunktschätzung von Block {block} lässt sich nicht anpassen: Jeder Punkt muss eine endliche Zahl sein. Korrigieren Sie die Punkte.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	Die Dreipunktschätzung von Block {block} lässt sich nicht anpassen: Die Punkte müssen geordnet sein: Minimum, wahrscheinlichster Wert, dann Maximum oder 95. Perzentil. Korrigieren Sie die Punkte.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	Die Dreipunktschätzung von Block {block} lässt sich nicht anpassen: Lognormal- und Weibull-Schätzungen haben kein Maximum. Geben Sie stattdessen ein 95. Perzentil an.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	Die Dreipunktschätzung von Block {block} lässt sich nicht anpassen: Keine Weibull-Verteilung hat diese Punkte. Korrigieren Sie die Punkte.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	Die Zeit von Block {block} ist nicht mehr die aus seiner Dreipunktschätzung angepasste. Passen Sie sie erneut an oder entfernen Sie die Schätzung.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	In „{field}“ von Block {block} liegt die Normalverteilung in mehr als 1 von 100 Ziehungen unter 0, und jede solche Ziehung zählt als 0, daher sind die Zeiten im Mittel länger als ihr Mittelwert. Verwenden Sie eine gestutzte Normalverteilung mit Minimum 0 oder eine Lognormalverteilung.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	Die Entitäten von Block {block} gehen nicht auf: {came} kamen herein oder waren anfangs darin, aber {went} gingen, gingen verloren, gaben auf oder sind noch darin.
@@ -1194,6 +1199,7 @@ unit	yr	J.
 	How many entities are in the model over time.	Wie viele Entitäten sich im Zeitverlauf im Modell befinden.
 	At {time} {unit}: {n} entities	Bei {time} {unit}: {n} Entitäten
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Führt {n} unabhängigen Lauf des Modells mit dem Startwert {seed} aus. Die Ergebnisse jedes Blocks enthalten die halbe Breite eines 95%-Konfidenzintervalls.|Führt {n} unabhängige Läufe des Modells mit dem Startwert {seed} aus. Die Ergebnisse jedes Blocks enthalten die halbe Breite eines 95%-Konfidenzintervalls.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Führt {n} unabhängigen Lauf des Modells mit dem Startwert {seed} aus. Die Ergebnisse jedes Blocks enthalten die halbe Breite eines {level}%-Konfidenzintervalls.|Führt {n} unabhängige Läufe des Modells mit dem Startwert {seed} aus. Die Ergebnisse jedes Blocks enthalten die halbe Breite eines {level}%-Konfidenzintervalls.
 	Fonts	Schriftarten
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	Die vollständige Liste der Lizenzen von Drittanbietern steht in der Datei THIRD-PARTY-LICENSES.html, die dem Download beiliegt.
 	Full list of third-party licences	Vollständige Liste der Lizenzen von Drittanbietern
@@ -1226,7 +1232,7 @@ unit	yr	J.
 @plural	Allow up to {n} run|Allow up to {n} runs	Bis zu {n} Lauf erlauben|Bis zu {n} Läufe erlauben
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: in allen {n} Läufen gleich, daher nicht als stabil gezählt. Etwas, das in keinem Lauf eintrat, kann trotzdem in bis zu {rate} der Läufe vorkommen.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: Der Mittelwert ist null oder nahe null, daher lässt er sich nicht auf einen Anteil seiner selbst genau bestimmen.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± ist die geschätzte Genauigkeit: die halbe Breite eines 95-%-Konfidenzintervalls (Student-t) für den Mittelwert über die Läufe. Die Zahl der Läufe wurde anhand der Ergebnisse gewählt, daher kann das Intervall den wahren Mittelwert seltener als zu 95 % abdecken.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± ist die geschätzte Genauigkeit: die halbe Breite eines {level}-%-Konfidenzintervalls (Student-t) für den Mittelwert über die Läufe. Die Zahl der Läufe wurde anhand der Ergebnisse gewählt, daher kann das Intervall den wahren Mittelwert seltener als zu {level} % abdecken.
 	Not yet within its target: {results}.	Noch nicht innerhalb des Ziels: {results}.
 	then more until precise enough, at most {max}	danach mehr, bis sie genau genug sind, höchstens {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	Nach {n} Lauf gestoppt: {result} liegt innerhalb des Ziels.|Nach {n} Läufen gestoppt: {result} liegt innerhalb des Ziels.
@@ -1665,3 +1671,10 @@ connection	Flow	Verbindung
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Zwei Aufzüge in einer U-Bahn-Station, die so ausfallen und repariert werden wie die Aufzüge der New Yorker U-Bahn von 2015 bis 2026 (Daten der MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Wie viele Stunden im Monat hat eine Station keinen funktionierenden Aufzug?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Ein Aufzug ist 26 Stunden im Monat außer Betrieb. Mit zwei Aufzügen sind beide weniger als 1 Stunde im Monat außer Betrieb. Lange oder kurze Reparaturen ergeben dieselbe Antwort: Nur die mittlere Reparaturzeit zählt.
+	Confidence level	Konfidenzniveau
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Jedes ± in den Ergebnissen ist ein Intervall auf diesem Niveau. Ein höheres Niveau ergibt breitere Intervalle und braucht für dieselbe Genauigkeit mehr Läufe.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Ein Urteil ist echt, wenn das Intervall der Differenz die Null ausschließt. Die {k} Zeilen werden gemeinsam beurteilt: Alle ihre Intervalle gelten zugleich mit mindestens {level}% Konfidenz (Bonferroni).
+	Judge the rows together (Bonferroni)	Zeilen gemeinsam beurteilen (Bonferroni)
+	{q}% quantile {value}	{q}%-Quantil {value}
+	{q}% quantile	{q}%-Quantil
+	From how many data sets (0 if not known)	Aus wie vielen Datensätzen (0, wenn unbekannt)

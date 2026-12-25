@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} sobre {background}: {ratio}:1, cal {min}:1
 	{title}: now {now}, at most {most}	{title}: ara {now}, com a màxim {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± IC del 95%
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± és la semiamplada d'un interval de confiança Student-t del 95% de la mitjana entre execucions.
+	± {level}% CI	± IC del {level}%
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± és la semiamplada d'un interval de confiança Student-t del {level}% de la mitjana entre execucions.
 	· no results yet	· encara no hi ha resultats
 unit	d	d
 unit	h	h
@@ -697,7 +697,7 @@ unit	yr	a
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	El model comença buit i no hi ha cap escalfament definit, de manera que l'inici allunya les mitjanes del seu valor a llarg termini.
 	Set a {value} warm-up	Defineix un escalfament de {value}
 	The run is too short to suggest a warm-up: make it longer, then set one.	L'execució és massa curta per suggerir un escalfament: allargueu-la i després definiu-ne un.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{k} de {m} mètriques clau són estables: cadascuna es coneix amb ± 5% (± 1 punt per a una proporció) o millor.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{k} de {m} mètriques clau són estables: cadascuna es coneix amb ± 5% (± 1 punt per a una proporció) o millor (amb una confiança del {level}%).
 	What the run found	Què ha trobat l'execució
 	See the numbers	Vegeu els números
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} limita el flux: ocupat {busy} del temps, amb {queue} esperant-hi al davant de mitjana.
@@ -711,6 +711,7 @@ unit	yr	a
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Les parts sumen {sum}; la resta dels {total} és temps bloquejat o entre blocs.
 	Waiting before {block} over the run	Espera davant de {block} durant l'execució
 	Mean number waiting, with its 95% band	Nombre mitjà en espera, amb la seva banda del 95%
+	Mean number waiting, with its {level}% band	Nombre mitjà en espera, amb la seva banda del {level}%
 	At {time}: {value} waiting	A {time}: {value} en espera
 	Still settling at the end of the run: run it longer to see where it levels off.	Encara s'està estabilitzant al final de l'execució: allargueu-la per veure on s'anivella.
 	More charts	Més gràfics
@@ -735,13 +736,15 @@ unit	yr	a
 	Difference (paired, 95%)	Diferència (aparellada, 95%)
 	Difference (95%)	Diferència (95%)
 	Difference of means	Diferència de mitjanes
+	Difference (paired, {level}%)	Diferència (aparellada, {level}%)
+	Difference ({level}%)	Diferència ({level}%)
 	Measure	Mètrica
 	Baseline	Referència
 	Now	Ara
 	Change from baseline	Canvi respecte a la referència
 	Verdict	Veredicte
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	Un veredicte és real quan l'interval del 95% de la diferència exclou el zero. Cada fila es jutja per separat.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	Un veredicte és real quan l'interval del {level}% de la diferència exclou el zero. Cada fila es jutja per separat.
 	This run is the baseline.	Aquesta execució és la referència.
 	Change the model and run it again to compare.	Canvia el model i torna'l a executar per comparar.
 	Compared with the baseline:	Comparat amb la referència:
@@ -954,6 +957,7 @@ unit	yr	a
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	La condició d'aturada s'ha complert en {met} de {n} execució, després de {time} {unit} de mitjana.|La condició d'aturada s'ha complert en {met} de {n} execucions, després de {time} {unit} de mitjana.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	Acabada {done} de {n} execució|Acabades {done} de {n} execucions
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\nInterval del 95% de {low} a {high}{unit}\nen {n} execució|{name}: {mean}{unit}\nInterval del 95% de {low} a {high}{unit}\nen {n} execucions
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\nInterval del {level}% de {low} a {high}{unit}\nen {n} execució|{name}: {mean}{unit}\nInterval del {level}% de {low} a {high}{unit}\nen {n} execucions
 @plural	{n} block selected|{n} blocks selected	{n} bloc seleccionat|{n} blocs seleccionats
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} execució per pas · llavor {seed}|{n} execucions per pas · llavor {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} execució · mitjana {mean} · de {min} a {max}|{n} execucions · mitjana {mean} · de {min} a {max}
@@ -1147,6 +1151,7 @@ unit	yr	a
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	L'estimació de tres punts del bloc {block} no es pot ajustar: cada punt ha de ser un nombre finit. Corregiu els punts.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	L'estimació de tres punts del bloc {block} no es pot ajustar: els punts han d'estar en ordre, mínim, més probable i després màxim o percentil 95. Corregiu els punts.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	L'estimació de tres punts del bloc {block} no es pot ajustar: les estimacions log-normal i Weibull no tenen màxim. Doneu un percentil 95 en el seu lloc.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	L'estimació de tres punts del bloc {block} no es pot ajustar: cap distribució de Weibull no té aquests punts. Corregiu els punts.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	El temps del bloc {block} ja no és el que s'ha ajustat a partir de la seva estimació de tres punts. Ajusteu-lo de nou o elimineu l'estimació.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	A «{field}» del bloc {block}, la distribució normal dona valors per sota de 0 més d'1 vegada de cada 100, i cadascun compta com a 0, així que els temps són de mitjana més llargs que la seva mitjana. Feu servir una normal truncada amb un mínim de 0 o una log-normal.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	Les entitats del bloc {block} no quadren: {came} han entrat o eren a dins al començament, però {went} han sortit, s'han perdut, han abandonat o encara són a dins.
@@ -1194,6 +1199,7 @@ unit	yr	a
 	How many entities are in the model over time.	Quantes entitats hi ha al model al llarg del temps.
 	At {time} {unit}: {n} entities	A {time} {unit}: {n} entitats
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Fa {n} execució independent del model a partir de la llavor {seed}. Els resultats de cada bloc inclouen la semiamplada d'un interval de confiança del 95%.|Fa {n} execucions independents del model a partir de la llavor {seed}. Els resultats de cada bloc inclouen la semiamplada d'un interval de confiança del 95%.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Fa {n} execució independent del model a partir de la llavor {seed}. Els resultats de cada bloc inclouen la semiamplada d'un interval de confiança del {level}%.|Fa {n} execucions independents del model a partir de la llavor {seed}. Els resultats de cada bloc inclouen la semiamplada d'un interval de confiança del {level}%.
 	Fonts	Tipus de lletra
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	La llista completa de llicències de tercers és al fitxer THIRD-PARTY-LICENSES.html, que ve amb la baixada.
 	Full list of third-party licences	Llista completa de llicències de tercers
@@ -1226,7 +1232,7 @@ unit	yr	a
 @plural	Allow up to {n} run|Allow up to {n} runs	Permet fins a {n} execució|Permet fins a {n} execucions
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: igual en les {n} execucions, així que no es compta com a estable. Alguna cosa que cap execució ha trobat encara podria passar en fins a {rate} de les execucions.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: la mitjana és zero o gairebé zero, així que no es pot conèixer amb una precisió expressada com a proporció d'ella mateixa.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± és la precisió estimada: la semiamplada d'un interval de confiança Student-t del 95% de la mitjana entre execucions. El nombre d'execucions s'ha triat a partir dels resultats, així que l'interval pot cobrir la mitjana real menys vegades que el 95%.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± és la precisió estimada: la semiamplada d'un interval de confiança Student-t del {level}% de la mitjana entre execucions. El nombre d'execucions s'ha triat a partir dels resultats, així que l'interval pot cobrir la mitjana real menys vegades que el {level}%.
 	Not yet within its target: {results}.	Encara no és dins del seu objectiu: {results}.
 	then more until precise enough, at most {max}	després, més fins que siguin prou precisos, com a màxim {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	S'ha aturat després de {n} execució: {result} és dins del seu objectiu.|S'ha aturat després de {n} execucions: {result} és dins del seu objectiu.
@@ -1665,3 +1671,10 @@ connection	Flow	Flux
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dos ascensors en una estació de metro que s'avarien i es reparen com ho van fer els ascensors del metro de Nova York del 2015 al 2026 (dades de l'MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Quantes hores al mes està una estació sense cap ascensor que funcioni?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Un ascensor està avariat 26 hores al mes. Amb dos ascensors, tots dos estan avariats menys d'1 hora al mes. Reparacions llargues o curtes donen la mateixa resposta: només compta el temps mitjà de reparació.
+	Confidence level	Nivell de confiança
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Cada ± dels resultats és un interval a aquest nivell. Un nivell més alt dona intervals més amplis i necessita més execucions per a la mateixa precisió.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Un veredicte és real quan l'interval de la diferència deixa fora el zero. Les {k} files es jutgen conjuntament: tots els seus intervals es compleixen alhora amb una confiança d'almenys el {level}% (Bonferroni).
+	Judge the rows together (Bonferroni)	Jutja les files conjuntament (Bonferroni)
+	{q}% quantile {value}	quantil del {q}% {value}
+	{q}% quantile	quantil del {q}%
+	From how many data sets (0 if not known)	De quants conjunts de dades (0 si no se sap)

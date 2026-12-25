@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} – позадина „{background}“: {ratio}:1, потребно {min}:1
 	{title}: now {now}, at most {most}	{title}: сада {now}, највише {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% ИП
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± је половина ширине 95% Student-t интервала поверења за средњу вредност кроз покретања.
+	± {level}% CI	± {level}% ИП
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± је половина ширине {level}% Student-t интервала поверења за средњу вредност кроз покретања.
 	· no results yet	· још нема резултата
 unit	d	д
 unit	h	ч
@@ -697,7 +697,7 @@ unit	yr	год.
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	Модел почиње празан и загревање није постављено, па почетак удаљава средње вредности од дугорочних.
 	Set a {value} warm-up	Постави загревање од {value}
 	The run is too short to suggest a warm-up: make it longer, then set one.	Покретање је прекратко да би се предложило загревање: продужите га, а затим поставите загревање.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{k} од {m} кључних метрика је устаљено: свака је позната до ± 5% (± 1 процентни поен за удео) или боље.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{k} од {m} кључних метрика је устаљено: свака је позната до ± 5% (± 1 процентни поен за удео) или боље (уз поузданост од {level}%).
 	What the run found	Шта је покретање показало
 	See the numbers	Погледајте бројеве
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} ограничава ток: заузет {busy} времена, а испред њега у просеку чека {queue}.
@@ -711,6 +711,7 @@ unit	yr	год.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Делови укупно износе {sum}; остатак од {total} је време блокирања или између блокова.
 	Waiting before {block} over the run	Чекање испред блока {block} током покретања
 	Mean number waiting, with its 95% band	Просечан број на чекању, са 95% појасом
+	Mean number waiting, with its {level}% band	Просечан број на чекању, са {level}% појасом
 	At {time}: {value} waiting	У {time}: чека {value}
 	Still settling at the end of the run: run it longer to see where it levels off.	Још се устаљује на крају покретања: продужите га да видите где се изравнава.
 	More charts	Више графикона
@@ -735,13 +736,15 @@ unit	yr	год.
 	Difference (paired, 95%)	Разлика (у паровима, 95%)
 	Difference (95%)	Разлика (95%)
 	Difference of means	Разлика средњих вредности
+	Difference (paired, {level}%)	Разлика (у паровима, {level}%)
+	Difference ({level}%)	Разлика ({level}%)
 	Measure	Метрика
 	Baseline	Референца
 	Now	Сада
 	Change from baseline	Промена у односу на референцу
 	Verdict	Оцена
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	Оцена је стварна када 95% интервал разлике не обухвата нулу. Сваки ред се оцењује засебно.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	Оцена је стварна када {level}% интервал разлике не обухвата нулу. Сваки ред се оцењује засебно.
 	This run is the baseline.	Ово покретање је референца.
 	Change the model and run it again to compare.	Промените модел и поново га покрените ради поређења.
 	Compared with the baseline:	У поређењу са референцом:
@@ -954,6 +957,7 @@ unit	yr	год.
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	Услов заустављања постигнут је у {met} од {n} покретања, у просеку после {time} {unit}.|Услов заустављања постигнут је у {met} од {n} покретања, у просеку после {time} {unit}.|Услов заустављања постигнут је у {met} од {n} покретања, у просеку после {time} {unit}.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	Завршено је {done} од {n} покретања|Завршено је {done} од {n} покретања|Завршено је {done} од {n} покретања
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% интервал од {low} до {high}{unit}\nна основу {n} покретања|{name}: {mean}{unit}\n95% интервал од {low} до {high}{unit}\nна основу {n} покретања|{name}: {mean}{unit}\n95% интервал од {low} до {high}{unit}\nна основу {n} покретања
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% интервал од {low} до {high}{unit}\nна основу {n} покретања|{name}: {mean}{unit}\n{level}% интервал од {low} до {high}{unit}\nна основу {n} покретања|{name}: {mean}{unit}\n{level}% интервал од {low} до {high}{unit}\nна основу {n} покретања
 @plural	{n} block selected|{n} blocks selected	Изабран је {n} блок|Изабрана су {n} блока|Изабрано је {n} блокова
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} покретање по кораку · семе {seed}|{n} покретања по кораку · семе {seed}|{n} покретања по кораку · семе {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} покретање · средња вредност {mean} · од {min} до {max}|{n} покретања · средња вредност {mean} · од {min} до {max}|{n} покретања · средња вредност {mean} · од {min} до {max}
@@ -1147,6 +1151,7 @@ unit	yr	год.
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	Процена блока {block} у три тачке не може да се прилагоди: свака тачка мора бити коначан број. Исправите тачке.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	Процена блока {block} у три тачке не може да се прилагоди: тачке морају бити по реду, минимум, највероватнија вредност, па максимум или 95. перцентил. Исправите тачке.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	Процена блока {block} у три тачке не може да се прилагоди: лог-нормалне и Вајбулове процене немају максимум. Задајте уместо њега 95. перцентил.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	Процена блока {block} у три тачке не може да се прилагоди: ниједна Вајбулова расподела нема ове тачке. Исправите тачке.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	Време блока {block} више није оно прилагођено из његове процене у три тачке. Прилагодите га поново или уклоните процену.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	У пољу „{field}” блока {block} нормална расподела даје вредности испод 0 чешће од 1 пут у 100, а свака таква вредност се рачуна као 0, па су времена у просеку дужа од њене средње вредности. Користите одсечену нормалну расподелу са минимумом 0 или лог-нормалну.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	Ентитети блока {block} се не слажу: на почетку је дошло или било унутра {came}, а изашло, изгубљено, одустало или је још унутра {went}.
@@ -1194,6 +1199,7 @@ unit	yr	год.
 	How many entities are in the model over time.	Колико је ентитета у моделу кроз време.
 	At {time} {unit}: {n} entities	У {time} {unit}: {n} ентитета
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Изводи {n} независно покретање модела од семена {seed}. Резултати сваког блока укључују полуширину 95% интервала поузданости.|Изводи {n} независна покретања модела од семена {seed}. Резултати сваког блока укључују полуширину 95% интервала поузданости.|Изводи {n} независних покретања модела од семена {seed}. Резултати сваког блока укључују полуширину 95% интервала поузданости.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Изводи {n} независно покретање модела од семена {seed}. Резултати сваког блока укључују полуширину {level}% интервала поузданости.|Изводи {n} независна покретања модела од семена {seed}. Резултати сваког блока укључују полуширину {level}% интервала поузданости.|Изводи {n} независних покретања модела од семена {seed}. Резултати сваког блока укључују полуширину {level}% интервала поузданости.
 	Fonts	Фонтови
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	Потпуни списак лиценци трећих страна налази се у датотеци THIRD-PARTY-LICENSES.html, која долази уз преузимање.
 	Full list of third-party licences	Потпуни списак лиценци трећих страна
@@ -1226,7 +1232,7 @@ unit	yr	год.
 @plural	Allow up to {n} run|Allow up to {n} runs	Дозволи до {n} покретања|Дозволи до {n} покретања|Дозволи до {n} покретања
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: исто у свих {n} покретања, па се не рачуна као устаљено. Нешто што ниједно покретање није доживело и даље се може догодити у до {rate} покретања.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: средња вредност је нула или близу нуле, па се не може знати са прецизношћу израженом као удео ње саме.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± је процењена прецизност: половина ширине 95% Student-t интервала поверења за средњу вредност кроз покретања. Број покретања изабран је према резултатима, па интервал може ређе од 95% обухватити праву средњу вредност.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± је процењена прецизност: половина ширине {level}% Student-t интервала поверења за средњу вредност кроз покретања. Број покретања изабран је према резултатима, па интервал може ређе од {level}% обухватити праву средњу вредност.
 	Not yet within its target: {results}.	Још није унутар циља: {results}.
 	then more until precise enough, at most {max}	затим још, док не постану довољно прецизни, највише {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	Заустављено након {n} покретања: {result} је унутар свог циља.|Заустављено након {n} покретања: {result} је унутар свог циља.|Заустављено након {n} покретања: {result} је унутар свог циља.
@@ -1665,3 +1671,10 @@ connection	Flow	Ток
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Два лифта на станици метроа који се кваре и поправљају као лифтови њујоршког метроа од 2015. до 2026. (подаци MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Колико сати месечно је станица без исправног лифта?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Један лифт не ради 26 сати месечно. Са два лифта оба не раде мање од 1 сата месечно. Дуге или кратке поправке дају исти одговор: важно је само просечно време поправке.
+	Confidence level	Ниво поузданости
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Свако ± у резултатима је интервал на овом нивоу. Виши ниво даје шире интервале и тражи више покретања за исту прецизност.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Пресуда је стварна када интервал разлике не обухвата нулу. {k} редова се процењује заједно: сви њихови интервали важе истовремено уз поузданост од најмање {level}% (Бонферони).
+	Judge the rows together (Bonferroni)	Процењуј редове заједно (Бонферони)
+	{q}% quantile {value}	{q}% квантил {value}
+	{q}% quantile	{q}% квантил
+	From how many data sets (0 if not known)	Из колико скупова података (0 ако није познато)

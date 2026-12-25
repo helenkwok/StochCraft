@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} – నేపథ్యం {background}: {ratio}:1, అవసరం {min}:1
 	{title}: now {now}, at most {most}	{title}: ఇప్పుడు {now}, గరిష్ఠం {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± 95% CI
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± అనేది అమలుల సగటుకు సంబంధించిన 95% Student-t విశ్వసనీయత అంతరం వెడల్పులో సగం.
+	± {level}% CI	± {level}% CI
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± అనేది అమలుల సగటుకు సంబంధించిన {level}% Student-t విశ్వసనీయత అంతరం వెడల్పులో సగం.
 	· no results yet	· ఇంకా ఫలితాలు లేవు
 unit	d	రోజు
 unit	h	h
@@ -697,7 +697,7 @@ unit	yr	సం.
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	నమూనా ఖాళీగా ప్రారంభమవుతుంది, ప్రారంభ సర్దుబాటు సమయం సెట్ చేయలేదు, కాబట్టి ప్రారంభం సగటులను దీర్ఘకాలిక విలువ నుండి దూరం చేస్తుంది.
 	Set a {value} warm-up	{value} ప్రారంభ సర్దుబాటు సమయాన్ని సెట్ చేయి
 	The run is too short to suggest a warm-up: make it longer, then set one.	ప్రారంభ సర్దుబాటు సమయాన్ని సూచించడానికి అమలు చాలా చిన్నది: దాన్ని పొడిగించి, ఆపై ప్రారంభ సర్దుబాటు సమయాన్ని సెట్ చేయండి.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{m} ముఖ్య కొలమానాల్లో {k} స్థిరపడ్డాయి: ప్రతి ఒక్కటి ± 5% (నిష్పత్తికి ± 1 శాతం పాయింట్) లేదా అంతకంటే మెరుగ్గా తెలుసు.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{m} ముఖ్య కొలమానాల్లో {k} స్థిరపడ్డాయి: ప్రతి ఒక్కటి ± 5% (నిష్పత్తికి ± 1 శాతం పాయింట్) లేదా అంతకంటే మెరుగ్గా తెలుసు ({level}% విశ్వాసంతో).
 	What the run found	అమలులో తేలినది
 	See the numbers	సంఖ్యలను చూడండి
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} ప్రవాహాన్ని పరిమితం చేస్తుంది: {busy} సమయం పనిలో ఉంటుంది, దాని ముందు సగటున {queue} వేచి ఉంటాయి.
@@ -711,6 +711,7 @@ unit	yr	సం.
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	భాగాల మొత్తం {sum}; {total}లో మిగిలినది అడ్డుకోబడిన లేదా బ్లాక్‌ల మధ్య సమయం.
 	Waiting before {block} over the run	అమలు పొడవునా {block} ముందు వేచి ఉండటం
 	Mean number waiting, with its 95% band	వేచి ఉన్న సగటు సంఖ్య, 95% పట్టీతో
+	Mean number waiting, with its {level}% band	వేచి ఉన్న సగటు సంఖ్య, {level}% పట్టీతో
 	At {time}: {value} waiting	{time} వద్ద: {value} వేచి ఉన్నాయి
 	Still settling at the end of the run: run it longer to see where it levels off.	అమలు చివరలోనూ ఇంకా స్థిరపడుతోంది: ఎక్కడ సమమవుతుందో చూడటానికి దాన్ని పొడిగించండి.
 	More charts	మరిన్ని చార్ట్‌లు
@@ -735,13 +736,15 @@ unit	yr	సం.
 	Difference (paired, 95%)	తేడా (జత, 95%)
 	Difference (95%)	తేడా (95%)
 	Difference of means	సగటుల తేడా
+	Difference (paired, {level}%)	తేడా (జత, {level}%)
+	Difference ({level}%)	తేడా ({level}%)
 	Measure	కొలమానం
 	Baseline	ప్రాతిపదిక
 	Now	ఇప్పుడు
 	Change from baseline	ప్రాతిపదిక నుండి మార్పు
 	Verdict	తీర్పు
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	తేడా యొక్క 95% అంతరం సున్నాను మినహాయించినప్పుడు తీర్పు నిజం. ప్రతి వరుసను విడిగా నిర్ణయిస్తారు.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	తేడా యొక్క {level}% అంతరం సున్నాను మినహాయించినప్పుడు తీర్పు నిజం. ప్రతి వరుసను విడిగా నిర్ణయిస్తారు.
 	This run is the baseline.	ఈ అమలే ప్రాతిపదిక.
 	Change the model and run it again to compare.	పోల్చడానికి మోడల్‌ను మార్చి మళ్లీ అమలు చేయండి.
 	Compared with the baseline:	ప్రాతిపదికతో పోలిస్తే:
@@ -954,6 +957,7 @@ unit	yr	సం.
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	ఆపే షరతు {n} అమలులో {met}లో, సగటున {time} {unit} తర్వాత చేరింది.|ఆపే షరతు {n} అమలులలో {met}లో, సగటున {time} {unit} తర్వాత చేరింది.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	{n} లో {done} అమలు పూర్తయింది|{n} లో {done} అమలులు పూర్తయ్యాయి
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n95% అంతరం {low} నుంచి {high}{unit} వరకు\n{n} అమలులో|{name}: {mean}{unit}\n95% అంతరం {low} నుంచి {high}{unit} వరకు\n{n} అమలులలో
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\n{level}% అంతరం {low} నుంచి {high}{unit} వరకు\n{n} అమలులో|{name}: {mean}{unit}\n{level}% అంతరం {low} నుంచి {high}{unit} వరకు\n{n} అమలులలో
 @plural	{n} block selected|{n} blocks selected	{n} బ్లాక్ ఎంచుకోబడింది|{n} బ్లాక్‌లు ఎంచుకోబడ్డాయి
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	ప్రతి దశకు {n} అమలు · బీజం {seed}|ప్రతి దశకు {n} అమలులు · బీజం {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} అమలు · సగటు {mean} · {min} నుండి {max}|{n} అమలులు · సగటు {mean} · {min} నుండి {max}
@@ -1147,6 +1151,7 @@ unit	yr	సం.
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	{block} యొక్క మూడు విలువల అంచనాను సరిపోల్చలేము: ప్రతి విలువ పరిమిత సంఖ్య అయి ఉండాలి. విలువలను సరిదిద్దండి.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	{block} యొక్క మూడు విలువల అంచనాను సరిపోల్చలేము: విలువలు క్రమంలో ఉండాలి: కనిష్ఠం, అత్యంత సంభావ్య విలువ, ఆపై గరిష్ఠం లేదా 95వ శతాంశం. విలువలను సరిదిద్దండి.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	{block} యొక్క మూడు విలువల అంచనాను సరిపోల్చలేము: లాగ్-నార్మల్, వైబుల్ అంచనాలకు గరిష్ఠం ఉండదు. బదులుగా 95వ శతాంశం ఇవ్వండి.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	{block} యొక్క మూడు విలువల అంచనాను సరిపోల్చలేము: ఈ విలువలు ఉన్న వైబుల్ విభాజనం ఏదీ లేదు. విలువలను సరిదిద్దండి.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	{block} యొక్క సమయం ఇకపై దాని మూడు విలువల అంచనా నుండి సరిపోల్చినది కాదు. మళ్లీ సరిపోల్చండి, లేదా అంచనాను తొలగించండి.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	{block} యొక్క “{field}” లో సాధారణ పంపిణీ 100 లో 1 సారి కంటే ఎక్కువ 0 కంటే తక్కువ విలువ తీసుకుంటుంది, అలాంటి ప్రతి విలువ 0 గా లెక్కించబడుతుంది, కాబట్టి సమయాలు సగటున దాని సగటు కంటే ఎక్కువ ఉంటాయి. కనిష్ఠం 0 తో కత్తిరించిన సాధారణ పంపిణీని, లేదా లాగ్-నార్మల్‌ను ఉపయోగించండి.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	{block} యొక్క ఎంటిటీలు లెక్కకు సరిపోలడం లేదు: ప్రారంభంలో {came} లోపలికి వచ్చాయి లేదా లోపల ఉన్నాయి, కానీ {went} వెళ్లిపోయాయి, కోల్పోయాయి, వదిలి వెళ్లాయి లేదా ఇంకా లోపలే ఉన్నాయి.
@@ -1194,6 +1199,7 @@ unit	yr	సం.
 	How many entities are in the model over time.	కాలక్రమేణా మోడల్‌లో ఎన్ని ఎంటిటీలు ఉన్నాయి.
 	At {time} {unit}: {n} entities	{time} {unit} వద్ద: {n} ఎంటిటీలు
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	{seed} బీజంతో నమూనాను {n} స్వతంత్ర అమలుగా నడుపుతుంది. ప్రతి బ్లాక్ ఫలితానికి 95% విశ్వసనీయత అంతరం సగం వెడల్పు ఇవ్వబడుతుంది.|{seed} బీజంతో నమూనాను {n} స్వతంత్ర అమలులుగా నడుపుతుంది. అన్ని అమలుల నుంచి ప్రతి బ్లాక్ ఫలితానికి 95% విశ్వసనీయత అంతరం సగం వెడల్పు ఇవ్వబడుతుంది.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	{seed} బీజంతో నమూనాను {n} స్వతంత్ర అమలుగా నడుపుతుంది. ప్రతి బ్లాక్ ఫలితానికి {level}% విశ్వసనీయత అంతరం సగం వెడల్పు ఇవ్వబడుతుంది.|{seed} బీజంతో నమూనాను {n} స్వతంత్ర అమలులుగా నడుపుతుంది. అన్ని అమలుల నుంచి ప్రతి బ్లాక్ ఫలితానికి {level}% విశ్వసనీయత అంతరం సగం వెడల్పు ఇవ్వబడుతుంది.
 	Fonts	ఫాంట్లు
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	థర్డ్-పార్టీ లైసెన్స్‌ల పూర్తి జాబితా THIRD-PARTY-LICENSES.html ఫైల్‌లో ఉంది, ఇది డౌన్‌లోడ్‌తో వస్తుంది.
 	Full list of third-party licences	థర్డ్-పార్టీ లైసెన్స్‌ల పూర్తి జాబితా
@@ -1226,7 +1232,7 @@ unit	yr	సం.
 @plural	Allow up to {n} run|Allow up to {n} runs	గరిష్ఠంగా {n} అమలును అనుమతించు|గరిష్ఠంగా {n} అమలులను అనుమతించు
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: మొత్తం {n} అమలులలో ఒకేలా ఉంది, కాబట్టి స్థిరపడినదిగా లెక్కించలేదు. ఏ అమలులోనూ ఎదురుకాని దేనికైనా, అమలులలో గరిష్ఠంగా {rate}లో ఇంకా జరగవచ్చు.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: సగటు సున్నా లేదా సున్నాకు దగ్గరగా ఉంది, కాబట్టి దాని సొంత వాటాగా కచ్చితత్వాన్ని తెలుసుకోలేము.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± అనేది అంచనా వేసిన కచ్చితత్వం: అమలుల సగటుకు సంబంధించిన 95% Student-t విశ్వసనీయత అంతరం వెడల్పులో సగం. అమలుల సంఖ్యను ఫలితాల ఆధారంగా ఎంచుకున్నందున, అంతరం నిజమైన సగటును 95% కంటే తక్కువసార్లు కవర్ చేయవచ్చు.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± అనేది అంచనా వేసిన కచ్చితత్వం: అమలుల సగటుకు సంబంధించిన {level}% Student-t విశ్వసనీయత అంతరం వెడల్పులో సగం. అమలుల సంఖ్యను ఫలితాల ఆధారంగా ఎంచుకున్నందున, అంతరం నిజమైన సగటును {level}% కంటే తక్కువసార్లు కవర్ చేయవచ్చు.
 	Not yet within its target: {results}.	ఇంకా లక్ష్యం లోపలికి రాలేదు: {results}.
 	then more until precise enough, at most {max}	ఆ తర్వాత తగినంత కచ్చితత్వం వచ్చే వరకు ఇంకా, గరిష్ఠంగా {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	{n} అమలు తర్వాత ఆగింది: {result} తన లక్ష్యం లోపల ఉంది.|{n} అమలుల తర్వాత ఆగింది: {result} తన లక్ష్యం లోపల ఉంది.
@@ -1665,3 +1671,10 @@ connection	Flow	ప్రవాహం
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	ఒక సబ్‌వే స్టేషన్‌లోని రెండు లిఫ్టులు; 2015 నుంచి 2026 వరకు న్యూయార్క్ నగర సబ్‌వే లిఫ్టులు పాడై మరమ్మతు అయినట్లే ఇవీ పాడై మరమ్మతు అవుతాయి (MTA డేటా, data.ny.gov).
 	How many hours a month is a station without a working lift?	నెలకు ఎన్ని గంటలు ఒక స్టేషన్‌లో పనిచేసే లిఫ్టు ఉండదు?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	ఒక లిఫ్టు నెలకు 26 గంటలు పనిచేయదు. రెండు లిఫ్టులు ఉంటే, రెండూ ఒకేసారి పనిచేయని సమయం నెలకు 1 గంట కన్నా తక్కువ. మరమ్మతులు పొడవైనవైనా చిన్నవైనా సమాధానం ఒకటే: సగటు మరమ్మతు సమయం మాత్రమే ముఖ్యం.
+	Confidence level	విశ్వాస స్థాయి
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	ఫలితాలలోని ప్రతి ± ఈ స్థాయిలోని అంతరం. ఎక్కువ స్థాయి విశాలమైన అంతరాలను ఇస్తుంది, అదే ఖచ్చితత్వానికి ఎక్కువ రన్‌లు కావాలి.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	తేడా అంతరం సున్నాను మినహాయించినప్పుడు తీర్పు నిజమైనది. {k} వరుసలను కలిపి నిర్ణయిస్తారు: వాటి అన్ని అంతరాలు ఒకేసారి కనీసం {level}% విశ్వాసంతో నిలుస్తాయి (బాన్‌ఫెరోని).
+	Judge the rows together (Bonferroni)	వరుసలను కలిపి నిర్ణయించు (బాన్‌ఫెరోని)
+	{q}% quantile {value}	{q}% క్వాంటైల్ {value}
+	{q}% quantile	{q}% క్వాంటైల్
+	From how many data sets (0 if not known)	ఎన్ని డేటా సెట్‌ల నుండి (తెలియకపోతే 0)

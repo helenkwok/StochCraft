@@ -757,6 +757,11 @@ pub struct ExperimentSet {
     /// fixed number again.
     #[serde(default, deserialize_with = "some")]
     pub sequential: Option<Option<wire::SequentialSpec>>,
+    /// The confidence level of the results' intervals: 0.9, 0.95 (the default) or 0.99. It
+    /// sets every half-width the run reports, the sequential stopping rule and the checks
+    /// against observed data.
+    #[serde(default)]
+    pub confidence: Option<f64>,
     /// How the gamma, beta, truncated normal, Poisson and binomial are drawn: `inverse` (one
     /// uniform number each, so streams stay in step between scenarios; the default) or `fast`
     /// (the quicker rejection methods of versions before 29 November 2026, which give their
@@ -779,9 +784,15 @@ pub struct EstimateSet {
     /// The largest value possible (triangular and PERT); give this or `p95`.
     #[serde(default)]
     pub max: Option<f64>,
-    /// The value exceeded one time in twenty.
+    /// The value exceeded one time in twenty, or, with `q`, the value with a share `q` at or
+    /// below it.
     #[serde(default)]
     pub p95: Option<f64>,
+    /// The share of values at or below `p95`'s value, strictly between 0 and 1 (A. M. Law,
+    /// *Simulation Modeling and Analysis*, 5th ed., section 6.11, takes any quantile); 0.95,
+    /// the 95th percentile, unless given.
+    #[serde(default)]
+    pub q: Option<f64>,
     /// Who gave the estimate or where it comes from.
     #[serde(default)]
     pub source: String,
@@ -1010,6 +1021,20 @@ fn model_set(e: &mut Engine, p: Value) -> Result<Value, CommandError> {
             return Err(CommandError::new(
                 ErrorCode::InvalidParams,
                 format!("the estimate of `{}`: {why}", el.id),
+            ));
+        }
+    }
+    // The same number checks `observation.add` makes: a count of data sets below 2, or one
+    // without a half-width, would otherwise reach the run's Welch check.
+    for o in &p.model.experiment.observed {
+        if let Err(why) = crate::observed::check_numbers(o) {
+            return Err(CommandError::new(
+                ErrorCode::InvalidParams,
+                format!(
+                    "the observation of `{}` `{}`: {why}",
+                    o.element(),
+                    o.metric()
+                ),
             ));
         }
     }
@@ -1464,6 +1489,7 @@ fn estimate_set(e: &mut Engine, p: Value) -> Result<Value, CommandError> {
         mode: p.mode,
         max: p.max,
         p95: p.p95,
+        q: p.q,
         source: p.source,
     }
     .to_estimate()
@@ -1731,7 +1757,14 @@ fn results_compare(e: &mut Engine, p: Value) -> Result<Value, CommandError> {
         Some(a) => a,
         None => need(e.previous_results.as_ref(), "earlier")?,
     };
-    crate::compare::compare(&a, &b, p.results.as_deref())
+    crate::compare::compare_at(
+        &a,
+        &b,
+        p.results.as_deref(),
+        p.confidence
+            .unwrap_or(stochcraft_stats::critical::DEFAULT_LEVEL),
+        p.bonferroni,
+    )
 }
 
 fn block_set(e: &mut Engine, p: Value) -> Result<Value, CommandError> {
@@ -2535,7 +2568,17 @@ fn experiment_set(e: &mut Engine, p: Value) -> Result<Value, CommandError> {
     if let Some(q) = &p.sequential {
         x.sequential = sequential(e.model(), q.clone())?;
     }
+    if let Some(c) = p.confidence {
+        if !stochcraft_stats::critical::is_offered(c) {
+            return Err(CommandError::new(
+                ErrorCode::InvalidParams,
+                format!("confidence {c} is not 0.9, 0.95 or 0.99"),
+            ));
+        }
+        x.confidence = c;
+    }
     let given = [
+        p.confidence.is_some(),
         p.sampling.is_some(),
         p.sequential.is_some(),
         p.stop.is_some(),
@@ -3348,7 +3391,7 @@ pub static COMMANDS: &[Command] = &[
     },
     Command {
         name: "estimate.set",
-        summary: "Fit an element's time distribution to a three-point estimate (minimum, most likely, maximum or 95th percentile) and keep the estimate as its pedigree. Returns the distribution.",
+        summary: "Fit an element's time distribution to a three-point estimate (minimum, most likely, maximum or 95th percentile, or any quantile with `q`) and keep the estimate as its pedigree. Returns the distribution.",
         kind: CommandKind::Edit,
         schema: schema::<EstimateSet>,
         example: || json!({ "id": "desk", "family": "pert", "min": 0.5, "mode": 1.2, "max": 4.0, "source": "front-desk staff, March" }),
@@ -3460,7 +3503,7 @@ pub static COMMANDS: &[Command] = &[
     },
     Command {
         name: "experiment.set",
-        summary: "Change the experiment: time unit, warm-up, duration, replications, seed, start, an event that ends each replication early, and sequential replications (more until the key measures are precise enough).",
+        summary: "Change the experiment: time unit, warm-up, duration, replications, seed, start, an event that ends each replication early, sequential replications (more until the key measures are precise enough), and the confidence level of the results' intervals (90, 95 or 99%).",
         kind: CommandKind::Edit,
         schema: schema::<ExperimentSet>,
         example: || json!({ "replications": 5, "duration": 240.0 }),
@@ -3636,7 +3679,7 @@ pub static COMMANDS: &[Command] = &[
     },
     Command {
         name: "results.compare",
-        summary: "Compare two runs' results, by default the last run with the one before it: per element and metric both means and the difference with its 95% interval. How follows where the runs' random numbers came from (`class`): paired-t over the first min(n_a, n_b) replications when they share them replication by replication (the same seed, or the same random-data file, offset and segment length: common random numbers); Welch's two-sample t when they are independent (other seeds, other files, or parts of one file that do not overlap); and the means with no interval, and a `reason`, when they read overlapping parts of one file but not replication for replication (`dependent`).",
+        summary: "Compare two runs' results, by default the last run with the one before it: per element and metric both means and the difference with its 95% interval (or 90% or 99%, `confidence`). How follows where the runs' random numbers came from (`class`): paired-t over the first min(n_a, n_b) replications when they share them replication by replication (the same seed, or the same random-data file, offset and segment length: common random numbers); Welch's two-sample t when they are independent (other seeds, other files, or parts of one file that do not overlap); and the means with no interval, and a `reason`, when they read overlapping parts of one file but not replication for replication (`dependent`). With `bonferroni` the intervals hold together: each of the k comparisons is at 1 − (1 − confidence)/k.",
         kind: CommandKind::Query,
         schema: schema::<crate::compare::Params>,
         example: || {

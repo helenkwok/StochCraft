@@ -17,8 +17,14 @@
 //!   - With a tolerance `t`, set in advance by the modeller, the check is an equivalence test: the
 //!     whole interval inside [-t, +t] is `Agrees`, the whole interval outside it (entirely above
 //!     +t or below -t) is `Differs`, anything else `Inconclusive`. This is the two one-sided
-//!     tests rule (Schuirmann 1987) with the 95% interval, which is conservative against the 90%
-//!     interval of the exact test.
+//!     tests rule (Schuirmann 1987) with the interval at the level used, which is conservative
+//!     against the exact test at that level (its interval is at 2·level − 1: 90% for 95%).
+//! - [`judge_welch`]: where the observed value comes from a known number m of independent data
+//!   sets (its half-width is then their 95% Student-t half-width), the difference's interval is
+//!   Welch's (Law, section 5.6.2, by section 10.2.2): each side's variance of the mean recovered
+//!   from its half-width and count, (h/t)², the Welch–Satterthwaite degrees of freedom rounded
+//!   down, and the t value at the run's confidence level. Without the count, [`judge`]'s rule.
+//!   A real system and the model's runs share no random numbers, so they are never paired.
 //! - A bound is decided by the whole simulated interval, never by the mean alone: it passes when
 //!   every value in the interval meets it, fails when every value violates it, and is
 //!   inconclusive when the interval straddles it (more replications would narrow the interval).
@@ -154,6 +160,77 @@ pub fn judge(check: Check, mean: f64, half_width: f64, n: u64) -> Verdict {
             ))
         }
     }
+}
+
+/// The half-width of the interval of (simulated mean − observed value) by Welch's method, and its
+/// degrees of freedom: the simulated half-width `hs` over `n` replications at confidence `level`,
+/// and the observed `ho`, a 95% half-width from `sets` independent data sets. Each side's
+/// variance of the mean is (h/t)² with its own t (t_{n−1} at `level`, t_{sets−1} at 95%), and the
+/// interval is at `level`. `None` with fewer than 2 on either side, or a half-width that is not
+/// finite or below 0.
+pub fn welch_half_width(hs: f64, n: u64, level: f64, ho: f64, sets: u64) -> Option<(f64, u64)> {
+    if n < 2 || sets < 2 || !(hs.is_finite() && hs >= 0.0 && ho.is_finite() && ho >= 0.0) {
+        return None;
+    }
+    let ts = crate::critical::t_two_sided(level, n - 1)?;
+    let to = crate::critical::t_two_sided(crate::critical::DEFAULT_LEVEL, sets - 1)?;
+    // Each side's standard error of the mean, divided by the larger of the two before squaring:
+    // squared as they are, a tiny one (1e-200) would underflow to 0 and a huge one overflow, and
+    // the degrees of freedom only depend on their ratio. The scale is put back in the half-width.
+    let (ss, so) = (hs / ts, ho / to);
+    let scale = ss.max(so);
+    if scale == 0.0 {
+        // Both sides exact: no spread to weigh, so the pooled count of degrees of freedom.
+        let df = n + sets - 2;
+        crate::critical::t_two_sided(level, df)?;
+        return Some((0.0, df));
+    }
+    let (us, uo) = ((ss / scale) * (ss / scale), (so / scale) * (so / scale));
+    let se2 = us + uo;
+    let f = se2 * se2 / (us * us / (n - 1) as f64 + uo * uo / (sets - 1) as f64);
+    let df = (f.floor() as u64).max(1);
+    let t = crate::critical::t_two_sided(level, df)?;
+    Some((t * scale * se2.sqrt(), df))
+}
+
+/// [`judge`] for an observed value from `sets` independent data sets, its half-width their 95%
+/// interval: the difference's interval by Welch's method ([`welch_half_width`]), with the
+/// simulated half-width at confidence `level`. With no usable count or no observed half-width,
+/// or for a bound, exactly [`judge`]. Also gives the Welch degrees of freedom where they were
+/// used.
+pub fn judge_welch(
+    check: Check,
+    mean: f64,
+    half_width: f64,
+    n: u64,
+    level: f64,
+    sets: Option<u64>,
+) -> (Verdict, Option<u64>) {
+    let plain = judge(check, mean, half_width, n);
+    let Check::Value {
+        value,
+        half_width: Some(ho),
+        tolerance,
+    } = check
+    else {
+        return (plain, None);
+    };
+    if !(mean.is_finite() && value.is_finite()) {
+        return (plain, None);
+    }
+    let Some((combined, df)) = sets.and_then(|m| welch_half_width(half_width, n, level, ho, m))
+    else {
+        return (plain, None);
+    };
+    let d = mean - value;
+    (
+        Verdict {
+            outcome: value_outcome(d, combined, tolerance),
+            difference: Some(d),
+            half_width: Some(combined),
+        },
+        Some(df),
+    )
 }
 
 /// The outcome for an observed value: the difference `d` with the half-width `combined` of its
@@ -348,6 +425,27 @@ mod tests {
     }
 
     #[test]
+    fn welch_scales_tiny_and_huge_half_widths_too() {
+        // As above, from 10 data sets: the simulated side is exact, so the difference's interval
+        // is the observed one, t₉ times its standard error, which is the observed 2e-200 itself.
+        let check = value(1e-200, Some(2e-200));
+        let (v, df) = judge_welch(check, 0.0, 0.0, 10, 0.95, Some(10));
+        assert_eq!(df, Some(9));
+        assert_eq!(v.outcome, judge(check, 0.0, 0.0, 10).outcome);
+        assert_eq!(v.outcome, Outcome::NoDifferenceDetected);
+        assert!(
+            v.half_width
+                .is_some_and(|h| (h / 2e-200 - 1.0).abs() < 1e-9),
+            "{v:?}"
+        );
+        // Huge widths on both sides: finite, and the difference of 3e200 is still found.
+        let (v, df) = judge_welch(value(0.0, Some(1e200)), 3e200, 1e200, 10, 0.95, Some(10));
+        assert_eq!(v.outcome, Outcome::Differs);
+        assert!(v.half_width.is_some_and(f64::is_finite));
+        assert!(df.is_some_and(|d| d >= 9));
+    }
+
+    #[test]
     fn the_two_half_widths_combine_as_the_root_of_the_sum_of_squares() {
         // sqrt(1.5² + 1.5²) = 2.1213: a difference of 2 is inside, though it is outside either
         // half-width alone.
@@ -414,6 +512,45 @@ mod tests {
         assert_eq!(
             judge(at_least, 380.0, 20.0, 10).outcome,
             Outcome::Inconclusive
+        );
+    }
+
+    /// Law, 5th ed., Example 5.42 (p. 275): 8 test missiles, mean miss distance 159.95 with
+    /// S² = 355.75, against 15 simulated, 183.50 with S² = 545.71. Welch's 95% interval for
+    /// the difference is 23.55 ± 18.97 (the book's is for system minus model, −23.55), with
+    /// f̂ = 17.34: it excludes 0, so the model differs.
+    #[test]
+    fn welch_reproduces_the_missile_example() {
+        let t = |df: u64| crate::critical::t_two_sided(0.95, df).unwrap_or(f64::NAN);
+        let ho = t(7) * (355.75_f64 / 8.0).sqrt();
+        let hs = t(14) * (545.71_f64 / 15.0).sqrt();
+        let check = Check::Value {
+            value: 159.95,
+            half_width: Some(ho),
+            tolerance: None,
+        };
+        let (v, df) = judge_welch(check, 183.50, hs, 15, 0.95, Some(8));
+        assert_eq!(df, Some(17));
+        assert_eq!(v.outcome, Outcome::Differs);
+        assert!(v.difference.is_some_and(|d| (d - 23.55).abs() < 1e-9));
+        assert!(
+            v.half_width.is_some_and(|h| (h - 18.97).abs() < 5e-3),
+            "{v:?}"
+        );
+        // Without the count: the hypot rule, exactly as `judge` gives it.
+        let (plain, none) = judge_welch(check, 183.50, hs, 15, 0.95, None);
+        assert_eq!((plain, none), (judge(check, 183.50, hs, 15), None));
+        // A count of 1, no observed half-width, or a bound: `judge` too.
+        assert_eq!(judge_welch(check, 183.50, hs, 15, 0.95, Some(1)).1, None);
+        let bare = Check::Value {
+            value: 159.95,
+            half_width: None,
+            tolerance: None,
+        };
+        assert_eq!(judge_welch(bare, 183.50, hs, 15, 0.95, Some(8)).1, None);
+        assert_eq!(
+            judge_welch(Check::AtMost(200.0), 183.50, hs, 15, 0.95, Some(8)),
+            (judge(Check::AtMost(200.0), 183.50, hs, 15), None)
         );
     }
 

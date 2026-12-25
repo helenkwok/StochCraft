@@ -631,6 +631,10 @@ pub const TEMPLATES: &[(&str, &str)] = &[
         "The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.",
     ),
     (
+        "bad_estimate_no_weibull",
+        "The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.",
+    ),
+    (
         "estimate_mismatch",
         "The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.",
     ),
@@ -1428,6 +1432,7 @@ impl Diagnostic {
                     FitError::NotFinite => "bad_estimate_not_finite",
                     FitError::NotInOrder => "bad_estimate_not_in_order",
                     FitError::NoMaximum => "bad_estimate_no_maximum",
+                    FitError::NoWeibull => "bad_estimate_no_weibull",
                 },
                 vec![b()],
             ),

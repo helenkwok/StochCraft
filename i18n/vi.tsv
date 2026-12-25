@@ -662,8 +662,8 @@
 	{text} on {background}: {ratio}:1, needs {min}:1	{text} trên {background}: {ratio}:1, cần {min}:1
 	{title}: now {now}, at most {most}	{title}: hiện tại {now}, tối đa {most}
 	{word}: {message}	{word}: {message}
-	± 95% CI	± KTC 95%
-	± is the half-width of a 95% Student-t confidence interval of the mean across runs.	± là một nửa độ rộng của khoảng tin cậy Student-t 95% cho giá trị trung bình qua các lần chạy.
+	± {level}% CI	± KTC {level}%
+	± is the half-width of a {level}% Student-t confidence interval of the mean across runs.	± là một nửa độ rộng của khoảng tin cậy Student-t {level}% cho giá trị trung bình qua các lần chạy.
 	· no results yet	· chưa có kết quả
 unit	d	ngày
 unit	h	giờ
@@ -697,7 +697,7 @@ unit	yr	năm
 	The model starts empty and no warm-up is set, so the start pulls the means away from the long run.	Mô hình bắt đầu trống và chưa đặt giai đoạn khởi động, nên phần đầu kéo các giá trị trung bình lệch khỏi giá trị dài hạn.
 	Set a {value} warm-up	Đặt giai đoạn khởi động {value}
 	The run is too short to suggest a warm-up: make it longer, then set one.	Lần chạy quá ngắn để đề xuất giai đoạn khởi động: hãy kéo dài lần chạy rồi đặt giai đoạn khởi động.
-	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better.	{k}/{m} chỉ số chính đã ổn định: mỗi chỉ số được biết đến mức ± 5% (± 1 điểm phần trăm với tỷ lệ) hoặc tốt hơn.
+	{k} of {m} key measures are settled: each is known to ± 5% (± 1 point for a share) or better (at {level}% confidence).	{k}/{m} chỉ số chính đã ổn định: mỗi chỉ số được biết đến mức ± 5% (± 1 điểm phần trăm với tỷ lệ) hoặc tốt hơn (ở độ tin cậy {level}%).
 	What the run found	Những gì lần chạy tìm thấy
 	See the numbers	Xem các con số
 	{block} limits the flow: busy {busy} of the time, with {queue} waiting in front of it on average.	{block} giới hạn dòng chảy: bận {busy} thời gian, trung bình có {queue} chờ phía trước.
@@ -711,6 +711,7 @@ unit	yr	năm
 	The parts add up to {sum}; the rest of the {total} is time blocked or between blocks.	Các phần cộng lại là {sum}; phần còn lại của {total} là thời gian bị chặn hoặc giữa các khối.
 	Waiting before {block} over the run	Chờ trước {block} trong suốt lần chạy
 	Mean number waiting, with its 95% band	Số trung bình đang chờ, với dải 95%
+	Mean number waiting, with its {level}% band	Số trung bình đang chờ, với dải {level}%
 	At {time}: {value} waiting	Tại {time}: {value} đang chờ
 	Still settling at the end of the run: run it longer to see where it levels off.	Vẫn đang ổn định ở cuối lần chạy: hãy kéo dài lần chạy để xem nó ổn định ở đâu.
 	More charts	Thêm biểu đồ
@@ -735,13 +736,15 @@ unit	yr	năm
 	Difference (paired, 95%)	Chênh lệch (theo cặp, 95%)
 	Difference (95%)	Chênh lệch (95%)
 	Difference of means	Chênh lệch của trung bình
+	Difference (paired, {level}%)	Chênh lệch (theo cặp, {level}%)
+	Difference ({level}%)	Chênh lệch ({level}%)
 	Measure	Chỉ số
 	Baseline	Mốc so sánh
 	Now	Hiện tại
 	Change from baseline	Thay đổi so với mốc so sánh
 	Verdict	Kết luận
 	{block}: {measure}	{block}: {measure}
-	A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own.	Kết luận là thực sự khi khoảng 95% của chênh lệch không chứa số 0. Mỗi hàng được đánh giá riêng.
+	A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.	Kết luận là thực sự khi khoảng {level}% của chênh lệch không chứa số 0. Mỗi hàng được đánh giá riêng.
 	This run is the baseline.	Lần chạy này là mốc so sánh.
 	Change the model and run it again to compare.	Hãy thay đổi mô hình và chạy lại để so sánh.
 	Compared with the baseline:	So với mốc so sánh:
@@ -954,6 +957,7 @@ unit	yr	năm
 @plural	The stop condition was met in {met} of {n} run, after {time} {unit} on average.|The stop condition was met in {met} of {n} runs, after {time} {unit} on average.	Điều kiện dừng đạt được trong {met} trên {n} lần chạy, trung bình sau {time} {unit}.
 @plural	{done} of {n} run finished|{done} of {n} runs finished	Đã hoàn thành {done}/{n} lần chạy
 @plural	{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n95% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\nKhoảng 95% từ {low} đến {high}{unit}\nqua {n} lần chạy
+@plural	{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} run|{name}: {mean}{unit}\n{level}% interval {low} to {high}{unit}\nacross {n} runs	{name}: {mean}{unit}\nKhoảng {level}% từ {low} đến {high}{unit}\nqua {n} lần chạy
 @plural	{n} block selected|{n} blocks selected	Đã chọn {n} khối
 @plural	{n} run at each step · seed {seed}|{n} runs at each step · seed {seed}	{n} lần chạy mỗi bước · hạt giống {seed}
 @plural	{n} run · mean {mean} · from {min} to {max}|{n} runs · mean {mean} · from {min} to {max}	{n} lần chạy · trung bình {mean} · từ {min} đến {max}
@@ -1147,6 +1151,7 @@ unit	yr	năm
 	The three-point estimate of {block} cannot be fitted: every point must be a finite number. Correct the points.	Không khớp được ước lượng ba điểm của {block}: mọi điểm phải là một số hữu hạn. Hãy sửa các điểm.
 	The three-point estimate of {block} cannot be fitted: the points must be in order, minimum, most likely, then maximum or 95th percentile. Correct the points.	Không khớp được ước lượng ba điểm của {block}: các điểm phải theo thứ tự giá trị nhỏ nhất, có khả năng nhất, rồi giá trị lớn nhất hoặc phân vị thứ 95. Hãy sửa các điểm.
 	The three-point estimate of {block} cannot be fitted: log-normal and Weibull estimates have no maximum. Give a 95th percentile instead.	Không khớp được ước lượng ba điểm của {block}: ước lượng chuẩn logarit và Weibull không có giá trị lớn nhất. Hãy nhập phân vị thứ 95 thay vào đó.
+	The three-point estimate of {block} cannot be fitted: no Weibull distribution has these points. Correct the points.	Không khớp được ước lượng ba điểm của {block}: không có phân phối Weibull nào có các điểm này. Hãy sửa các điểm.
 	The time of {block} is no longer the one fitted from its three-point estimate. Fit it again, or remove the estimate.	Thời gian của {block} không còn là thời gian đã khớp từ ước lượng ba điểm của nó. Hãy khớp lại, hoặc xóa ước lượng.
 	In “{field}” of {block}, the normal distribution draws below 0 more than 1 time in 100, and each such draw counts as 0, so the times are longer on average than its mean. Use a truncated normal with a minimum of 0, or a log-normal.	Trong “{field}” của {block}, phân phối chuẩn cho giá trị dưới 0 hơn 1 lần trong 100 lần, và mỗi giá trị như vậy được tính là 0, nên các thời gian dài hơn giá trị trung bình của nó. Hãy dùng phân phối chuẩn cắt cụt với giá trị nhỏ nhất bằng 0, hoặc chuẩn logarit.
 	The entities of {block} do not add up: {came} came in or were inside at the start, but {went} left, were lost, gave up or are still inside.	Số thực thể của {block} không cân bằng: {came} đã vào hoặc đã ở bên trong lúc đầu, nhưng {went} đã rời đi, bị mất, bỏ đi hoặc vẫn còn bên trong.
@@ -1194,6 +1199,7 @@ unit	yr	năm
 	How many entities are in the model over time.	Có bao nhiêu thực thể trong mô hình theo thời gian.
 	At {time} {unit}: {n} entities	Tại {time} {unit}: {n} thực thể
 @plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a 95% confidence interval across them.	Thực hiện {n} lần chạy độc lập của mô hình từ hạt giống {seed}. Kết quả của mỗi khối kèm nửa độ rộng khoảng tin cậy 95%.
+@plural	Makes {n} independent run of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval.|Makes {n} independent runs of the model from seed {seed}. Each block's results come with the half-width of a {level}% confidence interval across them.	Thực hiện {n} lần chạy độc lập của mô hình từ hạt giống {seed}. Kết quả của mỗi khối kèm nửa độ rộng khoảng tin cậy {level}%.
 	Fonts	Phông chữ
 	The full list of third-party licences is in the file THIRD-PARTY-LICENSES.html, which comes with the download.	Danh sách đầy đủ giấy phép của bên thứ ba nằm trong tệp THIRD-PARTY-LICENSES.html, đi kèm bản tải xuống.
 	Full list of third-party licences	Danh sách đầy đủ giấy phép của bên thứ ba
@@ -1226,7 +1232,7 @@ unit	yr	năm
 @plural	Allow up to {n} run|Allow up to {n} runs	Cho phép tối đa {n} lần chạy
 	{results}: the same in all {n} runs, so not counted as settled. Something none of the runs met could still happen in up to {rate} of runs.	{results}: giống nhau trong cả {n} lần chạy, nên không được tính là ổn định. Điều mà không lần chạy nào gặp vẫn có thể xảy ra trong tối đa {rate} số lần chạy.
 	{results}: the mean is at or near zero, so it cannot be known to a share of itself.	{results}: giá trị trung bình bằng không hoặc gần bằng không, nên không thể biết độ chính xác dưới dạng một tỷ lệ của chính nó.
-	± is the estimated precision: the half-width of a 95% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than 95%.	± là độ chính xác ước tính: một nửa độ rộng của khoảng tin cậy Student-t 95% cho giá trị trung bình qua các lần chạy. Số lần chạy được chọn dựa trên kết quả, nên khoảng này có thể bao phủ giá trị trung bình thật ít hơn 95% số lần.
+	± is the estimated precision: the half-width of a {level}% Student-t confidence interval of the mean across runs. The number of runs was chosen from the results, so the interval may cover the true mean less often than {level}%.	± là độ chính xác ước tính: một nửa độ rộng của khoảng tin cậy Student-t {level}% cho giá trị trung bình qua các lần chạy. Số lần chạy được chọn dựa trên kết quả, nên khoảng này có thể bao phủ giá trị trung bình thật ít hơn {level}% số lần.
 	Not yet within its target: {results}.	Chưa nằm trong mục tiêu: {results}.
 	then more until precise enough, at most {max}	sau đó thêm cho đến khi đủ chính xác, tối đa {max}
 @plural	Stopped after {n} run: {result} is within its target.|Stopped after {n} runs: {result} is within its target.	Đã dừng sau {n} lần chạy: {result} nằm trong mục tiêu của nó.
@@ -1665,3 +1671,10 @@ connection	Flow	Luồng
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Hai thang máy ở một ga tàu điện ngầm, hỏng và được sửa giống như thang máy của tàu điện ngầm Thành phố New York từ 2015 đến 2026 (dữ liệu của MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Mỗi tháng một nhà ga không có thang máy nào hoạt động trong bao nhiêu giờ?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Một thang máy hỏng 26 giờ mỗi tháng. Với hai thang máy, cả hai cùng hỏng chưa đến 1 giờ mỗi tháng. Sửa lâu hay sửa nhanh đều cho cùng một đáp án: chỉ thời gian sửa trung bình là quan trọng.
+	Confidence level	Độ tin cậy
+	Every ± in the results is an interval at this level. A higher level gives wider intervals and needs more runs for the same precision.	Mỗi ± trong kết quả là một khoảng ở mức này. Mức cao hơn cho khoảng rộng hơn và cần nhiều lần chạy hơn cho cùng độ chính xác.
+	A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).	Kết luận là thật khi khoảng của chênh lệch không chứa số không. {k} hàng được đánh giá cùng nhau: mọi khoảng của chúng cùng đúng với độ tin cậy ít nhất {level}% (Bonferroni).
+	Judge the rows together (Bonferroni)	Đánh giá các hàng cùng nhau (Bonferroni)
+	{q}% quantile {value}	phân vị {q}% {value}
+	{q}% quantile	phân vị {q}%
+	From how many data sets (0 if not known)	Từ bao nhiêu bộ dữ liệu (0 nếu không biết)
