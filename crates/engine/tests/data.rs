@@ -196,8 +196,13 @@ fn declared_pairs_are_matched_by_replication_id() {
     assert_eq!(c["pairs"], 5);
     assert_eq!(c["verdict"], "differs");
     assert_eq!(c["text"], "-1.6 ± 0.7");
-    // A replication with no value leaves its pair out: 4 pairs for `served`.
-    assert_eq!(comparison(&r, "served")["pairs"], 4);
+    // A replication with no value leaves its pair out: 4 pairs for `served`, whose means (ids 1,
+    // 2, 4 and 5: 100.25 and 110.25) are the difference's, not the second desk's own 110 over 5.
+    let served = comparison(&r, "served");
+    assert_eq!(served["pairs"], 4);
+    assert!(close(f(&served["pair_means"]["baseline"]), 100.25));
+    assert!(close(f(&served["pair_means"]["scenario"]), 110.25));
+    assert!(close(f(&served["difference"]), 10.0));
     assert!(
         r["notes"][0]
             .as_str()

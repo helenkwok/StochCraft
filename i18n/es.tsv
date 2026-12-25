@@ -1665,3 +1665,31 @@ connection	Flow	Flujo
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dos ascensores en una estación de metro que se averían y se reparan como lo hicieron los ascensores del metro de Nueva York de 2015 a 2026 (datos de la MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	¿Cuántas horas al mes está una estación sin ningún ascensor que funcione?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Un ascensor está averiado 26 horas al mes. Con dos ascensores, ambos están averiados menos de 1 hora al mes. Reparaciones largas o cortas dan la misma respuesta: solo cuenta el tiempo medio de reparación.
+	Analyse runs from another tool…	Analizar ejecuciones de otro programa…
+	Runs from another tool	Ejecuciones de otro programa
+	What each column holds	Qué contiene cada columna
+	The roles are guessed from the column names; change any that are wrong.	Los roles se deducen de los nombres de las columnas; cambie los que estén mal.
+	One row per run	Una fila por ejecución
+	One row per value	Una fila por valor
+	A time series	Una serie temporal
+	Run number	Número de ejecución
+	Measure name	Nombre de la métrica
+	Not used	No se usa
+	These scenarios used common random numbers (paired)	Estos escenarios usaron números aleatorios comunes (pareados)
+	StochCraft cannot check this from the numbers: tick it only if the tool that made the runs gave run i of each scenario the same random numbers. Runs are paired by their run number.	StochCraft no puede comprobarlo a partir de los números: márquelo solo si el programa que hizo las ejecuciones dio a la ejecución i de cada escenario los mismos números aleatorios. Las ejecuciones se emparejan por su número de ejecución.
+	Show the answers	Mostrar las respuestas
+	Change the columns	Cambiar las columnas
+	{measure} ({block}) agrees with {baseline} within ±{tolerance}.	{measure} ({block}) coincide con {baseline} dentro de ±{tolerance}.
+	The other comparisons show no difference beyond chance, or are inconclusive: see the table below.	Las demás comparaciones no muestran diferencia más allá del azar, o no son concluyentes: vea la tabla de abajo.
+	About {n} runs would pin it to ± 5%.	Unas {n} ejecuciones lo fijarían a ± 5%.
+	{k} of {m} measures are settled: each is known to ± 5% or better.	{k} de {m} métricas están establecidas: cada una se conoce a ± 5% o mejor.
+	{measure} ({block}): every run gave the same value, which is not proof that it never varies.	{measure} ({block}): todas las ejecuciones dieron el mismo valor, lo que no prueba que nunca varíe.
+	Means, rounded to what the interval supports	Medias, redondeadas según el intervalo
+	Each scenario against {baseline}	Cada escenario frente a {baseline}
+	Differs: the 95% interval leaves out zero, or lies wholly outside the tolerance. Agrees: it lies wholly within the tolerance. No difference detected: it takes in zero, which is not evidence of agreement.	Difiere: el intervalo del 95% excluye el cero, o queda totalmente fuera de la tolerancia. Coincide: queda totalmente dentro de la tolerancia. No se detecta diferencia: incluye el cero, lo que no es prueba de coincidencia.
+	Compared in pairs, as declared: StochCraft cannot check that the scenarios used common random numbers; if they did not, these intervals are too narrow.	Comparados por pares, como se declaró: StochCraft no puede comprobar que los escenarios usaran números aleatorios comunes; si no lo hicieron, estos intervalos son demasiado estrechos.
+	Every scenario has the same run numbers: if the runs used common random numbers, tick paired for a much tighter comparison.	Todos los escenarios tienen los mismos números de ejecución: si las ejecuciones usaron números aleatorios comunes, marque «pareados» para una comparación mucho más ajustada.
+	MSER-5 suggests a warm-up of {time}: leave out the first {k} times.	MSER-5 sugiere un calentamiento de {time}: omita los primeros {k} instantes.
+	Fewer than 20 times: too few to suggest a warm-up.	Menos de 20 instantes: demasiado pocos para sugerir un calentamiento.
+	The series is too short to show where the start-up ends: record longer runs.	La serie es demasiado corta para mostrar dónde termina el arranque: registre ejecuciones más largas.
+	Averaged over the runs at each time, with the warm-up cut marked	Promedio de las ejecuciones en cada instante, con el corte del calentamiento marcado

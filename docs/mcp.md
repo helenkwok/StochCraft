@@ -253,6 +253,9 @@ means with their 95% intervals, how sure they are and two outcomes where the run
 scenario against the `baseline`, judged as the check against observed data judges a difference
 (with an optional `tolerance` per measure). Pairing by replication id is used only when `paired`
 is declared: whether the scenarios shared their random numbers cannot be seen from the numbers.
+A paired comparison then gives `pairs`, how many replication ids have a value in both, and
+`pair_means`, the baseline's and the scenario's means over those pairs, whose difference is the
+comparison's `difference`; with a value missing, each scenario's own mean can differ from them.
 `data.warmup` takes a time series per replication and suggests a warm-up by MSER-5. In both, a
 column role (`scenario`, `replication`, `measure`, `value`, `time`) left out is guessed from the
 headers, a string names the column, and `false` says there is none, so a column headed like the

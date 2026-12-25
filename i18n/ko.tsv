@@ -1665,3 +1665,31 @@ connection	Flow	흐름
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	지하철역의 엘리베이터 두 대. 2015년부터 2026년까지 뉴욕시 지하철 엘리베이터처럼 고장 나고 수리된다 (MTA 자료, data.ny.gov).
 	How many hours a month is a station without a working lift?	역에 작동하는 엘리베이터가 한 대도 없는 시간은 한 달에 몇 시간인가?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	엘리베이터 한 대는 한 달에 26시간 멈춰 있다. 두 대이면 둘 다 멈춰 있는 시간은 한 달에 1시간도 안 된다. 수리가 길든 짧든 답은 같다. 중요한 것은 평균 수리 시간뿐이다.
+	Analyse runs from another tool…	다른 도구의 실행 결과 분석…
+	Runs from another tool	다른 도구의 실행 결과
+	What each column holds	각 열의 내용
+	The roles are guessed from the column names; change any that are wrong.	역할은 열 이름으로 추측했습니다. 잘못된 것은 바꾸세요.
+	One row per run	실행당 한 행
+	One row per value	값당 한 행
+	A time series	시계열
+	Run number	실행 번호
+	Measure name	지표 이름
+	Not used	사용 안 함
+	These scenarios used common random numbers (paired)	이 시나리오들은 공통 난수를 사용함(대응)
+	StochCraft cannot check this from the numbers: tick it only if the tool that made the runs gave run i of each scenario the same random numbers. Runs are paired by their run number.	StochCraft는 숫자만으로 이를 확인할 수 없습니다. 실행을 만든 도구가 각 시나리오의 실행 i에 같은 난수를 주었을 때만 선택하세요. 실행은 실행 번호로 짝지어집니다.
+	Show the answers	답 보기
+	Change the columns	열 바꾸기
+	{measure} ({block}) agrees with {baseline} within ±{tolerance}.	{measure}({block})은(는) ±{tolerance} 이내에서 {baseline}와(과) 일치합니다.
+	The other comparisons show no difference beyond chance, or are inconclusive: see the table below.	나머지 비교는 우연을 넘는 차이를 보이지 않거나 판단 불가입니다. 아래 표를 보세요.
+	About {n} runs would pin it to ± 5%.	약 {n}회 실행하면 ± 5% 이내로 좁힐 수 있습니다.
+	{k} of {m} measures are settled: each is known to ± 5% or better.	지표 {m}개 중 {k}개가 안정적입니다: 각각 ± 5% 이내로 알려져 있습니다.
+	{measure} ({block}): every run gave the same value, which is not proof that it never varies.	{measure}({block}): 모든 실행이 같은 값을 냈지만, 이것이 절대 변하지 않는다는 증거는 아닙니다.
+	Means, rounded to what the interval supports	평균, 구간에 맞춰 반올림
+	Each scenario against {baseline}	각 시나리오와 {baseline} 비교
+	Differs: the 95% interval leaves out zero, or lies wholly outside the tolerance. Agrees: it lies wholly within the tolerance. No difference detected: it takes in zero, which is not evidence of agreement.	불일치: 95% 구간이 0을 포함하지 않거나 완전히 허용 오차 밖에 있습니다. 일치: 완전히 허용 오차 안에 있습니다. 차이가 검출되지 않음: 0을 포함하며, 이는 일치의 증거가 아닙니다.
+	Compared in pairs, as declared: StochCraft cannot check that the scenarios used common random numbers; if they did not, these intervals are too narrow.	지정한 대로 대응 비교: StochCraft는 시나리오들이 공통 난수를 사용했는지 확인할 수 없습니다. 사용하지 않았다면 이 구간들은 너무 좁습니다.
+	Every scenario has the same run numbers: if the runs used common random numbers, tick paired for a much tighter comparison.	모든 시나리오의 실행 번호가 같습니다. 실행이 공통 난수를 사용했다면 '대응'을 선택해 훨씬 정밀하게 비교하세요.
+	MSER-5 suggests a warm-up of {time}: leave out the first {k} times.	MSER-5는 {time}의 준비 기간을 제안합니다: 처음 {k}개 시점을 제외하세요.
+	Fewer than 20 times: too few to suggest a warm-up.	시점이 20개 미만: 준비 기간을 제안하기에 너무 적습니다.
+	The series is too short to show where the start-up ends: record longer runs.	계열이 너무 짧아 시작 구간이 어디서 끝나는지 알 수 없습니다. 더 긴 실행을 기록하세요.
+	Averaged over the runs at each time, with the warm-up cut marked	각 시점의 실행 평균, 준비 기간 절단 지점 표시
