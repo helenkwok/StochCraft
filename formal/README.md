@@ -89,9 +89,14 @@ Install [elan](https://github.com/leanprover/elan), then in this folder:
 ```sh
 lake exe cache get   # download Mathlib's prebuilt files (about 9,000 files) instead of compiling it
 lake build --wfail   # warnings, including any `sorry`, are errors
+./check-axioms.sh    # each theorem's axioms: only propext, Classical.choice and Quot.sound
 ```
+
+A declared `axiom` builds without a warning, and so does every theorem that uses one, so
+`check-axioms.sh` prints the axioms each theorem depends on (`#print axioms`) and fails on any
+beyond Lean's standard three. CI also checks that it does fail on a theorem resting on a new axiom.
 
 `lean-toolchain` pins Lean and `lakefile.toml` pins the Mathlib release that matches it; `lake-manifest.json` records the exact commits of
 Mathlib and its dependencies (Mathlib's own manifest at that tag). CI
-(`.github/workflows/lean.yml`) runs the same build when `formal/` changes. Mathlib is
+(`.github/workflows/lean.yml`) runs the same build and the axiom check when `formal/` changes. Mathlib is
 Apache-2.0; it is fetched at build time into `.lake/` and not committed.
