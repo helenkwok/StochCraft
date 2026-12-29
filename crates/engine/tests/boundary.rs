@@ -305,3 +305,86 @@ fn a_prior_run_csv_says_so_on_every_row() {
         assert!(!row.contains("method="), "{row}");
     }
 }
+
+#[test]
+fn a_finding_kept_for_later_records_keeps_its_substitutions() {
+    let mut e = opened_with_error();
+    let results = json!([{ "element": "leave", "metric": "entered" }]);
+    ok(
+        &mut e,
+        "experiment.sweep",
+        json!({
+            "parameter": { "id": "arrive", "field": "mean" },
+            "values": [1.0, 2.0],
+            "results": results,
+            "replications": 2,
+            "allow_approximations": true,
+        }),
+    );
+    ok(
+        &mut e,
+        "experiment.sensitivity",
+        json!({
+            "parameters": [{ "id": "arrive", "field": "mean" }],
+            "results": results,
+            "replications": 2,
+            "allow_approximations": true,
+        }),
+    );
+    ok(
+        &mut e,
+        "experiment.design",
+        json!({
+            "factors": [{ "id": "arrive", "field": "mean", "levels": [1.0, 2.0] }],
+            "results": results,
+            "replications": 2,
+            "allow_approximations": true,
+        }),
+    );
+    // Correcting the model lets it run without stand-ins, but the findings above were made with
+    // one, and the record says so.
+    ok(
+        &mut e,
+        "block.set",
+        json!({ "id": "serve", "service": { "type": "exponential", "mean": 1.0 } }),
+    );
+    let r = ok(&mut e, "run", json!({ "replications": 2 }));
+    let record = &r["record"];
+    assert!(record.get("approximations").is_none(), "{record}");
+    let kept = record["sensitivity"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default();
+    assert_eq!(kept.len(), 3, "{record}");
+    for finding in kept {
+        let a = finding["approximations"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default();
+        assert!(a.iter().any(|n| n["at"] == "serve"), "{finding}");
+    }
+}
+
+#[test]
+fn a_finding_from_a_clean_model_carries_no_substitutions() {
+    let bytes = std::fs::read(MM1).unwrap_or_default();
+    let mut e = Engine::new();
+    assert!(e.open_bytes("mm1.bpmn", &bytes, None).is_ok());
+    ok(
+        &mut e,
+        "experiment.sweep",
+        json!({
+            "parameter": { "id": "arrive", "field": "mean" },
+            "values": [1.0, 2.0],
+            "results": [{ "element": "leave", "metric": "entered" }],
+            "replications": 2,
+        }),
+    );
+    let r = ok(&mut e, "run", json!({ "replications": 2 }));
+    let kept = r["record"]["sensitivity"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default();
+    assert_eq!(kept.len(), 1, "{}", r["record"]);
+    assert!(kept[0].get("approximations").is_none(), "{}", kept[0]);
+}
