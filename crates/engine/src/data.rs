@@ -756,12 +756,15 @@ pub fn analyse(p: AnalyseParams) -> Result<Value, CommandError> {
                     .zip(&xb)
                     .filter_map(|(x, y)| Some(((*x)?, (*y)?)))
                     .collect();
-                if !both.is_empty() {
-                    let n = both.len() as f64;
-                    c["pair_means"] = json!({
-                        "baseline": both.iter().map(|(x, _)| x).sum::<f64>() / n,
-                        "scenario": both.iter().map(|(_, y)| y).sum::<f64>() / n,
-                    });
+                // Running means, not sums: two values near f64::MAX would overflow a sum.
+                let mut baseline = stochcraft_stats::Tally::new();
+                let mut scenario = stochcraft_stats::Tally::new();
+                for (x, y) in &both {
+                    baseline.add(*x);
+                    scenario.add(*y);
+                }
+                if let (Some(b), Some(s)) = (baseline.mean(), scenario.mean()) {
+                    c["pair_means"] = json!({ "baseline": b, "scenario": s });
                 }
             }
             comparisons.push(c);

@@ -227,6 +227,16 @@ fn declared_pairs_are_matched_by_replication_id() {
 }
 
 #[test]
+fn the_means_over_pairs_of_very_large_values_do_not_overflow() {
+    // Each mean is 1e308, but the sum of two such values is past f64::MAX.
+    let csv = "scenario,replication,x\na,1,1e308\na,2,1e308\nb,1,1e308\nb,2,1e308\n";
+    let r = ok("data.analyse", json!({ "csv": csv, "paired": true }));
+    let c = comparison(&r, "x");
+    assert_eq!(c["pair_means"]["baseline"].as_f64(), Some(1e308), "{c}");
+    assert_eq!(c["pair_means"]["scenario"].as_f64(), Some(1e308), "{c}");
+}
+
+#[test]
 fn a_long_table_with_decimal_commas_gives_the_same_answers() {
     let wide = ok("data.analyse", json!({ "csv": WIDE, "paired": true }));
     let long = ok("data.analyse", json!({ "csv": LONG, "paired": true }));
