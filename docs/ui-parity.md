@@ -1,6 +1,6 @@
 # UI and interaction parity
 
-> **Last reviewed:** 2026-11-15 · **Last updated:** 2026-11-25 · **Target:** what users of
+> **Last reviewed:** 2026-11-15 · **Last updated:** 2026-12-14 · **Target:** what users of
 > established commercial simulation tools see and do (from their public documentation) in a
 > session, from the start screen to the report
 
@@ -27,7 +27,7 @@ driven for this checklist.
 ~44%, the 23 first-hour rows ~55%. Weakest: layout and animation (6), results and charts (10), help
 (11), and the library (2), where the first impression is made.
 
-**Since the review (2026-11-20; this list last updated 2026-11-25).** The rows below are graded
+**Since the review (2026-11-20; this list last updated 2026-12-14).** The rows below are graded
 as the review found them, apart from the run-control rows of area 7, updated with the run bar
 (#218), and the properties rows of area 4, updated with the properties of the selection (#309),
 which moved "Edit several objects at once" from missing to done: the rows now count 28 done,
@@ -35,10 +35,11 @@ which moved "Edit several objects at once" from missing to done: the rows now co
 
 - **Start screen (area 1):** a start page that asks "What do you want to find out?", with examples
   by question and industry (#170), a "Start from a blank model" link, and a guided first model
-  on the real canvas (#172). The examples went from three to 24, 15 of them featured on the start
+  on the real canvas (#172). The examples went from three to 32, 15 of them featured on the start
   page: among them five with checked answers (#171) and a parcel sorter (#207). Models have a length unit beside the time unit (#198). A
   search box looks through every example, and See all groups them under a heading per field,
-  with a Logistics and warehousing field for the parcel sorter.
+  with a Logistics and warehousing field for the parcel sorter and a Science and engineering
+  field for locating a sensor (#332) and a rod heated from within (#335).
 - **Library (area 2):** ten kinds in the palette, with the Conveyor (#198). The library is still
   a strip of chips; its redesign is M5.5's U3.
 - **Distributions (area 5):** fitting measured data by maximum likelihood, ranked by
