@@ -505,7 +505,7 @@ fn narrowing(uncontrolled: Option<f64>, controlled: Option<f64>) -> Option<f64> 
     let (u, c) = (uncontrolled?, controlled?);
     // An interval with no width is not a narrow one: the trials have no spread to judge by (a
     // control that is the output itself, say), so nothing is claimed.
-    (u > 0.0 && c > 0.0).then(|| 1.0 - c / u)
+    (u > 0.0 && c > 0.0).then_some(1.0 - c / u)
 }
 
 /// What a unit (a trial, a batch or a pair) has gathered of its usable trials.

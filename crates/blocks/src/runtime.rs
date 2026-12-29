@@ -606,7 +606,7 @@ impl Compiled {
                     .get(p.gateway)?
                     .iter()
                     .find(|r| r.default)
-                    .and_then(&routed)
+                    .and_then(routed)
             });
             let Some(ins) = inputs.get(i).cloned() else {
                 continue;
