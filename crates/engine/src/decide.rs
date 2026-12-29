@@ -583,7 +583,7 @@ pub fn sweep(model: &Model, p: &SweepParams) -> Result<Value, CommandError> {
             let per_unit = change
                 .as_f64()
                 .zip(lo.zip(hi))
-                .and_then(|(c, (a, b))| (b != a).then(|| c / (b - a)));
+                .and_then(|(c, (a, b))| (b != a).then_some(c / (b - a)));
             e.insert("element".into(), json!(o.element));
             e.insert("metric".into(), json!(o.metric));
             e.insert("change".into(), change);

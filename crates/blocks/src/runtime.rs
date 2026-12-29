@@ -1974,7 +1974,7 @@ impl BlockStats {
                 .zip(self.states.off_shift.average(end))
                 .and_then(|(p, o)| {
                     let planned = units - o;
-                    (planned > 0.0).then(|| p / planned)
+                    (planned > 0.0).then_some(p / planned)
                 }),
             _ => None,
         };
@@ -1984,7 +1984,7 @@ impl BlockStats {
                 ..
             } => plan.mean().and_then(|m| {
                 let producing = self.states.processing.integral(end);
-                (producing > 0.0).then(|| m * self.produced as f64 / producing)
+                (producing > 0.0).then_some(m * self.produced as f64 / producing)
             }),
             _ => None,
         };
@@ -2198,7 +2198,7 @@ impl BlockStats {
                     .setup
                     .average(end)
                     .zip(self.states.processing.average(end))
-                    .and_then(|(s, p)| (s + p > 0.0).then(|| s / (s + p))),
+                    .and_then(|(s, p)| (s + p > 0.0).then_some(s / (s + p))),
                 _ => None,
             },
             // Only once time has passed, as for the time-averages.
@@ -2228,18 +2228,18 @@ impl BlockStats {
             abandoned: patient.map(|_| self.abandoned),
             abandoned_share: patient.and_then(|_| {
                 let ended = self.abandoned + self.left;
-                (ended > 0).then(|| self.abandoned as f64 / ended as f64)
+                (ended > 0).then_some(self.abandoned as f64 / ended as f64)
             }),
             abandoned_wait: patient.and_then(|_| self.abandoned_wait.mean()),
             balked: balky.then_some(self.balked),
             balked_share: balky.then_some(()).and_then(|()| {
                 let arrived = self.balked + self.lost + self.entered;
-                (arrived > 0).then(|| self.balked as f64 / arrived as f64)
+                (arrived > 0).then_some(self.balked as f64 / arrived as f64)
             }),
             wasted: wastes.then_some(self.wasted),
             wasted_share: wastes
                 .then(|| self.states.processing.integral(end) + self.states.setup.integral(end))
-                .and_then(|working| (working > 0.0).then(|| self.wasted / working)),
+                .and_then(|working| (working > 0.0).then_some(self.wasted / working)),
             taken_out: checked.map(|_| self.taken_out),
             // Units not failed, not out and not off shift (each unit is in one state).
             mean_in_service: checked.and_then(|(c, _)| {
