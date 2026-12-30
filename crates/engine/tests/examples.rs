@@ -2365,7 +2365,7 @@ fn check_crews(scenario: Option<&str>, crews: u32, per_day: f64) {
 fn power_line_repair_crews_wait_as_erlang_c_says() {
     // The data's figure: 10,570 interruptions in 365 days.
     assert!((10_570.0 / 365.0 - 28.96_f64).abs() < 5e-3);
-    let a = 28.96 / 24.0 * 3.0;
+    let a: f64 = 28.96 / 24.0 * 3.0;
     assert!((a - 3.62_f64).abs() < 1e-12, "{a}");
     let wq = erlang_c(6, a) / (2.0 - 28.96 / 24.0);
     assert!((erlang_c(6, a) - 0.2005).abs() < 1e-4 && (wq * 60.0 - 15.17).abs() < 0.01);
@@ -2438,7 +2438,7 @@ fn check_poles(scenario: Option<&str>, spares: u32, spread: Option<f64>) {
 /// mean lead time counts.
 #[test]
 fn spare_poles_run_out_as_erlang_b_says() {
-    let a = 323.0 / 365.0 * 42.0;
+    let a: f64 = 323.0 / 365.0 * 42.0;
     assert!((a - 37.167).abs() < 1e-3, "{a}");
     assert!(
         (erlang_b(44, a) - 0.0376).abs() < 1e-4,
