@@ -89,12 +89,14 @@ Install [elan](https://github.com/leanprover/elan), then in this folder:
 ```sh
 lake exe cache get   # download Mathlib's prebuilt files (about 9,000 files) instead of compiling it
 lake build --wfail   # warnings, including any `sorry`, are errors
-./check-axioms.sh    # each theorem's axioms: only propext, Classical.choice and Quot.sound
 ```
 
-A declared `axiom` builds without a warning, and so does every theorem that uses one, so
-`check-axioms.sh` prints the axioms each theorem depends on (`#print axioms`) and fails on any
-beyond Lean's standard three. CI also checks that it does fail on a theorem resting on a new axiom.
+A declared `axiom` builds without a warning, and so does every theorem that uses one, so CI also
+runs [axiom-audit](https://github.com/leanprover-community/axiom-audit) through the Lean action:
+it reads the compiled environment, so it sees every declaration however it is written, and fails
+on any axiom beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). CI also
+checks that it fails on an indented private theorem resting on a new axiom. For a single theorem,
+`#print axioms Formal.<name>` in a file that imports `Formal` lists what it rests on.
 
 `lean-toolchain` pins Lean and `lakefile.toml` pins the Mathlib release that matches it; `lake-manifest.json` records the exact commits of
 Mathlib and its dependencies (Mathlib's own manifest at that tag). CI

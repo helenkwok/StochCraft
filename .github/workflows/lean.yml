@@ -1,9 +1,9 @@
 name: Lean
 
 # Checks the Lean 4 + Mathlib proofs in formal/ (see formal/README.md): `lake build` with
-# warnings as errors, so a `sorry` fails the job, then formal/check-axioms.sh, so a theorem that
-# rests on a declared `axiom` fails it too. Mathlib's prebuilt files come from its cache
-# (`lake exe cache get`), so nothing of Mathlib is compiled here.
+# warnings as errors, so a `sorry` fails the job, then the action's axiom audit, so a declaration
+# that rests on any axiom beyond Lean's standard three fails it too. Mathlib's prebuilt files come
+# from its cache (`lake exe cache get`), so nothing of Mathlib is compiled here.
 
 on:
   push:
@@ -29,7 +29,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+      # The axiom audit (leanprover-community/axiom-audit, run by the action) reads the compiled
+      # environment, not the source text, so it sees every declaration of the library, however it
+      # is written, and fails on any axiom beyond propext, Classical.choice and Quot.sound: a
+      # declared `axiom` builds without a warning.
+      - id: lean
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           lake-package-directory: formal
           use-mathlib-cache: "true"
@@ -37,27 +42,35 @@ jobs:
           # caches; the Mathlib cache download is quick without it.
           use-github-cache: "false"
           build-args: "--wfail"
-      # A declared `axiom` builds without a warning, so list what each theorem rests on and fail
-      # on anything beyond Lean's standard three (formal/check-axioms.sh).
-      - name: Check the axioms each theorem depends on
-        run: bash formal/check-axioms.sh
-      # The check must also be seen to fail: add a theorem resting on a new axiom to a module no
-      # other proof imports, rebuild it, and require the check to name the axiom.
-      - name: Check that the axiom check catches an axiom
+          axiom-audit: "true"
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
+      # The audit must also be seen to fail: add an indented private theorem resting on a new
+      # axiom (the forms a search of the source text misses), rebuild, and require the audit to
+      # fail where it passed above.
+      - name: Add a theorem that rests on a new axiom
         run: |
           cat >> formal/Formal/Little.lean <<'LEAN'
 
           namespace Formal
           axiom axiomCheckProbe : (1 : ℕ) = 2
-          theorem axiom_check_probe : (1 : ℕ) = 2 := axiomCheckProbe
+            private theorem axiom_check_probe : (1 : ℕ) = 2 := axiomCheckProbe
           end Formal
           LEAN
-          (cd formal && lake build)
-          if bash formal/check-axioms.sh > probe.txt 2>&1; then
-            cat probe.txt
-            echo "the axiom check passed a theorem that rests on a new axiom" >&2
-            exit 1
-          fi
-          cat probe.txt
-          grep -q "Formal.axiomCheckProbe" probe.txt
+      - id: probe
+        continue-on-error: true
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: formal
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          axiom-audit: "true"
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
+      - name: Check that the audit caught the axiom
+        env:
+          CLEAN: ${{ steps.lean.outputs.axiom-audit-status }}
+          PROBE: ${{ steps.probe.outputs.axiom-audit-status }}
+        run: |
+          echo "audit of the proofs: $CLEAN; with the added axiom: $PROBE"
+          test "$CLEAN" = SUCCESS
+          test "$PROBE" = FAILURE
           git checkout -- formal/Formal/Little.lean

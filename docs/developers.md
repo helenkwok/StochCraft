@@ -1177,7 +1177,8 @@ sample path, and algebra about the Pollaczek–Khinchine mean wait). It proves t
 over the reals, not the values the Rust tests compute, their floating-point arithmetic or the
 simulator; its README says what each theorem does and does not establish. A separate CI workflow
 (`.github/workflows/lean.yml`) builds it when `formal/` changes, and fails if any theorem depends
-on an axiom beyond Lean's standard three (`formal/check-axioms.sh`).
+on an axiom beyond Lean's standard three (the axiom audit of the Lean action, which reads the
+compiled declarations rather than the source text).
 
 ### Random numbers
 
@@ -1381,20 +1382,20 @@ here). A passing proof covers only its own statement: the scope column says wher
 | --- | --- | --- | --- |
 | Seeding and stepping a stream never give the all-zero state | Proved | Kani, `crates/random` | every seed and non-zero state |
 | `uniform`, `uniform_open0` and draws over file bytes stay in their intervals | Proved | Kani, `crates/random` | every state and every eight bytes |
-| `Dist::check` accepts exactly the documented parameter ranges | Proved | Kani, `crates/random/src/dist.rs` | every `f64`, including NaN and infinities |
-| Verdicts (agrees, differs, meets, violates, inconclusive) follow their definitions | Proved | Kani, `crates/stats` | every finite input |
+| `Dist::check` accepts exactly the documented parameter ranges of the parameterised distributions | Proved | Kani, `crates/random/src/dist.rs` | every `f64`, including NaN and infinities; not user tables or the constant, whose checks are tested |
+| Verdicts never contradict their own numbers: a value agrees only within its tolerance and differs only outside it (or outside the interval, with no tolerance); a bound passes only if the mean meets it and fails only if the mean misses it; fewer than two replications decide nothing | Proved | Kani, `crates/stats` | every finite input; that a verdict follows from the whole interval is tested, not proved |
 | The 95% critical value is bounded and never rises with the degrees of freedom | Proved; tested past the table | Kani for 1 to 30; tests up to 10⁶ | |
 | Two replications give a mean between them and a finite, non-negative half-width | Proved | Kani, `crates/stats` | values up to 10⁶ apart by at least 10⁻⁹ |
 | Erlang B, Erlang C, the M/M/1 results, Little's law on one path, Pollaczek–Khinchine algebra | Proved | Lean 4 and Mathlib, `formal/` | over the reals, as restated by hand; assumptions in [formal/README.md](../formal/README.md) |
 | The Rust tests compute those formulas | Tested | the validation tests, against known values | restated in Lean by hand; floating point not modelled |
-| The simulator's results agree with queueing theory and exact results | Tested | the validation tests (each 95% interval must cover the theory value) | the cases listed in [How it is checked](#how-it-is-checked) |
+| The simulator's results agree with queueing theory and exact results | Tested | the validation tests: each theory value must lie within √2 times the 95% half-width of the mean | the cases listed in [How it is checked](#how-it-is-checked); √2 allows for the half-width's own error |
 | Distributions have the right shape; streams are statistically sound | Tested | statistical tests ([Random numbers](#random-numbers)) | |
-| Confidence intervals for more than two replications | Tested | the validation tests, whose intervals must cover the theory values | unit tests check two replications |
+| Confidence intervals for more than two replications | Tested | the validation tests, with the theory value within √2 times the 95% half-width | unit tests check two replications |
 | Entity accounting in a run (in, out, lost, inside) balances | Tested | run-time behaviour checks and the block tests | |
 | Results are identical on native and wasm32 | Tested | golden models (`cargo xtask golden`) | the pinned models |
 | Different seeds, bases or keys give different streams | Not checked | | 64-bit hashes can collide ([Random numbers](#random-numbers)) |
 | The Rust compiler, `std` and its floating point; Kani and CBMC with their floating-point model | Trusted | | |
-| Lean's kernel, Mathlib and Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) | Trusted | `formal/check-axioms.sh` checks that no other axiom is used | |
+| Lean's kernel, Mathlib and Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) | Trusted | CI's axiom audit checks that no other axiom is used | |
 | Published reference values (textbooks, papers, other simulators' results) | Trusted | the example tests cite where each value comes from | |
 
 A change that weakens a proof (a new `kani::assume`, a narrower range, a dropped assertion, a new
