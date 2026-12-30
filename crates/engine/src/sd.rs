@@ -184,8 +184,8 @@ pub(crate) fn describe(model: &SdModel, program: &Program) -> Value {
                 if matches!(v.kind, VarKind::Flow { .. }) {
                     o["pipe"] = json!(shape.pts.iter().map(|p| [p.0, p.1]).collect::<Vec<_>>());
                     let (src, dst) = flow_ends(model, &v.name);
-                    o["source"] = json!(src.as_deref().and_then(&shown));
-                    o["sink"] = json!(dst.as_deref().and_then(&shown));
+                    o["source"] = json!(src.as_deref().and_then(shown));
+                    o["sink"] = json!(dst.as_deref().and_then(shown));
                 } else {
                     let (w, h) = shape.size(&v.kind);
                     o["width"] = json!(w);
