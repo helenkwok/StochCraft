@@ -44,16 +44,17 @@ jobs:
           build-args: "--wfail"
           axiom-audit: "true"
           axiom-audit-allow: "propext,Classical.choice,Quot.sound"
-      # The audit must also be seen to fail: add an indented private theorem resting on a new
-      # axiom (the forms a search of the source text misses), rebuild, and require the audit to
-      # fail where it passed above.
-      - name: Add a theorem that rests on a new axiom
+      # The audit must also be seen to fail on a declaration a search of the source text misses:
+      # add an indented private theorem proved by `sorry`, rebuild (without --wfail, so the
+      # `sorry` warning alone does not stop the build), and require the audit to fail where it
+      # passed above. `sorry` rests on Lean's own sorryAx, which is not declared in Formal, so
+      # the only declaration the audit can fail on is that theorem.
+      - name: Add an indented private theorem proved by sorry
         run: |
           cat >> formal/Formal/Little.lean <<'LEAN'
 
           namespace Formal
-          axiom axiomCheckProbe : (1 : ℕ) = 2
-            private theorem axiom_check_probe : (1 : ℕ) = 2 := axiomCheckProbe
+            private theorem axiom_check_probe : (1 : ℕ) = 2 := sorry
           end Formal
           LEAN
       - id: probe
@@ -65,12 +66,12 @@ jobs:
           use-github-cache: "false"
           axiom-audit: "true"
           axiom-audit-allow: "propext,Classical.choice,Quot.sound"
-      - name: Check that the audit caught the axiom
+      - name: Check that the audit caught the theorem
         env:
           CLEAN: ${{ steps.lean.outputs.axiom-audit-status }}
           PROBE: ${{ steps.probe.outputs.axiom-audit-status }}
         run: |
-          echo "audit of the proofs: $CLEAN; with the added axiom: $PROBE"
+          echo "audit of the proofs: $CLEAN; with the added theorem: $PROBE"
           test "$CLEAN" = SUCCESS
           test "$PROBE" = FAILURE
           git checkout -- formal/Formal/Little.lean
