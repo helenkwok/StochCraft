@@ -358,7 +358,7 @@ fn littles_law(e: &ElementReport, window: f64) -> Option<Behaviour> {
     }
     let most = (e.entered + e.inside_at_start + e.inside_at_end) as f64 * window;
     let off = (mean * window - stays).abs();
-    (off > LITTLE_TOLERANCE * most.max(window)).then(|| Behaviour::LittlesLaw {
+    (off > LITTLE_TOLERANCE * most.max(window)).then_some(Behaviour::LittlesLaw {
         mean,
         from_stays: stays / window,
     })
