@@ -740,7 +740,7 @@ pub const EXAMPLES: &[Example] = &[
             question: "How many repair crews keep the wait for a crew short?",
             industry: start::Industry::Energy,
             topics: &[start::Topic::Staffing, start::Topic::Change],
-            teaches: "With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits are a floor: a storm day's rate needs 14 crews for a similar wait.",
+            teaches: "With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.",
             minutes: 2,
             proof: Some(start::Proof::Theory),
             flow: &[

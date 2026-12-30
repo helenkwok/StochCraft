@@ -1670,7 +1670,7 @@ connection	Flow	顺序流
 	Repair crews after power line faults	输电线路故障后的抢修队
 	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	输电线路故障在整个南澳大利亚州每天发生29次，与 SA Power Networks 的2025-26年数据一致（Australian Energy Regulator）；每次故障平均需要一支抢修队3小时（假设）。
 	How many repair crews keep the wait for a crew short?	需要多少支抢修队，才能让等待抢修队的时间保持很短？
-	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits are a floor: a storm day's rate needs 14 crews for a similar wait.	有六支抢修队时，每五次故障中有一次要等待抢修队，平均15分钟；五支时为54分钟。真实的日子比稳定的速率波动更大，所以这些等待时间只是下限：暴风雨天的速率需要14支抢修队才能有相近的等待。
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	有六支抢修队时，每五次故障中有一次要等待抢修队，平均15分钟；五支时为54分钟。真实的日子比稳定的速率波动更大，所以这些等待时间可能偏短：暴风雨天的速率需要14支抢修队才能有相近的等待。
 	Spare poles for poles that fail	为倒下的电杆准备的备用电杆
 	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	仓库用备用电杆更换故障电杆，按 SA Power Networks 报告的2025-26年数据，每年323次故障（Australian Energy Regulator）；新电杆需要42天才能到货（假设）。
 	How many spare poles does a depot need?	一个仓库需要多少根备用电杆？

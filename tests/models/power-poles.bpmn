@@ -78,6 +78,11 @@
               </bpsim:Quantity>
             </bpsim:ResourceParameters>
           </bpsim:ElementParameters>
+          <bpsim:VendorExtension name="stochcraft:headline" xmlns:stochcraft="https://helenkwok.github.io/StochCraft/bpsim/1">
+            <stochcraft:headline name="Share of pole failures that find no spare">
+              <stochcraft:term element="spares" metric="loss_probability"/>
+            </stochcraft:headline>
+          </bpsim:VendorExtension>
         </bpsim:Scenario>
         <bpsim:Scenario id="forty-spares" name="40 spare poles" inherits="scenario">
           <bpsim:ElementParameters elementRef="spares_resource">

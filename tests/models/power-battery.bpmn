@@ -70,6 +70,11 @@
               </stochcraft:timeInSystem>
             </bpsim:VendorExtension>
           </bpsim:ElementParameters>
+          <bpsim:VendorExtension name="stochcraft:headline" xmlns:stochcraft="https://helenkwok.github.io/StochCraft/bpsim/1">
+            <stochcraft:headline name="Share of outages the battery lasts through">
+              <stochcraft:term element="power_back" metric="within_target_share"/>
+            </stochcraft:headline>
+          </bpsim:VendorExtension>
         </bpsim:Scenario>
         <bpsim:Scenario id="four-hour" name="Four-hour battery" inherits="scenario">
           <bpsim:ElementParameters elementRef="power_back">

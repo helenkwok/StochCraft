@@ -77,6 +77,11 @@
               </bpsim:Quantity>
             </bpsim:ResourceParameters>
           </bpsim:ElementParameters>
+          <bpsim:VendorExtension name="stochcraft:headline" xmlns:stochcraft="https://helenkwok.github.io/StochCraft/bpsim/1">
+            <stochcraft:headline name="Mean wait for a crew">
+              <stochcraft:term element="crews" metric="mean_wait"/>
+            </stochcraft:headline>
+          </bpsim:VendorExtension>
         </bpsim:Scenario>
         <bpsim:Scenario id="five-crews" name="Five crews" inherits="scenario">
           <bpsim:ElementParameters elementRef="crews_resource">

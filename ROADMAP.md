@@ -5379,7 +5379,7 @@ are.
     average), five (0.417, 54.4 minutes), seven (0.088, 4.7 minutes) and a storm day's rate,
     three times the mean (86.88 a day), held with 14 crews (0.282, 16.2 minutes). Real days
     vary far more than Poisson (variance 279.8 against a mean of 29.1 over the 363 days with
-    any), so the steady rate gives a floor for the waits.
+    any), so the steady rate may understate the waits.
   - **Spare poles for poles that fail** (`power-poles.bpmn`): 323 poles reported as asset
     failures in 2025-26 (table 2.2.1, which also reports 1,044 poles replaced; no cause is
     given). Each failure takes a spare, and its replacement arrives after a lead time of 42 days

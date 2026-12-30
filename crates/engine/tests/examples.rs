@@ -2359,7 +2359,7 @@ fn check_crews(scenario: Option<&str>, crews: u32, per_day: f64) {
 /// on average), five (0.417, 54 minutes) and seven (0.088, 4.7 minutes); and a storm day's rate,
 /// three times the mean (86.88 faults a day), held for the whole run with 14 crews (0.282, 16.2
 /// minutes). Real days vary far more than a Poisson count would (over the 363 days with any,
-/// a variance of 279.8 against a mean of 29.1), so the steady rate gives a floor for the waits;
+/// a variance of 279.8 against a mean of 29.1), so the steady rate may understate the waits;
 /// the storm scenario shows a burst held long enough to settle.
 #[test]
 fn power_line_repair_crews_wait_as_erlang_c_says() {

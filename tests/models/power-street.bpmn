@@ -91,6 +91,11 @@
               </bpsim:Quantity>
             </bpsim:ResourceParameters>
           </bpsim:ElementParameters>
+          <bpsim:VendorExtension name="stochcraft:headline" xmlns:stochcraft="https://helenkwok.github.io/StochCraft/bpsim/1">
+            <stochcraft:headline name="Share of time the street is dark">
+              <stochcraft:term element="in_service" metric="time_empty"/>
+            </stochcraft:headline>
+          </bpsim:VendorExtension>
         </bpsim:Scenario>
         <bpsim:Scenario id="one-line" name="One line" inherits="scenario">
           <bpsim:ElementParameters elementRef="in_service">
