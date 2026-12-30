@@ -318,7 +318,7 @@ fn contrast(
                 for &p in ps {
                     sum += cells[p][r].samples.get(i).copied().flatten()?;
                 }
-                (!ps.is_empty()).then(|| sum / ps.len() as f64)
+                (!ps.is_empty()).then_some(sum / ps.len() as f64)
             })
             .collect()
     };
@@ -366,7 +366,7 @@ pub(crate) fn spearman(x: &[f64], y: &[f64]) -> Option<f64> {
         sxx += (a - mx) * (a - mx);
         syy += (b - my) * (b - my);
     }
-    (sxx > 0.0 && syy > 0.0).then(|| sxy / (sxx * syy).sqrt())
+    (sxx > 0.0 && syy > 0.0).then_some(sxy / (sxx * syy).sqrt())
 }
 
 /// The mean of `xs` and the 95% t half-width of that mean (`None` for no values, and for no
