@@ -233,7 +233,7 @@ impl Proportion {
 
     /// The fraction of successes, or `None` with no trials.
     pub fn estimate(&self) -> Option<f64> {
-        (self.n > 0).then(|| self.successes as f64 / self.n as f64)
+        (self.n > 0).then_some(self.successes as f64 / self.n as f64)
     }
 
     /// Wilson's score interval at `confidence` (0.95 for 95%), within [0, 1].
