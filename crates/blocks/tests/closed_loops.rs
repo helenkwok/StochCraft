@@ -179,3 +179,35 @@ fn a_closed_loop_that_jams_is_found() {
     longer.experiment.duration = 5_000.0;
     assert_eq!(found(&longer, &run(&longer, 1)), vec![]);
 }
+
+/// One machine going round: it runs for 1 hour, then one fitter repairs it in 0.5, so over 99
+/// hours (66 rounds) it is running 66 hours and in repair 33. The repair is empty while the
+/// machine runs, 2/3 of the time, and running is empty while it is repaired, 1/3; with one
+/// machine, exactly one of the two holds it at any time, so the shares add up to 1.
+#[test]
+fn a_closed_loop_reports_the_share_of_time_each_block_is_empty() {
+    let mut b = Builder::new();
+    let up = b.delay("running", Dist::Constant(1.0));
+    let fix = b.server("repair", 1, Dist::Constant(0.5));
+    b.connect(up, fix);
+    b.connect(fix, up);
+    let mut m = b.build(Experiment {
+        duration: 99.0,
+        replications: 1,
+        ..Experiment::default()
+    });
+    m.starting.insert(ElementId::unchecked("running"), 1);
+    let report = run(&m, 1);
+    let empty = |id: &str| {
+        report
+            .elements
+            .iter()
+            .find(|e| e.id.as_str() == id)
+            .and_then(|e| e.time_empty)
+            .unwrap_or(f64::NAN)
+    };
+    let (running, repair) = (empty("running"), empty("repair"));
+    assert!((running - 1.0 / 3.0).abs() < 1e-9, "{running}");
+    assert!((repair - 2.0 / 3.0).abs() < 1e-9, "{repair}");
+    assert!((running + repair - 1.0).abs() < 1e-9);
+}

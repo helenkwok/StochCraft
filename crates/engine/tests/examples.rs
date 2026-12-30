@@ -45,12 +45,20 @@
 //! - locating a sensor from three noisy distances (Simeonov and Marinov, Environment. Technology.
 //!   Resources., 2024), a Monte Carlo model, against the first-order error of least squares
 //!   (the GDOP of its anchors) at each of five levels of located anchors.
+//! - four examples on power lines and outages, with rates from SA Power Networks' 2025-26
+//!   Annual Information Order data (published by the Australian Energy Regulator): repair crews
+//!   after line faults against Erlang C (M/M/c); spare poles for poles that fail against Erlang B
+//!   (lost sales, for any lead time of the same mean); a street fed by one line or two against
+//!   the birth–death chain of the lines down, its share of time dark read as the share of time
+//!   the lines in service are empty; and a home battery in an outage against the log-normal tail
+//!   and quantiles of the outages' length.
 //!
 //! The first five files were written by `stochcraft-cli new -t <name>`; the others were built with
 //! the same engine commands and saved, with their comparison scenarios (each inheriting the first)
 //! added by hand, as in `mm1.bpmn`. The starting contents of the prison and of Penny Fab were
 //! added by hand too, and the repairmen-with-spares, station-lifts, job shop and sensor-location
-//! files were written by hand in the same form (the last like the budget's). The zeta queue was assembled from the output of `tools/zeta-gaps/generate.py`,
+//! files were written by hand in the same form (the last like the budget's), and the four power
+//! files by a short script in the same form. The zeta queue was assembled from the output of `tools/zeta-gaps/generate.py`,
 //! and the delayed discharge file was written by a short script in the same form (its stays have
 //! up to 197 points).
 //!
@@ -2309,4 +2317,339 @@ fn spread_out_lift_repairs_leave_a_station_without_one_as_long() {
         _ => panic!("lifts: no breakdown"),
     }
     check_lifts(Some("repairs-like-the-data"), 2, mean, 200_000.0);
+}
+
+/// Repair crews after power line faults. SA Power Networks' 2025-26 Annual Information Order data
+/// submission (table 6.3.1, published by the Australian Energy Regulator) lists 10,570 unplanned
+/// sustained interruptions across South Australia in 2025-26, planned interruptions and major
+/// event days left out: 28.96 a day. The model's faults arrive at random at that rate (Poisson,
+/// λ = 28.96 / 24 an hour), and each needs one crew for an exponential time of mean 3 hours (an
+/// assumption: travel and repair together), served first come first served by c crews. That is
+/// M/M/c: with offered load a = 3λ = 3.62, a fault waits for a crew with chance Erlang C,
+/// C(c, a), waits on average Wq = C(c, a) / (c/3 − λ), finds λ·Wq faults waiting on average
+/// (Little's law), and the crews are busy a / c of the time (Erlang, 1917; Gross, Shortle,
+/// Thompson and Harris, *Fundamentals of Queueing Theory*, §2.3).
+fn check_crews(scenario: Option<&str>, crews: u32, per_day: f64) {
+    let m = model_of("power-crews.bpmn", scenario);
+    let (job, units) = server(&m, "crews");
+    assert!((job - 3.0).abs() < 1e-12 && units == crews, "{scenario:?}");
+    let gap = interarrival(&m, "faults");
+    assert!((gap - 24.0 / per_day).abs() < 1e-12, "{scenario:?}: {gap}");
+    let lambda = 1.0 / gap;
+    let a = lambda * job;
+    let c = f64::from(crews);
+    let wq = erlang_c(crews, a) / (c / job - lambda);
+    let mut e = open_scenario(
+        "power-crews.bpmn",
+        scenario,
+        json!({ "replications": 20, "warmup": 500.0, "duration": 50_000.0 }),
+    );
+    let r = ok(&mut e, "run", json!({}));
+    covers(&r, "crews", "utilisation", a / c);
+    covers(&r, "crews", "mean_wait", wq);
+    covers(&r, "crews", "mean_queue_length", lambda * wq);
+    eprintln!(
+        "{scenario:?}: a fault waits with chance {:.4}, {:.2} minutes on average",
+        erlang_c(crews, a),
+        wq * 60.0
+    );
+}
+
+/// The crews at the year's mean rate: six crews (a fault waits with chance 0.2005, 15.2 minutes
+/// on average), five (0.417, 54 minutes) and seven (0.088, 4.7 minutes); and a storm day's rate,
+/// three times the mean (86.88 faults a day), held for the whole run with 14 crews (0.282, 16.2
+/// minutes). Real days vary far more than a Poisson count would (over the 363 days with any,
+/// a variance of 279.8 against a mean of 29.1), so the steady rate gives a floor for the waits;
+/// the storm scenario shows a burst held long enough to settle.
+#[test]
+fn power_line_repair_crews_wait_as_erlang_c_says() {
+    // The data's figure: 10,570 interruptions in 365 days.
+    assert!((10_570.0 / 365.0 - 28.96_f64).abs() < 5e-3);
+    let a = 28.96 / 24.0 * 3.0;
+    assert!((a - 3.62_f64).abs() < 1e-12, "{a}");
+    let wq = erlang_c(6, a) / (2.0 - 28.96 / 24.0);
+    assert!((erlang_c(6, a) - 0.2005).abs() < 1e-4 && (wq * 60.0 - 15.17).abs() < 0.01);
+    check_crews(None, 6, 28.96);
+    check_crews(Some("five-crews"), 5, 28.96);
+    check_crews(Some("seven-crews"), 7, 28.96);
+    check_crews(Some("storm"), 14, 3.0 * 28.96);
+}
+
+/// Spare poles for poles that fail. SA Power Networks' 2025-26 Annual Information Order data
+/// submission (table 2.2.1, published by the Australian Energy Regulator) reports 323 poles as
+/// asset failures in 2025-26 (no cause is given). In the model, failures come at random, 323 a
+/// year (in days, a mean gap of 365 / 323), and each takes a spare pole from the depot; the
+/// replacement is ordered at once and arrives a lead time later (an assumption: 42 days). A
+/// spare is "out" while its replacement is on order, so the depot is a server with S units, each
+/// busy for the lead time, and no waiting room: a failure that finds no spare is turned away (it
+/// needs an emergency pole from elsewhere). That is Erlang's loss system M/G/S/S: the share of
+/// failures with no spare is Erlang B, B(S, a), with a = 323 / 365 · 42 = 37.17 poles on order
+/// on average, for any lead-time distribution with that mean (Palm's theorem; Gross et al.,
+/// *Fundamentals of Queueing Theory*, §2.6 and §6.2), and the spares are out a (1 − B) / S of
+/// the time.
+fn check_poles(scenario: Option<&str>, spares: u32, spread: Option<f64>) {
+    let m = model_of("power-poles.bpmn", scenario);
+    let (lead, units) = server(&m, "spares");
+    assert!(
+        (lead - 42.0).abs() < 1e-12 && units == spares,
+        "{scenario:?}"
+    );
+    let gap = interarrival(&m, "failures");
+    assert!((gap - 365.0 / 323.0).abs() < 1e-12, "{scenario:?}: {gap}");
+    let (queue, service) = match m.element(&ElementId::unchecked("spares")).map(|e| &e.kind) {
+        Some(ElementKind::Server {
+            queue_capacity,
+            service,
+            ..
+        }) => (*queue_capacity, service.clone()),
+        _ => panic!("spares is not a server"),
+    };
+    assert_eq!(queue, Some(0), "{scenario:?}: a waiting room");
+    match spread {
+        None => assert!(
+            matches!(service, Dist::Constant(x) if x == 42.0),
+            "{scenario:?}: {service:?}"
+        ),
+        Some(sd) => assert!(
+            matches!(service, Dist::LogNormal { mean, std_dev } if mean == 42.0 && std_dev == sd),
+            "{scenario:?}: {service:?}"
+        ),
+    }
+    let a = lead / gap;
+    let b = erlang_b(spares, a);
+    let mut e = open_scenario(
+        "power-poles.bpmn",
+        scenario,
+        json!({ "replications": 20, "warmup": 500.0, "duration": 200_000.0 }),
+    );
+    let r = ok(&mut e, "run", json!({}));
+    covers(&r, "spares", "loss_probability", b);
+    covers(
+        &r,
+        "spares",
+        "utilisation",
+        a * (1.0 - b) / f64::from(spares),
+    );
+}
+
+/// The depot with 44 spare poles: 3.8% of failures find none (Erlang B, 0.03756); 40 spares
+/// leave 7.9% without one and 48 spares 1.4%. With lead times that vary, log-normal with the
+/// same mean of 42 days and a standard deviation of 21, the share is the same 3.8%: only the
+/// mean lead time counts.
+#[test]
+fn spare_poles_run_out_as_erlang_b_says() {
+    let a = 323.0 / 365.0 * 42.0;
+    assert!((a - 37.167).abs() < 1e-3, "{a}");
+    assert!(
+        (erlang_b(44, a) - 0.0376).abs() < 1e-4,
+        "{}",
+        erlang_b(44, a)
+    );
+    assert!((erlang_b(40, a) - 0.0793).abs() < 1e-4 && (erlang_b(48, a) - 0.0141).abs() < 1e-4);
+    check_poles(None, 44, None);
+    check_poles(Some("forty-spares"), 40, None);
+    check_poles(Some("forty-eight-spares"), 48, None);
+    check_poles(Some("lead-times-vary"), 44, Some(21.0));
+}
+
+/// A street fed by one line or two. Each line is in service for an exponential time of mean
+/// 1,000 hours before a fault (an assumption), then waits for a crew and is restored in an
+/// exponential time of mean 5 hours (an assumption: SA Power Networks' interruptions in Greater
+/// Adelaide last 280.8 minutes on average, but from first loss to last restoration, waiting and
+/// travel included). The lines start in service and go round: in service, repair, in service. The
+/// number of lines down, x, is a birth–death chain on 0..=N, up at (N − x)λ and down at
+/// min(x, c)μ with c crews, λ = 1/1000 and μ = 1/5 (the finite-source model M/M/c//N; Gross et
+/// al., *Fundamentals of Queueing Theory*, §2.7). The street is dark when every line is down, so
+/// its share of time dark is p(N), the share of time "Lines in service" is empty; the lines in
+/// service average Σ(N − x)p(x), and the crews are busy Σ min(x, c)p(x) / c of the time.
+///
+/// Dark spells are rare. With two lines, one begins when the last line in service fails, at the
+/// rate p(1)λ ≈ 0.0099 · 0.001 an hour, so a run of 10 million hours has about 99 of them, each
+/// 5 hours on average with one crew (2.5 with two): a share that varies by about
+/// √(2 / 99) ≈ 14% from run to run, so 20 runs place it within about 7%. With one line there are
+/// about 9,950 a run.
+fn check_street(scenario: Option<&str>, lines: usize, crews: usize) {
+    let m = model_of("power-street.bpmn", scenario);
+    let (up, n) = server(&m, "in_service");
+    assert!(
+        (up - 1_000.0).abs() < 1e-12 && n as usize == lines,
+        "{scenario:?}"
+    );
+    let (fix, c) = server(&m, "repair");
+    assert!(
+        (fix - 5.0).abs() < 1e-12 && c as usize == crews,
+        "{scenario:?}"
+    );
+    let start = m.starting.get(&ElementId::unchecked("in_service")).copied();
+    assert_eq!(start.map(|s| s as usize), Some(lines), "{scenario:?}");
+    let (lambda, mu) = (1.0 / up, 1.0 / fix);
+    let moves: Vec<Vec<(usize, f64)>> = (0..=lines)
+        .map(|x| {
+            let mut out = Vec::new();
+            if x < lines {
+                out.push((x + 1, (lines - x) as f64 * lambda));
+            }
+            if x > 0 {
+                out.push((x - 1, x.min(crews) as f64 * mu));
+            }
+            out
+        })
+        .collect();
+    let p = stationary(&moves);
+    // The chain's product form, π(x) ∝ Π_{k<x} (N − k)λ / (min(k + 1, c)μ), as a check.
+    let weights: Vec<f64> = (0..=lines)
+        .scan(1.0, |w, x| {
+            let now = *w;
+            *w *= (lines - x) as f64 * lambda / ((x + 1).min(crews) as f64 * mu);
+            Some(now)
+        })
+        .collect();
+    let total: f64 = weights.iter().sum();
+    let dark = p.get(lines).copied().unwrap_or(f64::NAN);
+    let product = weights.get(lines).copied().unwrap_or(f64::NAN) / total;
+    assert!(
+        (dark - product).abs() < 1e-12,
+        "{scenario:?}: {dark} {product}"
+    );
+    let in_service: f64 = p
+        .iter()
+        .enumerate()
+        .map(|(x, q)| (lines - x) as f64 * q)
+        .sum();
+    let busy: f64 = p
+        .iter()
+        .enumerate()
+        .map(|(x, q)| x.min(crews) as f64 * q)
+        .sum();
+
+    let mut e = open_scenario(
+        "power-street.bpmn",
+        scenario,
+        json!({ "replications": 20, "warmup": 10_000.0, "duration": 10_000_000.0 }),
+    );
+    // A closed loop: no exit wanted, so neither the model's checks nor the behaviour checks
+    // warn.
+    let checked = ok(&mut e, "model.validate", json!({}));
+    assert_eq!(checked["diagnostics"], json!([]), "{scenario:?}: {checked}");
+    let r = ok(&mut e, "run", json!({}));
+    let behaviour = behaviour_warnings(&r);
+    assert!(behaviour.is_empty(), "{scenario:?}: {behaviour:?}");
+    covers(&r, "in_service", "time_empty", dark);
+    covers(&r, "in_service", "mean_contents", in_service);
+    covers(&r, "repair", "utilisation", busy / crews as f64);
+    let (got, hw) = result(&r, "in_service", "time_empty");
+    eprintln!(
+        "{scenario:?}: dark {:.1} ± {:.1} minutes a year, theory {:.1}",
+        got * 8_760.0 * 60.0,
+        hw * 8_760.0 * 60.0,
+        dark * 8_760.0 * 60.0
+    );
+}
+
+/// The street with two lines and one crew is dark 4.95e-5 of the time (26 minutes a year); with
+/// one line, 5 / 1005 = 0.004975 (43.6 hours a year); with two lines and two crews, 2.48e-5
+/// (13 minutes a year), since a second crew halves the time both lines are down.
+#[test]
+fn a_street_fed_by_two_lines_is_dark_as_its_birth_death_chain_says() {
+    // One line: up 1,000 hours, down 5, so down 5 / 1,005 of the time.
+    let one: f64 = 5.0 / 1_005.0;
+    assert!((one * 8_760.0 - 43.58).abs() < 0.01, "{one}");
+    check_street(None, 2, 1);
+    check_street(Some("one-line"), 1, 1);
+    check_street(Some("two-crews"), 2, 2);
+}
+
+/// A home battery in an outage. SA Power Networks' 2025-26 Annual Information Order data
+/// submission (table 6.3.1, published by the Australian Energy Regulator) has 5,949 unplanned
+/// interruptions in Greater Adelaide (the feeder service areas "Greater Adelaide Metropolitan
+/// Area" and "Adelaide Business Area"), planned interruptions and major event days left out,
+/// each from first loss to last restoration: median 189 minutes, mean 280.8, and a standard
+/// deviation of 0.895 on the log scale. The model's outages are log-normal with median 189 and
+/// σ = 0.90 on the log scale, given in the file by their own mean, 189·e^(σ²/2) = 283.37
+/// minutes, and standard deviation, mean·√(e^(σ²) − 1) = 316.55. An outage reaches the home at
+/// random (an assumption: once in 30 days, which does not change the shares) and lasts its time
+/// in "Power out", which holds every outage at once; "Power back" reports the time in system,
+/// which is the outage's length, with the battery's hours as the target. So the share of
+/// outages the battery does not last through is 1 − Φ((ln T − ln 189) / σ) for a battery of T
+/// minutes, and the time in system's p-quantile is 189·e^(σ Φ⁻¹(p)) (the log-normal's tail and
+/// quantiles; Johnson, Kotz and Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+/// ch. 14).
+fn check_battery(scenario: Option<&str>, minutes: f64) {
+    use stochcraft_random::math::{exp, ln};
+    use stochcraft_stats::spread::{normal_cdf, normal_quantile};
+    let m = model_of("power-battery.bpmn", scenario);
+    let (mean, sd) = match m.element(&ElementId::unchecked("outage")).map(|e| &e.kind) {
+        Some(ElementKind::Delay {
+            duration: Dist::LogNormal { mean, std_dev },
+            ..
+        }) => (*mean, *std_dev),
+        other => panic!("outage: {other:?}"),
+    };
+    // Back from the file's mean and standard deviation to the log scale.
+    let sigma = ln(1.0 + (sd / mean) * (sd / mean)).sqrt();
+    let mu = ln(mean) - sigma * sigma / 2.0;
+    assert!(
+        (exp(mu) - 189.0).abs() < 1e-2 && (sigma - 0.90).abs() < 1e-4,
+        "{scenario:?}: median {}, σ {sigma}",
+        exp(mu)
+    );
+    let target = match m
+        .element(&ElementId::unchecked("power_back"))
+        .map(|e| &e.kind)
+    {
+        Some(ElementKind::Sink {
+            time_in_system: Some(t),
+            ..
+        }) => t.within,
+        _ => None,
+    };
+    assert_eq!(target, Some(minutes), "{scenario:?}");
+    let within = normal_cdf((ln(minutes) - mu) / sigma);
+    let quantile = |p: f64| exp(mu + sigma * normal_quantile(p).unwrap_or(f64::NAN));
+    // 10,000 outages a run, one every 43,200 minutes.
+    let mut e = open_scenario(
+        "power-battery.bpmn",
+        scenario,
+        json!({ "replications": 20, "warmup": 43_200.0, "duration": 432_000_000.0 }),
+    );
+    let r = ok(&mut e, "run", json!({}));
+    covers(&r, "power_back", "within_target_share", within);
+    eprintln!(
+        "{scenario:?}: a {:.0}-hour battery runs out in {:.4} of outages",
+        minutes / 60.0,
+        1.0 - within
+    );
+    if scenario.is_some() {
+        return;
+    }
+    covers(&r, "power_back", "mean_time_in_system", mean);
+    covers(&r, "power_back", "time_in_system_p50", quantile(0.5));
+    covers(&r, "power_back", "time_in_system_p90", quantile(0.9));
+    covers(&r, "power_back", "time_in_system_p95", quantile(0.95));
+}
+
+/// A six-hour battery lasts through all but 23.7% of outages; a four-hour one fails in 39.5% of
+/// them, a ten-hour one in 10.0%. Half the outages are over within 189 minutes, nine in ten
+/// within 599 and nineteen in twenty within 831. The fitted curve is close to the data's own
+/// shares of outages longer than 2, 4, 8, 12 and 24 hours (69.3, 39.5, 15.0, 6.9 and 1.2% against
+/// 70.4, 38.4, 13.6, 6.0 and 1.3%).
+#[test]
+fn a_home_battery_outlasts_outages_as_the_log_normal_tail_says() {
+    use stochcraft_random::math::ln;
+    use stochcraft_stats::spread::normal_cdf;
+    let longer = |hours: f64| 1.0 - normal_cdf((ln(hours * 60.0) - ln(189.0)) / 0.90);
+    for (hours, fitted) in [
+        (2.0, 69.3),
+        (4.0, 39.5),
+        (8.0, 15.0),
+        (12.0, 6.9),
+        (24.0, 1.2),
+    ] {
+        let share = 100.0 * longer(hours);
+        assert!((share - fitted).abs() < 0.05, "{hours} h: {share}");
+    }
+    assert!((longer(6.0) - 0.2370).abs() < 1e-4, "{}", longer(6.0));
+    check_battery(None, 360.0);
+    check_battery(Some("four-hour"), 240.0);
+    check_battery(Some("ten-hour"), 600.0);
 }

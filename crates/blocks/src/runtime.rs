@@ -1467,6 +1467,10 @@ pub(crate) struct BlockStats {
     /// Units (servers) or entities (delays) holding a finished entity while the next buffer is
     /// full.
     blocked: TimeWeighted,
+    /// 1 while nothing is inside ([`Self::inside`] is 0), else 0, for
+    /// [`crate::Metric::TimeEmpty`]: brought up to date by [`Self::track_empty`] whenever
+    /// `transit`, `waiting`, `busy` or `blocked` changes.
+    empty: TimeWeighted,
     /// Time each entity that left waited for room in the next buffer (blocking after service).
     blocked_time: Tally,
     /// Each item's time on a conveyor, from getting on until it has left the end.
@@ -1742,6 +1746,7 @@ impl BlockStats {
             produced: 0,
             properties: (0..properties).map(|_| Tally::new()).collect(),
             blocked: TimeWeighted::new(t, 0.0),
+            empty: TimeWeighted::new(t, 1.0),
             blocked_time: Tally::new(),
             time_on: Tally::new(),
             time_on_samples: Vec::new(),
@@ -1808,6 +1813,7 @@ impl BlockStats {
         self.produced = 0;
         self.properties.iter_mut().for_each(|p| *p = Tally::new());
         self.blocked.reset(t);
+        self.empty.reset(t);
         self.blocked_time = Tally::new();
         self.time_on = Tally::new();
         self.time_on_samples.clear();
@@ -1864,6 +1870,12 @@ impl BlockStats {
             .iter()
             .map(|tw| tw.average(end))
             .sum()
+    }
+
+    /// Brings `empty` up to date at `now`, after a change to the counts [`Self::inside`] adds.
+    fn track_empty(&mut self, now: f64) {
+        let empty = if self.inside() == 0 { 1.0 } else { 0.0 };
+        self.empty.set(now, empty);
     }
 
     /// The energy a server with power `p` used from the last reset to `end`, in kilowatt-hours
@@ -2094,6 +2106,15 @@ impl BlockStats {
                 | ElementKind::Conveyor { .. }
                 | ElementKind::Batch { .. } => self.mean_inside(end),
                 ElementKind::ParallelGateway if join => self.mean_inside(end),
+                _ => None,
+            },
+            time_empty: match kind {
+                ElementKind::Server { .. }
+                | ElementKind::SharedTask { .. }
+                | ElementKind::Delay { .. }
+                | ElementKind::Conveyor { .. }
+                | ElementKind::Batch { .. } => self.empty.average(end),
+                ElementKind::ParallelGateway if join => self.empty.average(end),
                 _ => None,
             },
             mean_time_in_system: if matches!(kind, ElementKind::Sink { .. }) {
@@ -2797,6 +2818,7 @@ impl Patient {
                     let mut s = s.borrow_mut();
                     let w = s.waiting.value() - 1.0;
                     s.waiting.set(now, w);
+                    s.track_empty(now);
                     s.stay_ends(now);
                 }
                 if let Some(p) = &self.places {
@@ -3235,6 +3257,7 @@ impl Port {
             s.stay_starts(now);
             let n = s.transit.value() + 1.0;
             s.transit.set(now, n);
+            s.track_empty(now);
         }
         if let Some(p) = self.patient() {
             p.arm(e.id, Stage::Transit(None));
@@ -3263,6 +3286,7 @@ impl Port {
             } else {
                 s.stay_ends(now);
             }
+            s.track_empty(now);
         }
         match (patient, gave_up) {
             (Some(p), Some(waited)) => {
@@ -3319,6 +3343,7 @@ impl Port {
             s.stay_starts(now);
             let w = s.waiting.value() + 1.0;
             s.waiting.set(now, w);
+            s.track_empty(now);
         }
         if let Some(p) = self.patient() {
             p.arm(e.id, Stage::Waiting);
@@ -3365,6 +3390,7 @@ impl BlockEnv {
             let tw = field(s);
             let v = tw.value() + delta;
             tw.set(now, v);
+            s.track_empty(now);
         });
     }
 }
@@ -5476,6 +5502,7 @@ impl Pools {
                     mean_contents: mean,
                     work_in_progress: None,
                     mean_work_in_progress: None,
+                    time_empty: None,
                     mean_time_in_system: None,
                     time_in_system_p50: None,
                     time_in_system_p90: None,
