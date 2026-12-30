@@ -234,6 +234,12 @@ fn the_means_over_pairs_of_very_large_values_do_not_overflow() {
     let c = comparison(&r, "x");
     assert_eq!(c["pair_means"]["baseline"].as_f64(), Some(1e308), "{c}");
     assert_eq!(c["pair_means"]["scenario"].as_f64(), Some(1e308), "{c}");
+    // Mixed signs: a running mean overflows on the difference of the two values; the mean is 0.
+    let csv = "scenario,replication,x\na,1,1e308\na,2,-1e308\nb,1,-1e308\nb,2,1e308\n";
+    let r = ok("data.analyse", json!({ "csv": csv, "paired": true }));
+    let c = comparison(&r, "x");
+    assert_eq!(c["pair_means"]["baseline"].as_f64(), Some(0.0), "{c}");
+    assert_eq!(c["pair_means"]["scenario"].as_f64(), Some(0.0), "{c}");
 }
 
 #[test]

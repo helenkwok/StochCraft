@@ -496,6 +496,23 @@ fn judged(d: Option<Difference>, tolerance: Option<f64>) -> Outcome {
     observed::judge(check, d.mean, d.half_width, d.n_a.min(d.n_b)).outcome
 }
 
+/// The mean of finite values, safe from overflow: the sum over the count when that sum is finite,
+/// otherwise the sum of each value over the count, whose partial sums never exceed the largest
+/// value's size. (A running mean overflows on mixed signs near `f64::MAX`, a plain sum on
+/// values of one sign.) `None` for no values.
+fn mean_of(values: &[f64]) -> Option<f64> {
+    if values.is_empty() {
+        return None;
+    }
+    let n = values.len() as f64;
+    let sum: f64 = values.iter().sum();
+    Some(if sum.is_finite() {
+        sum / n
+    } else {
+        values.iter().map(|v| v / n).sum()
+    })
+}
+
 /// A mean and half-width as text, rounded together; `None` without an interval.
 fn shown(mean: Option<f64>, half_width: Option<f64>) -> (Option<i32>, Option<String>) {
     match (mean, half_width) {
@@ -751,19 +768,12 @@ pub fn analyse(p: AnalyseParams) -> Result<Value, CommandError> {
                 c["pairs"] = json!(d.map_or(0, |d| d.n_a));
                 // The two means over the pairs, whose difference is `difference`: with a value
                 // missing, each scenario's own mean (in `results`) can disagree with it.
-                let both: Vec<(f64, f64)> = xa
+                let (baseline, scenario): (Vec<f64>, Vec<f64>) = xa
                     .iter()
                     .zip(&xb)
                     .filter_map(|(x, y)| Some(((*x)?, (*y)?)))
-                    .collect();
-                // Running means, not sums: two values near f64::MAX would overflow a sum.
-                let mut baseline = stochcraft_stats::Tally::new();
-                let mut scenario = stochcraft_stats::Tally::new();
-                for (x, y) in &both {
-                    baseline.add(*x);
-                    scenario.add(*y);
-                }
-                if let (Some(b), Some(s)) = (baseline.mean(), scenario.mean()) {
+                    .unzip();
+                if let (Some(b), Some(s)) = (mean_of(&baseline), mean_of(&scenario)) {
                     c["pair_means"] = json!({ "baseline": b, "scenario": s });
                 }
             }
