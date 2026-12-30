@@ -142,7 +142,7 @@ impl TimeWeighted {
             self.last_time
         };
         let span = t - self.start;
-        (span > 0.0).then(|| (self.area + self.value * (t - self.last_time)) / span)
+        (span > 0.0).then_some((self.area + self.value * (t - self.last_time)) / span)
     }
 
     /// The integral of the quantity over time from the start to `time` (the average times the
@@ -191,7 +191,7 @@ pub fn t_critical_95(df: u64) -> Option<f64> {
             let pts: Vec<(f64, f64)> = points.collect();
             pts.windows(2).find_map(|w| {
                 let ((x0, t0), (x1, t1)) = (w[0], w[1]);
-                (x <= x0 && x >= x1).then(|| t1 + (t0 - t1) * (x - x1) / (x0 - x1))
+                (x <= x0 && x >= x1).then_some(t1 + (t0 - t1) * (x - x1) / (x0 - x1))
             })
         }
     }
