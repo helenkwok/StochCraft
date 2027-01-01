@@ -1036,10 +1036,11 @@ unit	yr	r.
 	No resource reports how it spends its time	Žiadny zdroj nehlási, ako trávi čas
 	Time on conveyors	Čas na dopravníkoch
 	No conveyors in this model	V tomto modeli nie sú žiadne dopravníky
-	Fills in when the run ends	Naplní sa po skončení behu
 	Nothing was recorded over time in these results	V týchto výsledkoch sa v čase nič nezaznamenalo
 	Run the model to fill the dashboard	Spustite model, aby sa prehľad naplnil
-	The resource and conveyor charts show the last run until this one ends	Grafy zdrojov a dopravníkov ukazujú posledný beh, kým tento neskončí
+	The time on conveyors chart is from the last full run, not the run being watched	Graf času na dopravníkoch je z posledného úplného behu, nie zo sledovaného behu
+	t = {time} of {end} {unit}	t = {time} z {end} {unit}
+	{n} in the system	{n} v systéme
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Id „{id}“ nie je platné. Id musí začínať písmenom alebo podčiarkovníkom, ďalej používajte iba písmená, číslice, bodky, spojovníky a podčiarkovníky.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Viac ako jeden blok, tok, skupina alebo kalendár má id „{id}“. Každému dajte vlastné id.
@@ -1678,3 +1679,21 @@ connection	Flow	Tok
 	{q}% quantile {value}	{q}% kvantil {value}
 	{q}% quantile	{q}% kvantil
 	From how many data sets (0 if not known)	Z koľkých súborov údajov (0, ak nie je známe)
+	Energy and utilities	Energetika a služby
+	Share of time empty	Podiel času prázdny
+	Repair crews after power line faults	Opravárske čaty po poruchách elektrických vedení
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Poruchy elektrických vedení prichádzajú v celej Južnej Austrálii 29-krát denne, ako v údajoch SA Power Networks za 2025-26 (Australian Energy Regulator); každá potrebuje čatu v priemere na 3 hodiny (predpoklad).
+	How many repair crews keep the wait for a crew short?	Koľko opravárskych čiat udrží čakanie na čatu krátke?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	So šiestimi čatami čaká na čatu jedna porucha z piatich, v priemere 15 minút; s piatimi čatami je to 54 minút. Skutočné dni kolíšu viac ako stále tempo, takže tieto čakania môžu byť príliš krátke: tempo búrlivého dňa potrebuje 14 čiat na podobné čakanie.
+	Spare poles for poles that fail	Náhradné stĺpy za stĺpy, ktoré zlyhajú
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Sklad nahrádza poškodené stĺpy zo svojich zásob, 323 porúch ročne, ako SA Power Networks uviedla za 2025-26 (Australian Energy Regulator); nový stĺp príde za 42 dní (predpoklad).
+	How many spare poles does a depot need?	Koľko náhradných stĺpov sklad potrebuje?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	So 44 náhradnými stĺpmi nenájde 3.8% porúch žiadny; 48 to zníži na 1.4%. Kolísavé dodacie lehoty dajú rovnakú odpoveď: počíta sa len priemerná dodacia lehota.
+	A street fed by one line or two	Ulica napájaná jedným vedením alebo dvoma
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Elektrické vedenia, ktoré zlyhajú v priemere každých 1000 hodín a ich obnova trvá 5 hodín (oboje predpoklady); ulica je v tme len vtedy, keď sú mimo prevádzky všetky vedenia, ktoré ju napájajú.
+	How much does a second power line cut a street's time in the dark?	O koľko skráti druhé elektrické vedenie čas, keď je ulica v tme?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	S jedným vedením je ulica v tme 44 hodín ročne; s dvoma vedeniami 26 minút; s dvoma vedeniami a dvoma čatami 13 minút. Čas v tme je podiel času, keď nie je v prevádzke žiadne vedenie.
+	A home battery in an outage	Domáca batéria pri výpadku prúdu
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Výpadky rovnako dlhé ako v Greater Adelaide v 2025-26 (údaje SA Power Networks, Australian Energy Regulator): polovica skončí do 189 minút, niektoré trvajú deň. Hodiny batérie sú predpoklad.
+	How often does a home battery run out before the power comes back?	Ako často sa domáca batéria vybije skôr, než sa prúd vráti?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	Šesťhodinová batéria vydrží 76% výpadkov, štvorhodinová 60% a desaťhodinová 90%. Výpadky majú dlhý chvost, takže každá ďalšia hodina pomôže menej.

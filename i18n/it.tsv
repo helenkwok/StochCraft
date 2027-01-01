@@ -1036,10 +1036,11 @@ unit	yr	a
 	No resource reports how it spends its time	Nessuna risorsa riporta come trascorre il tempo
 	Time on conveyors	Tempo sui trasportatori
 	No conveyors in this model	Nessun trasportatore in questo modello
-	Fills in when the run ends	Si riempie al termine dell'esecuzione
 	Nothing was recorded over time in these results	In questi risultati non è stato registrato nulla nel tempo
 	Run the model to fill the dashboard	Esegui il modello per riempire il dashboard
-	The resource and conveyor charts show the last run until this one ends	I grafici di risorse e trasportatori mostrano l'ultima esecuzione finché questa non termina
+	The time on conveyors chart is from the last full run, not the run being watched	Il grafico del tempo sui trasportatori proviene dall'ultima esecuzione completa, non dall'esecuzione osservata
+	t = {time} of {end} {unit}	t = {time} di {end} {unit}
+	{n} in the system	{n} nel sistema
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	L'id «{id}» non è valido. Inizia un id con una lettera o un trattino basso, poi usa solo lettere, cifre, punti, trattini e trattini bassi.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Più di un blocco, flusso, pool o calendario ha l'id «{id}». Assegna a ciascuno un proprio id.
@@ -1678,3 +1679,21 @@ connection	Flow	Flusso
 	{q}% quantile {value}	quantile al {q}% {value}
 	{q}% quantile	quantile al {q}%
 	From how many data sets (0 if not known)	Da quanti insiemi di dati (0 se non noto)
+	Energy and utilities	Energia e servizi pubblici
+	Share of time empty	Quota di tempo vuoto
+	Repair crews after power line faults	Squadre di riparazione dopo guasti alle linee elettriche
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	I guasti alle linee elettriche arrivano a 29 al giorno in tutta l'Australia Meridionale, come nei dati 2025-26 di SA Power Networks (Australian Energy Regulator); ciascuno richiede una squadra per 3 ore in media (un'ipotesi).
+	How many repair crews keep the wait for a crew short?	Quante squadre di riparazione tengono breve l'attesa di una squadra?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Con sei squadre, un guasto su cinque attende una squadra, 15 minuti in media; con cinque squadre, 54 minuti. I giorni reali variano più di un ritmo costante, quindi queste attese potrebbero essere troppo brevi: il ritmo di un giorno di tempesta richiede 14 squadre per un'attesa simile.
+	Spare poles for poles that fail	Pali di scorta per i pali che cedono
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Un deposito sostituisce i pali guasti con i suoi pali di scorta, 323 guasti all'anno come riportato da SA Power Networks per il 2025-26 (Australian Energy Regulator); un palo nuovo impiega 42 giorni ad arrivare (un'ipotesi).
+	How many spare poles does a depot need?	Quanti pali di scorta servono a un deposito?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	Con 44 pali di scorta, il 3.8% dei guasti non ne trova nessuno; con 48 si scende all'1.4%. Tempi di consegna variabili danno la stessa risposta: conta solo il tempo medio di consegna.
+	A street fed by one line or two	Una strada alimentata da una linea o da due
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Linee elettriche che si guastano in media ogni 1000 ore e richiedono 5 ore per il ripristino (entrambe ipotesi); la strada resta al buio solo finché tutte le linee che la alimentano sono guaste.
+	How much does a second power line cut a street's time in the dark?	Di quanto una seconda linea elettrica riduce il tempo al buio di una strada?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Con una linea la strada resta al buio 44 ore all'anno; con due linee, 26 minuti; con due linee e due squadre, 13 minuti. Il tempo al buio è la quota di tempo senza alcuna linea in servizio.
+	A home battery in an outage	Una batteria domestica durante un blackout
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Blackout lunghi come quelli di Greater Adelaide nel 2025-26 (dati di SA Power Networks, Australian Energy Regulator): metà finiscono entro 189 minuti, alcuni durano un giorno. Le ore della batteria sono un'ipotesi.
+	How often does a home battery run out before the power comes back?	Quanto spesso una batteria domestica si esaurisce prima che torni la corrente?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	Una batteria da 6 ore regge il 76% dei blackout, una da 4 ore il 60% e una da 10 ore il 90%. I blackout hanno una coda lunga, quindi ogni ora in più aiuta meno.

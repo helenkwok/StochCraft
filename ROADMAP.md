@@ -5428,6 +5428,62 @@ are.
     in 10; the same mix gives 3.63% with 24 seats and 0.94% with 28. The three kinds of day stand
     in for parameters drawn once per replication (#353): with those, a day's arrival rate and
     stay could be drawn from the 44 days themselves.
+- **Examples on power lines and outages:** checked the same way, under a new start page field,
+  "Energy and utilities". The rates come from SA Power Networks' 2025-26 Annual Information
+  Order data submission, published by the Australian Energy Regulator (tables 6.3.1 and 2.2.1).
+  Table 6.3.1 lists sustained interruptions; planned interruptions were dropped, rows were
+  grouped by incident reference, an incident counted as a major event day (and placed in an
+  area) by its first row, its length taken from its earliest start to its latest end, and
+  zero-length incidents left out. Only derived figures are used; no data file is in the
+  repository. These lengths run from first loss of supply to last restoration, so they include
+  waiting and travel: they are not repair times. Every other number in the four models (crews,
+  job times, lead times, fault rates, battery hours) is an assumption, and the cards and the
+  guide say so.
+  - **Repair crews after power line faults** (`power-crews.bpmn`): 10,570 unplanned
+    interruptions across South Australia in 2025-26, 28.96 a day. Faults arrive at random at
+    that rate and each needs one crew for an exponential time of mean 3 hours (assumed: travel
+    and repair), so the crews are M/M/c with offered load a = 3.62. `crates/engine/tests/examples.rs`
+    checks the crews' utilisation a / c, the mean wait (Erlang C: Wq = C(c, a) / (c/3 − λ)) and
+    the mean number waiting λWq for six crews (a fault waits with chance 0.2005, 15.2 minutes on
+    average), five (0.417, 54.4 minutes), seven (0.088, 4.7 minutes) and a storm day's rate,
+    three times the mean (86.88 a day), held with 14 crews (0.282, 16.2 minutes). Real days
+    vary far more than Poisson (variance 279.8 against a mean of 29.1 over the 363 days with
+    any), so the steady rate may understate the waits.
+  - **Spare poles for poles that fail** (`power-poles.bpmn`): 323 poles reported as asset
+    failures in 2025-26 (table 2.2.1, which also reports 1,044 poles replaced; no cause is
+    given). Each failure takes a spare, and its replacement arrives after a lead time of 42 days
+    (assumed); a failure that finds no spare is turned away (a server with S units and no
+    waiting room, `stochcraft:queueCapacity` 0). Erlang's loss formula holds for any lead-time
+    distribution with that mean (Palm), with a = 323 / 365 · 42 = 37.17 poles on order: the
+    test checks the share with no spare against Erlang B and the spares' utilisation against
+    a (1 − B) / S, for 44 spares (0.0376), 40 (0.0793), 48 (0.0141), and 44 with log-normal lead
+    times of the same mean and a standard deviation of 21 days (0.0376 again).
+  - **A street fed by one line or two** (`power-street.bpmn`): a closed loop like the repairmen
+    with spares. Lines in service fail after an exponential time of mean 1,000 hours, wait for
+    one of c crews and are restored in an exponential 5 hours (both assumed; the record's
+    Greater Adelaide mean of 280.8 minutes includes waiting), then return. The street is dark
+    while no line is in service, which a new result gives directly: `time_empty`, the share of
+    time a block has nothing inside, here of "Lines in service". The test solves the birth–death
+    chain of the lines down (and checks it against its product form) and checks the dark share
+    p(N), the lines in service and the crews' utilisation: two lines and one crew, dark 4.95e-5
+    of the time (26 minutes a year); one line, 5 / 1005 = 0.004975 (43.6 hours a year); two
+    lines and two crews, 2.48e-5 (13 minutes a year). Each run is 10 million hours, about 99 dark
+    spells with two lines, so 20 runs pin the share to about 7%.
+  - **A home battery in an outage** (`power-battery.bpmn`): 5,949 unplanned interruptions in
+    Greater Adelaide (the feeder service areas "Greater Adelaide Metropolitan Area" and
+    "Adelaide Business Area"), mean 280.8 minutes, median 189, standard deviation of the log
+    0.895. The model's outages are log-normal with median 189 minutes and σ = 0.90 (mean 283.37,
+    standard deviation 316.55, as the file gives them), held in a task with no resource; the end
+    event reports time in system with the battery's hours as the target (6 hours, assumed). The
+    test checks the share within the target against Φ((ln T − ln 189) / 0.90): a 6-hour battery
+    runs out in 23.7% of outages, a 4-hour one in 39.5%, a 10-hour one in 10.0%; and the mean
+    time in system and its 50th, 90th and 95th percentiles (189, 599 and 831 minutes). The fit
+    against the record's shares of outages longer than 2, 4, 8, 12 and 24 hours: 69.3, 39.5,
+    15.0, 6.9 and 1.2% against 70.4, 38.4, 13.6, 6.0 and 1.3%.
+  - `time_empty` is related to, but not, the share of time with no unit available that #354
+    asks for: it counts the entities inside, not the units, so a server whose units are all
+    failed while work waits is not empty. The street can use it because each line is an entity,
+    and a line in service is one inside "Lines in service".
 - **Planned examples:** each joins only once its answer is checked against its source with the
   page, as above.
   - **A particle detector's readout** (a new "Science" industry): collisions at a collider

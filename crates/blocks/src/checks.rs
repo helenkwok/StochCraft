@@ -412,6 +412,7 @@ fn out_of_range(e: &ElementReport) -> Vec<Behaviour> {
         ("time_failed", e.time_failed),
         ("time_restarting", e.time_restarting),
         ("time_setup", e.time_setup),
+        ("time_empty", e.time_empty),
         ("oee_availability", e.oee_availability),
         ("setup_ratio", e.setup_ratio),
     ]

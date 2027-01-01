@@ -1036,10 +1036,11 @@ unit	yr	év
 	No resource reports how it spends its time	Egy erőforrás sem jelzi, hogyan tölti az idejét
 	Time on conveyors	Idő a szállítószalagokon
 	No conveyors in this model	Nincs szállítószalag ebben a modellben
-	Fills in when the run ends	Kitöltődik, amikor a futtatás véget ér
 	Nothing was recorded over time in these results	Ezekben az eredményekben nem rögzítettek semmit az idő függvényében
 	Run the model to fill the dashboard	Futtassa a modellt az irányítópult kitöltéséhez
-	The resource and conveyor charts show the last run until this one ends	Az erőforrás- és szalagdiagramok az utolsó futtatást mutatják, amíg ez véget nem ér
+	The time on conveyors chart is from the last full run, not the run being watched	A szállítószalagokon töltött idő diagramja az utolsó teljes futtatásból származik, nem a követett futtatásból
+	t = {time} of {end} {unit}	t = {time} / {end} {unit}
+	{n} in the system	{n} a rendszerben
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	A(z) „{id}” azonosító nem érvényes. Az azonosító betűvel vagy aláhúzással kezdődjön, utána csak betűk, számjegyek, pontok, kötőjelek és aláhúzások szerepeljenek benne.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Egynél több blokknak, folyamatnak, készletnek vagy naptárnak van „{id}” azonosítója. Adjon mindegyiknek saját azonosítót.
@@ -1678,3 +1679,21 @@ connection	Flow	Folyamat
 	{q}% quantile {value}	{q}%-os kvantilis {value}
 	{q}% quantile	{q}%-os kvantilis
 	From how many data sets (0 if not known)	Hány adatsorból (0, ha nem ismert)
+	Energy and utilities	Energia és közművek
+	Share of time empty	Az üres idő aránya
+	Repair crews after power line faults	Javítóbrigádok elektromos vezetékek hibái után
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Az elektromos vezetékek hibái egész Dél-Ausztráliában napi 29-szer fordulnak elő, mint a SA Power Networks 2025-26-os adataiban (Australian Energy Regulator); mindegyikhez átlagosan 3 órára kell egy brigád (feltevés).
+	How many repair crews keep the wait for a crew short?	Hány javítóbrigád tartja rövid ideig a brigádra várást?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Hat brigáddal minden ötödik hiba vár brigádra, átlagosan 15 percet; öt brigáddal 54 percet. A valódi napok jobban ingadoznak, mint egy egyenletes ütem, ezért ezek a várakozások túl rövidek lehetnek: egy viharos nap üteméhez 14 brigád kell hasonló várakozáshoz.
+	Spare poles for poles that fail	Tartalékoszlopok a meghibásodó oszlopok helyett
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Egy raktár a tartalékaiból pótolja a meghibásodott oszlopokat, évi 323 meghibásodást, ahogy a SA Power Networks jelentette 2025-26-ra (Australian Energy Regulator); egy új oszlop 42 nap alatt érkezik meg (feltevés).
+	How many spare poles does a depot need?	Hány tartalékoszlopra van szüksége egy raktárnak?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	44 tartalékoszloppal a meghibásodások 3.8%-a nem talál egyet sem; 48 ezt 1.4%-ra csökkenti. Az ingadozó szállítási idők ugyanazt a választ adják: csak az átlagos szállítási idő számít.
+	A street fed by one line or two	Egy utca, amelyet egy vagy két vezeték táplál
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Elektromos vezetékek, amelyek átlagosan 1000 óránként hibásodnak meg, és helyreállításuk 5 óra (mindkettő feltevés); az utca csak addig sötét, amíg minden őt tápláló vezeték kiesett.
+	How much does a second power line cut a street's time in the dark?	Mennyivel rövidíti egy második vezeték azt az időt, amíg egy utca sötétben van?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Egy vezetékkel az utca évente 44 órát van sötétben; két vezetékkel 26 percet; két vezetékkel és két brigáddal 13 percet. A sötét idő az idő azon aránya, amikor egyik vezeték sem üzemel.
+	A home battery in an outage	Egy otthoni akkumulátor áramszünetben
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Áramszünetek olyan hosszúak, mint Greater Adelaide-ben 2025-26-ban (a SA Power Networks adatai, Australian Energy Regulator): a fele 189 percen belül véget ér, néhány egy napig tart. Az akkumulátor órái feltevések.
+	How often does a home battery run out before the power comes back?	Milyen gyakran merül le egy otthoni akkumulátor, mielőtt visszajön az áram?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	Egy 6 órás akkumulátor az áramszünetek 76%-át bírja ki, egy 4 órás 60%-át, egy 10 órás 90%-át. Az áramszüneteknek hosszú a farka, ezért minden további óra kevesebbet segít.

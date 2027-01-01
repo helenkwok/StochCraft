@@ -1036,10 +1036,11 @@ unit	yr	년
 	No resource reports how it spends its time	시간을 보내는 방식을 보고하는 자원이 없습니다
 	Time on conveyors	컨베이어 위의 시간
 	No conveyors in this model	이 모델에는 컨베이어가 없습니다
-	Fills in when the run ends	실행이 끝나면 채워집니다
 	Nothing was recorded over time in these results	이 결과에는 시간에 따른 기록이 없습니다
 	Run the model to fill the dashboard	대시보드를 채우려면 모델을 실행하세요
-	The resource and conveyor charts show the last run until this one ends	자원과 컨베이어 차트는 이 실행이 끝날 때까지 지난 실행을 보여 줍니다
+	The time on conveyors chart is from the last full run, not the run being watched	컨베이어 위의 시간 차트는 지켜보는 실행이 아니라 지난 전체 실행의 결과입니다
+	t = {time} of {end} {unit}	t = {time} / {end} {unit}
+	{n} in the system	시스템 내 {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	ID “{id}”은(는) 올바르지 않습니다. ID는 문자나 밑줄로 시작하고, 그 뒤에는 문자, 숫자, 점, 하이픈, 밑줄만 사용하세요.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	ID가 “{id}”인 블록, 흐름, 풀 또는 캘린더가 둘 이상입니다. 각각 고유한 ID를 지정하세요.
@@ -1678,3 +1679,21 @@ connection	Flow	흐름
 	{q}% quantile {value}	{q}% 분위수 {value}
 	{q}% quantile	{q}% 분위수
 	From how many data sets (0 if not known)	데이터 세트 수 (모르면 0)
+	Energy and utilities	에너지 및 공공 서비스
+	Share of time empty	빈 시간의 비율
+	Repair crews after power line faults	송전선 고장 후 수리반
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	송전선 고장은 남호주 전역에서 하루 29건 일어납니다(SA Power Networks 2025-26 데이터, Australian Energy Regulator). 고장마다 평균 3시간 동안 수리반 하나가 필요합니다(가정).
+	How many repair crews keep the wait for a crew short?	수리반이 몇 개 있어야 수리반을 기다리는 시간이 짧게 유지됩니까?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	수리반이 여섯이면 고장 다섯 건 중 한 건이 수리반을 기다리며 평균 15분입니다. 다섯이면 54분입니다. 실제 날은 일정한 속도보다 변동이 크므로 이 대기 시간은 너무 짧을 수 있습니다. 폭풍우 치는 날의 속도에서는 비슷한 대기에 수리반 14개가 필요합니다.
+	Spare poles for poles that fail	쓰러지는 전신주를 위한 예비 전신주
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	창고는 고장 난 전신주를 예비품으로 교체합니다. SA Power Networks가 2025-26년에 보고한 대로 연간 323건입니다(Australian Energy Regulator). 새 전신주가 도착하는 데 42일이 걸립니다(가정).
+	How many spare poles does a depot need?	창고에는 예비 전신주가 몇 개 필요합니까?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	예비 44개로는 고장의 3.8%가 예비품을 찾지 못합니다. 48개면 1.4%로 줄어듭니다. 납기가 들쭉날쭉해도 답은 같습니다. 평균 납기만 중요합니다.
+	A street fed by one line or two	송전선 하나 또는 둘로 전기를 받는 거리
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	평균 1000시간마다 고장 나고 복구에 5시간이 걸리는 송전선(둘 다 가정). 거리에 전기를 보내는 모든 송전선이 끊겼을 때만 거리가 정전됩니다.
+	How much does a second power line cut a street's time in the dark?	두 번째 송전선은 거리가 정전되는 시간을 얼마나 줄입니까?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	송전선 하나면 거리는 연간 44시간 정전되고, 둘이면 26분, 둘에 수리반 둘이면 13분입니다. 정전 시간은 가동 중인 송전선이 하나도 없는 시간의 비율입니다.
+	A home battery in an outage	정전 중의 가정용 배터리
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Greater Adelaide의 2025-26년과 같은 길이의 정전(SA Power Networks 데이터, Australian Energy Regulator). 절반은 189분 안에 끝나고 몇몇은 하루 동안 이어집니다. 배터리의 시간은 가정입니다.
+	How often does a home battery run out before the power comes back?	전기가 돌아오기 전에 가정용 배터리가 바닥나는 일은 얼마나 잦습니까?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	6시간 배터리는 정전의 76%를 견디고, 4시간은 60%, 10시간은 90%입니다. 정전 길이는 꼬리가 길어서 한 시간을 늘릴 때마다 효과가 줄어듭니다.

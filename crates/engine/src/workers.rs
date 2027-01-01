@@ -203,7 +203,7 @@ struct EncodedElement {
     entered: u64,
     left: u64,
     /// The optional metrics, in [`ElementReport`]'s order.
-    metrics: [Option<u64>; 30],
+    metrics: [Option<u64>; 31],
     /// Servers with a patience: the abandoned share and wait, the work wasted and its share
     /// (apart, since serde takes arrays of at most 32).
     patience: [Option<u64>; 4],
@@ -309,6 +309,7 @@ impl Encoded {
                         bits(e.demand_met),
                         bits(e.cycle_time),
                         bits(e.mean_time_on),
+                        bits(e.time_empty),
                     ],
                     patience: [
                         bits(e.abandoned_share),
@@ -388,6 +389,7 @@ impl Encoded {
                     dmet,
                     ct,
                     on,
+                    te,
                 ] = e.metrics;
                 let [ash, aw, wa, wsh] = e.patience;
                 let [mis, rs] = e.health;
@@ -407,6 +409,7 @@ impl Encoded {
                     mean_contents: float(c),
                     work_in_progress: e.work_in_progress,
                     mean_work_in_progress: float(mw),
+                    time_empty: float(te),
                     mean_time_in_system: float(s),
                     time_in_system_p50: float(p50),
                     time_in_system_p90: float(p90),

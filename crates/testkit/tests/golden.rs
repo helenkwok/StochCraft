@@ -1,7 +1,7 @@
 //! The golden models give the pinned results on this target (native, or wasm32-wasip1 under
 //! `cargo xtask golden`).
 
-use serde_json::json;
+use serde_json::{Value, json};
 use stochcraft_engine::Engine;
 use stochcraft_testkit::{GOLDEN, REPLICATIONS, digest, digests, pinned};
 
@@ -42,7 +42,8 @@ fn runs_are_repeatable_within_a_target() {
 /// With the experiment's sampling set to `fast`, the golden models that draw from the
 /// distributions it changes give exactly the digests pinned before draws by inversion became the
 /// default (main at a0218de3), through the engine as the app runs them: the setting reaches
-/// every stream a run derives.
+/// every stream a run derives. `time_empty`, a result added since, is left out of the digest: the
+/// values pinned then are unchanged.
 #[test]
 fn fast_sampling_gives_the_results_of_earlier_versions() -> Result<(), String> {
     for (name, before) in [
@@ -66,9 +67,16 @@ fn fast_sampling_gives_the_results_of_earlier_versions() -> Result<(), String> {
         engine
             .execute("experiment.set", json!({ "sampling": "fast" }))
             .map_err(|e| format!("{name}: {e}"))?;
-        let results = engine
+        let mut results = engine
             .execute("run", json!({ "replications": REPLICATIONS }))
             .map_err(|e| format!("{name}: {e}"))?;
+        if let Some(elements) = results.get_mut("elements").and_then(Value::as_array_mut) {
+            for e in elements {
+                if let Some(m) = e.get_mut("metrics").and_then(Value::as_object_mut) {
+                    m.remove("time_empty");
+                }
+            }
+        }
         assert_eq!(digest(&results), before, "{name} under fast sampling");
     }
     Ok(())

@@ -1036,10 +1036,11 @@ unit	yr	an
 	No resource reports how it spends its time	Aucune ressource ne signale comment elle passe son temps
 	Time on conveyors	Temps sur les convoyeurs
 	No conveyors in this model	Aucun convoyeur dans ce modèle
-	Fills in when the run ends	Se remplit à la fin de l'exécution
 	Nothing was recorded over time in these results	Rien n'a été enregistré au fil du temps dans ces résultats
 	Run the model to fill the dashboard	Exécutez le modèle pour remplir le tableau de bord
-	The resource and conveyor charts show the last run until this one ends	Les graphiques des ressources et des convoyeurs montrent la dernière exécution jusqu'à la fin de celle-ci
+	The time on conveyors chart is from the last full run, not the run being watched	Le graphique du temps sur les convoyeurs provient de la dernière exécution complète, pas de l'exécution suivie
+	t = {time} of {end} {unit}	t = {time} sur {end} {unit}
+	{n} in the system	{n} dans le système
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	L'identifiant « {id} » n'est pas valide. Commencez un identifiant par une lettre ou un trait de soulignement, puis n'utilisez que des lettres, des chiffres, des points, des traits d'union et des traits de soulignement.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Plusieurs blocs, flux, pools ou calendriers portent l'identifiant « {id} ». Donnez à chacun son propre identifiant.
@@ -1678,3 +1679,21 @@ connection	Flow	Flux
 	{q}% quantile {value}	quantile à {q} % {value}
 	{q}% quantile	quantile à {q} %
 	From how many data sets (0 if not known)	À partir de combien de jeux de données (0 si inconnu)
+	Energy and utilities	Énergie et services publics
+	Share of time empty	Part du temps à vide
+	Repair crews after power line faults	Équipes de réparation après des pannes de lignes électriques
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Les pannes de lignes électriques surviennent 29 fois par jour dans toute l'Australie-Méridionale, comme dans les données 2025-26 de SA Power Networks (Australian Energy Regulator) ; chacune demande une équipe pendant 3 heures en moyenne (une hypothèse).
+	How many repair crews keep the wait for a crew short?	Combien d'équipes de réparation gardent courte l'attente d'une équipe ?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Avec six équipes, une panne sur cinq attend une équipe, 15 minutes en moyenne ; avec cinq équipes, 54 minutes. Les vrais jours varient plus qu'un rythme régulier, donc ces attentes sont peut-être trop courtes : le rythme d'un jour de tempête demande 14 équipes pour une attente semblable.
+	Spare poles for poles that fail	Poteaux de rechange pour les poteaux qui cèdent
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Un dépôt remplace les poteaux défaillants par ses poteaux de rechange, 323 défaillances par an comme SA Power Networks l'a déclaré pour 2025-26 (Australian Energy Regulator) ; un nouveau poteau met 42 jours à arriver (une hypothèse).
+	How many spare poles does a depot need?	Combien de poteaux de rechange un dépôt doit-il avoir ?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	Avec 44 poteaux de rechange, 3.8% des défaillances n'en trouvent aucun ; 48 ramènent cela à 1.4%. Des délais de livraison variables donnent la même réponse : seul le délai moyen compte.
+	A street fed by one line or two	Une rue alimentée par une ligne ou par deux
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Des lignes électriques qui tombent en panne toutes les 1000 heures en moyenne et demandent 5 heures de remise en service (deux hypothèses) ; la rue n'est dans le noir que tant que toutes les lignes qui l'alimentent sont en panne.
+	How much does a second power line cut a street's time in the dark?	De combien une deuxième ligne électrique réduit-elle le temps qu'une rue passe dans le noir ?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Avec une ligne, la rue est dans le noir 44 heures par an ; avec deux lignes, 26 minutes ; avec deux lignes et deux équipes, 13 minutes. Le temps dans le noir est la part du temps où aucune ligne n'est en service.
+	A home battery in an outage	Une batterie domestique pendant une coupure
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Des coupures aussi longues que celles du Greater Adelaide en 2025-26 (données de SA Power Networks, Australian Energy Regulator) : la moitié se terminent en 189 minutes, quelques-unes durent un jour. Les heures de la batterie sont une hypothèse.
+	How often does a home battery run out before the power comes back?	Combien de fois une batterie domestique se vide-t-elle avant le retour du courant ?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	Une batterie de 6 heures tient 76% des coupures, une de 4 heures 60% et une de 10 heures 90%. Les coupures ont une longue traîne, donc chaque heure de plus aide moins.

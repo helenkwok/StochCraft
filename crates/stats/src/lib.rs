@@ -276,16 +276,18 @@ mod proofs {
     /// the normal limit 1.960 and t(1) = 12.706, and never rises as the degrees of freedom grow;
     /// undefined for none. (Past the table the same shape is tested for every df up to a million
     /// and at the largest values: the interpolation's floating-point division on a symbolic df is
-    /// beyond the checker in CI time.)
+    /// beyond the checker in CI time.) Each df is checked in turn: with one symbolic df the
+    /// checker also encoded the unreachable interpolation and took up to 245 s of its 300.
     #[kani::proof]
+    #[kani::unwind(31)]
     fn the_table_is_defined_bounded_and_never_rises() {
-        let df: u64 = kani::any();
-        kani::assume((1..30).contains(&df));
-        let (Some(t), Some(next)) = (t_critical_95(df), t_critical_95(df + 1)) else {
-            panic!("defined over the table");
-        };
-        assert!((1.960..=12.706).contains(&t) && (1.960..=12.706).contains(&next));
-        assert!(next <= t);
+        for df in 1..30_u64 {
+            let (Some(t), Some(next)) = (t_critical_95(df), t_critical_95(df + 1)) else {
+                panic!("defined over the table");
+            };
+            assert!((1.960..=12.706).contains(&t) && (1.960..=12.706).contains(&next));
+            assert!(next <= t);
+        }
         assert!(t_critical_95(0).is_none());
     }
 

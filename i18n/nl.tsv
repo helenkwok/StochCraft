@@ -1036,10 +1036,11 @@ unit	yr	j
 	No resource reports how it spends its time	Geen enkel middel meldt hoe het zijn tijd besteedt
 	Time on conveyors	Tijd op transportbanden
 	No conveyors in this model	Geen transportbanden in dit model
-	Fills in when the run ends	Wordt gevuld als de run eindigt
 	Nothing was recorded over time in these results	In deze resultaten is niets in de tijd vastgelegd
 	Run the model to fill the dashboard	Voer het model uit om het dashboard te vullen
-	The resource and conveyor charts show the last run until this one ends	De grafieken van middelen en transportbanden tonen de laatste run totdat deze eindigt
+	The time on conveyors chart is from the last full run, not the run being watched	De grafiek van de tijd op transportbanden komt van de laatste volledige run, niet van de gevolgde run
+	t = {time} of {end} {unit}	t = {time} van {end} {unit}
+	{n} in the system	{n} in het systeem
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	De id ‘{id}’ is niet geldig. Begin een id met een letter of een underscore en gebruik daarna alleen letters, cijfers, punten, koppeltekens en underscores.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Meer dan één blok, stroom, pool of kalender heeft de id ‘{id}’. Geef elk een eigen id.
@@ -1678,3 +1679,21 @@ connection	Flow	Stroom
 	{q}% quantile {value}	{q}%-kwantiel {value}
 	{q}% quantile	{q}%-kwantiel
 	From how many data sets (0 if not known)	Uit hoeveel gegevensreeksen (0 als onbekend)
+	Energy and utilities	Energie en nutsvoorzieningen
+	Share of time empty	Aandeel van de tijd leeg
+	Repair crews after power line faults	Herstelploegen na storingen aan stroomleidingen
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Storingen aan stroomleidingen komen in heel Zuid-Australië 29 keer per dag voor, zoals in de gegevens van SA Power Networks over 2025-26 (Australian Energy Regulator); elke storing heeft gemiddeld 3 uur een ploeg nodig (een aanname).
+	How many repair crews keep the wait for a crew short?	Hoeveel herstelploegen houden het wachten op een ploeg kort?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Met zes ploegen wacht een op de vijf storingen op een ploeg, gemiddeld 15 minuten; met vijf ploegen is dat 54 minuten. Echte dagen schommelen meer dan een gelijkmatig tempo, dus deze wachttijden kunnen te kort zijn: het tempo van een stormdag vraagt 14 ploegen voor een vergelijkbare wachttijd.
+	Spare poles for poles that fail	Reservemasten voor masten die bezwijken
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Een depot vervangt bezweken masten uit zijn reserve, 323 storingen per jaar zoals SA Power Networks voor 2025-26 meldde (Australian Energy Regulator); een nieuwe mast heeft 42 dagen nodig om te komen (een aanname).
+	How many spare poles does a depot need?	Hoeveel reservemasten heeft een depot nodig?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	Met 44 reservemasten vindt 3.8% van de storingen er geen; 48 brengen dat terug tot 1.4%. Levertijden die variëren geven hetzelfde antwoord: alleen de gemiddelde levertijd telt.
+	A street fed by one line or two	Een straat gevoed door één leiding of twee
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Stroomleidingen die gemiddeld elke 1000 uur uitvallen en 5 uur nodig hebben om hersteld te worden (beide aannames); de straat is alleen donker zolang elke leiding die haar voedt uitgevallen is.
+	How much does a second power line cut a street's time in the dark?	Hoeveel korter is de tijd dat een straat donker is met een tweede stroomleiding?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Met één leiding is de straat 44 uur per jaar donker; met twee leidingen 26 minuten; met twee leidingen en twee ploegen 13 minuten. De donkere tijd is het aandeel van de tijd dat geen leiding in bedrijf is.
+	A home battery in an outage	Een thuisbatterij bij een stroomstoring
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Storingen zo lang als die in Greater Adelaide in 2025-26 (gegevens van SA Power Networks, Australian Energy Regulator): de helft is binnen 189 minuten voorbij, enkele duren een dag. De uren van de batterij zijn een aanname.
+	How often does a home battery run out before the power comes back?	Hoe vaak raakt een thuisbatterij leeg voordat de stroom terug is?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	Een batterij van 6 uur houdt 76% van de storingen vol, een van 4 uur 60% en een van 10 uur 90%. Storingen hebben een lange staart, dus elk extra uur helpt minder.

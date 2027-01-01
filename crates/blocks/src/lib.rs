@@ -717,6 +717,12 @@ pub enum Metric {
     /// is that element's. Summed over the elements of a line, the line's time-average work in
     /// progress.
     MeanWorkInProgress,
+    /// Servers, shared tasks, delays, conveyors, batches and joins: the share of the measured
+    /// window with nothing inside, counted as for [`Metric::MeanWorkInProgress`] (no entity on
+    /// its way in, waiting, being served or delayed, or held while blocked). For a server, the
+    /// share of time with no entity waiting and no unit holding one (1 − ρ for M/M/1); for the
+    /// machines running in a closed loop, the share of time with none running.
+    TimeEmpty,
     /// Sinks: mean time from creation to arrival, over the entities that arrived. Entities still
     /// inside the model at the end (see [`Metric::WorkInProgress`]) are left out, so when work
     /// piles up the mean is biased low.
@@ -875,7 +881,7 @@ pub enum Metric {
 }
 
 impl Metric {
-    pub const ALL: [Metric; 49] = [
+    pub const ALL: [Metric; 50] = [
         Metric::Entered,
         Metric::Left,
         Metric::MeanQueueLength,
@@ -884,6 +890,7 @@ impl Metric {
         Metric::MeanContents,
         Metric::WorkInProgress,
         Metric::MeanWorkInProgress,
+        Metric::TimeEmpty,
         Metric::MeanTimeInSystem,
         Metric::TimeInSystemP50,
         Metric::TimeInSystemP90,
@@ -943,6 +950,7 @@ impl Metric {
             Metric::MeanContents => "mean_contents",
             Metric::WorkInProgress => "work_in_progress",
             Metric::MeanWorkInProgress => "mean_work_in_progress",
+            Metric::TimeEmpty => "time_empty",
             Metric::MeanTimeInSystem => "mean_time_in_system",
             Metric::TimeInSystemP50 => "time_in_system_p50",
             Metric::TimeInSystemP90 => "time_in_system_p90",
@@ -1042,7 +1050,8 @@ pub fn unit(name: &str) -> Unit {
         | "rework_ratio"
         | "oee"
         | "demand_met"
-        | "within_target_share" => Unit::Share,
+        | "within_target_share"
+        | "time_empty" => Unit::Share,
         "energy" | "specific_energy" => Unit::Energy,
         _ => Unit::Count,
     }
@@ -1198,6 +1207,8 @@ pub struct ElementReport {
     pub work_in_progress: Option<u64>,
     /// [`Metric::MeanWorkInProgress`]: the time-average number inside.
     pub mean_work_in_progress: Option<f64>,
+    /// [`Metric::TimeEmpty`]: the share of time with nothing inside.
+    pub time_empty: Option<f64>,
     pub mean_time_in_system: Option<f64>,
     /// Sinks that report time in system: [`Metric::TimeInSystemP50`], [`Metric::TimeInSystemP90`]
     /// and [`Metric::TimeInSystemP95`], and with a target [`Metric::WithinTargetShare`] (`None`
@@ -1314,6 +1325,7 @@ impl ElementReport {
             Metric::MeanContents => self.mean_contents,
             Metric::WorkInProgress => self.work_in_progress.map(|n| n as f64),
             Metric::MeanWorkInProgress => self.mean_work_in_progress,
+            Metric::TimeEmpty => self.time_empty,
             Metric::MeanTimeInSystem => self.mean_time_in_system,
             Metric::TimeInSystemP50 => self.time_in_system_p50,
             Metric::TimeInSystemP90 => self.time_in_system_p90,

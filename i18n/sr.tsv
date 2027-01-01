@@ -1036,10 +1036,11 @@ unit	yr	год.
 	No resource reports how it spends its time	Ниједан ресурс не извештава како троши време
 	Time on conveyors	Време на транспортним тракама
 	No conveyors in this model	У овом моделу нема транспортних трака
-	Fills in when the run ends	Попуниће се кад извршавање заврши
 	Nothing was recorded over time in these results	У овим резултатима ништа није забележено кроз време
 	Run the model to fill the dashboard	Покрените модел да се контролна табла попуни
-	The resource and conveyor charts show the last run until this one ends	Графикони ресурса и транспортних трака приказују последње извршавање док ово не заврши
+	The time on conveyors chart is from the last full run, not the run being watched	Графикон времена на транспортним тракама потиче из последњег потпуног извршавања, а не из праћеног извршавања
+	t = {time} of {end} {unit}	t = {time} од {end} {unit}
+	{n} in the system	{n} у систему
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Идентификатор „{id}” није важећи. Започните идентификатор словом или доњом цртом, а затим користите само слова, цифре, тачке, цртице и доње црте.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Више од једног блока, тока, фонда или календара има идентификатор „{id}”. Дајте сваком посебан идентификатор.
@@ -1678,3 +1679,21 @@ connection	Flow	Ток
 	{q}% quantile {value}	{q}% квантил {value}
 	{q}% quantile	{q}% квантил
 	From how many data sets (0 if not known)	Из колико скупова података (0 ако није познато)
+	Energy and utilities	Енергетика и комуналне услуге
+	Share of time empty	Удео времена празно
+	Repair crews after power line faults	Екипе за поправке после кварова на далеководима
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Кварови на далеководима јављају се 29 пута дневно у целој Јужној Аустралији, као у подацима SA Power Networks за 2025-26 (Australian Energy Regulator); сваки тражи екипу просечно 3 сата (претпоставка).
+	How many repair crews keep the wait for a crew short?	Колико екипа за поправке држи чекање на екипу кратким?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Са шест екипа сваки пети квар чека екипу, просечно 15 минута; са пет екипа то је 54 минута. Стварни дани варирају више од сталног темпа, па та чекања могу бити прекратка: темпо олујног дана тражи 14 екипа за слично чекање.
+	Spare poles for poles that fail	Резервни стубови за стубове који попусте
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Складиште замењује попустиле стубове из своје резерве, 323 квара годишње, како је SA Power Networks известио за 2025-26 (Australian Energy Regulator); нови стуб стиже за 42 дана (претпоставка).
+	How many spare poles does a depot need?	Колико резервних стубова треба складишту?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	Са 44 резервна стуба 3.8% кварова не нађе ниједан; 48 то смањује на 1.4%. Рокови испоруке који варирају дају исти одговор: важан је само просечни рок испоруке.
+	A street fed by one line or two	Улица напајана једним водом или двама
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Далеководи који се кваре просечно сваких 1000 сати и чија обнова траје 5 сати (обе претпоставке); улица је у мраку само док су у квару сви водови који је напајају.
+	How much does a second power line cut a street's time in the dark?	Колико други далековод скраћује време које улица проведе у мраку?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Са једним водом улица је у мраку 44 сата годишње; са два вода 26 минута; са два вода и две екипе 13 минута. Време у мраку је удео времена када ниједан вод није у погону.
+	A home battery in an outage	Кућна батерија током нестанка струје
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Нестанци дуги као у Greater Adelaide 2025-26 (подаци SA Power Networks, Australian Energy Regulator): половина се заврши у року од 189 минута, неки трају дан. Сати батерије су претпоставка.
+	How often does a home battery run out before the power comes back?	Колико често се кућна батерија испразни пре него што се струја врати?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	Батерија од 6 сати издржи 76% нестанака, она од 4 сата 60%, а она од 10 сати 90%. Нестанци имају дуг реп, па сваки додатни сат помаже мање.

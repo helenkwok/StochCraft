@@ -1036,10 +1036,11 @@ unit	yr	年
 	No resource reports how it spends its time	時間の使い方を報告しているリソースはありません
 	Time on conveyors	コンベヤ上の時間
 	No conveyors in this model	このモデルにはコンベヤがありません
-	Fills in when the run ends	実行が終わると表示されます
 	Nothing was recorded over time in these results	この結果には時間ごとの記録がありません
 	Run the model to fill the dashboard	ダッシュボードを表示するにはモデルを実行してください
-	The resource and conveyor charts show the last run until this one ends	リソースとコンベヤのグラフは、この実行が終わるまで前回の実行を表示します
+	The time on conveyors chart is from the last full run, not the run being watched	コンベヤ上の時間のグラフは、観察中の実行ではなく、前回の完了した実行のものです
+	t = {time} of {end} {unit}	t = {time} / {end} {unit}
+	{n} in the system	システム内 {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	ID「{id}」は無効です。ID は英字またはアンダースコアで始め、使える文字は英字、数字、ドット、ハイフン、アンダースコアだけにしてください。
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	ID「{id}」を持つブロック、フロー、プール、カレンダーが複数あります。それぞれに別の ID を付けてください。
@@ -1678,3 +1679,21 @@ connection	Flow	フロー
 	{q}% quantile {value}	{q}% 分位点 {value}
 	{q}% quantile	{q}% 分位点
 	From how many data sets (0 if not known)	データセットの数 (不明なら 0)
+	Energy and utilities	エネルギー・公益事業
+	Share of time empty	空の時間の割合
+	Repair crews after power line faults	送電線の故障後の修理班
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	送電線の故障は南オーストラリア州全体で1日29件起きます（SA Power Networks の2025-26年データ、Australian Energy Regulator）。それぞれ平均3時間、修理班が1つ必要です（仮定）。
+	How many repair crews keep the wait for a crew short?	修理班が何班あれば、修理班を待つ時間を短く保てますか？
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	6班なら故障の5件に1件が修理班を待ち、平均15分です。5班では54分になります。実際の日は一定のペースよりばらつきが大きいので、この待ち時間は短すぎる可能性があります。嵐の日のペースでは、同じくらいの待ち時間に14班が必要です。
+	Spare poles for poles that fail	倒れる電柱のための予備の電柱
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	倉庫は故障した電柱を予備で取り替えます。SA Power Networks が2025-26年に報告したとおり年323件です（Australian Energy Regulator）。新しい電柱が届くまで42日かかります（仮定）。
+	How many spare poles does a depot need?	倉庫には予備の電柱が何本必要ですか？
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	予備44本では故障の3.8%が予備を見つけられません。48本なら1.4%に下がります。納期がばらついても答えは同じで、効くのは平均納期だけです。
+	A street fed by one line or two	1本または2本の送電線から給電される通り
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	平均1000時間ごとに故障し、復旧に5時間かかる送電線（どちらも仮定）。給電するすべての送電線が止まっているときだけ、通りは停電します。
+	How much does a second power line cut a street's time in the dark?	2本目の送電線で、通りが停電する時間はどれだけ減りますか？
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	送電線1本では通りは年44時間停電し、2本では26分、2本で修理班が2班なら13分です。停電時間は、使用中の送電線が1本もない時間の割合です。
+	A home battery in an outage	停電中の家庭用蓄電池
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Greater Adelaide の2025-26年と同じ長さの停電（SA Power Networks のデータ、Australian Energy Regulator）。半分は189分以内に終わり、いくつかは1日続きます。蓄電池の時間は仮定です。
+	How often does a home battery run out before the power comes back?	電気が戻る前に家庭用蓄電池が尽きるのはどのくらいの頻度ですか？
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	6時間の蓄電池は停電の76%を乗り切り、4時間なら60%、10時間なら90%です。停電の長さは裾が長いので、1時間増やすごとに効果は小さくなります。

@@ -1036,10 +1036,11 @@ unit	yr	v
 	No resource reports how it spends its time	Asnjë burim nuk raporton si e kalon kohën
 	Time on conveyors	Koha në rripat transportues
 	No conveyors in this model	Nuk ka rripa transportues në këtë model
-	Fills in when the run ends	Plotësohet kur përfundon ekzekutimi
 	Nothing was recorded over time in these results	Në këto rezultate nuk u regjistrua asgjë me kalimin e kohës
 	Run the model to fill the dashboard	Ekzekutoni modelin për të plotësuar panelin
-	The resource and conveyor charts show the last run until this one ends	Grafikët e burimeve dhe rripave tregojnë ekzekutimin e fundit derisa ky të përfundojë
+	The time on conveyors chart is from the last full run, not the run being watched	Grafiku i kohës në rripa është nga ekzekutimi i fundit i plotë, jo nga ekzekutimi i ndjekur
+	t = {time} of {end} {unit}	t = {time} nga {end} {unit}
+	{n} in the system	{n} në sistem
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	ID-ja „{id}” nuk është e vlefshme. Filloni ID-në me një shkronjë ose me një nënvizë, pastaj përdorni vetëm shkronja, shifra, pika, vija ndarëse dhe nënvizime.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Më shumë se një bllok, rrjedhë, grup ose kalendar kanë ID-në „{id}”. Jepini secilit ID-në e vet.
@@ -1678,3 +1679,21 @@ connection	Flow	Rrjedhë
 	{q}% quantile {value}	kuantili {q}% {value}
 	{q}% quantile	kuantili {q}%
 	From how many data sets (0 if not known)	Nga sa grupe të dhënash (0 nëse nuk dihet)
+	Energy and utilities	Energji dhe shërbime komunale
+	Share of time empty	Pjesa e kohës bosh
+	Repair crews after power line faults	Ekipe riparimi pas defekteve në linjat elektrike
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Defektet në linjat elektrike ndodhin 29 herë në ditë në gjithë Australinë Jugore, si në të dhënat e SA Power Networks për 2025-26 (Australian Energy Regulator); secili kërkon një ekip mesatarisht për 3 orë (një supozim).
+	How many repair crews keep the wait for a crew short?	Sa ekipe riparimi e mbajnë të shkurtër pritjen për një ekip?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Me gjashtë ekipe, një defekt në pesë pret një ekip, mesatarisht 15 minuta; me pesë ekipe, 54 minuta. Ditët e vërteta luhaten më shumë se një ritëm i qëndrueshëm, ndaj këto pritje mund të jenë tepër të shkurtra: ritmi i një dite me stuhi kërkon 14 ekipe për një pritje të ngjashme.
+	Spare poles for poles that fail	Shtylla rezervë për shtyllat që dështojnë
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Një depo zëvendëson shtyllat që dështojnë nga rezerva e saj, 323 dështime në vit siç raportoi SA Power Networks për 2025-26 (Australian Energy Regulator); një shtyllë e re mbërrin pas 42 ditësh (një supozim).
+	How many spare poles does a depot need?	Sa shtylla rezervë i duhen një depoje?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	Me 44 shtylla rezervë, 3.8% e dështimeve nuk gjejnë asnjë; 48 e ulin këtë në 1.4%. Afatet e dorëzimit që ndryshojnë japin të njëjtën përgjigje: ka rëndësi vetëm afati mesatar.
+	A street fed by one line or two	Një rrugë e ushqyer nga një linjë ose nga dy
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Linja elektrike që pësojnë defekt mesatarisht çdo 1000 orë dhe kërkojnë 5 orë për t'u rikthyer (të dyja supozime); rruga është në errësirë vetëm sa kohë që çdo linjë që e ushqen është jashtë funksionit.
+	How much does a second power line cut a street's time in the dark?	Sa e shkurton një linjë e dytë elektrike kohën që një rrugë qëndron në errësirë?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Me një linjë rruga është në errësirë 44 orë në vit; me dy linja, 26 minuta; me dy linja dhe dy ekipe, 13 minuta. Koha në errësirë është pjesa e kohës kur asnjë linjë nuk është në punë.
+	A home battery in an outage	Një bateri shtëpie gjatë një ndërprerjeje të energjisë
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Ndërprerje po aq të gjata sa ato të Greater Adelaide në 2025-26 (të dhënat e SA Power Networks, Australian Energy Regulator): gjysma mbarojnë brenda 189 minutave, disa zgjasin një ditë. Orët e baterisë janë një supozim.
+	How often does a home battery run out before the power comes back?	Sa shpesh mbaron një bateri shtëpie para se të kthehet energjia?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	Një bateri 6-orëshe përballon 76% të ndërprerjeve, një 4-orëshe 60% dhe një 10-orëshe 90%. Ndërprerjet kanë një bisht të gjatë, ndaj çdo orë shtesë ndihmon më pak.

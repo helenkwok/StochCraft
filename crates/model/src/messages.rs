@@ -753,6 +753,7 @@ const METRIC_LABELS: &[(&str, &str)] = &[
     ("time_setup", "Time setting up"),
     ("oee_availability", "OEE availability"),
     ("setup_ratio", "Setup ratio"),
+    ("time_empty", "Share of time empty"),
 ];
 
 /// The three ways out a flow can be ticked for.
