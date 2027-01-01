@@ -1665,3 +1665,21 @@ connection	Flow	흐름
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	지하철역의 엘리베이터 두 대. 2015년부터 2026년까지 뉴욕시 지하철 엘리베이터처럼 고장 나고 수리된다 (MTA 자료, data.ny.gov).
 	How many hours a month is a station without a working lift?	역에 작동하는 엘리베이터가 한 대도 없는 시간은 한 달에 몇 시간인가?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	엘리베이터 한 대는 한 달에 26시간 멈춰 있다. 두 대이면 둘 다 멈춰 있는 시간은 한 달에 1시간도 안 된다. 수리가 길든 짧든 답은 같다. 중요한 것은 평균 수리 시간뿐이다.
+	Energy and utilities	에너지 및 공공 서비스
+	Share of time empty	빈 시간의 비율
+	Repair crews after power line faults	송전선 고장 후 수리반
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	송전선 고장은 남호주 전역에서 하루 29건 일어납니다(SA Power Networks 2025-26 데이터, Australian Energy Regulator). 고장마다 평균 3시간 동안 수리반 하나가 필요합니다(가정).
+	How many repair crews keep the wait for a crew short?	수리반이 몇 개 있어야 수리반을 기다리는 시간이 짧게 유지됩니까?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	수리반이 여섯이면 고장 다섯 건 중 한 건이 수리반을 기다리며 평균 15분입니다. 다섯이면 54분입니다. 실제 날은 일정한 속도보다 변동이 크므로 이 대기 시간은 너무 짧을 수 있습니다. 폭풍우 치는 날의 속도에서는 비슷한 대기에 수리반 14개가 필요합니다.
+	Spare poles for poles that fail	쓰러지는 전신주를 위한 예비 전신주
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	창고는 고장 난 전신주를 예비품으로 교체합니다. SA Power Networks가 2025-26년에 보고한 대로 연간 323건입니다(Australian Energy Regulator). 새 전신주가 도착하는 데 42일이 걸립니다(가정).
+	How many spare poles does a depot need?	창고에는 예비 전신주가 몇 개 필요합니까?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	예비 44개로는 고장의 3.8%가 예비품을 찾지 못합니다. 48개면 1.4%로 줄어듭니다. 납기가 들쭉날쭉해도 답은 같습니다. 평균 납기만 중요합니다.
+	A street fed by one line or two	송전선 하나 또는 둘로 전기를 받는 거리
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	평균 1000시간마다 고장 나고 복구에 5시간이 걸리는 송전선(둘 다 가정). 거리에 전기를 보내는 모든 송전선이 끊겼을 때만 거리가 정전됩니다.
+	How much does a second power line cut a street's time in the dark?	두 번째 송전선은 거리가 정전되는 시간을 얼마나 줄입니까?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	송전선 하나면 거리는 연간 44시간 정전되고, 둘이면 26분, 둘에 수리반 둘이면 13분입니다. 정전 시간은 가동 중인 송전선이 하나도 없는 시간의 비율입니다.
+	A home battery in an outage	정전 중의 가정용 배터리
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Greater Adelaide의 2025-26년과 같은 길이의 정전(SA Power Networks 데이터, Australian Energy Regulator). 절반은 189분 안에 끝나고 몇몇은 하루 동안 이어집니다. 배터리의 시간은 가정입니다.
+	How often does a home battery run out before the power comes back?	전기가 돌아오기 전에 가정용 배터리가 바닥나는 일은 얼마나 잦습니까?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	6시간 배터리는 정전의 76%를 견디고, 4시간은 60%, 10시간은 90%입니다. 정전 길이는 꼬리가 길어서 한 시간을 늘릴 때마다 효과가 줄어듭니다.

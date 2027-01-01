@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bpsim="http://www.bpsim.org/schemas/2.0" id="definitions" name="A home battery in an outage" targetNamespace="https://github.com/helenkwok/StochCraft/model" exporter="StochCraft" exporterVersion="0.2.0">
+  <bpmn:process id="process" name="A home battery in an outage" isExecutable="false">
+    <bpmn:startEvent id="outages" name="An outage begins">
+      <bpmn:outgoing>flow-1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="outage" name="Power out">
+      <bpmn:incoming>flow-1</bpmn:incoming>
+      <bpmn:outgoing>flow-2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="power_back" name="Power back">
+      <bpmn:incoming>flow-2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="flow-1" sourceRef="outages" targetRef="outage"/>
+    <bpmn:sequenceFlow id="flow-2" sourceRef="outage" targetRef="power_back"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="diagram">
+    <bpmndi:BPMNPlane id="plane" bpmnElement="process">
+      <bpmndi:BPMNShape id="outages_di" bpmnElement="outages">
+        <dc:Bounds x="82" y="82" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="outage_di" bpmnElement="outage">
+        <dc:Bounds x="230" y="60" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="power_back_di" bpmnElement="power_back">
+        <dc:Bounds x="442" y="82" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1">
+        <di:waypoint x="118" y="100"/>
+        <di:waypoint x="230" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-2_di" bpmnElement="flow-2">
+        <di:waypoint x="330" y="100"/>
+        <di:waypoint x="442" y="100"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmn:relationship type="BPSimData">
+    <bpmn:extensionElements>
+      <bpsim:BPSimData>
+        <bpsim:Scenario id="scenario" name="Six-hour battery" vendor="StochCraft" version="0.2.0">
+          <bpsim:ScenarioParameters replication="20" seed="1" baseTimeUnit="min">
+            <bpsim:Duration>
+              <bpsim:FloatingParameter value="432043200"/>
+            </bpsim:Duration>
+            <bpsim:Warmup>
+              <bpsim:FloatingParameter value="43200"/>
+            </bpsim:Warmup>
+          </bpsim:ScenarioParameters>
+          <bpsim:ElementParameters elementRef="outages">
+            <bpsim:ControlParameters>
+              <bpsim:InterTriggerTimer>
+                <bpsim:NegativeExponentialDistribution mean="43200"/>
+              </bpsim:InterTriggerTimer>
+            </bpsim:ControlParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="outage">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:LogNormalDistribution mean="283.3682" standardDeviation="316.5500"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="power_back">
+            <bpsim:VendorExtension name="stochcraft:timeInSystem" xmlns:stochcraft="https://helenkwok.github.io/StochCraft/bpsim/1">
+              <stochcraft:timeInSystem>
+                <stochcraft:within>
+                  <bpsim:FloatingParameter value="360"/>
+                </stochcraft:within>
+              </stochcraft:timeInSystem>
+            </bpsim:VendorExtension>
+          </bpsim:ElementParameters>
+          <bpsim:VendorExtension name="stochcraft:headline" xmlns:stochcraft="https://helenkwok.github.io/StochCraft/bpsim/1">
+            <stochcraft:headline name="Share of outages the battery lasts through">
+              <stochcraft:term element="power_back" metric="within_target_share"/>
+            </stochcraft:headline>
+          </bpsim:VendorExtension>
+        </bpsim:Scenario>
+        <bpsim:Scenario id="four-hour" name="Four-hour battery" inherits="scenario">
+          <bpsim:ElementParameters elementRef="power_back">
+            <bpsim:VendorExtension name="stochcraft:timeInSystem" xmlns:stochcraft="https://helenkwok.github.io/StochCraft/bpsim/1">
+              <stochcraft:timeInSystem>
+                <stochcraft:within>
+                  <bpsim:FloatingParameter value="240"/>
+                </stochcraft:within>
+              </stochcraft:timeInSystem>
+            </bpsim:VendorExtension>
+          </bpsim:ElementParameters>
+        </bpsim:Scenario>
+        <bpsim:Scenario id="ten-hour" name="Ten-hour battery" inherits="scenario">
+          <bpsim:ElementParameters elementRef="power_back">
+            <bpsim:VendorExtension name="stochcraft:timeInSystem" xmlns:stochcraft="https://helenkwok.github.io/StochCraft/bpsim/1">
+              <stochcraft:timeInSystem>
+                <stochcraft:within>
+                  <bpsim:FloatingParameter value="600"/>
+                </stochcraft:within>
+              </stochcraft:timeInSystem>
+            </bpsim:VendorExtension>
+          </bpsim:ElementParameters>
+        </bpsim:Scenario>
+      </bpsim:BPSimData>
+    </bpmn:extensionElements>
+    <bpmn:source>definitions</bpmn:source>
+    <bpmn:target>definitions</bpmn:target>
+  </bpmn:relationship>
+</bpmn:definitions>
