@@ -85,6 +85,7 @@ fn label<'a>(name: &'a str, kind: &str) -> &'a str {
         "mean_contents" => t("Mean number inside"),
         "work_in_progress" => t("Still inside at the end"),
         "mean_work_in_progress" => t("Mean work in progress"),
+        "time_empty" => t("Share of time empty"),
         "mean_time_in_system" => t("Mean time in system"),
         "time_in_system_p50" => t("Median time in system"),
         "time_in_system_p90" => t("Time in system, 90th percentile"),

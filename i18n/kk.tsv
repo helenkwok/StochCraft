@@ -1032,10 +1032,11 @@ unit	yr	ж.
 	No resource reports how it spends its time	Ешбір ресурс уақытын қалай өткізетінін хабарламайды
 	Time on conveyors	Конвейерлердегі уақыт
 	No conveyors in this model	Бұл модельде конвейер жоқ
-	Fills in when the run ends	Жүгіру аяқталғанда толады
 	Nothing was recorded over time in these results	Бұл нәтижелерде уақыт бойынша ештеңе жазылмаған
 	Run the model to fill the dashboard	Бақылау тақтасын толтыру үшін модельді жүгіртіңіз
-	The resource and conveyor charts show the last run until this one ends	Ресурстар мен конвейерлер диаграммалары бұл аяқталғанша соңғы жүгіруді көрсетеді
+	The time on conveyors chart is from the last full run, not the run being watched	Конвейерлердегі уақыт диаграммасы бақыланатын жүгіруден емес, соңғы толық жүгіруден алынған
+	t = {time} of {end} {unit}	t = {time} / {end} {unit}
+	{n} in the system	Жүйеде {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	«{id}» идентификаторы жарамсыз. Идентификаторды әріппен немесе астын сызумен бастаңыз, сосын тек әріптерді, цифрларды, нүктелерді, дефистер мен астын сызуларды қолданыңыз.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Бірнеше блок, ағын, қор немесе күнтізбе «{id}» идентификаторын пайдаланады. Әрқайсысына жеке идентификатор беріңіз.
@@ -1665,3 +1666,21 @@ connection	Flow	Ағын
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Метро станциясындағы екі лифт: олар 2015–2026 жылдардағы Нью-Йорк метросының лифтілері сияқты бұзылып, жөнделеді (MTA деректері, data.ny.gov).
 	How many hours a month is a station without a working lift?	Станция айына неше сағат жұмыс істейтін лифтісіз қалады?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Бір лифт айына 26 сағат істен шыққан. Екі лифт болса, екеуі бірге айына 1 сағаттан аз істен шыққан. Жөндеу ұзақ па, қысқа ма, жауап бірдей: тек жөндеудің орташа уақыты маңызды.
+	Energy and utilities	Энергетика және коммуналдық қызметтер
+	Share of time empty	Бос уақыт үлесі
+	Repair crews after power line faults	Электр желілерінің ақауларынан кейінгі жөндеу бригадалары
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Электр желілерінің ақаулары бүкіл Оңтүстік Аустралияда күніне 29 рет болады, SA Power Networks компаниясының 2025-26 деректеріндегідей (Australian Energy Regulator); әрқайсысына орта есеппен 3 сағатқа бригада керек (болжам).
+	How many repair crews keep the wait for a crew short?	Бригаданы күтуді қысқа ұстау үшін қанша жөндеу бригадасы керек?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Алты бригадамен әр бес ақаудың біреуі бригаданы күтеді, орта есеппен 15 минут; бес бригадамен 54 минут. Нақты күндер тұрақты қарқыннан көбірек ауытқиды, сондықтан бұл күтулер тым қысқа болуы мүмкін: дауылды күннің қарқынына ұқсас күту үшін 14 бригада керек.
+	Spare poles for poles that fail	Істен шыққан тіректерге арналған қосалқы тіректер
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Қойма істен шыққан тіректерді өз қорынан ауыстырады, SA Power Networks 2025-26 үшін хабарлағандай жылына 323 ақау (Australian Energy Regulator); жаңа тірек 42 күнде келеді (болжам).
+	How many spare poles does a depot need?	Қоймаға қанша қосалқы тірек керек?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	44 қосалқы тірекпен ақаулардың 3.8%-ы бірде-біреуін таппайды; 48 тірек мұны 1.4%-ға дейін азайтады. Өзгермелі жеткізу мерзімдері сол жауапты береді: тек орташа жеткізу мерзімі маңызды.
+	A street fed by one line or two	Бір немесе екі желімен қоректенетін көше
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Орта есеппен әр 1000 сағат сайын ақауға ұшырайтын және қалпына келтіруге 5 сағат кететін электр желілері (екеуі де болжам); көше оны қоректендіретін барлық желі істен шыққанда ғана қараңғы болады.
+	How much does a second power line cut a street's time in the dark?	Екінші электр желісі көшенің қараңғыда болатын уақытын қаншалықты қысқартады?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Бір желімен көше жылына 44 сағат қараңғыда болады; екі желімен 26 минут; екі желі мен екі бригадамен 13 минут. Қараңғы уақыт — ешбір желі жұмыс істемейтін уақыт үлесі.
+	A home battery in an outage	Электр сөнгендегі үй аккумуляторы
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Greater Adelaide-тегідей ұзақ сөнулер, 2025-26 (SA Power Networks деректері, Australian Energy Regulator): жартысы 189 минут ішінде бітеді, кейбірі бір тәулікке созылады. Аккумулятордың сағаттары — болжам.
+	How often does a home battery run out before the power comes back?	Электр қайта келгенге дейін үй аккумуляторы қаншалықты жиі таусылады?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	6 сағаттық аккумулятор сөнулердің 76%-ына шыдайды, 4 сағаттық 60%-ына, 10 сағаттық 90%-ына. Сөнулердің құйрығы ұзын, сондықтан әр қосымша сағат азырақ көмектеседі.

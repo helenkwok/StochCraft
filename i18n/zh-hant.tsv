@@ -1032,10 +1032,11 @@ unit	yr	年
 	No resource reports how it spends its time	沒有資源回報其時間的使用情況
 	Time on conveyors	在輸送帶上的時間
 	No conveyors in this model	此模型中沒有輸送帶
-	Fills in when the run ends	執行結束後填入
 	Nothing was recorded over time in these results	這些結果中沒有記錄隨時間變化的資料
 	Run the model to fill the dashboard	執行模型以填入儀表板
-	The resource and conveyor charts show the last run until this one ends	資源和輸送帶圖表顯示上一次執行，直到本次結束
+	The time on conveyors chart is from the last full run, not the run being watched	輸送帶上時間圖表來自上一次完整執行，而不是正在觀察的執行
+	t = {time} of {end} {unit}	t = {time} / {end} {unit}
+	{n} in the system	系統內 {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	ID「{id}」無效。ID 須以字母或底線開頭，其餘只能用字母、數字、點、連字號和底線。
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	有不止一個區塊、順序流、資源池或行事曆使用 ID「{id}」。請讓每個都有自己的 ID。
@@ -1665,3 +1666,21 @@ connection	Flow	順序流
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	地鐵站的兩部電梯，像 2015 年至 2026 年紐約市地鐵的電梯那樣發生故障並得到修理（MTA 資料，data.ny.gov）。
 	How many hours a month is a station without a working lift?	一個車站每月有多少小時沒有一部能用的電梯？
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	一部電梯每月停用 26 小時。有兩部電梯時，兩部同時停用每月不到 1 小時。修理時間長短不一，答案都一樣：只有平均修理時間才算數。
+	Energy and utilities	能源與公用事業
+	Share of time empty	空閒時間占比
+	Repair crews after power line faults	輸電線路故障後的搶修隊
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	輸電線路故障在整個南澳大利亞州每天發生29次，與 SA Power Networks 的2025-26年資料一致（Australian Energy Regulator）；每次故障平均需要一支搶修隊3小時（假設）。
+	How many repair crews keep the wait for a crew short?	需要多少支搶修隊，才能讓等待搶修隊的時間保持很短？
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	有六支搶修隊時，每五次故障中有一次要等待搶修隊，平均15分鐘；五支時為54分鐘。真實的日子比穩定的速率波動更大，所以這些等待時間可能偏短：暴風雨天的速率需要14支搶修隊才能有相近的等待。
+	Spare poles for poles that fail	為倒下的電桿準備的備用電桿
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	倉庫用備用電桿更換故障電桿，按 SA Power Networks 報告的2025-26年資料，每年323次故障（Australian Energy Regulator）；新電桿需要42天才能到貨（假設）。
+	How many spare poles does a depot need?	一個倉庫需要多少根備用電桿？
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	有44根備用電桿時，3.8%的故障找不到備用電桿；48根可降到1.4%。交貨期有波動也得到同樣的答案：只有平均交貨期才起作用。
+	A street fed by one line or two	由一條或兩條線路供電的街道
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	輸電線路平均每1000小時發生一次故障，恢復需要5小時（都是假設）；只有當給街道供電的所有線路都停運時，街道才會停電。
+	How much does a second power line cut a street's time in the dark?	第二條輸電線路能讓街道停電的時間減少多少？
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	一條線路時，街道每年停電44小時；兩條線路時為26分鐘；兩條線路加兩支搶修隊時為13分鐘。停電時間就是沒有任何線路運行的時間占比。
+	A home battery in an outage	停電時的家用電池
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	停電時長與 Greater Adelaide 在2025-26年的相同（SA Power Networks 資料，Australian Energy Regulator）：一半在189分鐘內結束，少數持續一天。電池的小時數是假設。
+	How often does a home battery run out before the power comes back?	在復電之前，家用電池用完的情況有多常見？
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	6小時的電池能撐過76%的停電，4小時的能撐過60%，10小時的能撐過90%。停電時長有長尾，所以每多一小時幫助越小。

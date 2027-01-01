@@ -1032,10 +1032,11 @@ unit	yr	m.
 	No resource reports how it spends its time	Joks išteklius nepraneša, kaip leidžia laiką
 	Time on conveyors	Laikas ant konvejerių
 	No conveyors in this model	Šiame modelyje nėra konvejerių
-	Fills in when the run ends	Užsipildys vykdymui pasibaigus
 	Nothing was recorded over time in these results	Šiuose rezultatuose nieko neįrašyta laikui bėgant
 	Run the model to fill the dashboard	Paleiskite modelį, kad užsipildytų skydelis
-	The resource and conveyor charts show the last run until this one ends	Išteklių ir konvejerių diagramos rodo paskutinį vykdymą, kol šis baigsis
+	The time on conveyors chart is from the last full run, not the run being watched	Laiko ant konvejerių diagrama yra iš paskutinio pilno vykdymo, o ne iš stebimo vykdymo
+	t = {time} of {end} {unit}	t = {time} iš {end} {unit}
+	{n} in the system	{n} sistemoje
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Identifikatorius „{id}“ netinkamas. Identifikatorių pradėkite raide arba pabraukimu, toliau naudokite tik raides, skaitmenis, taškus, brūkšnelius ir pabraukimus.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Daugiau nei vienas blokas, srautas, grupė ar kalendorius turi identifikatorių „{id}“. Kiekvienam suteikite savo identifikatorių.
@@ -1665,3 +1666,21 @@ connection	Flow	Srautas
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Du liftai metro stotyje, kurie genda ir yra taisomi taip, kaip Niujorko metro liftai 2015–2026 m. (MTA duomenys, data.ny.gov).
 	How many hours a month is a station without a working lift?	Kiek valandų per mėnesį stotyje nėra veikiančio lifto?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Vienas liftas neveikia 26 valandas per mėnesį. Esant dviem liftams, abu neveikia mažiau nei 1 valandą per mėnesį. Ilgi ar trumpi remontai duoda tą patį atsakymą: svarbu tik vidutinė remonto trukmė.
+	Energy and utilities	Energetika ir komunalinės paslaugos
+	Share of time empty	Tuščio laiko dalis
+	Repair crews after power line faults	Remonto brigados po elektros linijų gedimų
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Elektros linijų gedimų visoje Pietų Australijoje būna 29 per dieną, kaip SA Power Networks 2025-26 duomenyse (Australian Energy Regulator); kiekvienam reikia brigados vidutiniškai 3 valandoms (prielaida).
+	How many repair crews keep the wait for a crew short?	Kiek remonto brigadų išlaiko trumpą brigados laukimą?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Su šešiomis brigadomis kas penktas gedimas laukia brigados, vidutiniškai 15 minučių; su penkiomis brigadomis – 54 minutes. Tikros dienos svyruoja labiau nei pastovus tempas, todėl šie laukimai gali būti per trumpi: audros dienos tempui reikia 14 brigadų panašiam laukimui.
+	Spare poles for poles that fail	Atsarginės atramos lūžtančioms atramoms
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Sandėlis keičia sugedusias atramas iš savo atsargų, 323 gedimai per metus, kaip SA Power Networks pranešė už 2025-26 (Australian Energy Regulator); nauja atrama atkeliauja per 42 dienas (prielaida).
+	How many spare poles does a depot need?	Kiek atsarginių atramų reikia sandėliui?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	Su 44 atsarginėmis atramomis 3.8% gedimų neranda nė vienos; 48 sumažina tai iki 1.4%. Kintantys pristatymo laikai duoda tą patį atsakymą: svarbus tik vidutinis pristatymo laikas.
+	A street fed by one line or two	Gatvė, maitinama viena linija ar dviem
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Elektros linijos, kurios genda vidutiniškai kas 1000 valandų ir atkuriamos per 5 valandas (abi prielaidos); gatvė tamsi tik tol, kol visos ją maitinančios linijos neveikia.
+	How much does a second power line cut a street's time in the dark?	Kiek antra elektros linija sutrumpina laiką, kai gatvė tamsi?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Su viena linija gatvė tamsi 44 valandas per metus; su dviem linijomis – 26 minutes; su dviem linijomis ir dviem brigadomis – 13 minučių. Tamsus laikas yra laiko dalis, kai neveikia nė viena linija.
+	A home battery in an outage	Namų baterija per elektros dingimą
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Dingimai tokie pat ilgi kaip Greater Adelaide 2025-26 (SA Power Networks duomenys, Australian Energy Regulator): pusė baigiasi per 189 minutes, keli trunka parą. Baterijos valandos yra prielaida.
+	How often does a home battery run out before the power comes back?	Kaip dažnai namų baterija išsikrauna, kol grįžta elektra?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	6 valandų baterija atlaiko 76% dingimų, 4 valandų – 60%, o 10 valandų – 90%. Dingimai turi ilgą uodegą, todėl kiekviena papildoma valanda padeda mažiau.

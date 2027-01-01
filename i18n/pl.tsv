@@ -1032,10 +1032,11 @@ unit	yr	r.
 	No resource reports how it spends its time	Żaden zasób nie podaje, jak spędza czas
 	Time on conveyors	Czas na przenośnikach
 	No conveyors in this model	Brak przenośników w tym modelu
-	Fills in when the run ends	Wypełni się po zakończeniu przebiegu
 	Nothing was recorded over time in these results	W tych wynikach nic nie zapisano w czasie
 	Run the model to fill the dashboard	Uruchom model, aby wypełnić pulpit
-	The resource and conveyor charts show the last run until this one ends	Wykresy zasobów i przenośników pokazują ostatni przebieg, dopóki ten się nie zakończy
+	The time on conveyors chart is from the last full run, not the run being watched	Wykres czasu na przenośnikach pochodzi z ostatniego pełnego przebiegu, a nie z obserwowanego przebiegu
+	t = {time} of {end} {unit}	t = {time} z {end} {unit}
+	{n} in the system	{n} w systemie
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Identyfikator „{id}” jest nieprawidłowy. Zacznij identyfikator od litery lub podkreślenia, a potem używaj tylko liter, cyfr, kropek, łączników i podkreśleń.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Więcej niż jeden blok, przepływ, pula lub kalendarz ma identyfikator „{id}”. Nadaj każdemu własny identyfikator.
@@ -1665,3 +1666,21 @@ connection	Flow	Przepływ
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dwie windy na stacji metra, które psują się i są naprawiane tak jak windy nowojorskiego metra w latach 2015–2026 (dane MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Ile godzin w miesiącu stacja nie ma działającej windy?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Jedna winda nie działa 26 godzin w miesiącu. Przy dwóch windach obie nie działają krócej niż 1 godzinę w miesiącu. Długie czy krótkie naprawy dają tę samą odpowiedź: liczy się tylko średni czas naprawy.
+	Energy and utilities	Energetyka i media
+	Share of time empty	Udział czasu pustego
+	Repair crews after power line faults	Brygady naprawcze po awariach linii energetycznych
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Awarie linii energetycznych zdarzają się w całej Australii Południowej 29 razy dziennie, jak w danych SA Power Networks za 2025-26 (Australian Energy Regulator); każda wymaga brygady średnio na 3 godziny (założenie).
+	How many repair crews keep the wait for a crew short?	Ile brygad naprawczych utrzymuje krótkie oczekiwanie na brygadę?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Przy sześciu brygadach co piąta awaria czeka na brygadę, średnio 15 minut; przy pięciu brygadach 54 minuty. Prawdziwe dni wahają się bardziej niż stałe tempo, więc te oczekiwania mogą być zbyt krótkie: tempo dnia burzy wymaga 14 brygad dla podobnego oczekiwania.
+	Spare poles for poles that fail	Słupy zapasowe dla słupów, które się psują
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Magazyn zastępuje uszkodzone słupy ze swojego zapasu, 323 awarie rocznie, jak SA Power Networks podało za 2025-26 (Australian Energy Regulator); nowy słup dociera po 42 dniach (założenie).
+	How many spare poles does a depot need?	Ile słupów zapasowych potrzebuje magazyn?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	Przy 44 słupach zapasowych 3.8% awarii nie znajduje żadnego; 48 obniża to do 1.4%. Zmienne czasy dostaw dają tę samą odpowiedź: liczy się tylko średni czas dostawy.
+	A street fed by one line or two	Ulica zasilana jedną linią lub dwiema
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Linie energetyczne, które psują się średnio co 1000 godzin, a ich przywrócenie trwa 5 godzin (oba to założenia); ulica jest ciemna tylko wtedy, gdy każda zasilająca ją linia nie działa.
+	How much does a second power line cut a street's time in the dark?	O ile druga linia energetyczna skraca czas, przez który ulica jest ciemna?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Przy jednej linii ulica jest ciemna 44 godziny rocznie; przy dwóch liniach 26 minut; przy dwóch liniach i dwóch brygadach 13 minut. Czas ciemności to udział czasu, gdy żadna linia nie działa.
+	A home battery in an outage	Domowy akumulator podczas przerwy w dostawie prądu
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Przerwy tak długie jak w Greater Adelaide w 2025-26 (dane SA Power Networks, Australian Energy Regulator): połowa kończy się w ciągu 189 minut, nieliczne trwają dobę. Godziny akumulatora są założeniem.
+	How often does a home battery run out before the power comes back?	Jak często domowy akumulator wyczerpuje się, zanim wróci prąd?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	Akumulator 6-godzinny wytrzymuje 76% przerw, 4-godzinny 60%, a 10-godzinny 90%. Przerwy mają długi ogon, więc każda dodatkowa godzina pomaga mniej.

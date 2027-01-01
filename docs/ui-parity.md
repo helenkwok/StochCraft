@@ -35,11 +35,12 @@ which moved "Edit several objects at once" from missing to done: the rows now co
 
 - **Start screen (area 1):** a start page that asks "What do you want to find out?", with examples
   by question and industry (#170), a "Start from a blank model" link, and a guided first model
-  on the real canvas (#172). The examples went from three to 32, 15 of them featured on the start
+  on the real canvas (#172). The examples went from three to 36, 15 of them featured on the start
   page: among them five with checked answers (#171) and a parcel sorter (#207). Models have a length unit beside the time unit (#198). A
   search box looks through every example, and See all groups them under a heading per field,
   with a Logistics and warehousing field for the parcel sorter and a Science and engineering
-  field for locating a sensor (#332) and a rod heated from within (#335).
+  field for locating a sensor (#332) and a rod heated from within (#335), and an Energy and
+  utilities field for four examples on power lines and outages.
 - **Library (area 2):** ten kinds in the palette, with the Conveyor (#198). The library is still
   a strip of chips; its redesign is M5.5's U3.
 - **Distributions (area 5):** fitting measured data by maximum likelihood, ranked by

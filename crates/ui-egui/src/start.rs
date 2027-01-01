@@ -51,6 +51,8 @@ pub enum Industry {
     ItOperations,
     /// Projects and their schedules.
     Projects,
+    /// Power networks and other utilities: repair crews, spare poles, outages.
+    Energy,
     /// Measurement, physics and engineering calculations: locating a sensor, heat in a rod.
     ScienceEngineering,
     /// Not an industry: models for learning the tool itself.
@@ -58,7 +60,7 @@ pub enum Industry {
 }
 
 impl Industry {
-    pub const ALL: [Industry; 10] = [
+    pub const ALL: [Industry; 11] = [
         Industry::Services,
         Industry::Manufacturing,
         Industry::Logistics,
@@ -67,6 +69,7 @@ impl Industry {
         Industry::ContactCentre,
         Industry::ItOperations,
         Industry::Projects,
+        Industry::Energy,
         Industry::ScienceEngineering,
         Industry::Reference,
     ];
@@ -81,6 +84,7 @@ impl Industry {
             Industry::ContactCentre => t("Contact centre"),
             Industry::ItOperations => t("IT operations"),
             Industry::Projects => t("Projects"),
+            Industry::Energy => t("Energy and utilities"),
             Industry::ScienceEngineering => t("Science and engineering"),
             Industry::Reference => t("Reference"),
         }
@@ -97,6 +101,7 @@ impl Industry {
             Industry::ContactCentre => "Contact centre",
             Industry::ItOperations => "IT operations",
             Industry::Projects => "Projects",
+            Industry::Energy => "Energy and utilities",
             Industry::ScienceEngineering => "Science and engineering",
             Industry::Reference => "Reference",
         }
