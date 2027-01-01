@@ -1032,10 +1032,11 @@ unit	yr	v
 	No resource reports how it spends its time	Mikään resurssi ei kerro, miten se käyttää aikansa
 	Time on conveyors	Aika kuljettimilla
 	No conveyors in this model	Tässä mallissa ei ole kuljettimia
-	Fills in when the run ends	Täyttyy, kun ajo päättyy
 	Nothing was recorded over time in these results	Näihin tuloksiin ei tallennettu mitään ajan mukaan
 	Run the model to fill the dashboard	Aja malli täyttääksesi koontinäytön
-	The resource and conveyor charts show the last run until this one ends	Resurssi- ja kuljetinkaaviot näyttävät viimeisen ajon, kunnes tämä päättyy
+	The time on conveyors chart is from the last full run, not the run being watched	Kuljettimilla vietetyn ajan kaavio on viimeisestä täydestä ajosta, ei seuratusta ajosta
+	t = {time} of {end} {unit}	t = {time}/{end} {unit}
+	{n} in the system	{n} järjestelmässä
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Tunnus ”{id}” ei kelpaa. Aloita tunnus kirjaimella tai alaviivalla ja käytä sen jälkeen vain kirjaimia, numeroita, pisteitä, yhdysmerkkejä ja alaviivoja.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Useammalla kuin yhdellä lohkolla, virralla, poolilla tai kalenterilla on tunnus ”{id}”. Anna kullekin oma tunnus.
@@ -1665,3 +1666,21 @@ connection	Flow	Virta
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Kaksi hissiä metroasemalla, jotka vikaantuvat ja korjataan kuten New Yorkin metron hissit vuosina 2015–2026 (MTA:n tiedot, data.ny.gov).
 	How many hours a month is a station without a working lift?	Kuinka monta tuntia kuussa asemalla ei ole toimivaa hissiä?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Yksi hissi on epäkunnossa 26 tuntia kuussa. Kahdella hissillä molemmat ovat epäkunnossa alle 1 tunnin kuussa. Pitkät tai lyhyet korjaukset antavat saman vastauksen: vain keskimääräinen korjausaika ratkaisee.
+	Energy and utilities	Energia ja yhdyskuntapalvelut
+	Share of time empty	Osuus ajasta tyhjänä
+	Repair crews after power line faults	Korjausryhmät sähkölinjojen vikojen jälkeen
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Sähkölinjojen vikoja tulee koko Etelä-Australiassa 29 päivässä, kuten SA Power Networksin vuoden 2025-26 tiedoissa (Australian Energy Regulator); kukin vaatii ryhmän keskimäärin 3 tunniksi (oletus).
+	How many repair crews keep the wait for a crew short?	Kuinka monta korjausryhmää pitää ryhmän odotuksen lyhyenä?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Kuudella ryhmällä joka viides vika odottaa ryhmää, keskimäärin 15 minuuttia; viidellä ryhmällä odotus on 54 minuuttia. Todelliset päivät vaihtelevat enemmän kuin tasainen tahti, joten nämä odotukset voivat olla liian lyhyitä: myrskypäivän tahti vaatii 14 ryhmää samanlaiseen odotukseen.
+	Spare poles for poles that fail	Varapylväät pettäville pylväille
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Varasto korvaa pettäneet pylväät varapylväillään, 323 vikaa vuodessa, kuten SA Power Networks ilmoitti vuodelle 2025-26 (Australian Energy Regulator); uuden pylvään toimitus kestää 42 päivää (oletus).
+	How many spare poles does a depot need?	Kuinka monta varapylvästä varasto tarvitsee?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	44 varapylväällä 3.8% vioista ei löydä yhtään; 48 laskee osuuden 1.4%:iin. Vaihtelevat toimitusajat antavat saman vastauksen: vain keskimääräinen toimitusaika ratkaisee.
+	A street fed by one line or two	Katu yhden tai kahden linjan varassa
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Sähkölinjat vikaantuvat keskimäärin 1000 tunnin välein ja niiden palauttaminen kestää 5 tuntia (molemmat oletuksia); katu on pimeänä vain, kun jokainen sitä syöttävä linja on poikki.
+	How much does a second power line cut a street's time in the dark?	Kuinka paljon toinen sähkölinja lyhentää aikaa, jonka katu on pimeänä?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Yhdellä linjalla katu on pimeänä 44 tuntia vuodessa; kahdella linjalla 26 minuuttia; kahdella linjalla ja kahdella ryhmällä 13 minuuttia. Pimeä aika on se osuus ajasta, jona yksikään linja ei ole käytössä.
+	A home battery in an outage	Kotiakku sähkökatkossa
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Katkoja yhtä pitkiä kuin Greater Adelaidessa vuonna 2025-26 (SA Power Networksin tiedot, Australian Energy Regulator): puolet päättyy 189 minuutissa, muutama kestää vuorokauden. Akun tunnit ovat oletus.
+	How often does a home battery run out before the power comes back?	Kuinka usein kotiakku tyhjenee ennen kuin sähköt palaavat?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	6 tunnin akku kestää 76% katkoista, 4 tunnin akku 60% ja 10 tunnin akku 90%. Katkoilla on pitkä häntä, joten jokainen lisätunti auttaa vähemmän.

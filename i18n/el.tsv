@@ -1032,10 +1032,11 @@ unit	yr	έτ
 	No resource reports how it spends its time	Κανένας πόρος δεν αναφέρει πώς περνά τον χρόνο του
 	Time on conveyors	Χρόνος στους μεταφορικούς ιμάντες
 	No conveyors in this model	Δεν υπάρχουν μεταφορικοί ιμάντες σε αυτό το μοντέλο
-	Fills in when the run ends	Γεμίζει όταν τελειώσει η εκτέλεση
 	Nothing was recorded over time in these results	Σε αυτά τα αποτελέσματα δεν καταγράφηκε τίποτα στον χρόνο
 	Run the model to fill the dashboard	Εκτελέστε το μοντέλο για να γεμίσει ο πίνακας ελέγχου
-	The resource and conveyor charts show the last run until this one ends	Τα γραφήματα πόρων και ιμάντων δείχνουν την τελευταία εκτέλεση μέχρι να τελειώσει αυτή
+	The time on conveyors chart is from the last full run, not the run being watched	Το γράφημα του χρόνου στους ιμάντες προέρχεται από την τελευταία πλήρη εκτέλεση, όχι από την εκτέλεση που παρακολουθείται
+	t = {time} of {end} {unit}	t = {time} από {end} {unit}
+	{n} in the system	{n} στο σύστημα
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Το id «{id}» δεν είναι έγκυρο. Ξεκινήστε το id με γράμμα ή κάτω παύλα και μετά χρησιμοποιήστε μόνο γράμματα, ψηφία, τελείες, παύλες και κάτω παύλες.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Περισσότερα από ένα μπλοκ, ροές, δεξαμενές ή ημερολόγια έχουν το id «{id}». Δώστε σε καθένα δικό του id.
@@ -1665,3 +1666,21 @@ connection	Flow	Ροή
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Δύο ανελκυστήρες σε σταθμό μετρό που χαλάνε και επισκευάζονται όπως οι ανελκυστήρες του μετρό της Νέας Υόρκης από το 2015 έως το 2026 (δεδομένα της MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Πόσες ώρες τον μήνα μένει ένας σταθμός χωρίς ανελκυστήρα σε λειτουργία;
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Ένας ανελκυστήρας είναι εκτός λειτουργίας 26 ώρες τον μήνα. Με δύο ανελκυστήρες, είναι και οι δύο εκτός λειτουργίας λιγότερο από 1 ώρα τον μήνα. Μεγάλες ή μικρές επισκευές δίνουν την ίδια απάντηση: μετράει μόνο ο μέσος χρόνος επισκευής.
+	Energy and utilities	Ενέργεια και υπηρεσίες κοινής ωφέλειας
+	Share of time empty	Μερίδιο χρόνου άδειο
+	Repair crews after power line faults	Συνεργεία επισκευής μετά από βλάβες σε ηλεκτρικές γραμμές
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Οι βλάβες σε ηλεκτρικές γραμμές φτάνουν τις 29 την ημέρα σε όλη τη Νότια Αυστραλία, όπως στα δεδομένα της SA Power Networks για το 2025-26 (Australian Energy Regulator)· η καθεμία χρειάζεται ένα συνεργείο για 3 ώρες κατά μέσο όρο (υπόθεση).
+	How many repair crews keep the wait for a crew short?	Πόσα συνεργεία επισκευής κρατούν σύντομη την αναμονή για συνεργείο;
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Με έξι συνεργεία, μία βλάβη στις πέντε περιμένει συνεργείο, 15 λεπτά κατά μέσο όρο· με πέντε συνεργεία, 54 λεπτά. Οι πραγματικές μέρες διακυμαίνονται περισσότερο από έναν σταθερό ρυθμό, άρα αυτές οι αναμονές μπορεί να είναι πολύ σύντομες: ο ρυθμός μιας μέρας καταιγίδας χρειάζεται 14 συνεργεία για παρόμοια αναμονή.
+	Spare poles for poles that fail	Εφεδρικοί στύλοι για στύλους που αστοχούν
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Μια αποθήκη αντικαθιστά τους στύλους που αστοχούν από τα εφεδρικά της, 323 αστοχίες τον χρόνο όπως ανέφερε η SA Power Networks για το 2025-26 (Australian Energy Regulator)· ένας νέος στύλος φτάνει σε 42 ημέρες (υπόθεση).
+	How many spare poles does a depot need?	Πόσους εφεδρικούς στύλους χρειάζεται μια αποθήκη;
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	Με 44 εφεδρικούς, το 3.8% των αστοχιών δεν βρίσκει κανέναν· οι 48 το μειώνουν στο 1.4%. Χρόνοι παράδοσης που διαφέρουν δίνουν την ίδια απάντηση: μετράει μόνο ο μέσος χρόνος παράδοσης.
+	A street fed by one line or two	Ένας δρόμος που τροφοδοτείται από μία γραμμή ή από δύο
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Ηλεκτρικές γραμμές που παθαίνουν βλάβη κάθε 1000 ώρες κατά μέσο όρο και χρειάζονται 5 ώρες για αποκατάσταση (και τα δύο υποθέσεις)· ο δρόμος μένει στο σκοτάδι μόνο όσο είναι εκτός λειτουργίας κάθε γραμμή που τον τροφοδοτεί.
+	How much does a second power line cut a street's time in the dark?	Πόσο μειώνει μια δεύτερη ηλεκτρική γραμμή τον χρόνο που ένας δρόμος μένει στο σκοτάδι;
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Με μία γραμμή ο δρόμος μένει στο σκοτάδι 44 ώρες τον χρόνο· με δύο γραμμές, 26 λεπτά· με δύο γραμμές και δύο συνεργεία, 13 λεπτά. Ο χρόνος στο σκοτάδι είναι το μερίδιο του χρόνου χωρίς καμία γραμμή σε λειτουργία.
+	A home battery in an outage	Μια οικιακή μπαταρία σε διακοπή ρεύματος
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Διακοπές τόσο μεγάλες όσο του Greater Adelaide το 2025-26 (δεδομένα της SA Power Networks, Australian Energy Regulator): οι μισές τελειώνουν μέσα σε 189 λεπτά, λίγες κρατούν μια μέρα. Οι ώρες της μπαταρίας είναι υπόθεση.
+	How often does a home battery run out before the power comes back?	Πόσο συχνά αδειάζει μια οικιακή μπαταρία πριν επιστρέψει το ρεύμα;
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	Μια μπαταρία 6 ωρών αντέχει το 76% των διακοπών, μια 4 ωρών το 60% και μια 10 ωρών το 90%. Οι διακοπές έχουν μακριά ουρά, άρα κάθε επιπλέον ώρα βοηθά λιγότερο.
