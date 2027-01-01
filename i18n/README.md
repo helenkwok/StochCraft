@@ -1251,6 +1251,18 @@ fields (`“Service time”`) are named in the messages by their own rows.
   least certain are lo, th, ta, te, bn, ka, kk, hi and sq, and the words for the warm-up cut and
   for start-up in most of them.
 
+- The rows for the four power examples (repair crews after power line faults, spare poles for
+  poles that fail, a street fed by one line or two, a home battery in an outage: each one's
+  title, the line about it, its question and what it teaches), for the start page's "Energy and
+  utilities" field and for the result "Share of time empty" were machine-drafted from the plain
+  meaning of the English. A fault is the language's everyday word for a breakdown on a power
+  line, a crew its word for a repair team, a pole its word for a utility pole, and an outage its
+  word for a power cut; SA Power Networks, the Australian Energy Regulator and Greater Adelaide
+  stay in English and Latin script, South Australia takes the language's usual name, numbers
+  keep the decimal point, and 1,000 is written without a separator. Not checked against any
+  other source and not reviewed by native speakers; the least certain are lo, th, ta, te, bn,
+  ka, kk, hi and sq.
+
 **Adding or changing a string:** add the English in the code through `i18n::t` (or `tf`, `tn`),
 then add its row to each catalog here, or leave it out to show English until it is translated.
 Right-to-left languages are not offered until the layout is mirrored.

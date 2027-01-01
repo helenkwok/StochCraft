@@ -1032,10 +1032,11 @@ unit	yr	ປີ
 	No resource reports how it spends its time	ບໍ່ມີຊັບພະຍາກອນໃດລາຍງານວ່າໃຊ້ເວລາແນວໃດ
 	Time on conveyors	ເວລາເທິງສາຍພານ
 	No conveyors in this model	ໃນແບບຈຳລອງນີ້ບໍ່ມີສາຍພານ
-	Fills in when the run ends	ຈະສະແດງເມື່ອການແລ່ນສຳເລັດ
 	Nothing was recorded over time in these results	ໃນຜົນນີ້ບໍ່ໄດ້ບັນທຶກຫຍັງຕາມເວລາ
 	Run the model to fill the dashboard	ແລ່ນແບບຈຳລອງເພື່ອເຕີມແດຊບອດ
-	The resource and conveyor charts show the last run until this one ends	ແຜນພາບຊັບພະຍາກອນ ແລະ ສາຍພານສະແດງການແລ່ນຄັ້ງຫຼ້າສຸດຈົນກວ່າຄັ້ງນີ້ຈະສຳເລັດ
+	The time on conveyors chart is from the last full run, not the run being watched	ແຜນພາບເວລາເທິງສາຍພານມາຈາກການແລ່ນເຕັມຄັ້ງຫຼ້າສຸດ, ບໍ່ແມ່ນການແລ່ນທີ່ກຳລັງເບິ່ງ
+	t = {time} of {end} {unit}	t = {time} ຈາກ {end} {unit}
+	{n} in the system	ໃນລະບົບ {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	“{id}” ເປັນໄອດີທີ່ບໍ່ຖືກຕ້ອງ ໃຫ້ເລີ່ມໄອດີດ້ວຍຕົວອັກສອນ ຫຼື ຂີດກ້ອງ ແລ້ວໃຊ້ສະເພາະຕົວອັກສອນ, ຕົວເລກ, ຈຸດ, ຂີດກາງ ແລະ ຂີດກ້ອງ
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	ມີບລັອກ, ເສັ້ນທາງ, ກຸ່ມຊັບພະຍາກອນ ຫຼື ປະຕິທິນຫຼາຍກວ່າໜຶ່ງອັນທີ່ມີໄອດີ “{id}” ໃຫ້ແຕ່ລະອັນມີໄອດີຂອງຕົນເອງ
@@ -1693,3 +1694,21 @@ connection	Flow	ເສັ້ນທາງ
 	Fewer than 20 times: too few to suggest a warm-up.	ໜ້ອຍກວ່າ 20 ຈຸດເວລາ: ໜ້ອຍເກີນໄປທີ່ຈະແນະນຳໄລຍະອຸ່ນເຄື່ອງ.
 	The series is too short to show where the start-up ends: record longer runs.	ອະນຸກົມສັ້ນເກີນໄປທີ່ຈະສະແດງວ່າຊ່ວງເລີ່ມຕົ້ນສິ້ນສຸດຢູ່ໃສ: ໃຫ້ບັນທຶກຮອບຈຳລອງທີ່ຍາວກວ່າ.
 	Averaged over the runs at each time, with the warm-up cut marked	ສະເລ່ຍຂ້າມຮອບຈຳລອງໃນແຕ່ລະຈຸດເວລາ, ພ້ອມໝາຍຈຸດຕັດໄລຍະອຸ່ນເຄື່ອງ
+	Energy and utilities	ພະລັງງານ ແລະ ສາທາລະນູປະໂພກ
+	Share of time empty	ສ່ວນຂອງເວລາທີ່ຫວ່າງ
+	Repair crews after power line faults	ທີມສ້ອມແປງຫຼັງສາຍໄຟຟ້າຂັດຂ້ອງ
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	ສາຍໄຟຟ້າຂັດຂ້ອງວັນລະ 29 ເທື່ອທົ່ວລັດເຊົາອອສເຕຣເລຍ ຕາມຂໍ້ມູນປີ 2025-26 ຂອງ SA Power Networks (Australian Energy Regulator) ແຕ່ລະເທື່ອຕ້ອງໃຊ້ທີມໜຶ່ງທີມສະເລ່ຍ 3 ຊົ່ວໂມງ (ຂໍ້ສົມມຸດ)
+	How many repair crews keep the wait for a crew short?	ຕ້ອງມີທີມສ້ອມແປງຈັກທີມ ຈຶ່ງຈະລໍຖ້າທີມບໍ່ດົນ
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	ມີຫົກທີມ ເຫດຂັດຂ້ອງໜຶ່ງໃນຫ້າຕ້ອງລໍຖ້າທີມ ສະເລ່ຍ 15 ນາທີ ມີຫ້າທີມຈະເປັນ 54 ນາທີ ມື້ແທ້ປ່ຽນແປງຫຼາຍກວ່າອັດຕາຄົງທີ່ ການລໍຖ້າເຫຼົ່ານີ້ຈຶ່ງອາດສັ້ນເກີນໄປ ອັດຕາຂອງມື້ທີ່ມີພາຍຸຕ້ອງໃຊ້ 14 ທີມ ຈຶ່ງຈະລໍຖ້າໃກ້ຄຽງກັນ
+	Spare poles for poles that fail	ເສົາສຳຮອງສຳລັບເສົາທີ່ເສຍຫາຍ
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	ສາງປ່ຽນເສົາທີ່ເສຍຫາຍດ້ວຍເສົາສຳຮອງຂອງຕົນ ປີລະ 323 ເທື່ອ ຕາມທີ່ SA Power Networks ລາຍງານສຳລັບປີ 2025-26 (Australian Energy Regulator) ເສົາໃໝ່ໃຊ້ເວລາ 42 ມື້ຈຶ່ງມາຮອດ (ຂໍ້ສົມມຸດ)
+	How many spare poles does a depot need?	ສາງຕ້ອງມີເສົາສຳຮອງຈັກຕົ້ນ
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	ມີເສົາສຳຮອງ 44 ຕົ້ນ ເຫດເສຍຫາຍ 3.8% ບໍ່ພົບເສົາສຳຮອງເລີຍ 48 ຕົ້ນຫຼຸດລົງເຫຼືອ 1.4% ໄລຍະເວລາສົ່ງຂອງທີ່ປ່ຽນແປງໃຫ້ຄຳຕອບດຽວກັນ ມີແຕ່ໄລຍະເວລາສົ່ງຂອງສະເລ່ຍທີ່ມີຜົນ
+	A street fed by one line or two	ຖະໜົນທີ່ຮັບໄຟຈາກສາຍດຽວ ຫຼື ສອງສາຍ
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	ສາຍໄຟຟ້າທີ່ຂັດຂ້ອງສະເລ່ຍທຸກ 1000 ຊົ່ວໂມງ ແລະ ໃຊ້ເວລາ 5 ຊົ່ວໂມງໃນການກູ້ຄືນ (ທັງສອງເປັນຂໍ້ສົມມຸດ) ຖະໜົນຈະມືດສະເພາະເມື່ອທຸກສາຍທີ່ຈ່າຍໄຟໃຫ້ດັບໝົດ
+	How much does a second power line cut a street's time in the dark?	ສາຍໄຟຟ້າສາຍທີສອງຫຼຸດເວລາທີ່ຖະໜົນມືດໄດ້ເທົ່າໃດ
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	ມີສາຍດຽວ ຖະໜົນມືດປີລະ 44 ຊົ່ວໂມງ ມີສອງສາຍ 26 ນາທີ ມີສອງສາຍ ແລະ ສອງທີມ 13 ນາທີ ເວລາທີ່ມືດແມ່ນສ່ວນຂອງເວລາທີ່ບໍ່ມີສາຍໃດໃຊ້ງານຢູ່
+	A home battery in an outage	ແບັດເຕີຣີເຮືອນລະຫວ່າງໄຟດັບ
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	ໄຟດັບດົນເທົ່າກັບຂອງ Greater Adelaide ໃນປີ 2025-26 (ຂໍ້ມູນຂອງ SA Power Networks, Australian Energy Regulator) ເຄິ່ງໜຶ່ງຈົບພາຍໃນ 189 ນາທີ ບາງເທື່ອດົນໜຶ່ງມື້ ຊົ່ວໂມງຂອງແບັດເຕີຣີເປັນຂໍ້ສົມມຸດ
+	How often does a home battery run out before the power comes back?	ແບັດເຕີຣີເຮືອນໝົດກ່ອນໄຟກັບມາເລື້ອຍປານໃດ
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	ແບັດເຕີຣີ 6 ຊົ່ວໂມງຢູ່ໄດ້ຕະຫຼອດ 76% ຂອງໄຟດັບ ແບບ 4 ຊົ່ວໂມງ 60% ແລະ ແບບ 10 ຊົ່ວໂມງ 90% ໄຟດັບມີຫາງຍາວ ແຕ່ລະຊົ່ວໂມງທີ່ເພີ່ມຈຶ່ງຊ່ວຍໄດ້ໜ້ອຍລົງ

@@ -244,6 +244,12 @@ fn patience_until_done_gives_up_in_service_and_wastes_the_work() {
             "the stand-in gives up at 5"
         );
         assert_eq!(state(&live, "desk").busy, 1.0, "the unit works on");
+        // The entity has left (as abandoned): the desk's unit is busy, but no entity is inside.
+        assert_eq!(
+            state(&live, "desk").inside,
+            0.0,
+            "it is counted once, as gone"
+        );
         live.advance_to(20.0).unwrap_or_else(|e| panic!("{e}"));
         let r = live.report();
         let d = element(&r, "desk");

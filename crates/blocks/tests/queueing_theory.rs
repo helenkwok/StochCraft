@@ -1,5 +1,6 @@
 //! Compiled models against exact queueing results: independent replications, summarised with a
 //! 95% confidence interval that must cover the theoretical value.
+#![allow(clippy::panic)]
 
 use stochcraft_blocks::{ExperimentSummary, Metric, compile, summarise};
 use stochcraft_model::{
@@ -119,4 +120,39 @@ fn mm2_matches_erlang_c() {
     covers(&s, "exit", Metric::MeanTimeInSystem, 16.0 / 7.0);
     covers(&s, "servers", Metric::MeanWait, 9.0 / 7.0);
     covers(&s, "servers", Metric::Utilisation, 0.75);
+}
+
+/// M/M/1 at ρ = 0.5 is empty 1 − ρ = 0.5 of the time (Gross, Shortle, Thompson and Harris,
+/// *Fundamentals of Queueing Theory*, §2.2: p₀ = 1 − ρ). With one unit and no finite buffer,
+/// nothing is inside exactly when the unit is idle, so in every replication the share of time
+/// empty is one less the utilisation, to rounding.
+#[test]
+fn an_mm1_queue_is_empty_one_less_rho_of_the_time() {
+    let model = mmc_model(0.5, 1.0, 1);
+    let s = run(&model);
+    covers(&s, "servers", Metric::TimeEmpty, 0.5);
+    let compiled = compile(&model);
+    let Ok(compiled) = compiled else {
+        panic!("{compiled:?}")
+    };
+    for r in 0..4 {
+        let report = compiled
+            .run(Rng::new(20_000 + r))
+            .unwrap_or_else(|e| panic!("{e}"));
+        let servers = report
+            .elements
+            .iter()
+            .find(|e| e.id.as_str() == "servers")
+            .unwrap_or_else(|| panic!("no servers"));
+        let (empty, busy) = (servers.time_empty, servers.utilisation);
+        assert!(
+            matches!((empty, busy), (Some(e), Some(u)) if (e + u - 1.0).abs() < 1e-9),
+            "{empty:?} {busy:?}"
+        );
+        // A source and a sink hold nothing, so they report no share of time empty.
+        for id in ["arrivals", "exit"] {
+            let e = report.elements.iter().find(|e| e.id.as_str() == id);
+            assert!(e.is_some_and(|e| e.time_empty.is_none()), "{id}");
+        }
+    }
 }

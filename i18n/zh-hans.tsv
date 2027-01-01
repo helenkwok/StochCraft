@@ -1032,10 +1032,11 @@ unit	yr	年
 	No resource reports how it spends its time	没有资源报告其时间的使用情况
 	Time on conveyors	在传送带上的时间
 	No conveyors in this model	此模型中没有传送带
-	Fills in when the run ends	运行结束后填充
 	Nothing was recorded over time in these results	这些结果中没有记录随时间变化的数据
 	Run the model to fill the dashboard	运行模型以填充仪表板
-	The resource and conveyor charts show the last run until this one ends	资源和传送带图表显示上一次运行，直到本次结束
+	The time on conveyors chart is from the last full run, not the run being watched	传送带上时间图表来自上一次完整运行，而不是正在观察的运行
+	t = {time} of {end} {unit}	t = {time} / {end} {unit}
+	{n} in the system	系统内 {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	ID“{id}”无效。ID 须以字母或下划线开头，其后只能使用字母、数字、点、连字符和下划线。
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	不止一个区块、顺序流、资源池或日历的 ID 为“{id}”。请为每个指定唯一的 ID。
@@ -1693,3 +1694,21 @@ connection	Flow	顺序流
 	Fewer than 20 times: too few to suggest a warm-up.	时间点少于 20 个：太少，无法建议预热期。
 	The series is too short to show where the start-up ends: record longer runs.	序列太短，无法显示启动阶段在何处结束：请记录更长的运行。
 	Averaged over the runs at each time, with the warm-up cut marked	在每个时间点上对各次运行取平均，并标出预热截断点
+	Energy and utilities	能源与公用事业
+	Share of time empty	空闲时间占比
+	Repair crews after power line faults	输电线路故障后的抢修队
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	输电线路故障在整个南澳大利亚州每天发生29次，与 SA Power Networks 的2025-26年数据一致（Australian Energy Regulator）；每次故障平均需要一支抢修队3小时（假设）。
+	How many repair crews keep the wait for a crew short?	需要多少支抢修队，才能让等待抢修队的时间保持很短？
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	有六支抢修队时，每五次故障中有一次要等待抢修队，平均15分钟；五支时为54分钟。真实的日子比稳定的速率波动更大，所以这些等待时间可能偏短：暴风雨天的速率需要14支抢修队才能有相近的等待。
+	Spare poles for poles that fail	为倒下的电杆准备的备用电杆
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	仓库用备用电杆更换故障电杆，按 SA Power Networks 报告的2025-26年数据，每年323次故障（Australian Energy Regulator）；新电杆需要42天才能到货（假设）。
+	How many spare poles does a depot need?	一个仓库需要多少根备用电杆？
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	有44根备用电杆时，3.8%的故障找不到备用电杆；48根可降到1.4%。交货期有波动也得到同样的答案：只有平均交货期才起作用。
+	A street fed by one line or two	由一条或两条线路供电的街道
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	输电线路平均每1000小时发生一次故障，恢复需要5小时（都是假设）；只有当给街道供电的所有线路都停运时，街道才会停电。
+	How much does a second power line cut a street's time in the dark?	第二条输电线路能让街道停电的时间减少多少？
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	一条线路时，街道每年停电44小时；两条线路时为26分钟；两条线路加两支抢修队时为13分钟。停电时间就是没有任何线路运行的时间占比。
+	A home battery in an outage	停电时的家用电池
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	停电时长与 Greater Adelaide 在2025-26年的相同（SA Power Networks 数据，Australian Energy Regulator）：一半在189分钟内结束，少数持续一天。电池的小时数是假设。
+	How often does a home battery run out before the power comes back?	在来电之前，家用电池用完的情况有多常见？
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	6小时的电池能撑过76%的停电，4小时的能撑过60%，10小时的能撑过90%。停电时长有长尾，所以每多一小时帮助越小。

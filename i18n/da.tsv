@@ -1032,10 +1032,11 @@ unit	yr	år
 	No resource reports how it spends its time	Ingen ressource melder, hvordan den bruger sin tid
 	Time on conveyors	Tid på transportbånd
 	No conveyors in this model	Ingen transportbånd i denne model
-	Fills in when the run ends	Udfyldes, når kørslen slutter
 	Nothing was recorded over time in these results	Intet blev registreret over tid i disse resultater
 	Run the model to fill the dashboard	Kør modellen for at fylde dashboardet
-	The resource and conveyor charts show the last run until this one ends	Diagrammerne for ressourcer og transportbånd viser den seneste kørsel, indtil denne slutter
+	The time on conveyors chart is from the last full run, not the run being watched	Diagrammet for tid på transportbånd stammer fra den seneste fulde kørsel, ikke den fulgte kørsel
+	t = {time} of {end} {unit}	t = {time} af {end} {unit}
+	{n} in the system	{n} i systemet
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Id'et »{id}« er ikke gyldigt. Begynd et id med et bogstav eller en understregning, og brug derefter kun bogstaver, cifre, punktummer, bindestreger og understregninger.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Mere end én blok, ét flow, én pulje eller én kalender har id'et »{id}«. Giv hver sit eget id.
@@ -1693,3 +1694,21 @@ connection	Flow	Flow
 	Fewer than 20 times: too few to suggest a warm-up.	Færre end 20 tidspunkter: for få til at foreslå en opvarmning.
 	The series is too short to show where the start-up ends: record longer runs.	Serien er for kort til at vise, hvor opstarten slutter: optag længere kørsler.
 	Averaged over the runs at each time, with the warm-up cut marked	Gennemsnit over kørslerne på hvert tidspunkt, med opvarmningens slutning markeret
+	Energy and utilities	Energi og forsyning
+	Share of time empty	Andel af tiden tom
+	Repair crews after power line faults	Reparationshold efter fejl på elledninger
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Fejl på elledninger sker 29 gange om dagen i hele South Australia, som i SA Power Networks' data for 2025-26 (Australian Energy Regulator); hver fejl kræver et hold i 3 timer i gennemsnit (en antagelse).
+	How many repair crews keep the wait for a crew short?	Hvor mange reparationshold holder ventetiden på et hold kort?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Med seks hold venter én fejl ud af fem på et hold, 15 minutter i gennemsnit; med fem hold bliver det 54 minutter. Rigtige dage svinger mere end en jævn rate, så disse ventetider kan være for korte: en stormdags rate kræver 14 hold for en lignende ventetid.
+	Spare poles for poles that fail	Reservemaster til master, der svigter
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Et depot erstatter svigtende master fra sin reserve, 323 svigt om året, som SA Power Networks rapporterede for 2025-26 (Australian Energy Regulator); en ny mast tager 42 dage om at komme (en antagelse).
+	How many spare poles does a depot need?	Hvor mange reservemaster har et depot brug for?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	Med 44 reservemaster finder 3.8% af svigtene ingen; 48 sænker det til 1.4%. Leveringstider, der varierer, giver samme svar: kun den gennemsnitlige leveringstid tæller.
+	A street fed by one line or two	En gade forsynet af én ledning eller to
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Elledninger, der fejler hver 1000. time i gennemsnit og tager 5 timer at genoprette (begge antagelser); gaden er kun mørk, mens alle ledninger, der forsyner den, er nede.
+	How much does a second power line cut a street's time in the dark?	Hvor meget afkorter en anden elledning den tid, en gade er mørk?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Med én ledning er gaden mørk 44 timer om året; med to ledninger 26 minutter; med to ledninger og to hold 13 minutter. Den mørke tid er andelen af tiden, hvor ingen ledning er i drift.
+	A home battery in an outage	Et hjemmebatteri under en strømafbrydelse
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Afbrydelser lige så lange som i Greater Adelaide i 2025-26 (SA Power Networks' data, Australian Energy Regulator): halvdelen er ovre inden for 189 minutter, nogle få varer et døgn. Batteriets timer er en antagelse.
+	How often does a home battery run out before the power comes back?	Hvor ofte løber et hjemmebatteri tørt, før strømmen kommer tilbage?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	Et batteri på 6 timer klarer 76% af afbrydelserne, et på 4 timer 60% og et på 10 timer 90%. Afbrydelser har en lang hale, så hver ekstra time hjælper mindre.

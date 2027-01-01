@@ -1032,10 +1032,11 @@ unit	yr	ปี
 	No resource reports how it spends its time	ไม่มีทรัพยากรใดรายงานว่าใช้เวลาอย่างไร
 	Time on conveyors	เวลาบนสายพาน
 	No conveyors in this model	โมเดลนี้ไม่มีสายพาน
-	Fills in when the run ends	จะแสดงเมื่อการรันสิ้นสุด
 	Nothing was recorded over time in these results	ผลลัพธ์นี้ไม่ได้บันทึกอะไรตามเวลา
 	Run the model to fill the dashboard	รันโมเดลเพื่อเติมแดชบอร์ด
-	The resource and conveyor charts show the last run until this one ends	แผนภูมิทรัพยากรและสายพานแสดงการรันครั้งล่าสุดจนกว่าครั้งนี้จะสิ้นสุด
+	The time on conveyors chart is from the last full run, not the run being watched	แผนภูมิเวลาบนสายพานมาจากการรันเต็มครั้งล่าสุด ไม่ใช่การรันที่กำลังดู
+	t = {time} of {end} {unit}	t = {time} จาก {end} {unit}
+	{n} in the system	ในระบบ {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	รหัส “{id}” ไม่ถูกต้อง ให้รหัสขึ้นต้นด้วยตัวอักษรหรือขีดล่าง แล้วใช้เฉพาะตัวอักษร ตัวเลข จุด ยัติภังค์ และขีดล่าง
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	มีบล็อก โฟลว์ กลุ่มทรัพยากร หรือปฏิทินมากกว่าหนึ่งรายการที่ใช้รหัส “{id}” ให้แต่ละรายการมีรหัสของตัวเอง
@@ -1693,3 +1694,21 @@ connection	Flow	โฟลว์
 	Fewer than 20 times: too few to suggest a warm-up.	น้อยกว่า 20 จุดเวลา: น้อยเกินไปที่จะแนะนำระยะอุ่นเครื่อง
 	The series is too short to show where the start-up ends: record longer runs.	อนุกรมสั้นเกินไปที่จะแสดงว่าช่วงเริ่มต้นสิ้นสุดที่ใด: บันทึกการรันให้นานขึ้น
 	Averaged over the runs at each time, with the warm-up cut marked	ค่าเฉลี่ยของการรันทุกรอบในแต่ละเวลา พร้อมทำเครื่องหมายจุดตัดระยะอุ่นเครื่อง
+	Energy and utilities	พลังงานและสาธารณูปโภค
+	Share of time empty	สัดส่วนเวลาที่ว่าง
+	Repair crews after power line faults	ทีมซ่อมหลังสายไฟฟ้าขัดข้อง
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	สายไฟฟ้าขัดข้องวันละ 29 ครั้งทั่วรัฐเซาท์ออสเตรเลีย ตามข้อมูลปี 2025-26 ของ SA Power Networks (Australian Energy Regulator) แต่ละครั้งต้องใช้ทีมหนึ่งทีมเฉลี่ย 3 ชั่วโมง (ข้อสมมติ)
+	How many repair crews keep the wait for a crew short?	ต้องมีทีมซ่อมกี่ทีมจึงจะรอทีมได้ไม่นาน
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	มีหกทีม เหตุขัดข้องหนึ่งในห้าต้องรอทีม เฉลี่ย 15 นาที มีห้าทีมจะเป็น 54 นาที วันจริงผันผวนมากกว่าอัตราคงที่ ค่ารอเหล่านี้จึงอาจสั้นเกินไป อัตราของวันที่มีพายุต้องใช้ 14 ทีมจึงจะรอได้ใกล้เคียงกัน
+	Spare poles for poles that fail	เสาสำรองสำหรับเสาที่เสียหาย
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	คลังเปลี่ยนเสาที่เสียหายด้วยเสาสำรองของตน ปีละ 323 ครั้งตามที่ SA Power Networks รายงานสำหรับปี 2025-26 (Australian Energy Regulator) เสาใหม่ใช้เวลา 42 วันจึงมาถึง (ข้อสมมติ)
+	How many spare poles does a depot need?	คลังต้องมีเสาสำรองกี่ต้น
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	มีเสาสำรอง 44 ต้น เหตุเสียหาย 3.8% ไม่พบเสาสำรองเลย 48 ต้นลดลงเหลือ 1.4% ระยะเวลาส่งของที่ผันแปรให้คำตอบเดียวกัน มีแต่ระยะเวลาส่งของเฉลี่ยที่มีผล
+	A street fed by one line or two	ถนนที่รับไฟจากสายเดียวหรือสองสาย
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	สายไฟฟ้าที่ขัดข้องเฉลี่ยทุก 1000 ชั่วโมงและใช้เวลา 5 ชั่วโมงในการกู้คืน (ทั้งสองเป็นข้อสมมติ) ถนนจะมืดเฉพาะเมื่อสายทุกสายที่จ่ายไฟให้ดับหมด
+	How much does a second power line cut a street's time in the dark?	สายไฟฟ้าสายที่สองลดเวลาที่ถนนมืดได้เท่าไร
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	มีสายเดียว ถนนมืดปีละ 44 ชั่วโมง มีสองสาย 26 นาที มีสองสายและสองทีม 13 นาที เวลาที่มืดคือสัดส่วนเวลาที่ไม่มีสายใดใช้งานอยู่
+	A home battery in an outage	แบตเตอรี่บ้านระหว่างไฟดับ
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	ไฟดับนานเท่ากับของ Greater Adelaide ในปี 2025-26 (ข้อมูลของ SA Power Networks, Australian Energy Regulator) ครึ่งหนึ่งจบภายใน 189 นาที บางครั้งนานหนึ่งวัน ชั่วโมงของแบตเตอรี่เป็นข้อสมมติ
+	How often does a home battery run out before the power comes back?	แบตเตอรี่บ้านหมดก่อนไฟกลับมาบ่อยแค่ไหน
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	แบตเตอรี่ 6 ชั่วโมงอยู่ได้ตลอด 76% ของไฟดับ แบบ 4 ชั่วโมง 60% และแบบ 10 ชั่วโมง 90% ไฟดับมีหางยาว ชั่วโมงที่เพิ่มแต่ละชั่วโมงจึงช่วยได้น้อยลง

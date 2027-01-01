@@ -1032,10 +1032,11 @@ unit	yr	a
 	No resource reports how it spends its time	Nicio resursă nu raportează cum își petrece timpul
 	Time on conveyors	Timp pe benzi transportoare
 	No conveyors in this model	Nicio bandă transportoare în acest model
-	Fills in when the run ends	Se completează la sfârșitul rulării
 	Nothing was recorded over time in these results	În aceste rezultate nu s-a înregistrat nimic în timp
 	Run the model to fill the dashboard	Rulați modelul pentru a completa tabloul de bord
-	The resource and conveyor charts show the last run until this one ends	Graficele resurselor și benzilor arată ultima rulare până se încheie aceasta
+	The time on conveyors chart is from the last full run, not the run being watched	Graficul timpului pe benzi este din ultima rulare completă, nu din rularea urmărită
+	t = {time} of {end} {unit}	t = {time} din {end} {unit}
+	{n} in the system	{n} în sistem
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Id-ul „{id}” nu este valid. Începeți id-ul cu o literă sau cu o liniuță de subliniere, apoi folosiți doar litere, cifre, puncte, cratime și liniuțe de subliniere.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Mai mult de un bloc, flux, grup sau calendar are id-ul „{id}”. Dați fiecăruia propriul id.
@@ -1693,3 +1694,21 @@ connection	Flow	Flux
 	Fewer than 20 times: too few to suggest a warm-up.	Mai puțin de 20 de momente: prea puține pentru a sugera o perioadă de încălzire.
 	The series is too short to show where the start-up ends: record longer runs.	Seria este prea scurtă pentru a arăta unde se termină pornirea: înregistrați rulări mai lungi.
 	Averaged over the runs at each time, with the warm-up cut marked	Media rulărilor la fiecare moment, cu sfârșitul perioadei de încălzire marcat
+	Energy and utilities	Energie și utilități
+	Share of time empty	Ponderea timpului gol
+	Repair crews after power line faults	Echipe de reparații după defecte ale liniilor electrice
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Defectele liniilor electrice apar de 29 de ori pe zi în toată Australia de Sud, ca în datele SA Power Networks pentru 2025-26 (Australian Energy Regulator); fiecare are nevoie de o echipă timp de 3 ore în medie (o ipoteză).
+	How many repair crews keep the wait for a crew short?	Câte echipe de reparații țin scurtă așteptarea unei echipe?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Cu șase echipe, un defect din cinci așteaptă o echipă, 15 minute în medie; cu cinci echipe, 54 de minute. Zilele reale variază mai mult decât un ritm constant, deci aceste așteptări ar putea fi prea scurte: ritmul unei zile cu furtună cere 14 echipe pentru o așteptare asemănătoare.
+	Spare poles for poles that fail	Stâlpi de rezervă pentru stâlpii care cedează
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Un depozit înlocuiește stâlpii căzuți din rezerva sa, 323 de defecte pe an, cum a raportat SA Power Networks pentru 2025-26 (Australian Energy Regulator); un stâlp nou ajunge în 42 de zile (o ipoteză).
+	How many spare poles does a depot need?	De câți stâlpi de rezervă are nevoie un depozit?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	Cu 44 de stâlpi de rezervă, 3.8% dintre defecte nu găsesc niciunul; 48 reduc asta la 1.4%. Termenele de livrare care variază dau același răspuns: contează doar termenul mediu.
+	A street fed by one line or two	O stradă alimentată de o linie sau de două
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Linii electrice care se defectează în medie la fiecare 1000 de ore și au nevoie de 5 ore ca să fie repuse în funcțiune (ambele ipoteze); strada e în întuneric doar cât timp toate liniile care o alimentează sunt căzute.
+	How much does a second power line cut a street's time in the dark?	Cu cât scurtează o a doua linie electrică timpul în care o stradă stă în întuneric?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Cu o linie, strada stă în întuneric 44 de ore pe an; cu două linii, 26 de minute; cu două linii și două echipe, 13 minute. Timpul în întuneric este ponderea timpului fără nicio linie în funcțiune.
+	A home battery in an outage	O baterie de casă într-o pană de curent
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Pene de curent la fel de lungi ca în Greater Adelaide în 2025-26 (datele SA Power Networks, Australian Energy Regulator): jumătate se termină în 189 de minute, câteva durează o zi. Orele bateriei sunt o ipoteză.
+	How often does a home battery run out before the power comes back?	Cât de des se descarcă o baterie de casă înainte să revină curentul?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	O baterie de 6 ore rezistă la 76% din pene, una de 4 ore la 60% și una de 10 ore la 90%. Penele au o coadă lungă, deci fiecare oră în plus ajută mai puțin.

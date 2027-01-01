@@ -1032,10 +1032,11 @@ unit	yr	ஆண்டு
 	No resource reports how it spends its time	எந்த வளமும் தன் நேரத்தை எப்படிச் செலவிடுகிறது என்று தெரிவிக்கவில்லை
 	Time on conveyors	கன்வேயர்களில் நேரம்
 	No conveyors in this model	இந்த மாதிரியில் கன்வேயர்கள் இல்லை
-	Fills in when the run ends	ஓட்டம் முடிந்ததும் நிரம்பும்
 	Nothing was recorded over time in these results	இந்த முடிவுகளில் காலப்போக்கில் எதுவும் பதிவாகவில்லை
 	Run the model to fill the dashboard	டாஷ்போர்டை நிரப்ப மாதிரியை இயக்கவும்
-	The resource and conveyor charts show the last run until this one ends	இது முடியும் வரை வளம் மற்றும் கன்வேயர் வரைபடங்கள் கடைசி ஓட்டத்தைக் காட்டும்
+	The time on conveyors chart is from the last full run, not the run being watched	கன்வேயர்களில் நேரத்தின் வரைபடம் கடைசி முழு ஓட்டத்தினுடையது, கவனிக்கப்படும் ஓட்டத்தினுடையது அல்ல
+	t = {time} of {end} {unit}	t = {end} {unit} இல் {time}
+	{n} in the system	அமைப்பில் {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	“{id}” என்ற ஐடி செல்லாது. ஐடியை ஓர் எழுத்து அல்லது அடிக்கோட்டில் தொடங்கி, பின்னர் எழுத்துகள், இலக்கங்கள், புள்ளிகள், இணைப்புக்குறிகள், அடிக்கோடுகளை மட்டும் பயன்படுத்தவும்.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	ஒன்றுக்கு மேற்பட்ட தொகுதி, ஓட்டம், வளத் தொகுப்பு அல்லது நாட்காட்டிக்கு “{id}” என்ற ஐடி உள்ளது. ஒவ்வொன்றுக்கும் தனி ஐடி கொடுக்கவும்.
@@ -1693,3 +1694,21 @@ connection	Flow	ஓட்டம்
 	Fewer than 20 times: too few to suggest a warm-up.	20 க்கும் குறைவான நேரப் புள்ளிகள்: தொடக்கச் சீராக்க நேரத்தைப் பரிந்துரைக்க மிகக் குறைவு.
 	The series is too short to show where the start-up ends: record longer runs.	தொடக்க நிலை எங்கே முடிகிறது என்பதைக் காட்ட இந்தத் தொடர் மிகக் குறுகியது: நீண்ட மீள் இயக்கங்களைப் பதிவுசெய்யவும்.
 	Averaged over the runs at each time, with the warm-up cut marked	ஒவ்வொரு நேரத்திலும் மீள் இயக்கங்களின் சராசரி, தொடக்கச் சீராக்க வெட்டுப் புள்ளி குறிக்கப்பட்டுள்ளது
+	Energy and utilities	ஆற்றல் மற்றும் பொதுச் சேவைகள்
+	Share of time empty	காலியான நேரத்தின் பங்கு
+	Repair crews after power line faults	மின் கம்பி பழுதுகளுக்குப் பின் பழுதுநீக்கும் குழுக்கள்
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	மின் கம்பிப் பழுதுகள் தெற்கு ஆஸ்திரேலியா முழுவதும் நாளுக்கு 29 முறை வருகின்றன, SA Power Networks-இன் 2025-26 தரவுகளில் உள்ளதுபோல் (Australian Energy Regulator); ஒவ்வொன்றுக்கும் சராசரியாக 3 மணி நேரம் ஒரு குழு தேவை (ஒரு அனுமானம்).
+	How many repair crews keep the wait for a crew short?	குழுவுக்கான காத்திருப்பைக் குறைவாக வைக்க எத்தனை பழுதுநீக்கும் குழுக்கள் வேண்டும்?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	ஆறு குழுக்களுடன் ஐந்தில் ஒரு பழுது குழுவுக்காகக் காத்திருக்கிறது, சராசரியாக 15 நிமிடங்கள்; ஐந்து குழுக்களுடன் 54 நிமிடங்கள். உண்மையான நாட்கள் சீரான வீதத்தைவிட அதிகம் மாறுகின்றன, எனவே இந்தக் காத்திருப்புகள் மிகக் குறுகியவையாக இருக்கலாம்: புயல் நாளின் வீதத்துக்கு இதே போன்ற காத்திருப்புக்கு 14 குழுக்கள் தேவை.
+	Spare poles for poles that fail	பழுதாகும் கம்பங்களுக்கான மாற்றுக் கம்பங்கள்
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	ஒரு கிடங்கு பழுதான கம்பங்களைத் தன் மாற்றுக் கம்பங்களால் மாற்றுகிறது, SA Power Networks 2025-26க்குத் தெரிவித்தபடி ஆண்டுக்கு 323 பழுதுகள் (Australian Energy Regulator); புதிய கம்பம் வர 42 நாட்கள் ஆகும் (ஒரு அனுமானம்).
+	How many spare poles does a depot need?	ஒரு கிடங்குக்கு எத்தனை மாற்றுக் கம்பங்கள் தேவை?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	44 மாற்றுக் கம்பங்களுடன் 3.8% பழுதுகளுக்கு ஒன்றும் கிடைப்பதில்லை; 48 அதை 1.4% ஆகக் குறைக்கின்றன. மாறும் விநியோக நேரங்களும் அதே விடையைத் தருகின்றன: சராசரி விநியோக நேரம் மட்டுமே முக்கியம்.
+	A street fed by one line or two	ஒன்று அல்லது இரண்டு கம்பிகளால் மின்சாரம் பெறும் தெரு
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	சராசரியாக 1000 மணி நேரத்துக்கு ஒருமுறை பழுதாகி, மீட்க 5 மணி நேரம் ஆகும் மின் கம்பிகள் (இரண்டும் அனுமானங்கள்); தெருவுக்கு மின்சாரம் தரும் ஒவ்வொரு கம்பியும் செயலிழந்திருக்கும்போது மட்டுமே தெரு இருளில் இருக்கும்.
+	How much does a second power line cut a street's time in the dark?	இரண்டாவது மின் கம்பி தெரு இருளில் இருக்கும் நேரத்தை எவ்வளவு குறைக்கிறது?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	ஒரு கம்பியுடன் தெரு ஆண்டுக்கு 44 மணி நேரம் இருளில் இருக்கும்; இரண்டு கம்பிகளுடன் 26 நிமிடங்கள்; இரண்டு கம்பிகள், இரண்டு குழுக்களுடன் 13 நிமிடங்கள். இருள் நேரம் என்பது எந்தக் கம்பியும் இயங்காத நேரத்தின் பங்கு.
+	A home battery in an outage	மின்தடையின்போது வீட்டு மின்கலம்
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	2025-26இல் Greater Adelaide-இல் இருந்த அளவு நீளமான மின்தடைகள் (SA Power Networks தரவு, Australian Energy Regulator): பாதி 189 நிமிடங்களுக்குள் முடிகின்றன, சில ஒரு நாள் நீடிக்கின்றன. மின்கலத்தின் மணி நேரங்கள் ஒரு அனுமானம்.
+	How often does a home battery run out before the power comes back?	மின்சாரம் திரும்புவதற்கு முன் வீட்டு மின்கலம் எவ்வளவு அடிக்கடி தீர்ந்துவிடுகிறது?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	6 மணி நேர மின்கலம் 76% மின்தடைகளைத் தாங்குகிறது, 4 மணி நேரம் 60%, 10 மணி நேரம் 90%. மின்தடைகளுக்கு நீண்ட வால் உண்டு, எனவே ஒவ்வொரு கூடுதல் மணி நேரமும் குறைவாக உதவுகிறது.

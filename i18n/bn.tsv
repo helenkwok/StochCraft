@@ -1032,10 +1032,11 @@ unit	yr	বছর
 	No resource reports how it spends its time	কোনো রিসোর্স জানায় না সে কীভাবে সময় কাটায়
 	Time on conveyors	কনভেয়ারে সময়
 	No conveyors in this model	এই মডেলে কোনো কনভেয়ার নেই
-	Fills in when the run ends	রান শেষ হলে ভরে উঠবে
 	Nothing was recorded over time in these results	এই ফলাফলে সময়ের সঙ্গে কিছুই রেকর্ড করা হয়নি
 	Run the model to fill the dashboard	ড্যাশবোর্ড ভরতে মডেল চালান
-	The resource and conveyor charts show the last run until this one ends	রিসোর্স ও কনভেয়ারের চার্ট এই রান শেষ না হওয়া পর্যন্ত আগের রান দেখায়
+	The time on conveyors chart is from the last full run, not the run being watched	কনভেয়ারে সময়ের চার্ট শেষ পূর্ণ রান থেকে, পর্যবেক্ষণ করা রান থেকে নয়
+	t = {time} of {end} {unit}	t = {end} {unit}-এর মধ্যে {time}
+	{n} in the system	সিস্টেমে {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	“{id}” আইডিটি বৈধ নয়। আইডি একটি অক্ষর বা আন্ডারস্কোর দিয়ে শুরু করুন, তারপর কেবল অক্ষর, অঙ্ক, বিন্দু, হাইফেন ও আন্ডারস্কোর ব্যবহার করুন।
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	একাধিক ব্লক, প্রবাহ, পুল বা ক্যালেন্ডারের আইডি “{id}”। প্রতিটিকে নিজস্ব আইডি দিন।
@@ -1693,3 +1694,21 @@ connection	Flow	প্রবাহ
 	Fewer than 20 times: too few to suggest a warm-up.	20টির কম সময়বিন্দু: প্রাথমিক প্রস্তুতিকাল প্রস্তাব করার জন্য খুব কম।
 	The series is too short to show where the start-up ends: record longer runs.	সময়-ধারাটি এত ছোট যে প্রারম্ভিক পর্যায় কোথায় শেষ হয় তা দেখানো যায় না: দীর্ঘতর পুনরাবৃত্তি রেকর্ড করুন।
 	Averaged over the runs at each time, with the warm-up cut marked	প্রতিটি সময়বিন্দুতে পুনরাবৃত্তিগুলির গড়, প্রাথমিক প্রস্তুতিকালের সীমা চিহ্নিত
+	Energy and utilities	শক্তি ও পরিষেবা
+	Share of time empty	খালি সময়ের অংশ
+	Repair crews after power line faults	বিদ্যুৎ লাইনের ত্রুটির পর মেরামত দল
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	বিদ্যুৎ লাইনের ত্রুটি পুরো দক্ষিণ অস্ট্রেলিয়ায় দিনে 29 বার ঘটে, SA Power Networks-এর 2025-26 সালের তথ্যের মতো (Australian Energy Regulator); প্রতিটির জন্য গড়ে 3 ঘণ্টা একটি দল লাগে (একটি অনুমান)।
+	How many repair crews keep the wait for a crew short?	কতগুলো মেরামত দল থাকলে দলের জন্য অপেক্ষা ছোট থাকে?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	ছয়টি দলে প্রতি পাঁচটি ত্রুটির একটি দলের জন্য অপেক্ষা করে, গড়ে 15 মিনিট; পাঁচটি দলে 54 মিনিট। আসল দিনগুলো স্থির হারের চেয়ে বেশি ওঠানামা করে, তাই এই অপেক্ষা হয়তো খুবই কম: ঝড়ের দিনের হারে একই রকম অপেক্ষার জন্য 14টি দল লাগে।
+	Spare poles for poles that fail	ভেঙে পড়া খুঁটির জন্য অতিরিক্ত খুঁটি
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	একটি ডিপো নষ্ট খুঁটি তার অতিরিক্ত খুঁটি দিয়ে বদলায়, বছরে 323টি ত্রুটি, যেমন SA Power Networks 2025-26 সালের জন্য জানিয়েছে (Australian Energy Regulator); নতুন খুঁটি আসতে 42 দিন লাগে (একটি অনুমান)।
+	How many spare poles does a depot need?	একটি ডিপোর কতগুলো অতিরিক্ত খুঁটি দরকার?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	44টি অতিরিক্ত খুঁটিতে 3.8% ত্রুটি একটিও পায় না; 48টি তা 1.4%-এ নামায়। বদলাতে থাকা সরবরাহ সময় একই উত্তর দেয়: কেবল গড় সরবরাহ সময়ই গুরুত্বপূর্ণ।
+	A street fed by one line or two	একটি বা দুটি লাইন থেকে বিদ্যুৎ পাওয়া একটি রাস্তা
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	বিদ্যুৎ লাইন যা গড়ে প্রতি 1000 ঘণ্টায় বিকল হয় এবং চালু করতে 5 ঘণ্টা লাগে (দুটিই অনুমান); রাস্তাটি কেবল তখনই অন্ধকার থাকে যখন তাকে বিদ্যুৎ দেওয়া প্রতিটি লাইন বন্ধ।
+	How much does a second power line cut a street's time in the dark?	দ্বিতীয় একটি বিদ্যুৎ লাইন রাস্তার অন্ধকারে থাকার সময় কতটা কমায়?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	একটি লাইনে রাস্তা বছরে 44 ঘণ্টা অন্ধকার থাকে; দুটি লাইনে 26 মিনিট; দুটি লাইন ও দুটি দলে 13 মিনিট। অন্ধকারের সময় হলো সেই সময়ের অংশ যখন কোনো লাইন চালু থাকে না।
+	A home battery in an outage	বিদ্যুৎ বিভ্রাটে বাড়ির ব্যাটারি
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	2025-26 সালে Greater Adelaide-এর মতো দীর্ঘ বিভ্রাট (SA Power Networks-এর তথ্য, Australian Energy Regulator): অর্ধেক 189 মিনিটের মধ্যে শেষ হয়, কয়েকটি এক দিন চলে। ব্যাটারির ঘণ্টা একটি অনুমান।
+	How often does a home battery run out before the power comes back?	বিদ্যুৎ ফেরার আগে বাড়ির ব্যাটারি কত ঘন ঘন ফুরিয়ে যায়?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	6 ঘণ্টার ব্যাটারি 76% বিভ্রাট পার করে, 4 ঘণ্টার 60% এবং 10 ঘণ্টার 90%। বিভ্রাটের লেজ লম্বা, তাই প্রতিটি অতিরিক্ত ঘণ্টা কম সাহায্য করে।
