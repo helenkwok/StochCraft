@@ -28,6 +28,7 @@ use stochcraft_render::kit::{self, Station};
 use stochcraft_render::{Mesh, box_mesh};
 
 use crate::i18n::t;
+use crate::live::{Pill, Shows, live_tag, shows};
 use crate::{App, chart_palette, theme};
 
 /// The vertical field of view.
@@ -163,6 +164,24 @@ pub(crate) struct Anchor {
     pub spot: Spot,
 }
 
+/// Where a block's live-state badge goes while a run is watched: above the block (and above the
+/// parcels that can stand on it), or above the middle of a conveyor, so the state of every
+/// station reads at a glance without leaving the 3D view.
+#[derive(Debug, Clone)]
+pub(crate) struct Tag {
+    pub id: String,
+    pub at: Vec3,
+    pub shows: Shows,
+}
+
+/// The height above a block's top where its badge goes: clear of the most parcels drawn on it
+/// and the number of the rest, written above them.
+const TAG_ABOVE_PARCELS: f32 = 1.4;
+/// The height above a source's or a sink's top, where no parcels stand.
+const TAG_ABOVE_BLOCK: f32 = 0.35;
+/// The height above a belt's top: clear of its parcels and of the number of those not drawn.
+const TAG_ABOVE_BELT: f32 = 1.2;
+
 /// The model in world space.
 #[derive(Debug, Clone, Default)]
 pub(crate) struct Scene {
@@ -172,6 +191,8 @@ pub(crate) struct Scene {
     /// The floor grid.
     pub grid: Vec<Segment>,
     pub anchors: Vec<Anchor>,
+    /// Where the placed blocks' badges go while a run is watched.
+    pub tags: Vec<Tag>,
     /// The corners of the box round everything standing on the floor, which Fit frames; the
     /// floor's own box when nothing stands on it.
     pub bounds: (Vec3, Vec3),
@@ -683,6 +704,7 @@ pub(crate) fn scene(model: &Model) -> Scene {
     let mut floor = Vec::new();
     let mut shadows = Vec::new();
     let mut anchors = Vec::new();
+    let mut tags = Vec::new();
     let mut unplaced = Vec::new();
     let tracks: Vec<(ElementId, Path, f32)> = model
         .elements
@@ -725,6 +747,16 @@ pub(crate) fn scene(model: &Model) -> Scene {
                 push_mesh(&mut tris, p, Paint::Steel);
             }
             shadows.extend(belt_shadows(&st, *width));
+            let mid = path.point_at(path.length() / 2.0);
+            tags.push(Tag {
+                id: id.clone(),
+                at: [
+                    mid.x as f32,
+                    mid.y as f32,
+                    mid.z as f32 + BELT_HEIGHT + TAG_ABOVE_BELT,
+                ],
+                shows: Shows::Inside,
+            });
             anchors.push(Anchor {
                 id,
                 order,
@@ -753,6 +785,17 @@ pub(crate) fn scene(model: &Model) -> Scene {
             centre: [f.x as f32, f.y as f32],
             top: f.z as f32 + look.top,
         };
+        if let Some(what) = shows(&e.kind) {
+            let lift = match what {
+                Shows::Created | Shows::Done => TAG_ABOVE_BLOCK,
+                Shows::Queue | Shows::Inside => TAG_ABOVE_PARCELS,
+            };
+            tags.push(Tag {
+                id: id.clone(),
+                at: [f.x as f32, f.y as f32, f.z as f32 + look.top + lift],
+                shows: what,
+            });
+        }
         let spot = match e.kind {
             ElementKind::Source { .. } | ElementKind::Sink { .. } => None,
             ElementKind::ExclusiveGateway { .. } | ElementKind::ParallelGateway => {
@@ -825,6 +868,7 @@ pub(crate) fn scene(model: &Model) -> Scene {
         floor,
         tris,
         anchors,
+        tags,
         bounds,
         product_colours,
         unplaced,
@@ -1367,6 +1411,29 @@ impl App {
                 );
             }
         }
+        // Each station's state now, as the flow canvas's badges say it, on a filled badge that
+        // reads over the scene. A badge that would cover one already drawn is left out, so a
+        // view zoomed out over many blocks stays readable; zooming in shows it.
+        if let Some(w) = watching {
+            let font = FontId::proportional(11.5);
+            let mut taken: Vec<Rect> = Vec::new();
+            for tag in &scene.tags {
+                let (Some(s), Some(pos)) = (w.state(&tag.id), view.project(tag.at)) else {
+                    continue;
+                };
+                if !rect.contains(pos) {
+                    continue;
+                }
+                let (text, tone) = live_tag(tag.shows, s);
+                let pill = Pill::new(&painter, text, font.clone(), tone, &p);
+                let at = Align2::CENTER_BOTTOM.anchor_size(pos, pill.size());
+                if taken.iter().any(|r| r.intersects(at)) {
+                    continue;
+                }
+                taken.push(at);
+                pill.paint(&painter, at, &p);
+            }
+        }
         if !scene.is_empty() && !scene.unplaced.is_empty() {
             // Blocks the layout leaves out are named, never drawn somewhere guessed.
             painter.text(
@@ -1773,6 +1840,33 @@ mod tests {
             .count();
         assert_eq!(paths, 6);
         assert_eq!(s.anchors.len(), 11);
+    }
+
+    #[test]
+    fn every_placed_block_with_a_badge_has_its_place_above_it() {
+        let m = sorter();
+        let s = scene(&m);
+        // One badge for each source, sink, task, delay and conveyor; none for the gateways.
+        let badged = m
+            .elements
+            .iter()
+            .filter(|e| shows(&e.kind).is_some())
+            .count();
+        assert!(badged > 0);
+        assert_eq!(s.tags.len(), badged);
+        for tag in &s.tags {
+            let e = m
+                .elements
+                .iter()
+                .find(|e| e.id.as_str() == tag.id)
+                .unwrap_or_else(|| panic!("no block {}", tag.id));
+            assert_eq!(Some(tag.shows), shows(&e.kind));
+            // Above the floor, and above a belt's top for a conveyor.
+            assert!(tag.at[2] > TAG_ABOVE_BLOCK - 0.01, "{tag:?}");
+            if tag.shows == Shows::Inside && matches!(e.kind, ElementKind::Conveyor { .. }) {
+                assert!(tag.at[2] > BELT_HEIGHT, "{tag:?}");
+            }
+        }
     }
 
     #[test]

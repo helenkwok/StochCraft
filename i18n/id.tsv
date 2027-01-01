@@ -1032,10 +1032,11 @@ unit	yr	thn
 	No resource reports how it spends its time	Tidak ada sumber daya yang melaporkan penggunaan waktunya
 	Time on conveyors	Waktu di konveyor
 	No conveyors in this model	Tidak ada konveyor pada model ini
-	Fills in when the run ends	Terisi saat proses selesai
 	Nothing was recorded over time in these results	Tidak ada yang dicatat dari waktu ke waktu dalam hasil ini
 	Run the model to fill the dashboard	Jalankan model untuk mengisi dasbor
-	The resource and conveyor charts show the last run until this one ends	Grafik sumber daya dan konveyor menampilkan proses terakhir sampai proses ini selesai
+	The time on conveyors chart is from the last full run, not the run being watched	Grafik waktu di konveyor berasal dari proses penuh terakhir, bukan dari proses yang diamati
+	t = {time} of {end} {unit}	t = {time} dari {end} {unit}
+	{n} in the system	{n} dalam sistem
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	ID “{id}” tidak valid. Awali ID dengan huruf atau garis bawah, lalu gunakan hanya huruf, angka, titik, tanda hubung, dan garis bawah.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Lebih dari satu blok, alur, kumpulan, atau kalender memiliki ID “{id}”. Beri masing-masing ID sendiri.
@@ -1665,3 +1666,21 @@ connection	Flow	Alur
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Dua lift di stasiun kereta bawah tanah yang rusak dan diperbaiki seperti lift kereta bawah tanah Kota New York dari 2015 sampai 2026 (data MTA, data.ny.gov).
 	How many hours a month is a station without a working lift?	Berapa jam sebulan sebuah stasiun tidak punya lift yang berfungsi?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Satu lift rusak 26 jam sebulan. Dengan dua lift, keduanya rusak bersamaan kurang dari 1 jam sebulan. Perbaikan yang lama atau singkat memberi jawaban yang sama: hanya waktu perbaikan rata-rata yang berpengaruh.
+	Energy and utilities	Energi dan utilitas
+	Share of time empty	Porsi waktu kosong
+	Repair crews after power line faults	Regu perbaikan setelah gangguan jaringan listrik
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Gangguan jaringan listrik terjadi 29 kali sehari di seluruh Australia Selatan, seperti dalam data SA Power Networks 2025-26 (Australian Energy Regulator); masing-masing butuh satu regu selama rata-rata 3 jam (sebuah asumsi).
+	How many repair crews keep the wait for a crew short?	Berapa regu perbaikan yang membuat penantian regu tetap singkat?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Dengan enam regu, satu dari lima gangguan menunggu regu, rata-rata 15 menit; dengan lima regu, 54 menit. Hari nyata lebih bergejolak daripada laju yang tetap, jadi penantian ini mungkin terlalu singkat: laju hari badai butuh 14 regu untuk penantian serupa.
+	Spare poles for poles that fail	Tiang cadangan untuk tiang yang rusak
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Sebuah depo mengganti tiang yang rusak dari cadangannya, 323 kerusakan setahun seperti dilaporkan SA Power Networks untuk 2025-26 (Australian Energy Regulator); tiang baru tiba dalam 42 hari (sebuah asumsi).
+	How many spare poles does a depot need?	Berapa tiang cadangan yang dibutuhkan sebuah depo?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	Dengan 44 tiang cadangan, 3.8% kerusakan tidak mendapat satu pun; 48 menurunkannya menjadi 1.4%. Waktu tunggu pengiriman yang bervariasi memberi jawaban yang sama: hanya rata-rata waktu tunggu yang berpengaruh.
+	A street fed by one line or two	Jalan yang dipasok oleh satu jalur atau dua
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Jalur listrik yang mengalami gangguan rata-rata tiap 1000 jam dan butuh 5 jam untuk dipulihkan (keduanya asumsi); jalan hanya gelap selama setiap jalur yang memasoknya padam.
+	How much does a second power line cut a street's time in the dark?	Seberapa banyak jalur listrik kedua memangkas waktu jalan dalam gelap?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Dengan satu jalur, jalan gelap 44 jam setahun; dengan dua jalur, 26 menit; dengan dua jalur dan dua regu, 13 menit. Waktu gelap adalah porsi waktu tanpa satu pun jalur yang beroperasi.
+	A home battery in an outage	Baterai rumah saat listrik padam
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Pemadaman sepanjang yang terjadi di Greater Adelaide pada 2025-26 (data SA Power Networks, Australian Energy Regulator): separuhnya selesai dalam 189 menit, beberapa berlangsung sehari. Jam baterai adalah sebuah asumsi.
+	How often does a home battery run out before the power comes back?	Seberapa sering baterai rumah habis sebelum listrik kembali?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	Baterai 6 jam bertahan melewati 76% pemadaman, baterai 4 jam 60%, dan baterai 10 jam 90%. Pemadaman memiliki ekor panjang, jadi setiap jam tambahan makin sedikit membantu.

@@ -1032,10 +1032,11 @@ unit	yr	a
 	No resource reports how it spends its time	Ükski ressurss ei teata, kuidas ta aega veedab
 	Time on conveyors	Aeg konveieritel
 	No conveyors in this model	Selles mudelis pole konveiereid
-	Fills in when the run ends	Täitub käivituse lõppedes
 	Nothing was recorded over time in these results	Nendes tulemustes ei salvestatud ajas midagi
 	Run the model to fill the dashboard	Töölaua täitmiseks käivitage mudel
-	The resource and conveyor charts show the last run until this one ends	Ressursside ja konveierite diagrammid näitavad viimast käivitust, kuni see lõpeb
+	The time on conveyors chart is from the last full run, not the run being watched	Konveieritel oldud aja diagramm pärineb viimasest täielikust käivitusest, mitte jälgitavast käivitusest
+	t = {time} of {end} {unit}	t = {time} / {end} {unit}
+	{n} in the system	{n} süsteemis
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Tunnus „{id}” ei sobi. Alusta tunnust tähe või alakriipsuga, seejärel kasuta ainult tähti, numbreid, punkte, sidekriipse ja alakriipse.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Rohkem kui ühel plokil, voogul, kogumil või kalendril on tunnus „{id}”. Anna igaühele oma tunnus.
@@ -1665,3 +1666,21 @@ connection	Flow	Voog
 	Two lifts at a subway station that fail and are repaired as New York City's subway elevators did from 2015 to 2026 (MTA data, data.ny.gov).	Kaks lifti metroojaamas, mis lähevad rikki ja parandatakse nii, nagu New Yorgi metroo liftid aastatel 2015–2026 (MTA andmed, data.ny.gov).
 	How many hours a month is a station without a working lift?	Mitu tundi kuus on jaam ilma töötava liftita?
 	One lift is down 26 hours a month. With two lifts, both are down less than 1 hour a month. Long or short repairs give the same answer: only the mean repair time counts.	Üks lift on rikkis 26 tundi kuus. Kahe liftiga on mõlemad rikkis alla 1 tunni kuus. Pikad või lühikesed remondid annavad sama vastuse: loeb ainult keskmine remondiaeg.
+	Energy and utilities	Energia ja kommunaalteenused
+	Share of time empty	Tühja aja osakaal
+	Repair crews after power line faults	Remondibrigaadid pärast elektriliinide rikkeid
+	Faults on power lines come 29 a day across South Australia, as in SA Power Networks' 2025-26 data (Australian Energy Regulator); each needs a crew for 3 hours on average (an assumption).	Elektriliinide rikkeid tuleb kogu Lõuna-Austraalias 29 päevas, nagu SA Power Networksi 2025-26 andmetes (Australian Energy Regulator); igaüks vajab brigaadi keskmiselt 3 tunniks (eeldus).
+	How many repair crews keep the wait for a crew short?	Mitu remondibrigaadi hoiab brigaadi ootamise lühikese?
+	With six crews, one fault in five waits for a crew, 15 minutes on average; five crews make it 54 minutes. Real days are burstier than a steady rate, so these waits may be too short: a storm day's rate needs 14 crews for a similar wait.	Kuue brigaadiga ootab iga viies rike brigaadi, keskmiselt 15 minutit; viie brigaadiga on see 54 minutit. Päris päevad kõiguvad rohkem kui ühtlane tempo, seega võivad need ooteajad olla liiga lühikesed: tormipäeva tempo vajab sarnaseks ootamiseks 14 brigaadi.
+	Spare poles for poles that fail	Varupostid postidele, mis murduvad
+	A depot replaces failed poles from its spares, 323 failures a year as SA Power Networks reported for 2025-26 (Australian Energy Regulator); a new pole takes 42 days to arrive (an assumption).	Ladu asendab murdunud postid oma varupostidega, 323 riket aastas, nagu SA Power Networks teatas 2025-26 kohta (Australian Energy Regulator); uue posti saabumine võtab 42 päeva (eeldus).
+	How many spare poles does a depot need?	Mitu varuposti vajab ladu?
+	With 44 spares, 3.8% of failures find none; 48 spares cut that to 1.4%. Lead times that vary give the same answer: only the mean lead time counts.	44 varupostiga ei leia 3.8% riketest ühtegi; 48 viib selle 1.4%-ni. Kõikuvad tarneajad annavad sama vastuse: loeb ainult keskmine tarneaeg.
+	A street fed by one line or two	Tänav ühe või kahe liini toel
+	Power lines that fault every 1,000 hours on average and take 5 hours to restore (both assumptions); the street is dark only while every line feeding it is down.	Elektriliinid, mis lähevad rikki keskmiselt iga 1000 tunni järel ja mille taastamine võtab 5 tundi (mõlemad eeldused); tänav on pime ainult siis, kui kõik seda toitvad liinid on rivist väljas.
+	How much does a second power line cut a street's time in the dark?	Kui palju lühendab teine elektriliin aega, mil tänav on pime?
+	One line leaves the street dark 44 hours a year; two lines, 26 minutes; two lines and two crews, 13 minutes. The dark time is the share of time no line is in service.	Ühe liiniga on tänav pime 44 tundi aastas; kahe liiniga 26 minutit; kahe liini ja kahe brigaadiga 13 minutit. Pime aeg on see osa ajast, mil ükski liin pole töös.
+	A home battery in an outage	Kodune aku elektrikatkestuse ajal
+	Outages as long as Greater Adelaide's in 2025-26 (SA Power Networks' data, Australian Energy Regulator): half are over within 189 minutes, a few last a day. The battery's hours are an assumption.	Katkestused sama pikad kui Greater Adelaide'is 2025-26 (SA Power Networksi andmed, Australian Energy Regulator): pooled lõpevad 189 minutiga, mõni kestab ööpäeva. Aku tunnid on eeldus.
+	How often does a home battery run out before the power comes back?	Kui tihti saab kodune aku tühjaks enne, kui vool tagasi tuleb?
+	A 6-hour battery lasts through 76% of outages, a 4-hour one 60% and a 10-hour one 90%. Outages have a long tail, so each extra hour helps less.	6-tunnine aku peab vastu 76% katkestustest, 4-tunnine 60% ja 10-tunnine 90%. Katkestustel on pikk saba, seega aitab iga lisatund vähem.

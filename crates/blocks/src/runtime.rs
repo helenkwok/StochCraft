@@ -961,6 +961,13 @@ pub struct LiveState {
     pub entered: u64,
     pub left: u64,
     pub lost: u64,
+    /// Entities that left the model here without reaching a sink, each counted once.
+    pub gone: u64,
+    /// Entities here now, as the behaviour checks count them: on their way in, waiting, being
+    /// served or inside, blocked after service, and leaving by a way out while they wait for
+    /// room on it; less those that gave up during their job while the unit carries on with it
+    /// (they have left). One in transfer is counted where it is going, not twice.
+    pub inside: f64,
     /// Entities waiting in the block's input now (tasks with a resource or shared resources).
     pub waiting: f64,
     /// Units busy (a task with a resource), entities inside (other tasks), or a pool's units
@@ -1253,6 +1260,8 @@ impl Live<'_> {
                     entered: s.entered,
                     left: s.left,
                     lost: s.lost,
+                    gone: s.gone,
+                    inside: (s.inside() + s.leaving).saturating_sub(s.given_up_inside) as f64,
                     waiting: s.waiting.value(),
                     busy: s.busy.value(),
                     units: match &e.kind {
@@ -1467,6 +1476,10 @@ pub(crate) struct BlockStats {
     /// Units (servers) or entities (delays) holding a finished entity while the next buffer is
     /// full.
     blocked: TimeWeighted,
+    /// 1 while nothing is inside ([`Self::inside`] is 0), else 0, for
+    /// [`crate::Metric::TimeEmpty`]: brought up to date by [`Self::track_empty`] whenever
+    /// `transit`, `waiting`, `busy` or `blocked` changes.
+    empty: TimeWeighted,
     /// Time each entity that left waited for room in the next buffer (blocking after service).
     blocked_time: Tally,
     /// Each item's time on a conveyor, from getting on until it has left the end.
@@ -1481,6 +1494,11 @@ pub(crate) struct BlockStats {
     /// no default), which leave the model there; or, routing to the shortest queue, arrivals
     /// from a source finding no way with room.
     lost: u64,
+    /// Entities that left the model here without reaching a sink, each counted once, where it
+    /// left: turned away, balking or giving up with no way out for those, or with no way out of
+    /// a decision. `lost` can count one arrival at two elements, or an entity sent round by a
+    /// way out each time; this counts what is gone.
+    gone: u64,
     /// Units failed or under repair (servers with breakdowns).
     down: TimeWeighted,
     /// Entities on their way here, in transfer (servers with a transfer time). They have
@@ -1742,10 +1760,12 @@ impl BlockStats {
             produced: 0,
             properties: (0..properties).map(|_| Tally::new()).collect(),
             blocked: TimeWeighted::new(t, 0.0),
+            empty: TimeWeighted::new(t, 1.0),
             blocked_time: Tally::new(),
             time_on: Tally::new(),
             time_on_samples: Vec::new(),
             lost: 0,
+            gone: 0,
             down: TimeWeighted::new(t, 0.0),
             transit: TimeWeighted::new(t, 0.0),
             transferring: TimeWeighted::new(t, 0.0),
@@ -1808,10 +1828,12 @@ impl BlockStats {
         self.produced = 0;
         self.properties.iter_mut().for_each(|p| *p = Tally::new());
         self.blocked.reset(t);
+        self.empty.reset(t);
         self.blocked_time = Tally::new();
         self.time_on = Tally::new();
         self.time_on_samples.clear();
         self.lost = 0;
+        self.gone = 0;
         self.down.reset(t);
         self.transit.reset(t);
         self.transferring.reset(t);
@@ -1864,6 +1886,12 @@ impl BlockStats {
             .iter()
             .map(|tw| tw.average(end))
             .sum()
+    }
+
+    /// Brings `empty` up to date at `now`, after a change to the counts [`Self::inside`] adds.
+    fn track_empty(&mut self, now: f64) {
+        let empty = if self.inside() == 0 { 1.0 } else { 0.0 };
+        self.empty.set(now, empty);
     }
 
     /// The energy a server with power `p` used from the last reset to `end`, in kilowatt-hours
@@ -2094,6 +2122,15 @@ impl BlockStats {
                 | ElementKind::Conveyor { .. }
                 | ElementKind::Batch { .. } => self.mean_inside(end),
                 ElementKind::ParallelGateway if join => self.mean_inside(end),
+                _ => None,
+            },
+            time_empty: match kind {
+                ElementKind::Server { .. }
+                | ElementKind::SharedTask { .. }
+                | ElementKind::Delay { .. }
+                | ElementKind::Conveyor { .. }
+                | ElementKind::Batch { .. } => self.empty.average(end),
+                ElementKind::ParallelGateway if join => self.empty.average(end),
                 _ => None,
             },
             mean_time_in_system: if matches!(kind, ElementKind::Sink { .. }) {
@@ -2354,6 +2391,9 @@ impl Balk {
             s.borrow_mut().balked += 1;
         }
         let Some(way) = self.way.borrow().clone() else {
+            if let Some(s) = self.stats.get(self.index) {
+                s.borrow_mut().gone += 1;
+            }
             return;
         };
         leave_by(&self.ctx, &self.stats, self.index, way, e);
@@ -2797,6 +2837,7 @@ impl Patient {
                     let mut s = s.borrow_mut();
                     let w = s.waiting.value() - 1.0;
                     s.waiting.set(now, w);
+                    s.track_empty(now);
                     s.stay_ends(now);
                 }
                 if let Some(p) = &self.places {
@@ -2816,6 +2857,9 @@ impl Patient {
             s.abandoned_wait.add(waited);
         }
         let Some(way) = self.way.borrow().clone() else {
+            if let Some(s) = self.stats.get(self.index) {
+                s.borrow_mut().gone += 1;
+            }
             return;
         };
         if way.needs_room() {
@@ -3128,6 +3172,7 @@ impl Port {
             let mut s = s.borrow_mut();
             if lost {
                 s.lost += 1;
+                s.gone += 1;
             } else {
                 s.left += 1;
             }
@@ -3189,8 +3234,13 @@ impl Port {
         if let Some(s) = self.stats.get(self.index) {
             s.borrow_mut().lost += 1;
         }
-        if let Some(away) = self.places.as_ref().and_then(|p| p.away()) {
-            away.take(e);
+        match self.places.as_ref().and_then(|p| p.away()) {
+            Some(away) => away.take(e),
+            None => {
+                if let Some(s) = self.stats.get(self.index) {
+                    s.borrow_mut().gone += 1;
+                }
+            }
         }
     }
 
@@ -3235,6 +3285,7 @@ impl Port {
             s.stay_starts(now);
             let n = s.transit.value() + 1.0;
             s.transit.set(now, n);
+            s.track_empty(now);
         }
         if let Some(p) = self.patient() {
             p.arm(e.id, Stage::Transit(None));
@@ -3263,6 +3314,7 @@ impl Port {
             } else {
                 s.stay_ends(now);
             }
+            s.track_empty(now);
         }
         match (patient, gave_up) {
             (Some(p), Some(waited)) => {
@@ -3319,6 +3371,7 @@ impl Port {
             s.stay_starts(now);
             let w = s.waiting.value() + 1.0;
             s.waiting.set(now, w);
+            s.track_empty(now);
         }
         if let Some(p) = self.patient() {
             p.arm(e.id, Stage::Waiting);
@@ -3365,6 +3418,7 @@ impl BlockEnv {
             let tw = field(s);
             let v = tw.value() + delta;
             tw.set(now, v);
+            s.track_empty(now);
         });
     }
 }
@@ -5434,6 +5488,10 @@ impl Pools {
                     entered: n,
                     left: n,
                     lost: 0,
+                    gone: 0,
+                    // A pool's units are not entities: those using them are counted where
+                    // they are.
+                    inside: 0.0,
                     waiting: 0.0,
                     busy: busy.get(i).map_or(0.0, TimeWeighted::value),
                     units: units.get(i).map(|u| f64::from(*u)),
@@ -5476,6 +5534,7 @@ impl Pools {
                     mean_contents: mean,
                     work_in_progress: None,
                     mean_work_in_progress: None,
+                    time_empty: None,
                     mean_time_in_system: None,
                     time_in_system_p50: None,
                     time_in_system_p90: None,
@@ -6224,7 +6283,10 @@ fn spawn_exclusive(sim: &mut Sim, mut env: BlockEnv, outs: Vec<Out>, router: Opt
             // A full finite buffer holds the gateway, and everything behind it, up.
             match to.and_then(|i| outs.get(i)) {
                 Some(out) => send_on(&env, &out.port, entity, 1.0).await,
-                None => env.with_stats(|s| s.lost += 1),
+                None => env.with_stats(|s| {
+                    s.lost += 1;
+                    s.gone += 1;
+                }),
             }
         }
     });

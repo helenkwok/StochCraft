@@ -8,17 +8,23 @@
 //! does not.
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 use std::time::Duration;
 
-use egui::{Align2, FontId, Pos2, Rect, Stroke, Vec2};
+use egui::{Align2, Color32, FontId, Galley, Pos2, Rect, Stroke, Vec2};
 use stochcraft_engine::{Live, LiveState, RunError};
 use stochcraft_model::{ElementKind, Model};
 
 use crate::chart_palette::series_color;
 use crate::i18n::{t, tf};
-use crate::results::grouped;
+use crate::results::{grouped, round_sig};
 use crate::{App, theme};
+
+/// How often, in real time, the Dashboard's utilisation of the run so far is worked out again
+/// while the run plays. It comes from the run's report up to now, which sorts every time in
+/// system at the sinks: once a frame would slow a long run down for no visible gain.
+const USES_EVERY: Duration = Duration::from_millis(250);
 
 /// Simulated time units per second of real time to choose from.
 const SPEEDS: [f64; 16] = [
@@ -73,6 +79,244 @@ pub(crate) struct Watching {
     /// A time a step is going to, over as many frames as it takes, and whether to say so when
     /// it gets to the end.
     heading: Option<(f64, bool)>,
+    /// How each resource has spent its time so far, for the Dashboard, and the simulated and
+    /// real time it was worked out at ([`USES_EVERY`]).
+    uses: Vec<LiveUse>,
+    uses_for: Option<f64>,
+    uses_at: Option<web_time::Instant>,
+}
+
+/// How one resource has spent its time in the run so far, as shares of its time: the same
+/// states, in the same order, as the Dashboard's bars after a run, and its busy share.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct LiveUse {
+    pub name: String,
+    /// Processing, setting up, blocked, starved, failed and off shift.
+    pub shares: [f64; 6],
+    pub busy: f64,
+}
+
+/// The counts the status bar shows while a run is watched. Counts are since the warm-up ended
+/// (since the start while it lasts), as the blocks' badges say them.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct Counts {
+    pub now: f64,
+    pub end: f64,
+    /// Items the sources have created.
+    pub entered: f64,
+    /// Items that have left through the sinks.
+    pub left: f64,
+    /// Items lost on the way (turned away by a full buffer, or given up waiting).
+    pub lost: f64,
+    /// Items in the stations now: waiting or being served at a task, inside a delay or on a
+    /// conveyor.
+    pub inside: f64,
+    /// The time measured so far: since the warm-up ended, or since the start while it lasts.
+    pub measured: f64,
+}
+
+/// What a block's badge says while a run is watched, by the kind of block.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Shows {
+    /// A source: the items it has created.
+    Created,
+    /// A sink: the items that have left through it.
+    Done,
+    /// A task with a waiting room: the items waiting, and the units busy.
+    Queue,
+    /// A delay or a conveyor: the items inside.
+    Inside,
+}
+
+/// What a block's badge shows, if it has one while a run is watched.
+pub(crate) fn shows(kind: &ElementKind) -> Option<Shows> {
+    match kind {
+        ElementKind::Source { .. } => Some(Shows::Created),
+        ElementKind::Sink { .. } => Some(Shows::Done),
+        ElementKind::Server { .. } | ElementKind::SharedTask { .. } => Some(Shows::Queue),
+        ElementKind::Delay { .. } | ElementKind::Conveyor { .. } => Some(Shows::Inside),
+        _ => None,
+    }
+}
+
+/// The state a badge is coloured by, so a glance finds where items pile up: amber where items
+/// wait, the accent where a block is working, neutral where it is idle or only counts.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Tone {
+    Idle,
+    Active,
+    Waiting,
+}
+
+/// A count as a badge says it: whole, grouped.
+fn count(v: f64) -> String {
+    grouped(v.round())
+}
+
+/// The tone of a task's waiting room, and of its units.
+fn queue_tones(s: &LiveState) -> (Tone, Tone) {
+    let waiting = if s.waiting.round() >= 1.0 {
+        Tone::Waiting
+    } else {
+        Tone::Idle
+    };
+    let busy = if s.busy.round() >= 1.0 {
+        Tone::Active
+    } else {
+        Tone::Idle
+    };
+    (waiting, busy)
+}
+
+/// One badge's text and tone for a block in the 3D view, where a block has a single badge: a
+/// task's waiting room and units together ("2 waiting · 1 busy"), amber while anything waits.
+pub(crate) fn live_tag(shows: Shows, s: &LiveState) -> (String, Tone) {
+    match shows {
+        Shows::Created => (
+            tf("{n} created", &[("n", &count(s.entered as f64))]),
+            Tone::Idle,
+        ),
+        Shows::Done => (tf("{n} done", &[("n", &count(s.left as f64))]), Tone::Idle),
+        Shows::Queue => {
+            let (waiting, busy) = queue_tones(s);
+            let text = format!(
+                "{} · {}",
+                tf("{n} waiting", &[("n", &count(s.waiting))]),
+                tf("{busy} busy", &[("busy", &count(s.busy))]),
+            );
+            let tone = if waiting == Tone::Waiting {
+                Tone::Waiting
+            } else {
+                busy
+            };
+            (text, tone)
+        }
+        Shows::Inside => (
+            tf("{n} inside", &[("n", &count(s.busy))]),
+            if s.busy.round() >= 1.0 {
+                Tone::Active
+            } else {
+                Tone::Idle
+            },
+        ),
+    }
+}
+
+/// A badge's fill, text and outline colours for `tone`. The text is whichever of the theme's
+/// text and surface colours stands out most from the fill, so it reads on the amber and accent
+/// fills: at least 4.5:1 (WCAG 1.4.3) in every built-in theme, light and dark, and as well as
+/// the theme's own colours allow in a custom one.
+pub(crate) fn tone_colours(tone: Tone, p: &theme::Palette) -> (Color32, Color32, Color32) {
+    let fill = match tone {
+        Tone::Idle => p.raised,
+        Tone::Active => p.accent,
+        Tone::Waiting => p.warning,
+    };
+    let ink = [p.text, p.on_accent, p.canvas, p.raised]
+        .into_iter()
+        .max_by(|a, b| theme::contrast(*a, fill).total_cmp(&theme::contrast(*b, fill)))
+        .unwrap_or(p.text);
+    let edge = match tone {
+        Tone::Idle => p.control_border,
+        Tone::Active | Tone::Waiting => fill,
+    };
+    (fill, ink, edge)
+}
+
+/// A badge laid out, to be placed (and checked against the others) before it is painted.
+pub(crate) struct Pill {
+    galley: Arc<Galley>,
+    tone: Tone,
+}
+
+impl Pill {
+    pub(crate) fn new(
+        painter: &egui::Painter,
+        text: String,
+        font: FontId,
+        tone: Tone,
+        p: &theme::Palette,
+    ) -> Self {
+        let (_, ink, _) = tone_colours(tone, p);
+        Self {
+            galley: painter.layout_no_wrap(text, font, ink),
+            tone,
+        }
+    }
+
+    /// The badge's size, with its padding.
+    pub(crate) fn size(&self) -> Vec2 {
+        self.galley.size() + Vec2::new(10.0, 4.0)
+    }
+
+    /// Paints the badge in `rect` (of [`Pill::size`]): a filled, outlined lozenge behind its text.
+    pub(crate) fn paint(self, painter: &egui::Painter, rect: Rect, p: &theme::Palette) {
+        let (fill, ink, edge) = tone_colours(self.tone, p);
+        let round = rect.height() / 2.0;
+        painter.rect_filled(rect, round, fill);
+        painter.rect_stroke(
+            rect,
+            round,
+            Stroke::new(1.0, edge),
+            egui::StrokeKind::Inside,
+        );
+        painter.galley(rect.min + Vec2::new(5.0, 2.0), self.galley, ink);
+    }
+}
+
+/// Paints a badge with `text` at `at`, placed by `anchor`.
+fn paint_pill(
+    painter: &egui::Painter,
+    text: String,
+    font: &FontId,
+    at: Pos2,
+    anchor: Align2,
+    tone: Tone,
+    p: &theme::Palette,
+) {
+    let pill = Pill::new(painter, text, font.clone(), tone, p);
+    let rect = anchor.anchor_size(at, pill.size());
+    pill.paint(painter, rect, p);
+}
+
+/// How each resource has spent its time in the run so far, from its statistics up to now: the
+/// elements and pools that report a utilisation or the time in a state, as after a run.
+fn uses_of(run: &Live<'static>) -> Vec<LiveUse> {
+    let share = |v: Option<f64>| v.filter(|x| x.is_finite()).map(|x| x.clamp(0.0, 1.0));
+    run.report()
+        .elements
+        .iter()
+        .filter_map(|e| {
+            let states = [
+                e.time_processing,
+                e.time_setup,
+                e.time_blocked,
+                e.time_starved,
+                e.time_failed,
+                e.time_off_shift,
+            ]
+            .map(share);
+            let utilisation = share(e.utilisation);
+            if utilisation.is_none() && states.iter().all(Option::is_none) {
+                return None;
+            }
+            let mut shares = states.map(|s| s.unwrap_or(0.0));
+            // A resource pool reports only its utilisation: its busy time is all processing.
+            if states.iter().all(Option::is_none) {
+                shares[0] = utilisation.unwrap_or(0.0);
+            }
+            let name = if e.name.is_empty() {
+                e.id.as_str().to_owned()
+            } else {
+                e.name.clone()
+            };
+            Some(LiveUse {
+                name,
+                shares,
+                busy: utilisation.unwrap_or(shares[0] + shares[1]),
+            })
+        })
+        .collect()
 }
 
 /// The slowest and fastest speeds halving and doubling reach, in time units per second.
@@ -121,9 +365,69 @@ impl Watching {
             pause_invalid: false,
             pause_at: None,
             heading: None,
+            uses: Vec::new(),
+            uses_for: None,
+            uses_at: None,
         };
         w.sample();
         w
+    }
+
+    /// Works out how each resource has spent its time so far again, unless it is already for
+    /// the time now; while the run plays, at most every [`USES_EVERY`]. Called only while the
+    /// Dashboard is drawn: it makes a report of the run, too much to make for nothing. Paused,
+    /// it is for the time now at once.
+    pub(crate) fn refresh_uses(&mut self) {
+        let at = self.run.now();
+        if self.uses_for == Some(at) {
+            return;
+        }
+        let due = !self.playing
+            || self.run.is_done()
+            || self.uses_at.is_none_or(|last| last.elapsed() >= USES_EVERY);
+        if due {
+            self.uses = uses_of(&self.run);
+            self.uses_for = Some(at);
+            self.uses_at = Some(web_time::Instant::now());
+        }
+    }
+
+    /// How each resource has spent its time in the run so far (as of at most [`USES_EVERY`]
+    /// ago while it plays).
+    pub(crate) fn uses(&self) -> &[LiveUse] {
+        &self.uses
+    }
+
+    /// The counts the status bar shows: what came in, went out and is inside, so far.
+    pub(crate) fn counts(&self) -> Counts {
+        let now = self.run.now();
+        let warmup = self.model.experiment.warmup;
+        let (mut entered, mut left, mut lost, mut inside) = (0.0, 0.0, 0.0, 0.0);
+        for e in &self.model.elements {
+            let Some(s) = self.states.get(e.id.as_str()) else {
+                continue;
+            };
+            // Lost is what left the model without reaching a sink, each counted once where it
+            // left (the blocks' own loss counts can count one arrival twice, or a parcel sent
+            // round a sorter's loop each time). Inside is the engine's own count, so items in
+            // transfer or blocked after service are in the system too.
+            lost += s.gone as f64;
+            inside += s.inside;
+            match shows(&e.kind) {
+                Some(Shows::Created) => entered += s.entered as f64,
+                Some(Shows::Done) => left += s.left as f64,
+                _ => {}
+            }
+        }
+        Counts {
+            now,
+            end: self.run.end(),
+            entered,
+            left,
+            lost,
+            inside,
+            measured: if now > warmup { now - warmup } else { now },
+        }
     }
 
     /// Records the state now.
@@ -263,6 +567,43 @@ impl App {
 
     pub(crate) fn is_watching(&self) -> bool {
         self.watching.is_some()
+    }
+
+    /// The status bar's counts while a run is watched: "t = 876 of 3,600 s · 93 in, 51 out,
+    /// 0 lost · 42 in the system · 717 per hour", so the whole model's flow can be followed
+    /// without opening anything. The rate is what left through the sinks per hour of the time
+    /// measured so far, as the Dashboard's Throughput says it. `None` when no run is watched.
+    pub(crate) fn live_counters(&self) -> Option<String> {
+        let w = self.watching.as_ref()?;
+        let c = w.counts();
+        let unit = self.time_unit_label();
+        let rate = if c.measured > 0.0 {
+            c.left / c.measured
+                * crate::dashboard::per_hour(self.engine.model().experiment.time_unit)
+        } else {
+            0.0
+        };
+        let parts = [
+            tf(
+                "t = {time} of {end} {unit}",
+                &[
+                    ("time", &grouped(c.now)),
+                    ("end", &grouped(c.end)),
+                    ("unit", &unit),
+                ],
+            ),
+            tf(
+                "{entered} in, {left} out, {lost} lost",
+                &[
+                    ("entered", &count(c.entered)),
+                    ("left", &count(c.left)),
+                    ("lost", &count(c.lost)),
+                ],
+            ),
+            tf("{n} in the system", &[("n", &count(c.inside))]),
+            tf("{n} per hour", &[("n", &grouped(round_sig(rate, 3)))]),
+        ];
+        Some(parts.join(" · "))
     }
 
     /// The speed of the run being watched, in time units per second (the run bar's ×N).
@@ -638,23 +979,10 @@ impl App {
             ) else {
                 continue;
             };
-            let count = |v: f64| grouped(v.round());
-            let pill = |text: String, at: Pos2, anchor: Align2, strong: bool| {
-                let g = painter.layout_no_wrap(
-                    text,
-                    font.clone(),
-                    if strong { p.on_accent } else { p.text },
-                );
-                let size = g.size() + Vec2::new(10.0, 4.0);
-                let rect = anchor.anchor_size(at, size);
-                painter.rect_filled(rect, size.y / 2.0, if strong { p.accent } else { p.raised });
-                painter.rect_stroke(
-                    rect,
-                    size.y / 2.0,
-                    Stroke::new(1.0, p.accent),
-                    egui::StrokeKind::Inside,
-                );
-                painter.galley(rect.min + Vec2::new(5.0, 2.0), g, p.text);
+            // Filled by state, so the eye goes to where items pile up (amber) and to what is
+            // working (the accent); counts of what came and went stay neutral.
+            let pill = |text: String, at: Pos2, anchor: Align2, tone: Tone| {
+                paint_pill(painter, text, &font, at, anchor, tone, p);
             };
             let above = r.center_top() - Vec2::new(0.0, 4.0);
             match &e.kind {
@@ -662,20 +990,21 @@ impl App {
                     tf("{n} created", &[("n", &count(s.entered as f64))]),
                     above,
                     Align2::CENTER_BOTTOM,
-                    false,
+                    Tone::Idle,
                 ),
                 ElementKind::Sink { .. } => pill(
                     tf("{n} done", &[("n", &count(s.left as f64))]),
                     above,
                     Align2::CENTER_BOTTOM,
-                    false,
+                    Tone::Idle,
                 ),
                 ElementKind::Server { .. } | ElementKind::SharedTask { .. } => {
+                    let (waiting, busy) = queue_tones(s);
                     pill(
                         tf("{n} waiting", &[("n", &count(s.waiting))]),
                         above,
                         Align2::CENTER_BOTTOM,
-                        s.waiting >= 1.0,
+                        waiting,
                     );
                     // Busy units as a bar along the bottom.
                     let inner = r.shrink(4.0 * zoom);
@@ -694,22 +1023,16 @@ impl App {
                         tf("{busy} busy", &[("busy", &count(s.busy))]),
                         r.center_bottom() + Vec2::new(0.0, 4.0),
                         Align2::CENTER_TOP,
-                        false,
+                        busy,
                     );
                 }
-                ElementKind::Delay { .. } => pill(
-                    tf("{n} inside", &[("n", &count(s.busy))]),
-                    above,
-                    Align2::CENTER_BOTTOM,
-                    false,
-                ),
+                ElementKind::Delay { .. } => {
+                    let (text, tone) = live_tag(Shows::Inside, s);
+                    pill(text, above, Align2::CENTER_BOTTOM, tone);
+                }
                 ElementKind::Conveyor { .. } => {
-                    pill(
-                        tf("{n} inside", &[("n", &count(s.busy))]),
-                        above,
-                        Align2::CENTER_BOTTOM,
-                        false,
-                    );
+                    let (text, tone) = live_tag(Shows::Inside, s);
+                    pill(text, above, Align2::CENTER_BOTTOM, tone);
                     // Each item as a small dot along the belt, coloured by its product.
                     let inner = r.shrink(4.0 * zoom);
                     let radius = (2.5 * zoom).clamp(1.5, 4.0);
@@ -877,8 +1200,72 @@ fn line_chart(
 
 #[cfg(test)]
 mod tests {
-    use super::default_speed;
-    use crate::{App, EXAMPLES, Platform};
+    #![allow(clippy::panic, clippy::expect_used, clippy::unwrap_used)]
+
+    use super::{Shows, Tone, default_speed, live_tag, shows, tone_colours};
+    use crate::{App, EXAMPLES, Platform, theme};
+    use stochcraft_engine::LiveState;
+    use stochcraft_model::{ElementId, ElementKind};
+
+    /// A block's state with `waiting` items waiting and `busy` units busy (or items inside).
+    fn state(entered: u64, left: u64, waiting: f64, busy: f64) -> LiveState {
+        LiveState {
+            id: ElementId::new("work").expect("a valid id"),
+            entered,
+            left,
+            lost: 0,
+            gone: 0,
+            inside: waiting + busy,
+            waiting,
+            busy,
+            units: Some(2.0),
+            down: 0.0,
+        }
+    }
+
+    #[test]
+    fn a_badge_in_3d_says_the_state_and_is_coloured_by_it() {
+        assert_eq!(
+            live_tag(Shows::Queue, &state(9, 6, 2.0, 1.0)),
+            ("2 waiting · 1 busy".to_owned(), Tone::Waiting)
+        );
+        assert_eq!(
+            live_tag(Shows::Queue, &state(9, 8, 0.0, 1.0)),
+            ("0 waiting · 1 busy".to_owned(), Tone::Active)
+        );
+        assert_eq!(
+            live_tag(Shows::Queue, &state(9, 9, 0.0, 0.0)),
+            ("0 waiting · 0 busy".to_owned(), Tone::Idle)
+        );
+        assert_eq!(
+            live_tag(Shows::Inside, &state(9, 4, 0.0, 5.0)),
+            ("5 inside".to_owned(), Tone::Active)
+        );
+        assert_eq!(
+            live_tag(Shows::Created, &state(93, 93, 0.0, 0.0)),
+            ("93 created".to_owned(), Tone::Idle)
+        );
+        assert_eq!(
+            live_tag(Shows::Done, &state(51, 51, 0.0, 0.0)),
+            ("51 done".to_owned(), Tone::Idle)
+        );
+        // Gateways and the like have no badge.
+        assert_eq!(shows(&ElementKind::ParallelGateway), None);
+    }
+
+    #[test]
+    fn badge_text_reads_on_its_fill_in_every_theme() {
+        // WCAG 1.4.3: 4.5:1 for the badges' small text, light and dark, in every preset.
+        for th in theme::presets() {
+            for (mode, p) in [("light", &th.light), ("dark", &th.dark)] {
+                for tone in [Tone::Idle, Tone::Active, Tone::Waiting] {
+                    let (fill, ink, _) = tone_colours(tone, p);
+                    let ratio = theme::contrast(ink, fill);
+                    assert!(ratio >= 4.5, "{} {mode} {tone:?}: {ratio:.2}:1", th.name);
+                }
+            }
+        }
+    }
 
     /// The M/M/1 example, open, with its run being watched, paused, and a step still on its way
     /// (one longer than a frame's budget).
