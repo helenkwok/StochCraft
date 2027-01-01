@@ -1032,10 +1032,11 @@ unit	yr	సం.
 	No resource reports how it spends its time	ఏ వనరూ తన సమయాన్ని ఎలా గడుపుతుందో నివేదించదు
 	Time on conveyors	కన్వేయర్లపై సమయం
 	No conveyors in this model	ఈ మోడల్‌లో కన్వేయర్లు లేవు
-	Fills in when the run ends	రన్ ముగిసినప్పుడు నిండుతుంది
 	Nothing was recorded over time in these results	ఈ ఫలితాలలో కాలక్రమేణా ఏదీ నమోదు కాలేదు
 	Run the model to fill the dashboard	డాష్‌బోర్డ్ నింపడానికి మోడల్‌ను రన్ చేయండి
-	The resource and conveyor charts show the last run until this one ends	ఇది ముగిసే వరకు వనరు, కన్వేయర్ చార్టులు చివరి రన్‌ను చూపిస్తాయి
+	The time on conveyors chart is from the last full run, not the run being watched	కన్వేయర్లపై సమయం చార్టు చివరి పూర్తి రన్‌ది, గమనిస్తున్న రన్‌ది కాదు
+	t = {time} of {end} {unit}	t = {end} {unit} లో {time}
+	{n} in the system	వ్యవస్థలో {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	“{id}” ఐడి చెల్లదు. ఐడిని ఒక అక్షరం లేదా అండర్‌స్కోర్‌తో మొదలుపెట్టి, ఆపై అక్షరాలు, అంకెలు, చుక్కలు, హైఫన్‌లు, అండర్‌స్కోర్‌లు మాత్రమే వాడండి.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	ఒకటి కంటే ఎక్కువ బ్లాక్, ప్రవాహం, వనరుల పూల్ లేదా క్యాలెండర్‌కు “{id}” అనే ఐడి ఉంది. ప్రతిదానికీ దాని సొంత ఐడి ఇవ్వండి.

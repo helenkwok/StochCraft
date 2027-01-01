@@ -1032,10 +1032,11 @@ unit	yr	год.
 	No resource reports how it spends its time	Ниједан ресурс не извештава како троши време
 	Time on conveyors	Време на транспортним тракама
 	No conveyors in this model	У овом моделу нема транспортних трака
-	Fills in when the run ends	Попуниће се кад извршавање заврши
 	Nothing was recorded over time in these results	У овим резултатима ништа није забележено кроз време
 	Run the model to fill the dashboard	Покрените модел да се контролна табла попуни
-	The resource and conveyor charts show the last run until this one ends	Графикони ресурса и транспортних трака приказују последње извршавање док ово не заврши
+	The time on conveyors chart is from the last full run, not the run being watched	Графикон времена на транспортним тракама потиче из последњег потпуног извршавања, а не из праћеног извршавања
+	t = {time} of {end} {unit}	t = {time} од {end} {unit}
+	{n} in the system	{n} у систему
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Идентификатор „{id}” није важећи. Започните идентификатор словом или доњом цртом, а затим користите само слова, цифре, тачке, цртице и доње црте.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Више од једног блока, тока, фонда или календара има идентификатор „{id}”. Дајте сваком посебан идентификатор.

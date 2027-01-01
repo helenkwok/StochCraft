@@ -1032,10 +1032,11 @@ unit	yr	ஆண்டு
 	No resource reports how it spends its time	எந்த வளமும் தன் நேரத்தை எப்படிச் செலவிடுகிறது என்று தெரிவிக்கவில்லை
 	Time on conveyors	கன்வேயர்களில் நேரம்
 	No conveyors in this model	இந்த மாதிரியில் கன்வேயர்கள் இல்லை
-	Fills in when the run ends	ஓட்டம் முடிந்ததும் நிரம்பும்
 	Nothing was recorded over time in these results	இந்த முடிவுகளில் காலப்போக்கில் எதுவும் பதிவாகவில்லை
 	Run the model to fill the dashboard	டாஷ்போர்டை நிரப்ப மாதிரியை இயக்கவும்
-	The resource and conveyor charts show the last run until this one ends	இது முடியும் வரை வளம் மற்றும் கன்வேயர் வரைபடங்கள் கடைசி ஓட்டத்தைக் காட்டும்
+	The time on conveyors chart is from the last full run, not the run being watched	கன்வேயர்களில் நேரத்தின் வரைபடம் கடைசி முழு ஓட்டத்தினுடையது, கவனிக்கப்படும் ஓட்டத்தினுடையது அல்ல
+	t = {time} of {end} {unit}	t = {end} {unit} இல் {time}
+	{n} in the system	அமைப்பில் {n}
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	“{id}” என்ற ஐடி செல்லாது. ஐடியை ஓர் எழுத்து அல்லது அடிக்கோட்டில் தொடங்கி, பின்னர் எழுத்துகள், இலக்கங்கள், புள்ளிகள், இணைப்புக்குறிகள், அடிக்கோடுகளை மட்டும் பயன்படுத்தவும்.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	ஒன்றுக்கு மேற்பட்ட தொகுதி, ஓட்டம், வளத் தொகுப்பு அல்லது நாட்காட்டிக்கு “{id}” என்ற ஐடி உள்ளது. ஒவ்வொன்றுக்கும் தனி ஐடி கொடுக்கவும்.

@@ -1032,10 +1032,11 @@ unit	yr	J.
 	No resource reports how it spends its time	Keine Ressource meldet, wie sie ihre Zeit verbringt
 	Time on conveyors	Zeit auf Förderbändern
 	No conveyors in this model	Keine Förderbänder in diesem Modell
-	Fills in when the run ends	Füllt sich, wenn der Lauf endet
 	Nothing was recorded over time in these results	In diesen Ergebnissen wurde nichts über die Zeit aufgezeichnet
 	Run the model to fill the dashboard	Das Modell ausführen, um das Dashboard zu füllen
-	The resource and conveyor charts show the last run until this one ends	Die Ressourcen- und Förderband-Diagramme zeigen den letzten Lauf, bis dieser endet
+	The time on conveyors chart is from the last full run, not the run being watched	Das Diagramm der Zeit auf Förderbändern stammt vom letzten vollständigen Lauf, nicht vom beobachteten Lauf
+	t = {time} of {end} {unit}	t = {time} von {end} {unit}
+	{n} in the system	{n} im System
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	Die ID „{id}“ ist ungültig. Beginnen Sie eine ID mit einem Buchstaben oder einem Unterstrich und verwenden Sie danach nur Buchstaben, Ziffern, Punkte, Bindestriche und Unterstriche.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Mehr als ein Block, eine Verbindung, ein Pool oder ein Kalender hat die ID „{id}“. Geben Sie jedem eine eigene ID.

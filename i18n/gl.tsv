@@ -1032,10 +1032,11 @@ unit	yr	a
 	No resource reports how it spends its time	Ningún recurso informa de como pasa o tempo
 	Time on conveyors	Tempo nas cintas transportadoras
 	No conveyors in this model	Non hai cintas transportadoras neste modelo
-	Fills in when the run ends	Énchese cando remata a execución
 	Nothing was recorded over time in these results	Nestes resultados non se rexistrou nada ao longo do tempo
 	Run the model to fill the dashboard	Executa o modelo para encher o panel
-	The resource and conveyor charts show the last run until this one ends	Os gráficos de recursos e cintas amosan a última execución ata que esta remate
+	The time on conveyors chart is from the last full run, not the run being watched	O gráfico do tempo nas cintas é da última execución completa, non da execución observada
+	t = {time} of {end} {unit}	t = {time} de {end} {unit}
+	{n} in the system	{n} no sistema
 # Validation messages, new labels and word changes (issue #145)
 	The id “{id}” is not valid. Start an id with a letter or an underscore, then use only letters, digits, dots, hyphens and underscores.	O identificador «{id}» non é válido. Comece un identificador cunha letra ou un guión baixo e use despois só letras, díxitos, puntos, guións e guións baixos.
 	More than one block, flow, pool or calendar has the id “{id}”. Give each its own id.	Máis dun bloque, fluxo, grupo ou calendario ten o identificador «{id}». Dea a cada un o seu propio identificador.
