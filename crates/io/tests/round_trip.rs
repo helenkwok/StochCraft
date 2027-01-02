@@ -214,6 +214,7 @@ pub fn showcase() -> Model {
         result_frequency: Some(1_800.0),
         sequential: None,
         observed: Vec::new(),
+        confidence: 0.95,
         headline: None,
         sampling: stochcraft_model::DrawMethod::Fast,
     });
@@ -2684,6 +2685,53 @@ fn sequential_replications_are_written_saved_and_removed() {
     assert_eq!(read(&removed).map(|l| l.model).ok(), Some(edited));
 }
 
+/// The confidence level (`stochcraft:confidence` on the scenario) is left out at 95%, written
+/// for 90% or 99%, saved into an opened file when it changes (written even when set back to 95%,
+/// so it overrides an inherited scenario), and a level that is not offered is ignored with a note.
+#[test]
+fn the_confidence_level_is_written_saved_and_checked() {
+    let model = showcase();
+    let text = String::from_utf8_lossy(&write_new(&model)).into_owned();
+    assert!(!text.contains("stochcraft:confidence"), "{text}");
+
+    let mut at99 = model.clone();
+    at99.experiment.confidence = 0.99;
+    let bytes = write_new(&at99);
+    let text = String::from_utf8_lossy(&bytes).into_owned();
+    assert!(
+        text.contains(r#"name="stochcraft:confidence""#)
+            && text.contains(r#"stochcraft:value="0.99""#),
+        "{text}"
+    );
+    let Ok(loaded) = read(&bytes) else {
+        unreachable!()
+    };
+    assert!(loaded.notes.is_empty(), "{:#?}", loaded.notes);
+    assert_eq!(loaded.model, laid_out(at99.clone()));
+
+    for level in [0.9, 0.95] {
+        let mut edited = loaded.model.clone();
+        edited.experiment.confidence = level;
+        let saved = loaded.opened.save(&edited);
+        let back = saved.as_deref().map(|b| read(b).map(|l| l.model));
+        assert_eq!(back, Ok(Ok(edited)), "{level}");
+    }
+
+    let odd = text.replacen(r#"stochcraft:value="0.99""#, r#"stochcraft:value="0.8""#, 1);
+    let Ok(read_odd) = read(odd.as_bytes()) else {
+        unreachable!()
+    };
+    assert_eq!(read_odd.model.experiment.confidence, 0.95);
+    assert!(
+        read_odd
+            .notes
+            .iter()
+            .any(|n| n.message.contains("confidence level `0.8`")),
+        "{:#?}",
+        read_odd.notes
+    );
+}
+
 /// Observed data for the showcase model: an observed value with and without its own interval,
 /// and both kinds of bound.
 fn observed() -> Vec<stochcraft_model::Observation> {
@@ -2700,6 +2748,7 @@ fn observed() -> Vec<stochcraft_model::Observation> {
                 value: 3.2,
                 half_width: Some(0.4),
                 tolerance: None,
+                sets: Some(12),
             },
         ),
         of(
@@ -2708,6 +2757,7 @@ fn observed() -> Vec<stochcraft_model::Observation> {
                 value: 2.0,
                 half_width: None,
                 tolerance: None,
+                sets: None,
             },
         ),
         of("utilisation", Observed::AtMost(0.85)),
@@ -2727,7 +2777,7 @@ fn observed_data_are_written_saved_and_removed() {
     let text = String::from_utf8_lossy(&bytes);
     for expected in [
         r#"name="stochcraft:observed""#,
-        r#"<stochcraft:observation element="cut" metric="mean_wait" value="3.2" halfWidth="0.4"/>"#,
+        r#"<stochcraft:observation element="cut" metric="mean_wait" value="3.2" halfWidth="0.4" n="12"/>"#,
         r#"<stochcraft:observation element="cut" metric="mean_queue_length" value="2"/>"#,
         r#"<stochcraft:observation element="cut" metric="utilisation" atMost="0.85"/>"#,
         r#"<stochcraft:observation element="cut" metric="left" atLeast="400"/>"#,
@@ -2746,6 +2796,7 @@ fn observed_data_are_written_saved_and_removed() {
         value: 3.25,
         half_width: None,
         tolerance: None,
+        sets: None,
     };
     edited
         .experiment
@@ -2959,6 +3010,7 @@ fn an_observed_values_tolerance_round_trips_and_a_bad_one_is_noted() {
             value: 3.2,
             half_width: Some(0.4),
             tolerance: Some(0.5),
+            sets: None,
         },
     }];
     let bytes = write_new(&model);

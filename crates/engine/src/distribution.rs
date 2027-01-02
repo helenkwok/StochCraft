@@ -1,4 +1,5 @@
-//! The distribution of one result across the replications of the last run: percentiles, the
+//! The distribution of one result across the replications of the last run: percentiles, each
+//! with a confidence interval between two order statistics, the
 //! empirical cumulative distribution with its Dvoretzky–Kiefer–Wolfowitz band, the probability
 //! of meeting a target with Wilson's interval, and the values as an empirical BPSim user
 //! distribution for another model (`results.distribution`).
@@ -30,7 +31,8 @@ pub struct Params {
     /// most this, with its interval.
     #[serde(default)]
     pub at_most: Option<f64>,
-    /// For the band and the interval; 0.95 by default.
+    /// For the mean's interval, the percentiles' intervals, the band and the probability's
+    /// interval; by default the results' confidence level (0.95 unless the run set another).
     #[serde(default)]
     pub confidence: Option<f64>,
     /// The percentiles to report, from 0 to 100; 5, 10, 25, 50, 75, 90 and 95 by default.
@@ -99,7 +101,10 @@ pub fn empirical(sorted: &[f64]) -> Option<Dist> {
 
 /// The answer to `results.distribution` from a run's `results`.
 pub fn describe(results: &Value, p: &Params) -> Result<Value, CommandError> {
-    let confidence = p.confidence.unwrap_or(0.95);
+    let confidence = p
+        .confidence
+        .or_else(|| results["record"]["confidence"].as_f64())
+        .unwrap_or(stochcraft_stats::critical::DEFAULT_LEVEL);
     if !(confidence > 0.0 && confidence < 1.0) {
         return Err(invalid("`confidence` must be between 0 and 1"));
     }
@@ -127,7 +132,20 @@ pub fn describe(results: &Value, p: &Params) -> Result<Value, CommandError> {
         .iter()
         .map(|q| (format!("{q}"), json!(ecdf.quantile(q / 100.0))))
         .collect();
-    let summary = Summary::of(finite);
+    // Each percentile's interval between order statistics, at the confidence asked for; null
+    // with too few replications for it, and an upper end of null among censored values.
+    let intervals: serde_json::Map<String, Value> = percentiles
+        .iter()
+        .map(|q| {
+            let i = ecdf
+                .quantile_interval(q / 100.0, confidence)
+                .map_or(Value::Null, |(lo, hi)| {
+                    json!([lo, hi.is_finite().then_some(hi)])
+                });
+            (format!("{q}"), i)
+        })
+        .collect();
+    let summary = Summary::at(finite, confidence);
     let mut v = json!({
         "metric": p.metric,
         "element": p.element,
@@ -139,10 +157,11 @@ pub fn describe(results: &Value, p: &Params) -> Result<Value, CommandError> {
         "min": finite.first(),
         "max": finite.last(),
         "percentiles": pct,
+        "percentile_intervals": intervals,
         "confidence": confidence,
         "ecdf": ecdf.steps(),
         "band": band,
-        "method": "percentiles: Hyndman and Fan's definition 7; band: Dvoretzky–Kiefer–Wolfowitz with Massart's constant, ε = √(ln(2/α) / 2n); target probability: Wilson's score interval",
+        "method": "percentiles: Hyndman and Fan's definition 7; their intervals: between the order statistics X(r) and X(s) that cover the percentile with at least the confidence asked for, from the binomial distribution (Conover, Practical Nonparametric Statistics, 3rd ed., section 3.2), null with too few replications; band: Dvoretzky–Kiefer–Wolfowitz with Massart's constant, ε = √(ln(2/α) / 2n); target probability: Wilson's score interval",
     });
     let target = |name: &str, x: f64, meets: &dyn Fn(f64) -> bool| {
         let met = present.iter().filter(|v| meets(**v)).count() as u64;

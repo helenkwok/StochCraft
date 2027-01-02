@@ -4,8 +4,9 @@
 //! numbers) meet the same random numbers run by run, so their first runs are compared in pairs
 //! (the paired-t interval); independent runs are compared by Welch's interval, which is wider;
 //! and runs that read overlapping parts of one file, not run for run, get only their means and
-//! the verdict "Not judged". A difference is called real when its 95% interval leaves out zero,
-//! each measure on its own.
+//! the verdict "Not judged". A difference is called real when its interval, at the results'
+//! confidence level, leaves out zero: each measure on its own, or, when the rows are judged
+//! together, with Bonferroni's level for each so that all hold at once.
 //!
 //! The window shows, over the rest of the results: how the two runs were run, what the change
 //! did in sentences, and a table of each block's key measures with the baseline, now, the
@@ -341,14 +342,15 @@ fn sentences(rows: &[Row]) -> Vec<(bool, String)> {
 }
 
 /// The comparison over the results: how the runs were compared, what the change did, and the
-/// table of key measures.
+/// table of key measures. Returns whether the rows are to be judged together when that choice
+/// changes.
 pub fn show(
     ui: &mut egui::Ui,
     baseline: &Value,
     now: &Value,
     comparison: &Value,
     changes: &[String],
-) {
+) -> Option<bool> {
     let p = theme::palette(ui.ctx());
     let rows = rows(baseline, now, comparison);
     egui::Frame::new()
@@ -389,12 +391,7 @@ pub fn show(
             });
         ui.add_space(10.0);
     }
-    let difference = match comparison["class"].as_str() {
-        Some("dependent") => t("Difference of means"),
-        _ if comparison["paired"] == true => t("Difference (paired, 95%)"),
-        _ => t("Difference (95%)"),
-    };
-    table(ui, &p, &rows, difference);
+    table(ui, &p, &rows, comparison)
 }
 
 /// The most changes "Changed since the baseline" lists before "and n more changes".
@@ -455,10 +452,27 @@ const COLUMNS: [(f32, f32); 6] = [
 /// The verdict's column where the window is too narrow for the change mark.
 const NARROW_VERDICT: (f32, f32) = (622.0, 770.0);
 
-fn table(ui: &mut egui::Ui, p: &theme::Palette, rows: &[Row], difference: &'static str) {
+/// A confidence level as the table writes it: 0.95 is "95", 0.9875 is "98.8".
+fn level_text(level: f64) -> String {
+    results::grouped((level * 1000.0).round() / 10.0)
+}
+
+fn table(ui: &mut egui::Ui, p: &theme::Palette, rows: &[Row], comparison: &Value) -> Option<bool> {
     if rows.is_empty() {
-        return;
+        return None;
     }
+    // Runs that read overlapping parts of one file are not judged: no intervals, no level.
+    let judged = comparison["class"].as_str() != Some("dependent");
+    let together = comparison["bonferroni"] == true;
+    let level = comparison["confidence"].as_f64().unwrap_or(0.95);
+    let each = level_text(comparison["each_confidence"].as_f64().unwrap_or(level));
+    let difference = if !judged {
+        t("Difference of means").to_owned()
+    } else if comparison["paired"] == true {
+        tf("Difference (paired, {level}%)", &[("level", &each)])
+    } else {
+        tf("Difference ({level}%)", &[("level", &each)])
+    };
     ui.label(theme::strong(t("Baseline and now, key measures")).size(15.0));
     ui.add_space(4.0);
     let wide = ui.available_width() >= COLUMNS[5].1;
@@ -475,7 +489,7 @@ fn table(ui: &mut egui::Ui, p: &theme::Palette, rows: &[Row], difference: &'stat
         t("Measure"),
         t("Baseline"),
         t("Now"),
-        difference,
+        difference.as_str(),
         if wide { t("Change from baseline") } else { "" },
         t("Verdict"),
     ];
@@ -548,13 +562,29 @@ fn table(ui: &mut egui::Ui, p: &theme::Palette, rows: &[Row], difference: &'stat
         }
     }
     ui.add_space(4.0);
-    ui.add(
-        egui::Label::new(theme::weak(
-            ui,
-            t("A verdict is real when the difference's 95% interval leaves out zero. Each row is judged on its own."),
-        ))
-        .wrap(),
-    );
+    if !judged {
+        return None;
+    }
+    let note = if together {
+        tf(
+            "A verdict is real when the difference's interval leaves out zero. The {k} rows are judged together: all their intervals hold at once with at least {level}% confidence (Bonferroni).",
+            &[
+                ("k", &rows.len().to_string()),
+                ("level", &level_text(level)),
+            ],
+        )
+    } else {
+        tf(
+            "A verdict is real when the difference's {level}% interval leaves out zero. Each row is judged on its own.",
+            &[("level", &level_text(level))],
+        )
+    };
+    ui.add(egui::Label::new(theme::weak(ui, note)).wrap());
+    let mut on = together;
+    let changed = ui
+        .checkbox(&mut on, t("Judge the rows together (Bonferroni)"))
+        .changed();
+    changed.then_some(on)
 }
 
 /// A table row: its stripe, and a `cell(ui, column, text)` to fill it with.

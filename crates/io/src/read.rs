@@ -1687,6 +1687,24 @@ fn estimates_of(
         };
         match (family, number("min"), number("mode"), upper) {
             (Some(family), Some(min), Some(mode), Some((upper, upper_is))) => {
+                // The share below a percentile: 0.95 when not given. A maximum has none, so a `q`
+                // beside one is left at 0.95 too, as the writer leaves it out; otherwise the
+                // estimate would not read back as written.
+                let q = match (upper_is, body.and_then(|b| b.attr("q"))) {
+                    (Upper::P95, Some(raw)) => match raw.trim().parse::<f64>() {
+                        Ok(q) if q > 0.0 && q < 1.0 => q,
+                        _ => {
+                            notes.push(Note::warning(
+                                Some(id),
+                                format!(
+                                    "the three-point estimate's `q` `{raw}` must be a share between 0 and 1; 0.95 is used"
+                                ),
+                            ));
+                            stochcraft_model::DEFAULT_Q
+                        }
+                    },
+                    _ => stochcraft_model::DEFAULT_Q,
+                };
                 out.insert(
                     e.id.clone(),
                     Estimate {
@@ -1696,6 +1714,7 @@ fn estimates_of(
                             mode,
                             upper,
                             upper_is,
+                            q,
                         },
                         source: body.and_then(|b| b.attr("source")).unwrap_or_default(),
                     },
@@ -2772,6 +2791,7 @@ fn experiment(scenario: Option<&Scenario>, notes: &mut Vec<Note>) -> Experiment 
         result_frequency: s.result_frequency,
         sequential: s.sequential.clone(),
         observed: s.observed.clone(),
+        confidence: s.confidence.unwrap_or(0.95),
         headline: s.headline.clone(),
         sampling: s.sampling,
     }

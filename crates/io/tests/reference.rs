@@ -604,6 +604,7 @@ fn edits() -> Vec<Edit> {
                     mode: 2.5,
                     upper: 6.0,
                     upper_is: Upper::Max,
+                    q: 0.95,
                 };
                 let fitted = three_point.fit().unwrap_or(Dist::Constant(0.0));
                 if let Some(i) = first(m, |k| {
@@ -988,6 +989,7 @@ fn showcase() -> Model {
         result_frequency: Some(1_800.0),
         sequential: None,
         observed: Vec::new(),
+        confidence: 0.95,
         headline: None,
         sampling: stochcraft_model::DrawMethod::default(),
     })
@@ -1401,6 +1403,7 @@ fn everything_stochcraft_writes_is_schema_valid() {
                         value: 3.2,
                         half_width: Some(0.4),
                         tolerance: Some(0.5),
+                        sets: Some(12),
                     },
                 ),
                 observation(
@@ -1409,6 +1412,7 @@ fn everything_stochcraft_writes_is_schema_valid() {
                         value: 2.0,
                         half_width: None,
                         tolerance: None,
+                        sets: None,
                     },
                 ),
                 observation("utilisation", stochcraft_model::Observed::AtMost(0.85)),

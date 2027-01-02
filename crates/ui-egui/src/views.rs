@@ -255,7 +255,9 @@ impl App {
                 baseline_action = self.baseline_line(ui);
                 ui.add_space(6.0);
                 if let Some((before, now, comparison, changes)) = &compared {
-                    baseline::show(ui, before, now, comparison, changes);
+                    if let Some(together) = baseline::show(ui, before, now, comparison, changes) {
+                        self.together = together;
+                    }
                     ui.add_space(12.0);
                 }
                 results::findings(ui, &results);
@@ -612,16 +614,18 @@ impl App {
         ui.heading(t("No results yet"));
         ui.add_space(6.0);
         let x = &self.engine.model().experiment;
+        // The level the run's intervals will be at, as the experiment sets it.
+        let level = crate::results::grouped((x.confidence * 1000.0).round() / 10.0);
         ui.label(theme::weak(
             ui,
             tnf(
                 u64::from(x.replications),
                 "Makes {n} independent run of the model from seed {seed}. Each \
-                 block's results come with the half-width of a 95% confidence interval.",
+                 block's results come with the half-width of a {level}% confidence interval.",
                 "Makes {n} independent runs of the model from seed {seed}. Each \
-                 block's results come with the half-width of a 95% confidence interval across \
-                 them.",
-                &[("seed", &x.seed.to_string())],
+                 block's results come with the half-width of a {level}% confidence interval \
+                 across them.",
+                &[("seed", &x.seed.to_string()), ("level", &level)],
             ),
         ));
         ui.add_space(16.0);

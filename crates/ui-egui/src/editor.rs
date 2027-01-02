@@ -695,6 +695,7 @@ impl App {
         self.sampling_row(ui, &schema, &x, &unit);
         self.stop_row(ui, model);
         self.sequential_row(ui, model);
+        self.confidence_row(ui, model);
         self.observed_section(ui, model);
         self.random_section(ui);
 

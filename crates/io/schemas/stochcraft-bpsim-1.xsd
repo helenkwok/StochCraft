@@ -271,6 +271,9 @@
   value: the length units per drawing unit of the diagram (1 without it). The distance between
   two elements is the straight line between the centres of their shapes, times this.
 
+  stochcraft:confidence, on the scenario, with the value 0.9, 0.95 or 0.99: the confidence level
+  of every interval in the results (0.95 without it).
+
   stochcraft:transport, on a task's ElementParameters: the task carries each item from the
   element before it to the element after it with a unit of the mobile resource `pool`. The unit
   loads for a time drawn from load and unloads for one drawn from unload. Other tools see a
@@ -303,7 +306,9 @@
   stochcraft:estimate, on the ElementParameters of an element with a time distribution (a start
   event's interTriggerTimer, a task's processingTime): the three-point estimate the distribution
   was fitted from, kept as its pedigree. The distribution itself is the standard BPSim one in the
-  parameters; this records where it came from. Exactly one of max and p95.
+  parameters; this records where it came from. Exactly one of max and p95. With q (strictly
+  between 0 and 1), p95 is the value with a share q at or below it rather than the 95th
+  percentile.
 
     <bpsim:VendorExtension name="stochcraft:estimate" xmlns:stochcraft="…">
       <stochcraft:estimate family="pert" min="10" mode="20" max="60" source="Delphi, round 2"/>
@@ -322,8 +327,9 @@
   stochcraft:observed, on a Scenario (after its Calendars): real measurements the results are
   checked against. Each observation names a result, by element (a block or pool id) and metric
   (its name in the results), and gives either value (the observed value, with the optional
-  halfWidth of its own 95% interval, and an optional tolerance above 0, the difference that still
-  counts as agreeing) or a bound, atMost or atLeast, in the metric's own unit (a
+  halfWidth of its own 95% interval, the optional n, how many independent data sets that value
+  and halfWidth come from (2 or more; the difference's interval is then Welch's), and an optional
+  tolerance above 0, the difference that still counts as agreeing) or a bound, atMost or atLeast, in the metric's own unit (a
   share as a fraction). An observed value differs from the simulated mean when the 95% interval of
   their difference excludes 0 (with a tolerance: lies wholly outside it), and agrees only when
   that interval lies wholly inside the tolerance; a bound is decided by the simulated 95%
@@ -700,6 +706,7 @@
       <xs:attribute name="mode" type="xs:double" use="required"/>
       <xs:attribute name="max" type="xs:double"/>
       <xs:attribute name="p95" type="xs:double"/>
+      <xs:attribute name="q" type="xs:double"/>
       <xs:attribute name="source" type="xs:string"/>
     </xs:complexType>
   </xs:element>
@@ -780,6 +787,7 @@
             <xs:attribute name="metric" type="xs:string" use="required"/>
             <xs:attribute name="value" type="xs:double"/>
             <xs:attribute name="halfWidth" type="xs:double"/>
+            <xs:attribute name="n" type="xs:positiveInteger"/>
             <xs:attribute name="tolerance" type="xs:double"/>
             <xs:attribute name="atMost" type="xs:double"/>
             <xs:attribute name="atLeast" type="xs:double"/>

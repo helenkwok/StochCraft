@@ -256,8 +256,9 @@ impl ElementWarmup {
     }
 }
 
-/// Summarises the recordings of `reports` (`None` when none has one).
-pub fn summarise_series(reports: &[Report]) -> Option<Series> {
+/// Summarises the recordings of `reports` (`None` when none has one), each mean's band at
+/// confidence `level` ([`Summary::at`]).
+pub fn summarise_series(reports: &[Report], level: f64) -> Option<Series> {
     let recordings: Vec<&Recording> = reports
         .iter()
         .filter_map(|r| r.recording.as_ref())
@@ -284,7 +285,7 @@ pub fn summarise_series(reports: &[Report]) -> Option<Series> {
                             .filter_map(|r| r.elements.get(i)?.get(j)?.1.get(k).copied())
                             .collect()
                     };
-                    (*q, band(points, values))
+                    (*q, band(points, level, values))
                 })
                 .collect();
             Some(ElementSeries { id, quantities })
@@ -304,12 +305,12 @@ pub fn summarise_series(reports: &[Report]) -> Option<Series> {
     })
 }
 
-/// The band at each of `points` times, from the values `at(k)` there.
-fn band(points: usize, at: impl Fn(usize) -> Vec<f64>) -> Band {
+/// The band at each of `points` times, from the values `at(k)` there, at confidence `level`.
+fn band(points: usize, level: f64, at: impl Fn(usize) -> Vec<f64>) -> Band {
     let mut b = Band::default();
     for k in 0..points {
         let mut v = at(k);
-        let s = Summary::of(&v);
+        let s = Summary::at(&v, level);
         v.retain(|x| x.is_finite());
         v.sort_by(f64::total_cmp);
         b.mean.push(s.map_or(f64::NAN, |s| s.mean));

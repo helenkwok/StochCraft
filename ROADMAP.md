@@ -1759,6 +1759,18 @@ ch. 10 §10.4, in Brailsford, Churilov and Dangerfield, eds., 2014). Related and
     engine, the file (`stochcraft:sequential`), the command line (`--until`, `--max`, `--fixed`)
     and the window (**How many runs** in the model overview). Sweeps, designs, sensitivity and
     sizing still run a fixed number.
+  - **Done:** relative precision on the true mean and a least number of runs (Law, *Simulation
+    Modeling and Analysis*, 5th ed., section 9.4.1). A relative target γ is met when
+    hw/|mean| ≤ γ/(1 + γ), and a precision rule stops a run only after at least 10 replications
+    (`stats::precision::relative_target`, `MIN_RUNS`). Monte Carlo's stop rule is not changed.
+- **Confidence levels and joint intervals.** **Done:** an experiment's confidence level, 90, 95
+  (the default) or 99% (`stochcraft:confidence`, `experiment.set`'s `confidence`, **Confidence
+  level** in the model overview), sets every half-width a run reports, the sequential rule and
+  the checks against observed data; at 95% the intervals are exactly as before. Other levels use
+  a computed Student-t quantile (`stats::critical`). `results.compare` takes a `confidence` and
+  `bonferroni`, which makes its k intervals hold together at 1 − (1 − level)/k each (Law,
+  section 10.3; the baseline's **Judge the rows together (Bonferroni)**). Sweeps, designs,
+  sensitivity, sizing, search and Monte Carlo stay at 95%.
 - **Streams by element id:** done (#152). Each block's streams are keyed by its id and their
   purpose, derived from the seed and the replication, not its place in the model, so that a
   variant that adds, removes or reorders an element keeps common random numbers for the others,
@@ -1806,6 +1818,19 @@ ch. 10 §10.4, in Brailsford, Churilov and Dangerfield, eds., 2014). Related and
       commands, the model problem), `ui-egui/tests/observed.rs` and `i18n/`.
     - Not here: more than one observation for the same result (say a value and a bound), and a
       way to enter observed data in the command line except through the file.
+    - **Done:** **Welch's interval from a count of data sets.** An observed value may say how
+      many independent data sets its value and 95% half-width come from (`sets`, the `n`
+      attribute in the file, **From how many data sets** in the window). The difference's
+      interval is then Welch's (Law, section 5.6.2): each side's variance of the mean from its
+      half-width and count, the Welch–Satterthwaite degrees of freedom rounded down, and the t
+      value at the run's confidence level (`stats::observed::judge_welch`; Law's Example 5.42,
+      23.55 ± 18.97, as a test). Without the count, the root of the sum of squares as before;
+      each check says which (`method`, with `df` for Welch).
+    - Possibly later: **paired-t against the system's own data sets**, for trace-driven runs only
+      (the model driven by the same recorded inputs as each data set, Law, section 5.6.1), where
+      model and system are correlated set by set. It would need the per-set values in the file and
+      trace-driven input, which does not exist; otherwise a real system and the model's runs
+      share no random numbers and are never paired.
   - Not yet: **checks that compare scenarios or fail a script.** A comparison of two scenarios
     with common random numbers ("the third packer cuts the wait"), and `stochcraft-cli check`
     exiting non-zero when a check is not met, so a model can be tested in CI, with a short
@@ -1866,6 +1891,50 @@ ch. 10 §10.4, in Brailsford, Churilov and Dangerfield, eds., 2014). Related and
     Most tools do the same by default; some count it busy, or let the modeller choose. Until
     2026-11 StochCraft counted it busy, which put a failing machine's utilisation above its
     processing share (on the weld and paint test model, paint: 73.2% against 65.2%).
+- **Inputs from data and expert estimates, judged** (A. M. Law, *Simulation Modeling and
+  Analysis*, 5th ed., chapter 6). **Done:**
+  - `estimate.fit` gives each fit a verdict at 5% from the Anderson–Darling and
+    Kolmogorov–Smirnov tests (`tests`), with the critical points for all parameters known
+    computed from the tests' limiting distributions, and Stephens's points for a normal or
+    log-normal (judged with the standard deviation of divisor n − 1, as his case assumes), an
+    exponential and a Weibull fitted from the same data (`stats::gof`). A gamma, Erlang, uniform
+    or triangular fit is judged against the all-known points, a conservative test, and says so.
+    The answer says that many data reject almost any fit. Checked on the book's drive-up bank
+    (Table 6.7, Examples 6.18 and 6.19) and by drawing samples from each family with a case:
+    a true model is rejected about one time in twenty.
+  - A three-point estimate's upper point may be any quantile (`q`, 0.95 by default), as in Law,
+    section 6.11 (checked against Examples 6.24 and 6.25).
+  - `results.distribution` gives each percentile a confidence interval between two order
+    statistics, chosen from the binomial distribution so that it covers with at least the level
+    asked for (Law, Example 9.22: [X(91), X(99)] for the 0.95 quantile of 100 runs at 90%).
+  - Not yet: the chi-square test, fits for discrete data, and P-P and Q-Q plots.
+- **Variance reduction for process runs** (planned; Law, chapter 11). Common random numbers are
+  done (streams by element id, above). Monte Carlo models already have antithetic sampling and
+  control variates. For process runs:
+  - **Antithetic runs** (section 11.3): replications in pairs, the second drawing 1 − u wherever
+    the first drew u, and the interval on the pair means. Needs from the engine: every sampler
+    drawing by inversion from one uniform per draw (so that 1 − u gives the opposite draw and
+    the pair stays in step; the inverse-transform samplers planned with the random-number
+    changes), a stream that reflects its uniforms for the odd member of a pair, and results
+    whose interval is on the pairs, as Monte Carlo's is.
+  - **Control variates** (section 11.4): a result adjusted by inputs whose means are known, such
+    as the mean service time drawn and the number of arrivals in a run, Y − b(X − E[X]) with b
+    estimated from the runs. Needs: each replication's tally of every random input drawn
+    (count and mean, by element and purpose), the inputs' exact means from their
+    distributions, and the interval with the degrees of freedom the estimated b costs.
+  - **Indirect estimation** (section 11.5): a mean time in system as the mean wait plus the known
+    mean service time, and the numbers waiting and in the system from the arrival rate by
+    Little's law, which are often less variable than the direct averages. Needs: each server's
+    exact mean service time and the exact arrival rate where the model fixes them, and both
+    estimates side by side in the results, so that the indirect one is shown only where its
+    assumptions (first come, first served, no losses) hold.
+  - **Conditioning** (section 11.6): a random quantity replaced by its expectation given what the
+    run saw, such as an arriving customer's wait by the number ahead times the mean service time.
+    Needs: the state each arrival meets recorded (the number waiting and the units busy), the
+    service distributions' means, and a rule for which results it applies to, as it holds only
+    for some queue disciplines.
+  - Each is to be checked on M/M/1 and M/M/2 against their exact means, with the variance ratio
+    against plain runs in the test (Law, Table 11.3 for common random numbers).
 - **Regenerative intervals** (planned). Some models return, again and again, to a state from
   which they start afresh: empty, with every server idle. The cycles between those returns are
   independent and identically distributed. So one long run gives a confidence interval for a

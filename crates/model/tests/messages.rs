@@ -604,6 +604,12 @@ fn samples() -> Vec<Diagnostic> {
                 error: FitError::NoMaximum,
             },
         ),
+        found(
+            task,
+            Problem::BadEstimate {
+                error: FitError::NoWeibull,
+            },
+        ),
         found(task, Problem::EstimateMismatch),
         found(
             task,

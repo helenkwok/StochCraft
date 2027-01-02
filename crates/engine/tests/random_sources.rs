@@ -141,26 +141,27 @@ fn a_sequential_live_run_that_stops_early_replays_from_what_it_recorded() {
     let mut e = help_desk(ScriptedFetch::anu(13));
     e.set_random_key("anu", KEY).unwrap();
     let file = scratch("sequential-live.bin");
-    // ± 50 points on the desk's utilisation is met by the first batch of 4, far short of 200.
+    // ± 50 points on the desk's utilisation is met by the first batch of 10 (a sequential run
+    // stops on precision no sooner), far short of 200.
     let sequential = json!({
         "measure": { "element": "desk", "metric": "utilisation", "half_width": 0.5 },
         "max": 200,
     });
     let status = run_started(
         &mut e,
-        json!({ "replications": 4, "sequential": sequential, "random": {
+        json!({ "replications": 10, "sequential": sequential, "random": {
             "mode": "live", "source": "anu", "file": file } }),
     );
     assert_eq!(status["state"], "finished", "{status}");
     let live = status["result"].clone();
     assert_eq!(live["sequential"]["reason"], "target_met", "{live}");
     let rec = live["record"]["random"].clone();
-    assert_eq!(rec["replications"], 4, "{rec}");
+    assert_eq!(rec["replications"], 10, "{rec}");
     let segment = rec["segment_bytes"].as_u64().unwrap();
     let bytes = std::fs::read(&file).unwrap();
     let held = bytes.len() as u64;
     // The file holds the segments fetched, not the 200 the run might have made.
-    assert!(held >= 4 * segment && held < 200 * segment, "{held}");
+    assert!(held >= 10 * segment && held < 200 * segment, "{held}");
     assert_eq!(rec["sha256"], stochcraft_qrng::sha256_hex(&bytes));
     // The record repeats the run exactly: the same bytes, so the same stop.
     let mut replay = Engine::new();
@@ -168,9 +169,9 @@ fn a_sequential_live_run_that_stops_early_replays_from_what_it_recorded() {
     let from_file = ok(
         &mut replay,
         "run",
-        json!({ "replications": 4, "sequential": sequential, "random": rec }),
+        json!({ "replications": 10, "sequential": sequential, "random": rec }),
     );
-    assert_eq!(from_file["record"]["random"]["replications"], 4);
+    assert_eq!(from_file["record"]["random"]["replications"], 10);
     assert_eq!(without_record(from_file), without_record(live.clone()));
     // So does the journal, which knows no count: its file is checked for the first batch.
     let journal = e.journal_document();
@@ -191,7 +192,7 @@ fn a_sequential_live_run_that_stops_early_replays_from_what_it_recorded() {
     let err = replay
         .execute(
             "run",
-            json!({ "replications": 4, "sequential": tight, "random": rec }),
+            json!({ "replications": 10, "sequential": tight, "random": rec }),
         )
         .unwrap_err();
     assert_eq!(err.code.name(), "random_data_exhausted", "{err}");

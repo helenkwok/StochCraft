@@ -728,7 +728,12 @@ pub fn analyse(p: AnalyseParams) -> Result<Value, CommandError> {
             } else {
                 b.iter().map(|(_, v)| *v).collect()
             };
-            let d = difference_of(&xa, &xb, p.paired);
+            let d = difference_of(
+                &xa,
+                &xb,
+                p.paired,
+                stochcraft_stats::critical::DEFAULT_LEVEL,
+            );
             let tolerance = p.tolerance.get(m).copied();
             let hw = d.map(|d| d.half_width).filter(|h| h.is_finite());
             let (decimals, text) = shown(d.map(|d| d.mean), hw);

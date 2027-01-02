@@ -16,6 +16,12 @@
 //!   replication (another offset or segment length), so their replications are neither
 //!   independent nor paired, and neither interval holds. The means are given with no interval,
 //!   and `reason` says why.
+//!
+//! The intervals are at 95% unless `confidence` says otherwise. With `bonferroni`, the k
+//! comparisons made hold together: each interval is at 1 − (1 − confidence)/k, so all k cover
+//! their differences with probability at least `confidence` (the Bonferroni inequality; Law,
+//! section 10.3). Without it, each comparison is judged on its own, and among many some will
+//! seem to differ by chance alone.
 
 use schemars::JsonSchema;
 use serde::Deserialize;
@@ -40,6 +46,13 @@ pub struct Params {
     /// The results to compare; by default every element's metrics that both runs report.
     #[serde(default)]
     pub results: Option<Vec<Output>>,
+    /// The confidence level of the intervals: 0.9, 0.95 (the default) or 0.99.
+    #[serde(default)]
+    pub confidence: Option<f64>,
+    /// Make the intervals hold together (Bonferroni): each of the k comparisons at
+    /// 1 − (1 − confidence)/k. Off by default: each is judged on its own.
+    #[serde(default)]
+    pub bonferroni: bool,
 }
 
 fn invalid(message: impl Into<String>) -> CommandError {
@@ -275,7 +288,7 @@ fn mean(xs: &[Option<f64>]) -> (Option<f64>, u64) {
     ((n > 0).then(|| v.iter().sum::<f64>() / n as f64), n)
 }
 
-/// The difference b − a of one result with its 95% interval, from each run's value in each
+/// The difference b − a of one result with its interval at confidence `level`, from each run's value in each
 /// replication (`None` where it had none): the paired-t interval over the replications where
 /// both have a value when the runs are `paired` (common random numbers), Welch's two-sample t
 /// interval otherwise. `results.compare` and `data.analyse` both judge a difference by it.
@@ -283,12 +296,13 @@ pub(crate) fn difference_of(
     a: &[Option<f64>],
     b: &[Option<f64>],
     paired: bool,
+    level: f64,
 ) -> Option<Difference> {
     if paired {
-        difference::paired(a, b)
+        difference::paired_at(a, b, level)
     } else {
         let flat = |xs: &[Option<f64>]| xs.iter().flatten().copied().collect::<Vec<_>>();
-        difference::welch(&flat(a), &flat(b))
+        difference::welch_at(&flat(a), &flat(b), level)
     }
 }
 
@@ -297,8 +311,20 @@ pub(crate) fn interval_name(paired: bool) -> &'static str {
     if paired { "paired_t" } else { "welch_t" }
 }
 
-/// Compares `a` with `b` (results as `run` returns them).
-pub fn compare(a: &Value, b: &Value, only: Option<&[Output]>) -> Result<Value, CommandError> {
+/// Compares `a` with `b` (results as `run` returns them) with intervals at confidence `level`,
+/// held together by Bonferroni's rule over the comparisons made when `bonferroni` is set.
+pub fn compare_at(
+    a: &Value,
+    b: &Value,
+    only: Option<&[Output]>,
+    level: f64,
+    bonferroni: bool,
+) -> Result<Value, CommandError> {
+    if !stochcraft_stats::critical::is_offered(level) {
+        return Err(invalid(format!(
+            "confidence {level} is not 0.9, 0.95 or 0.99"
+        )));
+    }
     let (ra, rb) = (RunResults::read(a, "a")?, RunResults::read(b, "b")?);
     let basis = Basis::of(&ra, &rb);
     let class = basis.class();
@@ -338,6 +364,13 @@ pub fn compare(a: &Value, b: &Value, only: Option<&[Output]>) -> Result<Value, C
             .filter(|(id, m)| ra.has(id, m) && rb.has(id, m))
             .collect(),
     };
+    // Runs that are not judged have no intervals to hold together.
+    let k = if bonferroni && class != Class::Dependent {
+        wanted.len() as u64
+    } else {
+        1
+    };
+    let each = stochcraft_stats::critical::bonferroni(level, k.max(1)).unwrap_or(level);
     let comparisons = wanted
         .iter()
         .map(|(element, metric)| {
@@ -363,9 +396,9 @@ pub fn compare(a: &Value, b: &Value, only: Option<&[Output]>) -> Result<Value, C
                     let cut =
                         |xs: &[Option<f64>]| xs.iter().take(first).copied().collect::<Vec<_>>();
                     let d = if paired {
-                        difference_of(&cut(&xa), &cut(&xb), true)
+                        difference_of(&cut(&xa), &cut(&xb), true, each)
                     } else {
-                        difference_of(&xa, &xb, false)
+                        difference_of(&xa, &xb, false, each)
                     };
                     c["difference"] = json!(d.map(|d| d.mean));
                     c["half_width"] = json!(d.map(|d| d.half_width));
@@ -388,16 +421,25 @@ pub fn compare(a: &Value, b: &Value, only: Option<&[Output]>) -> Result<Value, C
             notes.push(format!("the runs differ in `{k}` ({x} and {y})"));
         }
     }
+    let pct = crate::precision::percent(each);
     let how = match class {
-        Class::Paired => {
-            "so they are compared in pairs over their first paired_replications replications (the fewer of the two runs'; a's and b's means are over all of each run's): difference is the mean over those replications where both have a value (pairs) of b minus a, with half_width its 95% paired-t half-width (pairs − 1 degrees of freedom); significant: that interval excludes 0 (null with fewer than two pairs)"
-        }
-        Class::Independent => {
-            "so they are compared as independent runs: difference is b's mean minus a's, with half_width its 95% Welch two-sample t half-width (Welch–Satterthwaite degrees of freedom, rounded down); significant: that interval excludes 0 (null when either run has fewer than two values). Running both with the same seed gives a paired comparison, usually much tighter"
-        }
+        Class::Paired => format!(
+            "so they are compared in pairs over their first paired_replications replications (the fewer of the two runs'; a's and b's means are over all of each run's): difference is the mean over those replications where both have a value (pairs) of b minus a, with half_width its {pct} paired-t half-width (pairs − 1 degrees of freedom); significant: that interval excludes 0 (null with fewer than two pairs)"
+        ),
+        Class::Independent => format!(
+            "so they are compared as independent runs: difference is b's mean minus a's, with half_width its {pct} Welch two-sample t half-width (Welch–Satterthwaite degrees of freedom, rounded down); significant: that interval excludes 0 (null when either run has fewer than two values). Running both with the same seed gives a paired comparison, usually much tighter"
+        ),
         Class::Dependent => {
-            "difference is b's mean minus a's, with no half_width, df or significant"
+            "difference is b's mean minus a's, with no half_width, df or significant".to_owned()
         }
+    };
+    let how = if k > 1 {
+        format!(
+            "{how}. The {k} intervals hold together (Bonferroni): each is at 1 − (1 − {level})/{k}, so all {k} cover their differences with probability at least {}",
+            crate::precision::percent(level)
+        )
+    } else {
+        how
     };
     let mut out = json!({
         "a": { "seed": ra.seed, "replications": ra.replications, "random": ra.random.json() },
@@ -405,6 +447,9 @@ pub fn compare(a: &Value, b: &Value, only: Option<&[Output]>) -> Result<Value, C
         "paired": paired,
         "class": class.name(),
         "basis": basis.name(),
+        "confidence": level,
+        "bonferroni": bonferroni,
+        "each_confidence": each,
         "comparisons": comparisons,
         "notes": notes,
         "method": format!("{}, {how}", basis.why()),
