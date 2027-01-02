@@ -79,15 +79,24 @@ pub fn mser5(series: &[f64]) -> Option<Truncation> {
     if m < MSER_MIN_BATCHES {
         return None;
     }
-    // Candidates d = 0 … m/2: the first half of the batches.
+    // Candidates d = 0 … m/2: the first half of the batches. The kept batches' sum of squares
+    // about their mean for every d, in one pass from the end by Welford's update (stable, and
+    // linear in the batches rather than quadratic).
     let last = m / 2;
+    let mut stats = vec![0.0; last + 1];
+    let (mut k, mut mean, mut ss) = (0.0_f64, 0.0_f64, 0.0_f64);
+    for d in (0..m).rev() {
+        let z = batches[d];
+        k += 1.0;
+        let delta = z - mean;
+        mean += delta / k;
+        ss += delta * (z - mean);
+        if let Some(s) = stats.get_mut(d) {
+            *s = ss / (k * k);
+        }
+    }
     let mut best: Option<(usize, f64)> = None;
-    for d in 0..=last {
-        let kept = &batches[d..];
-        let k = kept.len() as f64;
-        let mean = kept.iter().sum::<f64>() / k;
-        let ss: f64 = kept.iter().map(|z| (z - mean) * (z - mean)).sum();
-        let stat = ss / (k * k);
+    for (d, &stat) in stats.iter().enumerate() {
         // Strictly smaller: the earliest of equal minima, deleting no more than needed.
         if best.is_none_or(|(_, s)| stat < s) {
             best = Some((d, stat));
@@ -301,6 +310,43 @@ mod tests {
                 (state >> 11) as f64 / (1u64 << 53) as f64 - 0.5
             })
             .collect()
+    }
+
+    /// The one-pass statistic chooses as the direct formula does: for each candidate d, the
+    /// kept batches' squared deviations about their own mean, over k².
+    #[test]
+    fn the_one_pass_statistic_cuts_where_the_direct_formula_does() {
+        let direct = |y: &[f64]| -> usize {
+            let (whole, _) = y.as_chunks::<MSER_BATCH>();
+            let z: Vec<f64> = whole
+                .iter()
+                .map(|b| b.iter().sum::<f64>() / MSER_BATCH as f64)
+                .collect();
+            let mut best = (0, f64::INFINITY);
+            for d in 0..=z.len() / 2 {
+                let kept = &z[d..];
+                let k = kept.len() as f64;
+                let mean = kept.iter().sum::<f64>() / k;
+                let stat = kept.iter().map(|x| (x - mean) * (x - mean)).sum::<f64>() / (k * k);
+                if stat < best.1 {
+                    best = (d, stat);
+                }
+            }
+            best.0 * MSER_BATCH
+        };
+        for seed in 1..=30 {
+            let start = 5 * (seed as usize % 12);
+            let y: Vec<f64> = noise(400, seed)
+                .iter()
+                .enumerate()
+                .map(|(i, e)| if i < start { 1e6 + e } else { 1e6 + 10.0 + e })
+                .collect();
+            let want = direct(&y);
+            match mser5(&y) {
+                Some(Truncation::At { observations }) => assert_eq!(observations, want, "{seed}"),
+                other => assert_eq!(want, 200, "{seed}: {other:?}"),
+            }
+        }
     }
 
     #[test]

@@ -196,8 +196,13 @@ fn declared_pairs_are_matched_by_replication_id() {
     assert_eq!(c["pairs"], 5);
     assert_eq!(c["verdict"], "differs");
     assert_eq!(c["text"], "-1.6 ± 0.7");
-    // A replication with no value leaves its pair out: 4 pairs for `served`.
-    assert_eq!(comparison(&r, "served")["pairs"], 4);
+    // A replication with no value leaves its pair out: 4 pairs for `served`, whose means (ids 1,
+    // 2, 4 and 5: 100.25 and 110.25) are the difference's, not the second desk's own 110 over 5.
+    let served = comparison(&r, "served");
+    assert_eq!(served["pairs"], 4);
+    assert!(close(f(&served["pair_means"]["baseline"]), 100.25));
+    assert!(close(f(&served["pair_means"]["scenario"]), 110.25));
+    assert!(close(f(&served["difference"]), 10.0));
     assert!(
         r["notes"][0]
             .as_str()
@@ -219,6 +224,22 @@ fn declared_pairs_are_matched_by_replication_id() {
     assert_eq!(verdict(3.0), "agrees");
     assert_eq!(verdict(1.0), "inconclusive");
     assert_eq!(verdict(0.5), "differs");
+}
+
+#[test]
+fn the_means_over_pairs_of_very_large_values_do_not_overflow() {
+    // Each mean is 1e308, but the sum of two such values is past f64::MAX.
+    let csv = "scenario,replication,x\na,1,1e308\na,2,1e308\nb,1,1e308\nb,2,1e308\n";
+    let r = ok("data.analyse", json!({ "csv": csv, "paired": true }));
+    let c = comparison(&r, "x");
+    assert_eq!(c["pair_means"]["baseline"].as_f64(), Some(1e308), "{c}");
+    assert_eq!(c["pair_means"]["scenario"].as_f64(), Some(1e308), "{c}");
+    // Mixed signs: a running mean overflows on the difference of the two values; the mean is 0.
+    let csv = "scenario,replication,x\na,1,1e308\na,2,-1e308\nb,1,-1e308\nb,2,1e308\n";
+    let r = ok("data.analyse", json!({ "csv": csv, "paired": true }));
+    let c = comparison(&r, "x");
+    assert_eq!(c["pair_means"]["baseline"].as_f64(), Some(0.0), "{c}");
+    assert_eq!(c["pair_means"]["scenario"].as_f64(), Some(0.0), "{c}");
 }
 
 #[test]

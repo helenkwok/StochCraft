@@ -16,9 +16,21 @@ const LOADING_ID: &str = "stochcraft_loading";
 const STATUS_ID: &str = "stochcraft_status";
 
 /// Files read in the background, waiting for the next frame: the ticket the app gave when the
-/// read began (it says whether the file is still wanted when it arrives), whether each was
-/// dropped (rather than picked after File ▸ Open), its name and contents.
-type Inbox = Rc<RefCell<Vec<(OpenTicket, bool, String, Vec<u8>)>>>;
+/// read began (it says whether the file is still wanted when it arrives), how each came, its name
+/// and contents.
+type Inbox = Rc<RefCell<Vec<(OpenTicket, Came, String, Vec<u8>)>>>;
+
+/// How a file in the [`Inbox`] came.
+#[derive(Clone, Copy)]
+enum Came {
+    /// Picked after File ▸ Open.
+    Picked,
+    /// Dropped on the page.
+    Dropped,
+    /// Picked after File ▸ Analyse runs from another tool…: opened as a table of runs whatever
+    /// its name, so it never replaces the model.
+    Runs,
+}
 
 struct Web {
     app: App,
@@ -173,8 +185,12 @@ impl eframe::App for Web {
         let files: Vec<_> = self.inbox.borrow_mut().drain(..).collect();
         // A file that arrives late is opened only if it is still wanted: not after another file
         // was asked for, the model was replaced, or (for a picked file) it was edited.
-        for (ticket, dropped, name, bytes) in files {
-            self.app.finish_open(ticket, &name, bytes, dropped);
+        for (ticket, came, name, bytes) in files {
+            match came {
+                Came::Runs => self.app.finish_runs(ticket, &name, &bytes),
+                Came::Picked => self.app.finish_open(ticket, &name, bytes, false),
+                Came::Dropped => self.app.finish_open(ticket, &name, bytes, true),
+            }
         }
         // Files dropped on the page are read in the background, like the picker's.
         for file in ctx.input(|i| i.raw.dropped_files.clone()) {
@@ -183,7 +199,9 @@ impl eframe::App for Web {
             wasm_bindgen_futures::spawn_local(async move {
                 let name = file.path().to_string_lossy().into_owned();
                 if let Ok(bytes) = file.bytes_async().await {
-                    inbox.borrow_mut().push((ticket, true, name, bytes));
+                    inbox
+                        .borrow_mut()
+                        .push((ticket, Came::Dropped, name, bytes));
                     ctx.request_repaint();
                 }
             });
@@ -193,7 +211,13 @@ impl eframe::App for Web {
             match request {
                 Request::PickOpen => {
                     let ticket = self.app.begin_open();
-                    pick(&self.inbox, &ctx, ticket);
+                    pick(&self.inbox, &ctx, ticket, MODELS, Came::Picked);
+                }
+                // Answered through the same inbox, marked as runs: a file chosen past the
+                // picker's filter still opens only as a table of runs.
+                Request::PickRuns => {
+                    let ticket = self.app.begin_open();
+                    pick(&self.inbox, &ctx, ticket, RUNS, Came::Runs);
                 }
                 // Started, not necessarily kept: the browser doesn't say whether the user saved
                 // the file or cancelled, so the model is not marked saved.
@@ -249,9 +273,15 @@ impl Web {
     }
 }
 
-/// Shows the browser's file picker; the chosen file is read in the background into `inbox`, with
-/// the `ticket` from when the picker was asked for.
-fn pick(inbox: &Inbox, ctx: &egui::Context, ticket: OpenTicket) {
+/// The files the picker offers for a model.
+const MODELS: &str = ".bpmn,.xpdl,.xml,.xmile,.stmx";
+/// The files the picker offers for a table of runs from another tool.
+const RUNS: &str = ".csv,.tsv,.txt";
+
+/// Shows the browser's file picker for files of the kinds `accept` lists; the chosen file is read
+/// in the background into `inbox`, with the `ticket` from when the picker was asked for and how
+/// it `came`. `accept` only filters the picker: the user can choose any file.
+fn pick(inbox: &Inbox, ctx: &egui::Context, ticket: OpenTicket, accept: &str, came: Came) {
     let Some(document) = web_sys::window().and_then(|w| w.document()) else {
         return;
     };
@@ -262,7 +292,7 @@ fn pick(inbox: &Inbox, ctx: &egui::Context, ticket: OpenTicket) {
         return;
     };
     input.set_type("file");
-    input.set_accept(".bpmn,.xpdl,.xml,.xmile,.stmx");
+    input.set_accept(accept);
     let (inbox, ctx, target) = (Rc::clone(inbox), ctx.clone(), input.clone());
     let on_change = Closure::once(move |_: web_sys::Event| {
         let Some(file) = target.files().and_then(|f| f.get(0)) else {
@@ -272,7 +302,7 @@ fn pick(inbox: &Inbox, ctx: &egui::Context, ticket: OpenTicket) {
             let name = file.name();
             if let Ok(buffer) = wasm_bindgen_futures::JsFuture::from(file.array_buffer()).await {
                 let bytes = js_sys::Uint8Array::new(&buffer).to_vec();
-                inbox.borrow_mut().push((ticket, false, name, bytes));
+                inbox.borrow_mut().push((ticket, came, name, bytes));
                 ctx.request_repaint();
             }
         });
