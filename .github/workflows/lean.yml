@@ -1,8 +1,9 @@
 name: Lean
 
 # Checks the Lean 4 + Mathlib proofs in formal/ (see formal/README.md): `lake build` with
-# warnings as errors, so a `sorry` fails the job. Mathlib's prebuilt files come from its cache
-# (`lake exe cache get`), so nothing of Mathlib is compiled here.
+# warnings as errors, so a `sorry` fails the job, then the action's axiom audit, so a declaration
+# that rests on any axiom beyond Lean's standard three fails it too. Mathlib's prebuilt files come
+# from its cache (`lake exe cache get`), so nothing of Mathlib is compiled here.
 
 on:
   push:
@@ -28,7 +29,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+      # The axiom audit (leanprover-community/axiom-audit, run by the action) reads the compiled
+      # environment, not the source text, so it sees every declaration of the library, however it
+      # is written, and fails on any axiom beyond propext, Classical.choice and Quot.sound: a
+      # declared `axiom` builds without a warning.
+      - id: lean
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           lake-package-directory: formal
           use-mathlib-cache: "true"
@@ -36,3 +42,44 @@ jobs:
           # caches; the Mathlib cache download is quick without it.
           use-github-cache: "false"
           build-args: "--wfail"
+          axiom-audit: "true"
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
+      # The audit must also be seen to fail on a declaration a search of the source text misses:
+      # add an indented private theorem proved by `sorry`, rebuild (without --wfail, so the
+      # `sorry` warning alone does not stop the build), and require the audit to fail where it
+      # passed above. `sorry` rests on Lean's own sorryAx, which is not declared in Formal, so
+      # the only declaration the audit can fail on is that theorem.
+      - name: Add an indented private theorem proved by sorry
+        run: |
+          cat >> formal/Formal/Little.lean <<'LEAN'
+
+          namespace Formal
+            private theorem axiom_check_probe : (1 : ℕ) = 2 := sorry
+          end Formal
+          LEAN
+      # The action reports FAILURE for any error of its audit script, a failed clone or build
+      # of the tool included, so the probe runs the same pinned tool here and checks its report:
+      # it must fail, and name that theorem, resting on sorryAx, as its only violation.
+      - name: Audit with the added theorem and check the report
+        working-directory: formal
+        env:
+          CLEAN: ${{ steps.lean.outputs.axiom-audit-status }}
+          AUDIT_REF: v0.1.2
+          AUDIT_SHA: 46024e005996495c65ef609368e11ab39c4222e3
+        run: |
+          test "$CLEAN" = SUCCESS
+          lake build
+          tool="$RUNNER_TEMP/axiom-audit"
+          git clone --depth 1 --branch "$AUDIT_REF" https://github.com/leanprover-community/axiom-audit.git "$tool"
+          test "$(git -C "$tool" rev-parse HEAD)" = "$AUDIT_SHA"
+          cp lean-toolchain "$tool/"
+          (cd "$tool" && lake build)
+          report="$RUNNER_TEMP/audit.txt"
+          status=0
+          lake env "$tool/.lake/build/bin/axiom-audit" --allow "propext,Classical.choice,Quot.sound" > "$report" 2>&1 || status=$?
+          cat "$report"
+          test "$status" -ne 0
+          test "$(grep -c ' → \[' "$report")" = 1
+          grep -F 'Formal.axiom_check_probe → [sorryAx]' "$report"
+          echo "audit of the proofs: $CLEAN; with the added theorem: failed on axiom_check_probe alone"
+          git checkout -- Formal/Little.lean

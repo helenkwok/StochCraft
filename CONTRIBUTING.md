@@ -30,6 +30,10 @@ submit work you wrote yourself or have the right to license this way.
 - No `unwrap`, `expect` or `panic!` outside tests (Clippy denies them).
 - Results must be identical on native, wasm32 and wasm64: use fixed-width integers (`u32`, `u64`),
   not `usize`, in anything saved, sent, hashed or used to seed random numbers.
+- A change that weakens a proof says why in the pull request: a new `kani::assume`, a narrower
+  input range or a dropped assertion in a Kani harness, or a new hypothesis or a weaker conclusion
+  in a Lean theorem. Update the claims table in
+  [docs/developers.md](docs/developers.md#what-is-proved-tested-and-trusted) to match.
 
 ## Crate layers
 

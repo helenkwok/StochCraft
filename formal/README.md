@@ -91,7 +91,14 @@ lake exe cache get   # download Mathlib's prebuilt files (about 9,000 files) ins
 lake build --wfail   # warnings, including any `sorry`, are errors
 ```
 
+A declared `axiom` builds without a warning, and so does every theorem that uses one, so CI also
+runs [axiom-audit](https://github.com/leanprover-community/axiom-audit) through the Lean action:
+it reads the compiled environment, so it sees every declaration however it is written, and fails
+on any axiom beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`). CI also
+checks that it fails on an indented private theorem proved by `sorry`. For a single theorem,
+`#print axioms Formal.<name>` in a file that imports `Formal` lists what it rests on.
+
 `lean-toolchain` pins Lean and `lakefile.toml` pins the Mathlib release that matches it; `lake-manifest.json` records the exact commits of
 Mathlib and its dependencies (Mathlib's own manifest at that tag). CI
-(`.github/workflows/lean.yml`) runs the same build when `formal/` changes. Mathlib is
+(`.github/workflows/lean.yml`) runs the same build and the axiom check when `formal/` changes. Mathlib is
 Apache-2.0; it is fetched at build time into `.lake/` and not committed.
