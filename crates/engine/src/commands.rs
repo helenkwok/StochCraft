@@ -1526,13 +1526,15 @@ fn experiment_sweep(e: &mut Engine, p: Value) -> Result<Value, CommandError> {
     let approximations = e.approximations(p.allow_approximations)?;
     let mut v = crate::decide::sweep(e.model(), &p)?;
     note_approximations(&mut v, approximations);
-    e.sensitivity.push(json!({
+    let mut record = json!({
         "kind": "sweep",
         "model_digest": crate::model_digest(e.model()),
         "parameter": v["parameter"],
         "values": p.values,
         "effects": v["effects"],
-    }));
+    });
+    keep_approximations(&mut record, &v);
+    e.sensitivity.push(record);
     Ok(v)
 }
 
@@ -1541,12 +1543,14 @@ fn experiment_sensitivity(e: &mut Engine, p: Value) -> Result<Value, CommandErro
     let approximations = e.approximations(p.allow_approximations)?;
     let mut v = crate::decide::sensitivity(e.model(), &p)?;
     note_approximations(&mut v, approximations);
-    e.sensitivity.push(json!({
+    let mut record = json!({
         "kind": "one at a time",
         "model_digest": crate::model_digest(e.model()),
         "change": v["change"],
         "effects": v["effects"],
-    }));
+    });
+    keep_approximations(&mut record, &v);
+    e.sensitivity.push(record);
     Ok(v)
 }
 
@@ -1579,6 +1583,7 @@ fn experiment_design(e: &mut Engine, p: Value) -> Result<Value, CommandError> {
     if v["design"] == "latin_hypercube" || v["design"] == "sobol" {
         record["points"] = json!(v["points"].as_array().map_or(0, Vec::len));
     }
+    keep_approximations(&mut record, &v);
     e.sensitivity.push(record);
     Ok(v)
 }
@@ -1592,6 +1597,14 @@ fn experiment_evaluate(e: &mut Engine, p: Value) -> Result<Value, CommandError> 
     let mut v = crate::evaluate::evaluate(e.model(), &p)?;
     note_approximations(&mut v, approximations);
     Ok(v)
+}
+
+/// A finding kept for later runs' records keeps the substitutions it was found with, so a record
+/// made after the model is corrected still shows which findings came from stand-ins.
+fn keep_approximations(record: &mut Value, answer: &Value) {
+    if let Some(a) = answer.get("approximations") {
+        record["approximations"] = a.clone();
+    }
 }
 
 /// An answer that came from a run of a file read with errors says so: the substitutions the run
@@ -1651,6 +1664,7 @@ fn experiment_optimise(e: &mut Engine, p: Value) -> Result<Value, CommandError> 
             record[key] = x.clone();
         }
     }
+    keep_approximations(&mut record, &v);
     e.sensitivity.push(record);
     if p.apply {
         match chosen {

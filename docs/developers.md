@@ -213,7 +213,9 @@ substitution deliberately: each substitution is printed on stderr and listed in 
 (`approximations`, in addition to `file_notes`). An error pinned to one field (a task's processing time) stops counting while that field is set
 to something else (undo brings it back), since the edit replaces the stand-in; renaming the block or
 editing another property does not clear it, and any other error stands until the file is opened
-again. A Monte Carlo model needs no
+again. A sweep, sensitivity analysis, design or optimisation done with stand-ins keeps its own
+`approximations` in the later run records that carry it, so it stays marked after the model is
+corrected. A Monte Carlo model needs no
 such gate: reading its inputs and outputs raises warnings only, never an error that substitutes
 something.
 
