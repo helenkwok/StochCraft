@@ -3585,6 +3585,16 @@ layout. The flagship example is a parcel super hub.
   - *fixed-cell* (tilt-tray or cross-belt): cells of a set pitch move without stopping; an item
     loads only into an empty cell passing the induct point, and a cell whose divert is refused
     carries its item on round the loop. New.
+  - *zero-pressure (zoned) roller:* the section is cut into zones of a set length, each holding
+    at most one item, so items never touch; an item moves into the next zone only once that zone
+    is empty, and with the exit blocked the section holds one item per zone, not ⌊L / p⌋. Its
+    checks: with equal deterministic gaps and an exit faster than the belt, an item's time on it
+    is L / v exactly; with the exit blocked it fills to its number of zones; its throughput is
+    the least of the arrival rate, the exit rate and v / (zone length). New.
+  - *indexing:* the belt stands still, then moves every item one pitch in a set move time, once
+    per cycle T; an item loads only at an index, so the section passes at most one item per T,
+    and an item that finds every index free spends (L / p) · T on it. Both are checks with
+    deterministic times. New.
 - **Junction kinds,** each with a transfer time (0 by default):
   - *inline:* end to start, same heading; the item keeps its orientation;
   - *side transfer:* at an angle; the item turns, so its width becomes its length on the next
@@ -4355,10 +4365,87 @@ Where each part of that request sits:
   cannot be found, sharing stops with a message naming the missing file and the task, gateway or
   divert that uses it, rather than sending a model that cannot run.
 
+### M7.5 Storage racks and picking
+
+- **Outcome:** a rack is a resource of slots that holds items between put-away and picking, so a
+  warehouse model can ask how full the racks run, how far pickers travel, and how old the stock
+  they pick is.
+- **A rack** has bays and levels (the render kit already draws racks from their bays and levels,
+  M5.5), a place on the layout and a slot size; its slots are its capacity, and an item that
+  finds no free slot waits, as for a full waiting room.
+- **Put-away rules:** the nearest free slot to the put-away point; random; and by ABC class, where
+  each item type's class (A, B or C, by how often it is picked) has its own zone, A nearest the
+  pick-and-drop point (Bartholdi and Hackman, *Warehouse & Distribution Science*, the chapter on
+  ABC analysis; the book is free for teaching).
+- **Picking rules:** first in first out, last in first out, and first expired first out, by a
+  date property of the item (its expiry); ties go to the slot nearest the picker.
+- **Travel:** pickers are M5.2's moving resources, walking the M5.5 walkways to the slot, with
+  travel time from distance and speed, and time at the slot per level (reaching higher takes
+  longer).
+- **Results:** rack occupancy over time and its mean, time-weighted; each item type's time in
+  storage; pickers' travel per pick; picks that found no stock; a heat map of picks per slot on
+  the Layout view.
+- **Files:** a `stochcraft:rack` vendor extension on a data store (BPMN's own element for holding
+  data between tasks, the nearest it has to storage) or a task; its slots, rules and place.
+- **Checks** with known answers:
+  - picking order: scripted put-aways and picks whose order under each rule is worked out by
+    hand, FEFO included;
+  - travel: with random put-away along one aisle of n equally spaced slots, the mean one-way
+    distance from the aisle's end is the mean of the slot distances, exactly; with ABC zones
+    and set pick shares per class, the mean is the share-weighted mean of each zone's, and falls
+    below random's as the A share rises (Bartholdi and Hackman's worked examples);
+  - occupancy: a rack of S slots fed by Poisson arrivals, each item staying an exponential time,
+    with arrivals lost when it is full, is Erlang's loss system, so its mean occupancy and its
+    share of arrivals lost are those of M/M/S/S.
+
+### M7.6 Results over time: state timelines, shifting bottlenecks and equipment states
+
+- **Outcome:** the results show when each block was busy, down or waiting, not only the shares;
+  which machine held the line back, moment by moment; and equipment time in the six states the
+  semiconductor industry's standard uses.
+- **State timeline (Gantt):** one row per block for one replication, chosen in the results,
+  coloured by state (processing, setting up, idle, blocked, down, off shift), with the time axis
+  zoomable; state pies and bars beside it. It needs each block's state changes in the chosen
+  replication, which the engine does not keep today: a small addition to M2.9's recorder of
+  results over time.
+  Check: each row's time in each state adds up, exactly, to the state times the results report
+  for that replication. (docs/ui-parity.md lists this as missing.)
+- **Shifting bottleneck:** the active-period method of Roser, Nakano and Tanaka ("A Practical
+  Bottleneck Detection Method", Winter Simulation Conference 2001; "Shifting Bottleneck
+  Detection", WSC 2002). A machine is active while it works, is repaired, or sets up, and
+  inactive while it waits for parts or to hand one on. At each moment the machine in the
+  longest current active period is the bottleneck; where its period overlaps the previous
+  bottleneck's, the bottleneck is shifting. Results: each machine's share of the time as the sole
+  bottleneck and as a shifting one, with 95% intervals across replications, and the bottleneck
+  shown along the state timeline. Checks: a line with one machine clearly slowest (deterministic
+  times) has it as sole bottleneck almost all the time; two identical machines in a symmetric
+  line have equal shares within their intervals; and the finding agrees with the capacity
+  table's named bottleneck (M2.9) wherever that one is named.
+- **Equipment states, SEMI E10:** SEMI E10 ("Specification for Definition and Measurement of
+  Equipment Reliability, Availability, and Maintainability (RAM) and Utilization", current
+  revision E10-0422) splits equipment time into six states: productive, standby, engineering,
+  scheduled downtime, unscheduled downtime and non-scheduled time. StochCraft's unit states map
+  onto them: processing is productive; idle and blocked are standby; setup is scheduled downtime,
+  as planned maintenance will be once a model can schedule it; failure and repair are
+  unscheduled downtime; off shift is non-scheduled time; engineering is a state the user marks
+  (a test or trial period). Results:
+  the six shares per block, and E10's measures built from them. The standard is sold by SEMI,
+  so each state's and each measure's definition is checked against the standard itself before
+  the code; until then only the secondary descriptions (such as the OPC Foundation's mapping
+  in OPC 40001-1, annex C) have been read. StochCraft's own utilisation keeps its definition,
+  which counts setup as busy; E10's view files setup under scheduled downtime, and the
+  results say which view a number comes from. Checks: the six shares add up to 1; a server
+  with failures (mean time between failures F, mean repair R) that is never starved or blocked
+  has unscheduled downtime R / (F + R), the alternating renewal result; off-shift time equals
+  the calendar's closed time exactly.
+
 ### Order
 
 See D21: the sorter (M5) first, alongside M3.7; then line balancing (M7.1), the from-to chart
-(M7.2, which needs M5's layout scale), inventory (M7.3) and sharing (M7.4).
+(M7.2, which needs M5's layout scale), inventory (M7.3) and sharing (M7.4). The state timeline
+(M7.6) needs only that state recorder and can come at any time; racks (M7.5) need M5.2's
+moving resources, whose runtime comes first; the shifting bottleneck and the E10 view come after
+the timeline, which shows them.
 
 ---
 
