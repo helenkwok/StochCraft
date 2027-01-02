@@ -57,21 +57,29 @@ jobs:
             private theorem axiom_check_probe : (1 : ℕ) = 2 := sorry
           end Formal
           LEAN
-      - id: probe
-        continue-on-error: true
-        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
-        with:
-          lake-package-directory: formal
-          use-mathlib-cache: "true"
-          use-github-cache: "false"
-          axiom-audit: "true"
-          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
-      - name: Check that the audit caught the theorem
+      # The action reports FAILURE for any error of its audit script, a failed clone or build
+      # of the tool included, so the probe runs the same pinned tool here and checks its report:
+      # it must fail, and name that theorem, resting on sorryAx, as its only violation.
+      - name: Audit with the added theorem and check the report
+        working-directory: formal
         env:
           CLEAN: ${{ steps.lean.outputs.axiom-audit-status }}
-          PROBE: ${{ steps.probe.outputs.axiom-audit-status }}
+          AUDIT_REF: v0.1.2
+          AUDIT_SHA: 46024e005996495c65ef609368e11ab39c4222e3
         run: |
-          echo "audit of the proofs: $CLEAN; with the added theorem: $PROBE"
           test "$CLEAN" = SUCCESS
-          test "$PROBE" = FAILURE
-          git checkout -- formal/Formal/Little.lean
+          lake build
+          tool="$RUNNER_TEMP/axiom-audit"
+          git clone --depth 1 --branch "$AUDIT_REF" https://github.com/leanprover-community/axiom-audit.git "$tool"
+          test "$(git -C "$tool" rev-parse HEAD)" = "$AUDIT_SHA"
+          cp lean-toolchain "$tool/"
+          (cd "$tool" && lake build)
+          report="$RUNNER_TEMP/audit.txt"
+          status=0
+          lake env "$tool/.lake/build/bin/axiom-audit" --allow "propext,Classical.choice,Quot.sound" > "$report" 2>&1 || status=$?
+          cat "$report"
+          test "$status" -ne 0
+          test "$(grep -c ' → \[' "$report")" = 1
+          grep -F 'Formal.axiom_check_probe → [sorryAx]' "$report"
+          echo "audit of the proofs: $CLEAN; with the added theorem: failed on axiom_check_probe alone"
+          git checkout -- Formal/Little.lean
