@@ -500,7 +500,7 @@ fn judged(d: Option<Difference>, tolerance: Option<f64>) -> Outcome {
 fn shown(mean: Option<f64>, half_width: Option<f64>) -> (Option<i32>, Option<String>) {
     match (mean, half_width) {
         (Some(m), Some(h)) => (
-            round::places(h),
+            round::places(round::half_width_of(m, h)),
             round::interval(m, h).map(|(m, h)| format!("{m} ± {h}")),
         ),
         _ => (None, None),
